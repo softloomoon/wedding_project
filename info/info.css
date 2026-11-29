@@ -254,3 +254,19 @@
 .tk-pn small{font-weight:500;font-size:.78rem;color:var(--ink-soft)}
 .tk-pn .next{text-align:right}
 @media (max-width:560px){.tk-pn{grid-template-columns:1fr}.tk-pn .next{text-align:left}.post .tk-qs li{gap:10px;padding:12px}.info-page main > .tk-groups{padding:0 12px}}
+
+/* 사이트 검색 (/search/) */
+.sr-label{display:block;margin:14px 0 6px;font-size:.9rem;color:var(--ink-soft)}
+.sr-box{display:flex;gap:8px}
+.sr-box input{flex:1;min-width:0;min-height:46px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:1rem;color:var(--ink)}
+.sr-box input:focus{outline:none;border-color:var(--accent)}
+.sr-box .btn{min-height:46px}
+.sr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0}
+.sr-chips span{font-size:.82rem;color:var(--ink-soft);margin-right:4px}
+.sr-chips a{font-size:.86rem;padding:3px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent);text-decoration:none;font-weight:700}
+.sr-chips a:hover{background:var(--pink)}
+.sr-status{margin:0 0 6px;font-size:.92rem;color:var(--ink-soft)}
+.sr-group{margin:0 0 8px}
+.sr-item .ip-desc{-webkit-line-clamp:3}
+.sr-item mark{background:var(--pink);color:inherit;border-radius:3px;padding:0 1px}
+@media screen and (max-width:560px){.info-page main > .sr-status,.info-page main > #sr-results{padding:0 12px}}
