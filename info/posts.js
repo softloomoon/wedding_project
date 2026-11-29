@@ -67,7 +67,7 @@ window.WP_POSTS = [
     id: "invitation-message", path: "/info/invitation-message/", tag: "청첩장 멘트", icon: "💬",
     title: "청첩장 멘트·문구 추천 (사람별)",
     desc: "오래 못 본 친구, 예전 회사 동료, 사촌, 은사님, 단체방까지 받는 사람별로 바로 복사해 쓰는 청첩장 문구를 모았어요.",
-    date: "2026.11.29", read: "약 4분",
+    date: "2026.11.29", read: "약 6분",
   },
   {
     id: "invitation", path: "/info/invitation/", tag: "청첩장", icon: "💌",
