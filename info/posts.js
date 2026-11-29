@@ -64,6 +64,12 @@ window.WP_POSTS = [
     date: "2026.11.25", read: "약 6분",
   },
   {
+    id: "invitation-message", path: "/info/invitation-message/", tag: "청첩장 멘트", icon: "💬",
+    title: "청첩장 멘트·문구 추천 (사람별)",
+    desc: "오래 못 본 친구, 예전 회사 동료, 사촌, 은사님, 단체방까지 받는 사람별로 바로 복사해 쓰는 청첩장 문구를 모았어요.",
+    date: "2026.11.29", read: "약 4분",
+  },
+  {
     id: "invitation", path: "/info/invitation/", tag: "청첩장", icon: "💌",
     title: "청첩장, 언제 누구에게 어떻게 돌릴까",
     desc: "종이·모바일 청첩장 준비 시기, 누구에게 어떻게 전할지, 문구 쓰는 법과 놓치기 쉬운 예절을 정리했어요.",
