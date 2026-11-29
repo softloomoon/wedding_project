@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이트 검색 | 웨딩 프로젝트</title>
+<meta name="description" content="웨딩 프로젝트의 결혼 준비 정보, 연인 대화 질문, 테스트, 익명 질문방을 한 번에 검색해요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웨딩 프로젝트">
+<meta property="og:title" content="사이트 검색 | 웨딩 프로젝트">
+<meta property="og:description" content="웨딩 프로젝트의 결혼 준비 정보, 연인 대화 질문, 테스트, 익명 질문방을 한 번에 검색해요.">
+<meta property="og:image" content="https://wedding-project.com/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wedding-project.com/search/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wedding-project.com/search/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f8efe2;--ink:#3a2430;--ink-soft:#9a7d83;--red:#c23b5a;--green:#4a8a5a;--pink:#f3d6e2;--line:#ecd9ce;--card-bg:#fffaf2;--accent:#a3265c;
+  --display:"Gaegu",cursive;--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--gutter:clamp(16px,4vw,48px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--gutter)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;border-bottom:3px dashed var(--line)}
+.brand{font-family:var(--display);font-weight:700;font-size:1.8rem;text-decoration:none;color:var(--accent);line-height:1.1}
+.top a.home{font-family:var(--display);font-size:1.1rem;text-decoration:none;color:var(--ink-soft)}
+.top a.home:hover{color:var(--accent)}
+main{padding:24px 0 64px}
+.back{display:inline-block;margin:0 0 16px;font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--accent);text-decoration:none}
+footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-soft);font-size:.9rem}
+[hidden]{display:none !important}
+</style>
+<link rel="stylesheet" href="/info/info.css">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/mobile.css">
+<!--adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575656851182618" crossorigin="anonymous"></script><!--/adsense-->
+</head>
+<body class="info-page">
+<header class="site-top"><div class="site-top-in"><a class="brand" href="/" aria-label="Wedding Project 메인으로"><svg class="home-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 4.6 10.6V19a1.4 1.4 0 0 0 1.4 1.4h3.6V15.2a1 1 0 0 1 1-1h2.8a1 1 0 0 1 1 1v5.2H18a1.4 1.4 0 0 0 1.4-1.4v-8.4z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="brand-t">Wedding Project</span></a><nav class="nav" aria-label="카테고리"><a href="/games/"><span class="l">테스트 &amp; 밸런스 게임</span><span class="s">테스트·게임</span></a><a href="/info/">결혼 준비 정보</a><a href="/talk/">연인 대화 질문</a><a href="/qna/">질문하기</a></nav><a class="search-ico" href="/search/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a></div></header>
+<div class="wrap">
+  <main>
+    <header class="post" style="margin:0 0 18px">
+      <span class="post-tag">검색</span>
+      <h1>🔍 사이트 검색</h1>
+      <form class="sr-form" id="sr-form" role="search" action="/search/" method="get">
+        <label class="sr-label" for="sr-q">찾고 싶은 내용</label>
+        <div class="sr-box"><input id="sr-q" name="q" type="search" placeholder="예: 예산, 스드메, 혼인신고, 싸웠을 때" autocomplete="off" maxlength="60"><button type="submit" class="btn sm">검색</button></div>
+      </form>
+      <div class="sr-chips" id="sr-chips"><span>많이 찾는 말</span></div>
+    </header>
+    <p class="sr-status" id="sr-status" role="status" aria-live="polite"></p>
+    <div id="sr-results"></div>
+  </main>
+  <footer><nav class="foot-links" aria-label="사이트 정보"><a href="/about/">소개</a><a href="/privacy/" class="strong">개인정보처리방침</a><a href="/terms/">이용 규칙</a><a href="/contact/">문의</a></nav>Wedding Project · 결혼 준비 정보, 대화 질문, 테스트, 질문방을 한 번에 찾아요.</footer>
+</div>
+<script>
+(() => {
+  const CHIPS = ["예산", "체크리스트", "스드메", "웨딩 박람회", "상견례", "신혼집", "청첩장", "신혼여행", "혼인신고", "싸웠을 때", "돈 관리", "가족 계획"];
+  const form = document.getElementById("sr-form"), input = document.getElementById("sr-q"), status = document.getElementById("sr-status"), out = document.getElementById("sr-results"), chips = document.getElementById("sr-chips");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => String(s || "").toLowerCase();
+  CHIPS.forEach((c) => { const a = document.createElement("a"); a.href = "/search/?q=" + encodeURIComponent(c); a.textContent = c; a.addEventListener("click", (e) => { e.preventDefault(); input.value = c; run(c, true); }); chips.appendChild(a); });
+  let index = null;
+  const loadIndex = () => index || (index = fetch("/search-index.json").then((r) => r.json()).catch(() => []));
+  function mark(text, terms) {
+    let h = esc(text);
+    terms.forEach((t) => { const e = esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); if (e) h = h.replace(new RegExp(e, "gi"), (m) => "<mark>" + m + "</mark>"); });
+    return h;
+  }
+  function snippet(text, terms) {
+    const low = norm(text); let at = -1;
+    for (const t of terms) { const i = low.indexOf(t); if (i > -1 && (at < 0 || i < at)) at = i; }
+    if (at < 0) return "";
+    const s = Math.max(0, at - 40), e = Math.min(text.length, at + 80);
+    return (s > 0 ? "…" : "") + text.slice(s, e) + (e < text.length ? "…" : "");
+  }
+  function item(r, terms) {
+    const sn = r.snip || snippet(r.text || "", terms);
+    return '<a class="ip-item sr-item" href="' + esc(r.url) + '"><span class="ip-main"><span class="ip-tag">' + esc(r.type) + '</span><span class="ip-title">' + mark(r.title, terms) + '</span><span class="ip-desc">' + mark(sn || r.desc || "", terms) + "</span></span></a>";
+  }
+  async function run(q, push) {
+    q = String(q || "").trim();
+    if (push) history.replaceState(null, "", q ? "/search/?q=" + encodeURIComponent(q) : "/search/");
+    document.title = (q ? "‘" + q + "’ 검색 · " : "사이트 검색 · ") + "웨딩 프로젝트";
+    out.innerHTML = "";
+    if (!q) { status.textContent = ""; return; }
+    const terms = norm(q).split(/\s+/).filter(Boolean).slice(0, 5);
+    status.textContent = "찾는 중이에요…";
+    const [idx, qna] = await Promise.all([loadIndex(), fetch("/api/search?q=" + encodeURIComponent(q)).then((r) => r.json()).catch(() => ({ items: [] }))]);
+    const scored = idx.map((r) => {
+      const t = norm(r.title), d = norm(r.desc), x = norm(r.text);
+      let score = 0;
+      for (const w of terms) {
+        const inT = t.includes(w), inD = d.includes(w), inX = x.includes(w);
+        if (!inT && !inD && !inX) return null;
+        score += (inT ? 10 : 0) + (inD ? 4 : 0) + (inX ? Math.min(5, x.split(w).length - 1) : 0);
+      }
+      return { r, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).map((x) => x.r);
+    const qs = (qna.items || []).map((q2) => ({ type: "익명 질문방", title: q2.title, desc: q2.body, url: "/qna/?id=" + q2.id, snip: q2.body }));
+    const all = scored.concat(qs);
+    if (!all.length) {
+      status.textContent = "";
+      out.innerHTML = '<div class="note">‘' + esc(q) + '’에 맞는 내용을 찾지 못했어요. 다른 말로 찾아보거나, <a href="/qna/#ask" style="color:var(--accent);font-weight:700">익명 질문방에 물어보세요</a>.</div>';
+      return;
+    }
+    status.textContent = "‘" + q + "’ 검색 결과 " + all.length + "개";
+    const groups = {};
+    all.forEach((r) => (groups[r.type] = groups[r.type] || []).push(r));
+    out.innerHTML = Object.keys(groups).map((g) => '<section class="sr-group"><h2 class="tk-stage"><span>' + groups[g].length + "</span>" + esc(g) + '</h2><div class="ip-list">' + groups[g].map((r) => item(r, terms)).join("") + "</div></section>").join("");
+  }
+  form.addEventListener("submit", (e) => { e.preventDefault(); run(input.value, true); });
+  const q0 = new URLSearchParams(location.search).get("q") || "";
+  input.value = q0; run(q0, false);
+  if (!q0) input.focus();
+})();
+</script>
+</body>
+</html>

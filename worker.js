@@ -118,6 +118,17 @@ export class QuestionBoard extends DurableObject {
     return { total, items, notices };
   }
 
+  /* 사이트 검색: 공개된 질문의 제목·본문에서 찾아요 (단어마다 모두 들어 있어야 해요) */
+  searchQuestions(terms, limit) {
+    const where = terms.map(() => "(title LIKE ? ESCAPE '\\' OR body LIKE ? ESCAPE '\\')").join(" AND ");
+    const args = [];
+    terms.forEach((t) => { const v = "%" + t.replace(/[\\%_]/g, (c) => "\\" + c) + "%"; args.push(v, v); });
+    return this.rows(
+      `SELECT id, created_at, COALESCE(NULLIF(title, ''), substr(body, 1, 60)) AS title, body, comment_count, is_admin, is_notice FROM qna_questions WHERE status = 'public' AND ${where} ORDER BY id DESC LIMIT ?`,
+      ...args, limit
+    );
+  }
+
   getQuestion(id) {
     const q = this.first("SELECT id, created_at, topic, COALESCE(NULLIF(title, ''), substr(body, 1, 60)) AS title, body, views, comment_count, is_notice, is_admin FROM qna_questions WHERE id = ? AND status = 'public'", id);
     if (!q) return null;
@@ -575,6 +586,13 @@ export default {
 
     if (path === "/api/config" && method === "GET") {
       return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS });
+    }
+
+    if (path === "/api/search" && method === "GET") {
+      const terms = String(url.searchParams.get("q") || "").trim().slice(0, 60).split(/\s+/).filter((t) => t.length > 0).slice(0, 5);
+      if (!terms.length) return json({ ok: true, items: [] });
+      const items = (await board.searchQuestions(terms, 10)).map((q) => ({ id: q.id, title: q.title, body: clip(q.body.replace(/\s+/g, " "), 120), comment_count: q.comment_count, is_admin: q.is_admin, is_notice: q.is_notice }));
+      return json({ ok: true, items });
     }
 
     if (path === "/api/questions" && method === "GET") {

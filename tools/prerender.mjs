@@ -43,3 +43,22 @@ fill("index.html", {
 fill("games/index.html", { games: TESTS.map(gameCard).join("") });
 fill("info/index.html", { infoall: POSTS.map((p) => infoItem(p)).join("") });
 for (const p of POSTS) fill(p.path.replace(/^\//, "") + "index.html", { infomore: POSTS.map((x) => infoItem(x, p.id)).join("") });
+
+/* 사이트 검색용 목록 (/search/ 페이지가 읽어요). 글 본문은 각 페이지 HTML에서 글자만 뽑아요. */
+const textOf = (file) => {
+  try {
+    const h = fs.readFileSync(path.join(ROOT, file), "utf8");
+    const a = h.indexOf("<article"), b = h.indexOf("</article>");
+    const body = a > -1 && b > a ? h.slice(a, b) : "";
+    return body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav class="toc"[\s\S]*?<\/nav>|<div class="share-row[\s\S]*?<\/div>|<span class="(?:sec-no|tk-n)"[^>]*>[^<]*<\/span>|<span class="post-tag">[^<]*<\/span>|<p class="post-meta">[^<]*<\/p>/g, " ")
+      .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ").trim();
+  } catch (e) { return ""; }
+};
+const index = [];
+TESTS.forEach((t) => index.push({ type: "테스트·게임", title: t.title, desc: t.desc, url: "/" + t.src, text: t.about || "" }));
+POSTS.forEach((p) => index.push({ type: "결혼 준비 정보", title: p.title, desc: p.desc, url: p.path, text: textOf(p.path.replace(/^\//, "") + "index.html") }));
+TALK.forEach((t) => index.push({ type: "연인 대화 질문", title: t.no + ". " + t.title, desc: t.quote, url: "/talk/" + t.no + "/", text: [t.tag, t.desc, ...t.qs, t.core].join(" ") }));
+(win.WP_TALK_GUIDES || []).forEach((g) => index.push({ type: "대화 가이드", title: g.q, desc: "한 질문을 깊게 이야기하는 짧은 대화 가이드", url: "/talk/q/" + g.slug + "/", text: textOf("talk/q/" + g.slug + "/index.html") }));
+fs.writeFileSync(path.join(ROOT, "search-index.json"), JSON.stringify(index));
+console.log("search index", index.length, "items", Math.round(JSON.stringify(index).length / 1024) + "KB");

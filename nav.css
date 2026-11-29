@@ -23,6 +23,11 @@
 }
 @media (max-width:600px){.site-top .nav{justify-content:space-between;gap:0}}
 @media (max-width:480px){.site-top-in{padding:10px 12px;gap:6px}.site-top .home-ico{width:23px;height:23px}.site-top .nav{gap:0}.site-top .nav a{padding:7px 3px;font-size:min(.95rem,3.1vw)}.site-top .nav a[aria-current="page"]::after{left:3px;right:3px}}
+/* 검색 아이콘 (맨 오른쪽) */
+.site-top .search-ico{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:-6px;border-radius:50%;color:var(--ink)}
+.site-top .search-ico:hover{color:var(--accent);background:#fff}
+.site-top .search-ico svg{width:20px;height:20px}
+@media (max-width:480px){.site-top .search-ico{width:28px;height:28px;margin-left:0}.site-top .search-ico svg{width:18px;height:18px}}
 @media print{.site-top{display:none !important}}
 /* 모든 페이지 하단: 소개·정책·문의 링크 */
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px}
