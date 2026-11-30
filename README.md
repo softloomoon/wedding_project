@@ -66,6 +66,10 @@ Vercel이나 Netlify 둘 다 대시보드의 **Domains** 메뉴에서 구매한 
 - 메인의 '오늘의 대화 질문'은 Worker가 `talk/questions.json`(prerender가 만들어요)에서 무작위로 골라 넣어요. 화면에서 다시 바꾸지 않아 밀림이 없어요.
 - 메인의 인기 질문과 질문방 목록·질문 상세는 Worker가 서버에서 HTML로 채워 보내요(질문 상세는 제목·설명 태그도 그 질문 것으로 바뀌어요).
 
+## 결혼 가치관 맞춰보기 저장소
+
+- 두 사람의 답은 Worker의 `/api/pairs`(질문방과 같은 Cloudflare 저장소, `values_pairs` 표)에 초대 코드로 저장해요. 6개월이 지나면 자동으로 지워져요.
+
 ## 사이트 검색 (/search/)
 
 - 상단 바 맨 오른쪽 돋보기를 누르면 검색 페이지로 가요. 결혼 준비 정보·대화 질문·대화 가이드·테스트는 `search-index.json`에서, 익명 질문방은 `/api/search`(Worker)에서 찾아요.

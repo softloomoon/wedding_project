@@ -67,7 +67,6 @@ th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;verti
 </head>
 <body>
 <main id="app"></main>
-<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 var Q=[
 ["결혼관","결혼은 언제쯤 하고 싶나요?",["1년 안에","2~3년 안에","3~5년 사이","서두르지 않고 때가 되면"],"결혼 시기에 대한 기대 차이는 준비 일정 전체에 영향을 줘요."],
@@ -96,14 +95,11 @@ var MV=["내가 이동할 수 있다","상대가 이쪽으로 오길 원한다",
 function dx(){return{m:"",d:"",da:"",dn:"",l:"",lp:"",tp:"",rc:"",rw:"",rh:"",lm:-1,g:"",n:""}}
 var S={};
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var SB_URL="https://mgcnmxrluvoidbzmwfmr.supabase.co";
-var SB_KEY="sb_publishable_apc45BH6LnAHDiRudsfsKw_cfnfdKjB";
-var sb=null;
-function getSB(){try{if(!sb&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}return sb}
-function genCode(){var c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
-function sbInsert(code,a){var c=getSB();if(!c)return Promise.resolve({error:true});return c.from("sessions").insert({code:code,a:a}).then(function(r){return{error:r.error}}).catch(function(){return{error:true}})}
-function sbFetch(code){var c=getSB();if(!c)return Promise.resolve({data:null,error:true});return c.from("sessions").select("*").eq("code",code).maybeSingle().then(function(r){return{data:r.data,error:r.error}}).catch(function(){return{data:null,error:true}})}
-function sbUpdateB(code,b){var c=getSB();if(!c)return Promise.resolve({error:true});return c.from("sessions").update({b:b}).eq("code",code).then(function(r){return{error:r.error}}).catch(function(){return{error:true}})}
+/* 두 사람의 답은 웨딩 프로젝트 서버(Cloudflare)에 초대 코드로 저장해요. (/api/pairs, worker.js) */
+function api(path,body){return fetch("/api/pairs"+path,body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{}).then(function(r){return r.json().then(function(d){return{status:r.status,d:d}})})}
+function sbInsert(a){return api("",{a:a}).then(function(r){return r.d&&r.d.ok?{code:r.d.code}:{error:true}}).catch(function(){return{error:true}})}
+function sbFetch(code){return api("/"+encodeURIComponent(code)).then(function(r){if(r.status===404)return{data:null};return r.d&&r.d.ok?{data:r.d.data}:{data:null,error:true}}).catch(function(){return{data:null,error:true}})}
+function sbUpdateB(code,b){return api("/"+encodeURIComponent(code)+"/b",{b:b}).then(function(r){return r.d&&r.d.ok?{}:{error:true}}).catch(function(){return{error:true}})}
 function won(v){var n=parseFloat(v);return isNaN(n)?null:n}
 function fm(n){return n===null?"":n.toLocaleString("ko-KR")+"만 원"}
 function gSel(id){return '<div class="row" id="'+id+'" style="margin-bottom:12px"><button data-g="f" class="gf">여성</button><button data-g="m" class="gm">남성</button></div>'}
@@ -209,8 +205,8 @@ function form(id){
 }
 function share(){
  app.innerHTML='<p class="mute">답변을 저장하는 중이에요…</p>';
- var code=genCode();
- sbInsert(code,{a:S.mine,x:S.x}).then(function(res){
+ sbInsert({a:S.mine,x:S.x}).then(function(res){
+  var code=res.code;
   if(res.error){app.innerHTML='<h1>저장에 실패했어요</h1><p>인터넷 연결을 확인하고 다시 시도해 주세요.</p><button class="primary" id="rt">다시 시도</button><button id="hm" style="margin-top:8px">처음으로</button>';document.getElementById("rt").onclick=share;document.getElementById("hm").onclick=home;return}
   renderShare(code)
  })

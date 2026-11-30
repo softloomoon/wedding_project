@@ -77,6 +77,8 @@ export class QuestionBoard extends DurableObject {
       `CREATE INDEX IF NOT EXISTS qna_rate_k ON qna_rate(key, kind, at)`,
       `CREATE TABLE IF NOT EXISTS qna_likes (comment_id INTEGER NOT NULL, key TEXT NOT NULL, PRIMARY KEY(comment_id, key))`,
       `CREATE TABLE IF NOT EXISTS qna_reports (kind TEXT NOT NULL, target_id INTEGER NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, reason TEXT, PRIMARY KEY(kind, target_id, key))`,
+      /* 결혼 가치관 맞춰보기: 두 사람의 답을 초대 코드로 이어 주는 저장소 */
+      `CREATE TABLE IF NOT EXISTS values_pairs (code TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT, created_at INTEGER NOT NULL, b_at INTEGER)`,
       `CREATE TABLE IF NOT EXISTS qna_views (question_id INTEGER NOT NULL, key TEXT NOT NULL, day INTEGER NOT NULL, PRIMARY KEY(question_id, key, day))`
     ];
     for (const q of schema) this.sql.exec(q);
@@ -116,6 +118,43 @@ export class QuestionBoard extends DurableObject {
     const total = this.first("SELECT COUNT(*) AS n FROM qna_questions WHERE status = 'public' AND is_notice = 0").n;
     const notices = this.rows("SELECT id, created_at, topic, COALESCE(NULLIF(title, ''), substr(body, 1, 60)) AS title, body, views, comment_count, 1 AS is_notice FROM qna_questions WHERE status = 'public' AND is_notice = 1 ORDER BY id DESC LIMIT 3");
     return { total, items, notices };
+  }
+
+  /* ───── 결혼 가치관 맞춰보기 (초대 코드) ───── */
+  pairRate(key) {
+    const now = Date.now();
+    this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
+    const n = this.first("SELECT COUNT(*) AS n FROM qna_rate WHERE key = ? AND kind = 'pair'", key).n;
+    if (n >= 60) return "daily_limit";
+    this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, 'pair', ?)", key, now);
+    return null;
+  }
+  pairCreate(a, key) {
+    /* 6개월이 지난 기록은 지워요 (개인정보처리방침 3번) */
+    this.sql.exec("DELETE FROM values_pairs WHERE created_at < ?", Date.now() - 183 * DAY);
+    const why = this.pairRate(key);
+    if (why) return { ok: false, reason: why };
+    const AL = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    for (let t = 0; t < 20; t++) {
+      let code = "";
+      const r = crypto.getRandomValues(new Uint8Array(6));
+      for (let i = 0; i < 6; i++) code += AL[r[i] % AL.length];
+      if (this.first("SELECT code FROM values_pairs WHERE code = ?", code)) continue;
+      this.sql.exec("INSERT INTO values_pairs (code, a, created_at) VALUES (?, ?, ?)", code, a, Date.now());
+      return { ok: true, code };
+    }
+    return { ok: false, reason: "busy" };
+  }
+  pairGet(code) {
+    const r = this.first("SELECT code, a, b FROM values_pairs WHERE code = ?", code);
+    return r ? { code: r.code, a: JSON.parse(r.a), b: r.b ? JSON.parse(r.b) : null } : null;
+  }
+  pairSetB(code, b) {
+    const r = this.first("SELECT b FROM values_pairs WHERE code = ?", code);
+    if (!r) return { ok: false, reason: "not_found" };
+    if (r.b) return { ok: false, reason: "already_done" };
+    this.sql.exec("UPDATE values_pairs SET b = ?, b_at = ? WHERE code = ? AND b IS NULL", b, Date.now(), code);
+    return { ok: true };
   }
 
   /* 사이트 검색: 공개된 질문의 제목·본문에서 찾아요 (단어마다 모두 들어 있어야 해요) */
@@ -550,6 +589,14 @@ const adsTxt = (env) => {
 const MAIN_HOST = "wedding-project.com";
 const REDIRECT_HOSTS = new Set(["www.wedding-project.com", "wedding-project.softloomon.workers.dev"]);
 
+const PAIR_CODE = /^[A-Z0-9]{4,8}$/;
+const pairBody = (d, k) => {
+  const v = d && d[k];
+  if (!v || typeof v !== "object" || !Array.isArray(v.a)) return null;
+  const t = JSON.stringify(v);
+  return t.length > 12000 ? null : t;
+};
+
 /* ───────── 라우팅 ───────── */
 export default {
   async fetch(request, env, ctx) {
@@ -584,8 +631,31 @@ export default {
       if (o && o !== origin) return json({ ok: false, reason: "forbidden" }, 403);
     }
 
+    let m0;
     if (path === "/api/config" && method === "GET") {
       return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS });
+    }
+
+    /* 결혼 가치관 맞춰보기: 답 저장(코드 만들기) · 불러오기 · 상대 답 저장 */
+    if (path === "/api/pairs" && method === "POST") {
+      const a = pairBody(await readJson(request), "a");
+      if (!a) return json({ ok: false, reason: "bad_request" }, 400);
+      const r = await board.pairCreate(a, await visitorKey(request, env));
+      return json(r, r.ok ? 201 : 429);
+    }
+    m0 = path.match(/^\/api\/pairs\/([A-Za-z0-9]{4,8})(\/b)?$/);
+    if (m0) {
+      const code = m0[1].toUpperCase();
+      if (!PAIR_CODE.test(code)) return json({ ok: false, reason: "not_found" }, 404);
+      const data = await board.pairGet(code);
+      if (method === "GET" && !m0[2]) return data ? json({ ok: true, data }) : json({ ok: false, reason: "not_found" }, 404);
+      if (method === "POST" && m0[2]) {
+        if (!data) return json({ ok: false, reason: "not_found" }, 404);
+        const b = pairBody(await readJson(request), "b");
+        if (!b) return json({ ok: false, reason: "bad_request" }, 400);
+        const r = await board.pairSetB(code, b);
+        return json(r, r.ok ? 200 : 409);
+      }
     }
 
     if (path === "/api/search" && method === "GET") {
