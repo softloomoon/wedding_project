@@ -77,6 +77,8 @@ export class QuestionBoard extends DurableObject {
       `CREATE INDEX IF NOT EXISTS qna_rate_k ON qna_rate(key, kind, at)`,
       `CREATE TABLE IF NOT EXISTS qna_likes (comment_id INTEGER NOT NULL, key TEXT NOT NULL, PRIMARY KEY(comment_id, key))`,
       `CREATE TABLE IF NOT EXISTS qna_reports (kind TEXT NOT NULL, target_id INTEGER NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, reason TEXT, PRIMARY KEY(kind, target_id, key))`,
+      /* 결혼 가치관 맞춰보기: 두 사람의 답을 초대 코드로 이어 주는 저장소 (예전 Supabase sessions 표와 같은 모양) */
+      `CREATE TABLE IF NOT EXISTS values_pairs (code TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT, created_at INTEGER NOT NULL, b_at INTEGER)`,
       `CREATE TABLE IF NOT EXISTS qna_views (question_id INTEGER NOT NULL, key TEXT NOT NULL, day INTEGER NOT NULL, PRIMARY KEY(question_id, key, day))`
     ];
     for (const q of schema) this.sql.exec(q);
@@ -116,6 +118,47 @@ export class QuestionBoard extends DurableObject {
     const total = this.first("SELECT COUNT(*) AS n FROM qna_questions WHERE status = 'public' AND is_notice = 0").n;
     const notices = this.rows("SELECT id, created_at, topic, COALESCE(NULLIF(title, ''), substr(body, 1, 60)) AS title, body, views, comment_count, 1 AS is_notice FROM qna_questions WHERE status = 'public' AND is_notice = 1 ORDER BY id DESC LIMIT 3");
     return { total, items, notices };
+  }
+
+  /* ───── 결혼 가치관 맞춰보기 (초대 코드) ───── */
+  pairRate(key) {
+    const now = Date.now();
+    this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
+    const n = this.first("SELECT COUNT(*) AS n FROM qna_rate WHERE key = ? AND kind = 'pair'", key).n;
+    if (n >= 60) return "daily_limit";
+    this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, 'pair', ?)", key, now);
+    return null;
+  }
+  pairCreate(a, key) {
+    /* 6개월이 지난 기록은 지워요 (개인정보처리방침 3번) */
+    this.sql.exec("DELETE FROM values_pairs WHERE created_at < ?", Date.now() - 183 * DAY);
+    const why = this.pairRate(key);
+    if (why) return { ok: false, reason: why };
+    const AL = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    for (let t = 0; t < 20; t++) {
+      let code = "";
+      const r = crypto.getRandomValues(new Uint8Array(6));
+      for (let i = 0; i < 6; i++) code += AL[r[i] % AL.length];
+      if (this.first("SELECT code FROM values_pairs WHERE code = ?", code)) continue;
+      this.sql.exec("INSERT INTO values_pairs (code, a, created_at) VALUES (?, ?, ?)", code, a, Date.now());
+      return { ok: true, code };
+    }
+    return { ok: false, reason: "busy" };
+  }
+  pairGet(code) {
+    const r = this.first("SELECT code, a, b FROM values_pairs WHERE code = ?", code);
+    return r ? { code: r.code, a: JSON.parse(r.a), b: r.b ? JSON.parse(r.b) : null } : null;
+  }
+  /* 예전 Supabase 에 있던 코드를 처음 열 때 이쪽으로 옮겨 둬요 */
+  pairImport(code, a, b) {
+    this.sql.exec("INSERT OR IGNORE INTO values_pairs (code, a, b, created_at, b_at) VALUES (?, ?, ?, ?, ?)", code, a, b, Date.now(), b ? Date.now() : null);
+  }
+  pairSetB(code, b) {
+    const r = this.first("SELECT b FROM values_pairs WHERE code = ?", code);
+    if (!r) return { ok: false, reason: "not_found" };
+    if (r.b) return { ok: false, reason: "already_done" };
+    this.sql.exec("UPDATE values_pairs SET b = ?, b_at = ? WHERE code = ? AND b IS NULL", b, Date.now(), code);
+    return { ok: true };
   }
 
   /* 사이트 검색: 공개된 질문의 제목·본문에서 찾아요 (단어마다 모두 들어 있어야 해요) */
@@ -550,6 +593,27 @@ const adsTxt = (env) => {
 const MAIN_HOST = "wedding-project.com";
 const REDIRECT_HOSTS = new Set(["www.wedding-project.com", "wedding-project.softloomon.workers.dev"]);
 
+/* ───────── 결혼 가치관 맞춰보기: 예전 Supabase 기록 찾기 ─────────
+   Cloudflare 로 옮기기 전에 만든 초대 코드는 Supabase 에만 있어요. 이쪽에 없는 코드는 한 번 Supabase 에서 찾아 옮겨 와요.
+   Supabase 를 지운 뒤에는 SUPABASE_URL 을 비워 두면 이 단계를 건너뛰어요. */
+async function legacyPair(env, code) {
+  const base = env.SUPABASE_URL, key = env.SUPABASE_KEY;
+  if (!base || !key) return null;
+  try {
+    const r = await fetch(`${base}/rest/v1/sessions?code=eq.${encodeURIComponent(code)}&select=a,b&limit=1`, { headers: { apikey: key, authorization: `Bearer ${key}` } });
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return rows && rows[0] && rows[0].a ? rows[0] : null;
+  } catch (e) { return null; }
+}
+const PAIR_CODE = /^[A-Z0-9]{4,8}$/;
+const pairBody = (d, k) => {
+  const v = d && d[k];
+  if (!v || typeof v !== "object" || !Array.isArray(v.a)) return null;
+  const t = JSON.stringify(v);
+  return t.length > 12000 ? null : t;
+};
+
 /* ───────── 라우팅 ───────── */
 export default {
   async fetch(request, env, ctx) {
@@ -584,8 +648,35 @@ export default {
       if (o && o !== origin) return json({ ok: false, reason: "forbidden" }, 403);
     }
 
+    let m0;
     if (path === "/api/config" && method === "GET") {
       return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS });
+    }
+
+    /* 결혼 가치관 맞춰보기: 답 저장(코드 만들기) · 불러오기 · 상대 답 저장 */
+    if (path === "/api/pairs" && method === "POST") {
+      const a = pairBody(await readJson(request), "a");
+      if (!a) return json({ ok: false, reason: "bad_request" }, 400);
+      const r = await board.pairCreate(a, await visitorKey(request, env));
+      return json(r, r.ok ? 201 : 429);
+    }
+    m0 = path.match(/^\/api\/pairs\/([A-Za-z0-9]{4,8})(\/b)?$/);
+    if (m0) {
+      const code = m0[1].toUpperCase();
+      if (!PAIR_CODE.test(code)) return json({ ok: false, reason: "not_found" }, 404);
+      let data = await board.pairGet(code);
+      if (!data) {
+        const old = await legacyPair(env, code);
+        if (old) { await board.pairImport(code, JSON.stringify(old.a), old.b ? JSON.stringify(old.b) : null); data = await board.pairGet(code); }
+      }
+      if (method === "GET" && !m0[2]) return data ? json({ ok: true, data }) : json({ ok: false, reason: "not_found" }, 404);
+      if (method === "POST" && m0[2]) {
+        if (!data) return json({ ok: false, reason: "not_found" }, 404);
+        const b = pairBody(await readJson(request), "b");
+        if (!b) return json({ ok: false, reason: "bad_request" }, 400);
+        const r = await board.pairSetB(code, b);
+        return json(r, r.ok ? 200 : 409);
+      }
     }
 
     if (path === "/api/search" && method === "GET") {
