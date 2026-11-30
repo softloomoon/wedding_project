@@ -277,3 +277,110 @@
 .msg-copy{display:inline-flex;align-items:center;min-height:32px;padding:2px 14px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
 .msg-copy:hover{background:var(--accent);color:#fff}
 .msg-copy.ok{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ── 결혼 D-day (/info/dday/) ── */
+.dd-input{margin:18px 0 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px solid var(--line)}
+.dd-input label{display:block;font-weight:700;margin:0 0 8px}
+.dd-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dd-row input{font:inherit;font-size:16px;min-height:46px;padding:6px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card-bg);color:var(--ink);flex:1;min-width:0;max-width:260px}
+.dd-row input:focus{outline:none;border-color:var(--accent)}
+.dd-count{margin:18px 0 0;text-align:center;padding:22px 16px;border-radius:20px;background:var(--pink)}
+.dd-big{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(3.2rem,12vw,4.6rem);line-height:1;color:var(--accent)}
+.dd-sub{margin:10px 0 0;font-weight:700}
+.dd-empty p{margin:16px 0 0;color:var(--ink-soft)}
+.dd-now{margin:26px 0 0;padding:18px 20px;border-radius:20px;background:#fff;border:2px solid var(--accent)}
+.dd-now .sec-title{margin-top:0}
+.dd-now-when{margin:-4px 0 8px;color:var(--ink-soft);font-size:.92rem}
+.dd-note{margin:10px 0 0;font-size:.88rem;color:var(--ink-soft)}
+.dd-note a{color:var(--accent);font-weight:700}
+.dd-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.dd-step{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.dd-step-when{flex:none;width:150px;display:flex;flex-direction:column;line-height:1.35}
+.dd-step-when b{font-family:var(--display);font-size:1.08rem;color:var(--accent)}
+.dd-step-when span{font-size:.8rem;color:var(--ink-soft)}
+.dd-step-body{display:flex;flex-direction:column;line-height:1.45;min-width:0}
+.dd-step-title{font-weight:700}
+.dd-step-meta{font-size:.84rem;color:var(--ink-soft)}
+.dd-step.is-now{border-color:var(--accent);background:#fdf3ea}
+.dd-step.is-now .dd-step-meta{color:var(--accent);font-weight:700}
+.dd-step.is-past{opacity:.62}
+.dday-note{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:.92rem}
+.dday-note a{color:var(--accent);font-weight:700}
+.step-date{display:inline-block;margin:0 0 4px 8px;font-size:.86rem;font-weight:700;color:var(--accent)}
+@media (max-width:560px){.dd-step{flex-direction:column;align-items:flex-start;gap:4px}.dd-step-when{width:auto;flex-direction:row;gap:8px;align-items:baseline}}
+
+/* ── 축의금 계산기 (/info/gift-money/) ── */
+.gm-calc{margin:22px 0 0;padding:18px 20px;border-radius:20px;background:#fff;border:2px solid var(--accent)}
+.post .gm-calc h2{margin:0 0 12px;font-size:1.3rem}
+.gm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gm-grid label,.gs-cost label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem}
+.gm-grid .gm-wide{grid-column:1/-1}
+.gm-grid select,.gm-in input,.gs-add select,.gs-add textarea{font:inherit;font-size:16px;font-weight:400;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card-bg);color:var(--ink);width:100%;box-sizing:border-box}
+.gm-grid select:focus,.gm-in input:focus,.gs-add select:focus,.gs-add textarea:focus{outline:none;border-color:var(--accent)}
+.gm-in{display:flex;align-items:center;gap:8px}
+.gm-in input{max-width:180px}
+.gm-in b{font-weight:400;white-space:nowrap}
+.gm-out{margin:16px 0 0;padding:16px;border-radius:16px;background:var(--pink)}
+.gm-amount{margin:0;font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1.2;color:var(--accent)}
+.gm-amount span{display:block;font-family:var(--body);font-size:.84rem;color:var(--ink)}
+.post .gm-why{margin:8px 0 0;padding-left:1.2em;font-size:.92rem;line-height:1.6}
+.gm-note{margin:10px 0 0;font-size:.84rem;color:var(--ink-soft)}
+.gm-table{width:100%;border-collapse:collapse;margin:8px 0 14px;background:#fff;border-radius:14px;overflow:hidden;font-size:.94rem}
+.gm-table th,.gm-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gm-table th{background:#fdf3ea;color:var(--accent)}
+.gm-table td small{color:var(--ink-soft)}
+.gm-table td:not(:first-child){white-space:nowrap;font-weight:700}
+@media (max-width:560px){.gm-grid{grid-template-columns:1fr}.gm-calc{padding:16px 14px}.gm-table{font-size:.86rem}.gm-table th,.gm-table td{padding:8px}}
+
+/* ── 하객 명단 (/info/guests/) ── */
+.gs-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0 0}
+.gs-card{padding:12px 14px;border-radius:16px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;line-height:1.35}
+.gs-card span{font-size:.84rem;color:var(--ink-soft);font-weight:700}
+.gs-card b{font-size:1.3rem;color:var(--accent)}
+.gs-card small{font-size:.8rem;color:var(--ink-soft)}
+.gs-cost{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0}
+.gs-cost .gm-in input{max-width:150px}
+.gs-add{margin:20px 0 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px solid var(--line)}
+.post .gs-add h2{margin:0 0 10px;font-size:1.2rem}
+.gs-add-row{display:grid;grid-template-columns:100px 120px 1fr auto;gap:8px;align-items:start}
+.gs-add textarea{resize:vertical;line-height:1.5}
+.gs-add .btn{min-height:44px}
+.gs-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.gs-filter{display:flex;gap:6px}
+.gs-filter button{font:inherit;font-weight:700;min-height:36px;padding:2px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.gs-filter button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.gs-actions{display:flex;gap:8px}
+.gs-wrap{overflow-x:auto;border-radius:16px;border:2px solid var(--line);background:#fff}
+.gs-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
+.gs-table th{position:sticky;top:0;background:#fdf3ea;color:var(--accent);font-size:.84rem;text-align:left;padding:8px 6px;white-space:nowrap}
+.gs-table td{padding:4px;border-top:1px solid var(--line)}
+.gs-table td.c{text-align:center}
+.gs-table input,.gs-table select{font:inherit;font-size:16px;width:100%;box-sizing:border-box;min-height:36px;padding:2px 6px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink)}
+.gs-table input:hover,.gs-table select:hover{border-color:var(--line)}
+.gs-table input:focus,.gs-table select:focus{outline:none;border-color:var(--accent);background:var(--card-bg)}
+.gs-table td[data-l="이름"]{min-width:90px}.gs-table td[data-l="인원"]{width:60px}.gs-table td[data-l="축의금"]{width:110px}.gs-table td.memo{min-width:140px}
+.gs-table select.att-1{color:var(--green);font-weight:700}.gs-table select.att-2{color:var(--ink-soft)}
+.gs-chk{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.gs-table .gs-chk input{width:20px;height:20px;min-height:0;accent-color:var(--accent)}
+.gs-chk span{font-size:.8rem;color:var(--ink-soft)}
+.gs-del{width:30px;height:30px;border:0;border-radius:50%;background:none;color:var(--ink-soft);cursor:pointer;font-size:1rem}
+.gs-del:hover{background:var(--pink);color:var(--accent)}
+.gs-empty{margin:12px 0 0;text-align:center;color:var(--ink-soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){
+  .gs-add-row{grid-template-columns:1fr 1fr}
+  .gs-add-row textarea,.gs-add-row .btn{grid-column:1/-1}
+  .gs-wrap{border:0;background:none;overflow:visible}
+  .gs-table{min-width:0}
+  .gs-table thead{display:none}
+  .gs-table,.gs-table tbody{display:block}
+  .gs-table tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 8px;padding:10px 12px;margin:0 0 10px;border:2px solid var(--line);border-radius:16px;background:#fff;position:relative}
+  .gs-table td{display:flex;flex-direction:column;border:0;padding:0;width:auto !important;min-width:0 !important}
+  .gs-table td::before{content:attr(data-l);font-size:.74rem;color:var(--ink-soft);font-weight:700;padding:0 6px}
+  .gs-table td[data-l="이름"]{grid-column:1/3}.gs-table td[data-l="이름"] input{font-weight:700}
+  .gs-table td.memo{grid-column:1/-1}
+  .gs-table td.c{align-items:flex-start}.gs-table td.c .gs-chk{min-height:36px;padding:0 6px}
+  .gs-table td.del{position:absolute;top:8px;right:8px}.gs-table td.del::before{content:none}
+}
+.wrap:has(.post-wide){max-width:1100px}
+@media (min-width:641px){.gs-table td[data-l="쪽"]{width:78px}.gs-table td[data-l="관계"]{width:118px}.gs-table td[data-l="참석"]{width:86px}.gs-table td[data-l="청첩장"]{width:80px}.gs-table td.del{width:40px}}
