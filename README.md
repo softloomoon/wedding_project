@@ -69,8 +69,6 @@ Vercel이나 Netlify 둘 다 대시보드의 **Domains** 메뉴에서 구매한 
 ## 결혼 가치관 맞춰보기 저장소
 
 - 두 사람의 답은 Worker의 `/api/pairs`(질문방과 같은 Cloudflare 저장소, `values_pairs` 표)에 초대 코드로 저장해요. 6개월이 지나면 자동으로 지워져요.
-- 2026년 11월 30일 전에 만든 코드는 예전 Supabase에만 있어서, 이쪽에 없는 코드는 `SUPABASE_URL`·`SUPABASE_KEY`(wrangler.jsonc)로 한 번 찾아 옮겨 와요.
-- 한두 달 지나 예전 코드를 쓸 사람이 없으면 두 값을 `""`로 비우고 Supabase 프로젝트를 지우면 돼요.
 
 ## 사이트 검색 (/search/)
 
