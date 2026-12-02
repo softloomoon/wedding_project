@@ -70,7 +70,7 @@
   }
   /* 게이지 한 칸: 숫자는 색 막대 가운데에 써요. mirror 는 오른쪽에서 왼쪽으로 차요 */
   function gauge(v, max, E, mirror) {
-    return '<span class="tr2' + (mirror ? " mirror" : "") + '">' + (v ? '<i style="width:' + (v / max * 100) + "%;background:" + E.color + '"><em>' + v + "</em></i>" : '<em class="z">0</em>') + "</span>";
+    return '<span class="tr2' + (mirror ? " mirror" : "") + '">' + (v ? '<i style="width:' + (v / max * 100) + "%;background:" + E.color + '"><em>' + v + "</em></i>" : '<em class="none">없음</em>') + "</span>";
   }
   var lab = function (E) { return '<span class="lab"><i aria-hidden="true">' + E.icon + "</i>" + E.name + "</span>"; };
   function bars(c) {
