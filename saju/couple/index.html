@@ -142,7 +142,7 @@
     $("r-pros").innerHTML = X.pros.map(function (t) { return "<li>" + t + "</li>"; }).join("");
     $("r-cons").innerHTML = X.cons.map(function (t) { return "<li>" + t + "</li>"; }).join("");
     var DA = T.DAY[A.p.day[0]], DB = T.DAY[B.p.day[0]];
-    $("r-duo").innerHTML = [[X.na, DA, A], [X.nb, DB, B]].map(function (x) { return '<div class="card"><div class="ico">' + x[1].icon + "</div><b>" + esc(x[0]) + "</b><br>" + x[1].nick + " · " + S.STEM[x[2].p.day[0]] + "(" + S.STEM_H[x[2].p.day[0]] + ")<br><small>" + x[1].key.join(" · ") + "</small></div>"; }).join("");
+    $("r-duo").innerHTML = [[X.na, DA, A], [X.nb, DB, B]].map(function (x) { return '<div class="card"><div class="ico">' + x[1].icon + "</div><b>" + esc(x[0]) + "</b><span>" + x[1].nick + " · " + S.STEM[x[2].p.day[0]] + "(" + S.STEM_H[x[2].p.day[0]] + ")</span><small>" + x[1].key.join(" · ") + "</small></div>"; }).join("");
     var fillT = function (s) { return s.replace("{A}", esc(X.dir ? X.dir[0] : X.na)).replace("{B}", esc(X.dir ? X.dir[1] : X.nb)).replace("{a}", E[X.dir ? X.dir[2] : X.ea].name).replace("{b}", E[X.dir ? X.dir[3] : X.eb].name); };
     $("r-pair-h").textContent = P.t; $("r-pair-d").innerHTML = fillT(P.d); $("r-pair-tip").innerHTML = "<b>이렇게 해 보세요</b> · " + P.tip;
     var PR = T.PALACE_REL[X.palKey];
