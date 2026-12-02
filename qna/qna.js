@@ -194,5 +194,33 @@
     root.prepend(box);
   }
 
-  window.WPQna = { adminKey, api, config, spamGuard, esc, fmtDate, ago, store, msgFor, questionItem, mountAskForm, TOPICS };
+  /* 운영자 글에 적힌 주소는 눌러서 들어갈 수 있게 해요. (일반 이용자 글은 그대로 글자로 보여요)
+     http(s):// 로 시작하는 주소와, 우리 사이트 주소(wedding-project.com/...)를 링크로 바꿔요. */
+  const URL_RE = /(https?:\/\/[^\s<>"']+|(?:www\.)?wedding-project\.com(?:\/[^\s<>"']*)?)/g;
+  function linkTarget(raw) {
+    let url = raw.replace(/[.,!?)\]}'"…。、]+$/, "");
+    const tail = raw.slice(url.length);
+    const href = /^https?:/i.test(url) ? url : "https://" + url;
+    let u; try { u = new URL(href); } catch (e) { return null; }
+    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+    const own = /(^|\.)wedding-project\.com$/i.test(u.hostname);
+    return { text: url, tail, href: own ? u.pathname + u.search + u.hash : u.href, own };
+  }
+  function linkText(el, text) {
+    el.textContent = "";
+    let last = 0; text = String(text || "");
+    text.replace(URL_RE, (m, _g, i) => {
+      const t = linkTarget(m);
+      if (!t) return m;
+      el.appendChild(document.createTextNode(text.slice(last, i)));
+      const a = document.createElement("a");
+      a.href = t.href; a.textContent = t.text; a.className = "qn-link";
+      if (!t.own) { a.target = "_blank"; a.rel = "noopener nofollow"; }
+      el.appendChild(a);
+      if (t.tail) el.appendChild(document.createTextNode(t.tail));
+      last = i + m.length; return m;
+    });
+    el.appendChild(document.createTextNode(text.slice(last)));
+  }
+  window.WPQna = { adminKey, api, config, spamGuard, esc, fmtDate, ago, store, msgFor, questionItem, mountAskForm, TOPICS, linkText };
 })();
