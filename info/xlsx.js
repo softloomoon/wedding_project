@@ -48,6 +48,18 @@
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
 
+  /* 시트 하나짜리 엑셀 파일로 묶기 */
+  function pack(sheet, sheetName) {
+    return zip([
+      ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+      ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${esc(sheetName)}" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/worksheets/sheet1.xml", sheet],
+      ["xl/styles.xml", STYLES],
+    ]);
+  }
+
   window.WPBudgetXlsx = function (d) {
     const rows = []; // [ [ {v, s, f}, ... ] ]
     const put = (r, cells) => { rows[r] = cells; };
@@ -107,13 +119,42 @@
 <pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>
 <pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>
 </worksheet>`;
-    return zip([
-      ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
-      ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-      ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="결혼 예산표" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
-      ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
-      ["xl/worksheets/sheet1.xml", sheet],
-      ["xl/styles.xml", STYLES],
-    ]);
+    return pack(sheet, "결혼 예산표");
+  };
+  /* 표 하나를 엑셀로: 하객 명단 등에서 써요.
+     d = { sheetName, title, subtitle, head: ["이름", …], widths: [14, …], rows: [[값, …]], numCols: [열 번호…], summary: [[제목, 값 또는 {f:"수식", v:값}]] }
+     숫자 열은 숫자로, 나머지는 글자로 들어가요. 합계 같은 줄은 수식이라 엑셀에서 고치면 다시 계산돼요. */
+  window.WPTableXlsx = function (d) {
+    const cols = d.head.length, L = (i) => String.fromCharCode(65 + i);
+    const cell = (ref, v, st, isNum) => {
+      if (v && typeof v === "object" && v.f) return `<c r="${ref}" s="${st}"><f>${esc(v.f)}</f><v>${v.v == null ? 0 : v.v}</v></c>`;
+      if (v === "" || v == null) return `<c r="${ref}" s="${st}"/>`;
+      if (isNum && typeof v === "number") return `<c r="${ref}" s="${st}"><v>${v}</v></c>`;
+      return `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+    };
+    /* 요약 칸 수식의 {a}~{b}는 표 데이터가 들어가는 첫 행~마지막 행으로 바꿔요 */
+    const ns = (d.summary || []).length, dA = 1 + (d.subtitle ? 1 : 0) + 1 + ns + (ns ? 1 : 0) + 1, dB = dA + Math.max(d.rows.length, 1) - 1;
+    const fx = (v) => (v && typeof v === "object" && v.f ? { f: v.f.replace(/\{a\}/g, dA).replace(/\{b\}/g, dB), v: v.v } : v);
+    let r = 1, out = "";
+    out += `<row r="${r}">${cell("A" + r, d.title, 2)}</row>`; r++;
+    if (d.subtitle) { out += `<row r="${r}">${cell("A" + r, d.subtitle, 3)}</row>`; r++; }
+    r++;
+    (d.summary || []).forEach((x) => { out += `<row r="${r}">${cell("A" + r, x[0], 9)}${cell("B" + r, fx(x[1]), 1, true)}</row>`; r++; });
+    if ((d.summary || []).length) r++;
+    const headRow = r;
+    out += `<row r="${r}">` + d.head.map((h, i) => cell(L(i) + r, h, 4)).join("") + `</row>`; r++;
+    d.rows.forEach((row) => { out += `<row r="${r}">` + row.map((v, i) => cell(L(i) + r, v, (d.numCols || []).includes(i) ? 6 : 9, (d.numCols || []).includes(i))).join("") + `</row>`; r++; });
+    const widths = (d.widths || []).map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("");
+    const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${headRow}" topLeftCell="A${headRow + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>
+${widths ? `<cols>${widths}</cols>` : ""}
+<sheetData>${out}</sheetData>
+${d.rows.length ? `<autoFilter ref="A${headRow}:${L(cols - 1)}${headRow + d.rows.length}"/>` : ""}
+<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+    return pack(sheet, d.sheetName || "시트1");
   };
 })();
