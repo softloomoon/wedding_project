@@ -66,20 +66,21 @@
     return '<div class="pt">' + cols.map(function (c) {
       if (!c[1]) return '<div class="col"><span class="h">' + c[0] + '</span><div class="empty">시간<br>모름</div><div class="empty">—</div></div>';
       return '<div class="col' + (c[2] ? " me" : "") + '"><span class="h">' + c[0] + "</span>" + glyph(c[1][0], true) + glyph(c[1][1], false) + "</div>";
-    }).join("") + '</div><p class="pt-cap">빨간 테두리가 나를 뜻하는 글자(일간)예요. 일간 아래 글자는 배우자 자리(일지)예요.</p>';
+    }).join("") + '</div><ul class="pt-legend">' + T.ELEM.map(function (E) { return '<li><i style="background:' + E.color + '"></i>' + E.name + "</li>"; }).join("") + '</ul><p class="pt-cap">빨간 테두리가 나를 뜻하는 글자(일간)예요. 일간 아래 글자는 배우자 자리(일지)예요.</p>';
   }
+  /* 게이지 한 칸: 숫자는 색 막대 가운데에 써요. mirror 는 오른쪽에서 왼쪽으로 차요 */
+  function gauge(v, max, E, mirror) {
+    return '<span class="tr2' + (mirror ? " mirror" : "") + '">' + (v ? '<i style="width:' + (v / max * 100) + "%;background:" + E.color + '"><em>' + v + "</em></i>" : '<em class="none">0</em>') + "</span>";
+  }
+  var lab = function (E) { return '<span class="lab"><i aria-hidden="true">' + E.icon + "</i>" + E.name + "</span>"; };
   function bars(c) {
     var max = Math.max.apply(null, c.concat([1]));
-    return '<div class="bars">' + T.ELEM.map(function (E, i) {
-      return '<div class="bar"><span>' + E.icon + " " + E.name + '</span><span class="tr"><i style="width:' + (c[i] / max * 100) + "%;background:" + E.color + '"></i></span><b style="color:' + E.color + '">' + c[i] + "</b></div>";
-    }).join("") + "</div>";
+    return '<div class="cmp one">' + T.ELEM.map(function (E, i) { return lab(E) + gauge(c[i], max, E); }).join("") + "</div>";
   }
   /* 두 사람 오행 비교 막대 */
   function bars2(a, b, na, nb) {
     var max = Math.max.apply(null, a.concat(b, [1]));
-    return '<div class="bars bars2"><div class="bar"><span></span><b style="text-align:right">' + esc(na) + '</b><b style="text-align:left">' + esc(nb) + "</b></div>" + T.ELEM.map(function (E, i) {
-      return '<div class="bar"><span>' + E.icon + " " + E.name + '</span><span class="l"><span class="tr" style="display:block"><i style="width:' + (a[i] / max * 100) + "%;background:" + E.color + ';margin-left:auto"></i></span><span class="num" style="display:block;text-align:right">' + a[i] + '</span></span><span><span class="tr" style="display:block"><i style="width:' + (b[i] / max * 100) + "%;background:" + E.color + '"></i></span><span class="num">' + b[i] + "</span></span></div>";
-    }).join("") + "</div>";
+    return '<div class="cmp"><span></span><b>' + esc(na) + "</b><b>" + esc(nb) + "</b>" + T.ELEM.map(function (E, i) { return lab(E) + gauge(a[i], max, E, true) + gauge(b[i], max, E); }).join("") + "</div>";
   }
   /* 가장 많은/부족한 오행 */
   function strongWeak(c) {
@@ -107,6 +108,10 @@
         var blocks = d.sections.map(function (s) { var ls = []; s.lines.forEach(function (l) { ls = ls.concat(wrapText(c, l, inner - 30)); }); return { h: s.h, ls: ls }; });
         var H = pad + 70 + 56 + (d.big ? 120 : 0) + 90 + (d.chips && d.chips.length ? 70 : 0);
         blocks.forEach(function (b) { H += 62 + b.ls.length * 46 + 24; });
+        /* 사주표: 칸 높이 150, 머리글 44, 이름 줄 50, 색 안내 50 */
+        var PT = (d.pillars || []);
+        PT.forEach(function (x) { H += (x.label ? 50 : 0) + 44 + 150 * 2 + 14 + 24; });
+        if (PT.length) H += 60;
         H += 100 + pad;
         cv.width = W; cv.height = H;
         c.fillStyle = "#f8efe2"; c.fillRect(0, 0, W, H);
@@ -120,6 +125,40 @@
           c.font = "700 26px " + FN; var ws = d.chips.map(function (t) { return c.measureText(t).width + 40; }), tot = ws.reduce(function (a, b) { return a + b + 12; }, -12), xx = cx - tot / 2;
           d.chips.forEach(function (t, i) { rr(c, xx, y - 6, ws[i], 46, 23); c.fillStyle = "#fdf3ea"; c.fill(); c.fillStyle = "#a3265c"; c.textAlign = "center"; c.fillText(t, xx + ws[i] / 2, y + 26); xx += ws[i] + 12; });
           y += 70;
+        }
+        /* 사주 여덟 글자 */
+        if (PT.length) {
+          var cw = (inner - 3 * 14) / 4, ch = 150;
+          PT.forEach(function (x) {
+            y += 10;
+            if (x.label) { c.textAlign = "left"; c.fillStyle = "#a3265c"; c.font = "700 36px " + GF; c.fillText(x.label, x0, y + 30); y += 50; }
+            var cols = [["시주", x.p.hour], ["일주", x.p.day, 1], ["월주", x.p.month], ["연주", x.p.year]];
+            c.textAlign = "center"; c.fillStyle = "#9a7d83"; c.font = "700 24px " + FN;
+            cols.forEach(function (col, i) { c.fillText(col[0], x0 + i * (cw + 14) + cw / 2, y + 26); });
+            y += 44;
+            [0, 1].forEach(function (row) {
+              cols.forEach(function (col, i) {
+                var cx0 = x0 + i * (cw + 14), cy0 = y + row * (ch + 14);
+                if (!col[1]) {
+                  rr(c, cx0, cy0, cw, ch, 22); c.fillStyle = "#f4ece4"; c.fill();
+                  c.fillStyle = "#9a7d83"; c.font = "400 24px " + FN; c.fillText(row ? "—" : "시간 모름", cx0 + cw / 2, cy0 + ch / 2 + 8); return;
+                }
+                var isStem = row === 0, v = col[1][row], el = isStem ? S.STEM_EL[v] : S.BR_EL[v], E = T.ELEM[el];
+                rr(c, cx0, cy0, cw, ch, 22); c.fillStyle = E.bg; c.fill();
+                if (col[2] && isStem) { c.lineWidth = 6; c.strokeStyle = "#a3265c"; rr(c, cx0 + 3, cy0 + 3, cw - 6, ch - 6, 20); c.stroke(); }
+                c.fillStyle = E.color; c.font = '900 64px "Noto Serif KR","Noto Serif CJK KR","Batang","AppleMyungjo",serif';
+                c.fillText(isStem ? S.STEM_H[v] : S.BR_H[v], cx0 + cw / 2, cy0 + 76);
+                c.fillRect(cx0 + cw * 0.18, cy0 + 96, cw * 0.64, 2);
+                c.font = "700 24px " + FN; c.fillText((isStem ? S.STEM[v] : S.BR[v]) + " · " + (isStem ? E.name : S.ANIMAL[v]), cx0 + cw / 2, cy0 + 132);
+              });
+            });
+            y += ch * 2 + 14 + 24;
+          });
+          /* 색 안내 */
+          c.font = "700 24px " + FN; c.textAlign = "left";
+          var items = T.ELEM.map(function (E) { return { E: E, w: 26 + c.measureText(E.name).width }; }), totW = items.reduce(function (a, b) { return a + b.w + 26; }, -26), lx = cx - totW / 2;
+          items.forEach(function (it) { c.fillStyle = it.E.color; c.beginPath(); c.arc(lx + 9, y + 18, 9, 0, Math.PI * 2); c.fill(); c.fillStyle = "#3a2430"; c.fillText(it.E.name, lx + 26, y + 27); lx += it.w + 26; });
+          y += 60;
         }
         c.textAlign = "left";
         blocks.forEach(function (b) {
