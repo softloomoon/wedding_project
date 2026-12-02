@@ -140,7 +140,7 @@
   $("go").addEventListener("click", run);
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
-    return U.image({ kicker: "내 사주로 보는 결혼운", title: R.D.icon + " " + R.D.nick + " 같은 " + (R.nm === "나" ? "나" : R.nm), chips: R.D.key,
+    return U.image({ kicker: "내 사주로 보는 결혼운", title: R.D.icon + " " + R.D.nick + " 같은 " + (R.nm === "나" ? "나" : R.nm), chips: R.D.key, pillars: [{ label: "🔮 나의 사주 여덟 글자", p: R.r.p }],
       sections: [
         { h: "💍 나에게 맞는 배우자", lines: ["“" + R.pal.t + "이면서, " + R.W.people + ".”", "성격: " + R.D.need] },
         { h: "🐾 잘 맞는 띠", lines: [R.goodZ.join("띠 · ") + "띠"] },
