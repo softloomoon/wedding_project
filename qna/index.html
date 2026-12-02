@@ -173,7 +173,7 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
     main.querySelector(".qn-topic").textContent = q.topic;
     document.getElementById("qtitle").textContent = q.title;
     const qb = document.getElementById("qbody");
-    if (q.body && q.body !== q.title) qb.textContent = q.body; else qb.remove();
+    if (q.body && q.body !== q.title) { if (q.is_admin || q.is_notice) Q.linkText(qb, q.body); else qb.textContent = q.body; } else qb.remove();
     const ul = document.getElementById("comments");
     let n = 0;
     const liked = Q.store.get("wp-liked");
@@ -186,7 +186,7 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
       li.innerHTML = '<p class="qn-c-head">' + (c.is_admin ? '<span class="qn-badge qn-admin">운영자</span> <b>웨딩 프로젝트</b>' : '<b>익명 ' + anon + '</b>') + '<span>' + Q.ago(c.created_at) + '</span></p><p class="qn-c-body"></p>' +
         '<div class="qn-c-actions"><button type="button" class="qn-mini" data-like="' + c.id + '" aria-label="공감">♥ 공감 <span>' + (c.likes || 0) + '</span></button>' +
         (c.is_admin ? '' : '<button type="button" class="qn-mini" data-report="c" data-id="' + c.id + '">🚩 신고</button>') + '</div><div class="rbox"></div>';
-      li.querySelector(".qn-c-body").textContent = c.body;
+      if (c.is_admin) Q.linkText(li.querySelector(".qn-c-body"), c.body); else li.querySelector(".qn-c-body").textContent = c.body;
       const lb = li.querySelector("[data-like]");
       if (liked.includes(c.id)){ lb.classList.add("on"); lb.setAttribute("aria-pressed", "true"); }
       ul.appendChild(li);

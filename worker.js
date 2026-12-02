@@ -510,6 +510,21 @@ async function testPage(request, env, url) {
    자바스크립트를 실행하지 않는 크롤러도 내용을 볼 수 있게, 서버에서 같은 내용을 HTML로 먼저 넣어 보내요. 화면에서는 자바스크립트가 다시 그려요. */
 const ymd = (ts) => { const d = new Date(ts + 9 * 3600 * 1000); return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${String(d.getUTCDate()).padStart(2, "0")}`; };
 const para = (t) => esc(t).replace(/\r?\n/g, "<br>");
+/* 운영자 글은 주소를 링크로 바꿔요 (화면 스크립트의 WPQna.linkText 와 같은 규칙) */
+const URL_RE = /(https?:\/\/[^\s<>"']+|(?:www\.)?wedding-project\.com(?:\/[^\s<>"']*)?)/g;
+function paraLinks(t) {
+  t = String(t || ""); let out = "", last = 0;
+  t.replace(URL_RE, (m, _g, i) => {
+    const url = m.replace(/[.,!?)\]}'"…。、]+$/, ""), tail = m.slice(url.length);
+    let u; try { u = new URL(/^https?:/i.test(url) ? url : "https://" + url); } catch (e) { return m; }
+    if (u.protocol !== "https:" && u.protocol !== "http:") return m;
+    const own = /(^|\.)wedding-project\.com$/i.test(u.hostname);
+    const href = own ? u.pathname + u.search + u.hash : u.href;
+    out += para(t.slice(last, i)) + `<a class="qn-link" href="${esc(href)}"${own ? "" : ' target="_blank" rel="noopener nofollow"'}>${esc(url)}</a>` + para(tail);
+    last = i + m.length; return m;
+  });
+  return out + para(t.slice(last));
+}
 function ssrItem(q) {
   const ex = q.title && q.body && q.body.indexOf(q.title) !== 0 ? `<p class="qn-excerpt">${esc(clip(q.body.replace(/\s+/g, " "), 120))}</p>` : "";
   return `<li class="qn-item${q.is_notice ? " is-notice" : ""}"><a href="/qna/?id=${q.id}"><p class="qn-q">${q.is_notice ? '<span class="qn-badge">공지</span> ' : '<span class="qn-mark">Q.</span> '}${q.is_admin ? '<span class="qn-badge qn-admin">운영자 질문</span> ' : ""}<span class="qn-text">${esc(q.title || q.body)}</span></p>${ex}<p class="qn-meta">${q.is_notice || q.is_admin ? "운영자" : "익명 질문자"}<span>의견 ${q.comment_count || 0}개</span><span>조회 ${q.views || 0}</span><span>${ymd(q.created_at)}</span></p></a></li>`;
@@ -562,8 +577,8 @@ async function qnaPage(env, url, board) {
       const d = await board.getQuestion(id);
       if (!d) return htmlRes(page);
       const q = d.question;
-      const comments = d.comments.map((c) => `<li class="qn-comment"><p class="qn-meta">${c.is_admin ? '<span class="qn-badge qn-admin">운영자</span>' : "익명"}<span>${ymd(c.created_at)}</span></p><p>${para(c.body)}</p></li>`).join("");
-      const body = `<a class="back" href="./">← 질문 목록</a><article class="qn-card q-detail"><p class="qn-meta">${esc(q.topic)}<span>${ymd(q.created_at)}</span><span>조회 ${q.views || 0}</span></p><h1 class="qn-title">${q.is_admin ? '<span class="qn-badge qn-admin">운영자 질문</span> ' : ""}${esc(q.title)}</h1><p>${para(q.body)}</p></article><section class="qn-card"><h2>의견 ${d.comments.length}개</h2>${comments ? `<ul class="qn-comments">${comments}</ul>` : "<p>아직 의견이 없어요. 첫 의견을 남겨 보세요.</p>"}</section><p><a href="/terms/">이용 규칙</a></p>`;
+      const comments = d.comments.map((c) => `<li class="qn-comment"><p class="qn-meta">${c.is_admin ? '<span class="qn-badge qn-admin">운영자</span>' : "익명"}<span>${ymd(c.created_at)}</span></p><p>${c.is_admin ? paraLinks(c.body) : para(c.body)}</p></li>`).join("");
+      const body = `<a class="back" href="./">← 질문 목록</a><article class="qn-card q-detail"><p class="qn-meta">${esc(q.topic)}<span>${ymd(q.created_at)}</span><span>조회 ${q.views || 0}</span></p><h1 class="qn-title">${q.is_admin ? '<span class="qn-badge qn-admin">운영자 질문</span> ' : ""}${esc(q.title)}</h1><p>${q.is_admin || q.is_notice ? paraLinks(q.body) : para(q.body)}</p></article><section class="qn-card"><h2>의견 ${d.comments.length}개</h2>${comments ? `<ul class="qn-comments">${comments}</ul>` : "<p>아직 의견이 없어요. 첫 의견을 남겨 보세요.</p>"}</section><p><a href="/terms/">이용 규칙</a></p>`;
       page = page.replace('<main id="main" aria-live="polite"></main>', `<main id="main" aria-live="polite">${body}</main>`);
       page = setMeta(page, `${q.title} - 익명 질문방 | 웨딩 프로젝트`, clip(q.body.replace(/\s+/g, " "), 140), `${url.origin}/qna/?id=${q.id}`);
     } else {
