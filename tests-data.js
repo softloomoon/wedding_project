@@ -8,7 +8,7 @@ window.WP_TESTS = [
     about:"같은 질문에 둘이 각자 답하고, 생각이 다른 부분을 미리 확인해요." },
   { id:"balance", title:"신혼생활 밸런스 게임", desc:"정답은 없어요. 다만 둘의 답이 다를 뿐! 20문항, 2분이면 끝.", img:"balance/img/cover.png", src:"balance/", tone:"#ffffff", fit:true, game:true, done:"#resTitle, #retryBtn",
     about:"20가지 신혼 선택으로 나의 신혼 스타일을 알고, 배우자와 일치율을 비교해요." },
-  { id:"saju", title:"내 사주로 보는 결혼운과 배우자", desc:"내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.", img:"saju/card.svg", src:"saju/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])",
+  { id:"saju", title:"결혼 사주로 보는 배우자", desc:"내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.", img:"saju/card.svg", src:"saju/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])",
     about:"생년월일과 태어난 시간으로 결혼 성향, 잘 맞는 띠·안 맞는 띠, 부족한 기운을 채워 줄 배우자상을 알려 드려요." },
   { id:"saju-couple", title:"커플 사주 궁합", desc:"우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.", img:"saju/couple-card.svg", src:"saju/couple/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])",
     about:"두 사람의 일간·배우자 자리·띠·오행으로 궁합 점수와 잘 맞는 점, 안 맞는 점을 알려 드려요." }

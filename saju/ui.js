@@ -66,20 +66,21 @@
     return '<div class="pt">' + cols.map(function (c) {
       if (!c[1]) return '<div class="col"><span class="h">' + c[0] + '</span><div class="empty">시간<br>모름</div><div class="empty">—</div></div>';
       return '<div class="col' + (c[2] ? " me" : "") + '"><span class="h">' + c[0] + "</span>" + glyph(c[1][0], true) + glyph(c[1][1], false) + "</div>";
-    }).join("") + '</div><p class="pt-cap">빨간 테두리가 나를 뜻하는 글자(일간)예요. 일간 아래 글자는 배우자 자리(일지)예요.</p>';
+    }).join("") + '</div><ul class="pt-legend">' + T.ELEM.map(function (E) { return '<li><i style="background:' + E.color + '"></i>' + E.name + "</li>"; }).join("") + '</ul><p class="pt-cap">빨간 테두리가 나를 뜻하는 글자(일간)예요. 일간 아래 글자는 배우자 자리(일지)예요.</p>';
   }
+  /* 게이지 한 칸: 숫자는 색 막대 가운데에 써요. mirror 는 오른쪽에서 왼쪽으로 차요 */
+  function gauge(v, max, E, mirror) {
+    return '<span class="tr2' + (mirror ? " mirror" : "") + '">' + (v ? '<i style="width:' + (v / max * 100) + "%;background:" + E.color + '"><em>' + v + "</em></i>" : '<em class="z">0</em>') + "</span>";
+  }
+  var lab = function (E) { return '<span class="lab"><i aria-hidden="true">' + E.icon + "</i>" + E.name + "</span>"; };
   function bars(c) {
     var max = Math.max.apply(null, c.concat([1]));
-    return '<div class="bars">' + T.ELEM.map(function (E, i) {
-      return '<div class="bar"><span>' + E.icon + " " + E.name + '</span><span class="tr"><i style="width:' + (c[i] / max * 100) + "%;background:" + E.color + '"></i></span><b style="color:' + E.color + '">' + c[i] + "</b></div>";
-    }).join("") + "</div>";
+    return '<div class="cmp one">' + T.ELEM.map(function (E, i) { return lab(E) + gauge(c[i], max, E); }).join("") + "</div>";
   }
   /* 두 사람 오행 비교 막대 */
   function bars2(a, b, na, nb) {
     var max = Math.max.apply(null, a.concat(b, [1]));
-    return '<div class="bars bars2"><div class="bar"><span></span><b style="text-align:right">' + esc(na) + '</b><b style="text-align:left">' + esc(nb) + "</b></div>" + T.ELEM.map(function (E, i) {
-      return '<div class="bar"><span>' + E.icon + " " + E.name + '</span><span class="l"><span class="tr" style="display:block"><i style="width:' + (a[i] / max * 100) + "%;background:" + E.color + ';margin-left:auto"></i></span><span class="num" style="display:block;text-align:right">' + a[i] + '</span></span><span><span class="tr" style="display:block"><i style="width:' + (b[i] / max * 100) + "%;background:" + E.color + '"></i></span><span class="num">' + b[i] + "</span></span></div>";
-    }).join("") + "</div>";
+    return '<div class="cmp"><span></span><b>' + esc(na) + "</b><b>" + esc(nb) + "</b>" + T.ELEM.map(function (E, i) { return lab(E) + gauge(a[i], max, E, true) + gauge(b[i], max, E); }).join("") + "</div>";
   }
   /* 가장 많은/부족한 오행 */
   function strongWeak(c) {

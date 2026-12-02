@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>내 사주로 보는 결혼운과 배우자</title>
+<title>결혼 사주로 보는 배우자</title>
 <meta name="description" content="생년월일과 태어난 시간으로 보는 결혼 사주. 나와 잘 맞는 띠와 몇 년생, 맞지 않는 띠, 내 사주에 부족한 기운을 채워 줄 배우자상까지 알려 드려요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -97,7 +97,7 @@
     /* 띠 기준 해: 입춘 기준 띠의 해 */
     var by = r.solar.y; while (((by - 4) % 12 + 12) % 12 !== yb) by--;
     $("r-who").textContent = (r.name ? r.name + " 님 · " : "") + r.solar.y + "." + r.solar.m + "." + r.solar.d + (r.lunar ? " (음력 " + (r.lunar.leap ? "윤" : "") + r.lunar.m + "." + r.lunar.d + ")" : "") + " · " + S.ANIMAL[yb] + "띠";
-    $("r-title").innerHTML = D.icon + " <b>" + D.nick + "</b> 같은 " + esc(nm === "나" ? "나" : nm + " 님") + ",<br>" + esc(pal.t) + "과 인연";
+    $("r-title").innerHTML = '<span class="t1">' + D.icon + " <b>" + D.nick + "</b> 같은 " + esc(nm === "나" ? "나" : nm + " 님") + '</span><span class="t2">' + esc(pal.t) + "과 인연</span>";
     $("r-chips").innerHTML = D.key.concat([W.name + " 기운이 필요해요"]).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
     $("r-table").innerHTML = U.table(p);
     $("r-day-h").textContent = D.icon + " 나를 뜻하는 글자: " + S.STEM[me] + "(" + S.STEM_H[me] + ") · " + D.nick;
@@ -147,7 +147,7 @@
         { h: R.W.icon + " 나를 채워 줄 기운", lines: [R.W.name + " 기운이 많은 사람 (" + R.W.stems + " 일간)"] }
       ].concat(R.goodYears.length ? [{ h: "📅 인연이 깊어지는 해", lines: [R.goodYears.join("년 · ") + "년"] }] : []) });
   }, "결혼사주-결과.png");
-  U.bindShare($("share"), $("msg"), location.origin + "/saju/", "내 사주로 보는 결혼운과 배우자 | 웨딩 프로젝트");
+  U.bindShare($("share"), $("msg"), location.origin + "/saju/", "결혼 사주로 보는 배우자 | 웨딩 프로젝트");
 })();
 </script>
 </body>
