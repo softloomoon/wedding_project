@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>커플 사주 궁합</title>
+<meta name="description" content="두 사람의 생년월일로 보는 커플 사주 궁합. 일간, 배우자 자리, 띠, 오행으로 잘 맞는 점과 안 맞는 점을 솔직하게 알려 드려요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<!--adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575656851182618" crossorigin="anonymous"></script><!--/adsense-->
+</head>
+<body>
+<div class="app">
+  <section class="box hero" id="intro">
+    <span class="kicker">커플 사주 궁합</span>
+    <h1>우리 둘, 잘 맞는 궁합일까?</h1>
+    <p>두 사람의 생년월일로 사주 궁합을 봐요. 잘 맞는 점뿐 아니라 <b>안 맞는 점도 솔직하게</b> 알려 드려요.</p>
+    <img class="hero-art" src="/saju/couple-card.svg" alt="" width="1500" height="1000">
+    <div class="form">
+      <div class="person" id="pa" style="text-align:left"></div>
+      <div class="person" id="pb" style="text-align:left"></div>
+      <button type="button" class="btn wide" id="go">우리 궁합 보기</button>
+    </div>
+    <p class="note">두 사람의 생년월일은 이 기기 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요.</p>
+  </section>
+
+  <section class="box result" id="result" hidden aria-live="polite">
+    <div class="r-top">
+      <p class="who" id="r-who"></p>
+      <div class="score" id="r-score"><div><span>궁합 점수</span><b id="r-num"></b><span>/ 100</span></div></div>
+      <h2 id="r-title" style="margin-top:12px"></h2>
+      <p id="r-sum" style="margin:0 auto;max-width:32em"></p>
+    </div>
+
+    <div class="sec"><h3><span class="n">1</span>두 사람의 사주</h3>
+      <div class="card"><h4 id="r-na"></h4><div id="r-ta"></div></div>
+      <div class="card"><h4 id="r-nb"></h4><div id="r-tb"></div></div>
+    </div>
+
+    <div class="sec"><h3><span class="n">2</span>잘 맞는 점</h3><div class="card"><ul class="pros" id="r-pros"></ul></div></div>
+    <div class="sec"><h3><span class="n">3</span>안 맞는 점</h3><div class="card" style="border-color:#f0d3dc;background:#fdf6f8"><ul class="cons" id="r-cons"></ul></div></div>
+
+    <div class="sec"><h3><span class="n">4</span>성격 궁합 (일간)</h3>
+      <div class="duo" id="r-duo"></div>
+      <div class="card" style="margin-top:10px"><h4 id="r-pair-h"></h4><p id="r-pair-d"></p><p id="r-pair-tip"></p></div>
+    </div>
+
+    <div class="sec"><h3><span class="n">5</span>결혼 생활 궁합 (배우자 자리)</h3>
+      <div class="card"><h4 id="r-pal-h"></h4><p id="r-pal-d"></p></div>
+    </div>
+
+    <div class="sec"><h3><span class="n">6</span>띠 궁합</h3>
+      <div class="card"><h4 id="r-zod-h"></h4><p id="r-zod-d"></p></div>
+    </div>
+
+    <div class="sec"><h3><span class="n">7</span>오행: 서로 채워 주는 기운</h3>
+      <div id="r-bars"></div>
+      <div class="card" style="margin-top:12px"><p id="r-elem"></p></div>
+    </div>
+
+    <div class="sec"><h3><span class="n">8</span>우리를 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
+
+    <div class="actions">
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 공유하기</button></div>
+      <p class="save-msg" id="msg" role="status"></p>
+      <div class="preview" id="pv"></div>
+      <button type="button" class="btn ghost sm" id="again">다시 보기</button>
+    </div>
+    <div class="next"><p>사주는 타고난 기질이에요. 실제 생각은 어떤지 같이 확인해 볼까요?</p><a class="btn sm" href="/values/" target="_top">결혼 가치관 맞춰보기 →</a></div>
+    <p class="fine">사주 궁합은 두 사람이 태어난 순간의 기운으로 어울림을 풀어 보는 전통 풀이예요. 점수가 낮다고 맞지 않는 사람이라는 뜻은 아니에요. 재미로 참고하고, 서로를 더 이해하는 이야깃거리로 써 주세요.</p>
+  </section>
+</div>
+<script src="/saju/saju.js"></script>
+<script src="/saju/data.js"></script>
+<script src="/saju/ui.js"></script>
+<script>
+(function () {
+  var S = WPSaju, T = WPSajuText, U = WPSajuUI, esc = U.esc, $ = function (id) { return document.getElementById(id); };
+  var FA = U.form($("pa"), { id: "a", title: "첫 번째 사람", defYear: 1995, defG: "f", namePh: "예: 지은" });
+  var FB = U.form($("pb"), { id: "b", title: "두 번째 사람", defYear: 1994, defG: "m", namePh: "예: 민준" });
+  var R = null;
+  var josa = function (w, a, b) { var c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c <= 11171 && c % 28 ? a : b); };
+  function analyze(A, B) {
+    var na = A.name || "첫 번째 사람", nb = B.name || "두 번째 사람";
+    var ea = S.STEM_EL[A.p.day[0]], eb = S.STEM_EL[B.p.day[0]], E = T.ELEM;
+    var score = 50, pros = [], cons = [], type, dir = null;
+    /* 1. 일간 */
+    if (S.stemHap(A.p.day[0], B.p.day[0])) { type = "hap"; score += 18; pros.push("두 사람의 일간이 서로 끌어당기는 <b>천간합</b>이에요. 처음부터 자연스럽게 끌리고 쉽게 가까워지는 사이예요."); }
+    else if (ea === eb) { type = "same"; score += 6; pros.push("두 사람 모두 " + E[ea].name + " 기운의 일간이라 <b>생각과 취향이 비슷해요</b>. 말하지 않아도 통하는 게 많아요."); cons.push("비슷한 만큼 <b>둘 다 고집을 꺾지 않을 때</b>가 있어요. 정하기 어려운 일은 번갈아 양보하기로 미리 약속해 두세요."); }
+    else if ((ea + 1) % 5 === eb || (eb + 1) % 5 === ea) { type = "give"; score += 12; dir = (ea + 1) % 5 === eb ? [na, nb, ea, eb] : [nb, na, eb, ea]; pros.push("<b>" + esc(dir[0]) + "</b>의 " + E[dir[2]].name + " 기운이 <b>" + esc(dir[1]) + "</b>의 " + E[dir[3]].name + " 기운을 살려 주는 <b>상생</b> 관계예요. 한 사람이 밀어 주고 다른 사람이 그 힘으로 자라요."); }
+    else { type = "clash"; score -= 10; dir = (ea + 2) % 5 === eb ? [na, nb, ea, eb] : [nb, na, eb, ea];
+      cons.push("두 사람의 일간이 서로 부딪히는 <b>상극</b> 관계예요. " + esc(dir[0]) + "의 " + E[dir[2]].name + " 기운이 " + esc(dir[1]) + "의 " + E[dir[3]].name + " 기운을 누르는 모양이라, " + esc(josa(dir[1], "이", "가")) + " 눌린다고 느끼거나 " + esc(josa(dir[0], "이", "가")) + " 답답해하기 쉬워요. 결정할 때 한 사람이 정하고 끝내지 말고 꼭 같이 정해 보세요."); }
+    /* 2. 배우자 자리 (일지) */
+    var pr = S.brRel(A.p.day[1], B.p.day[1]), pw = T.WONJIN[A.p.day[1]] === B.p.day[1];
+    if (pr === "yuk") { score += 10; pros.push("두 사람의 배우자 자리가 <b>합</b>을 이뤄요. 함께 사는 모습과 생활 리듬이 잘 맞아요."); }
+    else if (pr === "sam") { score += 7; pros.push("두 사람의 배우자 자리가 <b>삼합</b>으로 묶여요. 바라는 가정의 모습이 비슷해요."); }
+    else if (pr === "same") { score += 3; pros.push("두 사람의 배우자 자리가 같은 글자예요. 바라는 결혼 생활이 닮았어요."); }
+    else if (pr === "chung") { score -= 12; cons.push("두 사람의 배우자 자리가 정면으로 부딪히는 <b>충</b>이에요. 사주 궁합에서 가장 크게 보는 부분이라, 실제로 함께 살면 <b>생활 습관·잠버릇·돈 쓰는 방식</b>에서 자주 부딪힐 수 있어요. 결혼 전에 생활 규칙을 꼭 이야기해 두세요."); }
+    if (pw && pr !== "chung") { score -= 5; cons.push("배우자 자리가 <b>원진</b>이라 사소한 말에 서운함이 쌓이기 쉬워요. 섭섭한 일은 그날 안에 푸는 걸 규칙으로 해 보세요."); }
+    var palKey = pr === "yuk" || pr === "sam" || pr === "same" || pr === "chung" ? pr : "none";
+    /* 3. 띠 */
+    var zr = S.brRel(A.p.year[1], B.p.year[1]), zw = T.WONJIN[A.p.year[1]] === B.p.year[1], zKey = zr === "none" && zw ? "wonjin" : zr;
+    if (zr === "yuk") { score += 6; pros.push(S.ANIMAL[A.p.year[1]] + "띠와 " + S.ANIMAL[B.p.year[1]] + "띠는 서로 끌어당기는 <b>육합</b> 띠예요."); }
+    else if (zr === "sam") { score += 5; pros.push(S.ANIMAL[A.p.year[1]] + "띠와 " + S.ANIMAL[B.p.year[1]] + "띠는 뜻이 잘 맞는 <b>삼합</b> 띠예요."); }
+    else if (zr === "same") score += 2;
+    else if (zr === "chung") { score -= 6; cons.push(S.ANIMAL[A.p.year[1]] + "띠와 " + S.ANIMAL[B.p.year[1]] + "띠는 마주 보는 <b>충</b> 띠예요. 성격이 반대라 부딪히는 일이 잦을 수 있어요."); }
+    else if (zw) { score -= 4; cons.push(S.ANIMAL[A.p.year[1]] + "띠와 " + S.ANIMAL[B.p.year[1]] + "띠는 <b>원진</b> 띠예요. 이유 없이 서운한 감정이 쌓이기 쉬워요."); }
+    /* 4. 오행 보완 */
+    var swA = U.strongWeak(A.c), swB = U.strongWeak(B.c), wa = swA.weak[0], wb = swB.weak[0], fill = [];
+    if (B.c[wa] >= 2) { score += 4; fill.push(esc(josa(nb, "이", "가")) + " " + esc(na) + "에게 부족한 <b>" + E[wa].name + " 기운</b>을 채워 줘요"); }
+    if (A.c[wb] >= 2) { score += 4; fill.push(esc(josa(na, "이", "가")) + " " + esc(nb) + "에게 부족한 <b>" + E[wb].name + " 기운</b>을 채워 줘요"); }
+    if (fill.length) pros.push(fill.join(". ") + ". 서로의 빈자리를 메워 주는 사이예요.");
+    var both0 = [0, 1, 2, 3, 4].filter(function (i) { return A.c[i] === 0 && B.c[i] === 0; });
+    if (both0.length) { score -= 4; cons.push("두 사람 모두 <b>" + both0.map(function (i) { return E[i].name; }).join("·") + " 기운</b>이 없어요. " + E[both0[0]].lack.replace("어요.", "는데, 둘 다 같은 부분이 약해서 서로 채워 주기 어려워요.") ); }
+    var bothStrong = [0, 1, 2, 3, 4].filter(function (i) { return A.c[i] >= 3 && B.c[i] >= 3; });
+    if (bothStrong.length) { score -= 3; cons.push("두 사람 모두 <b>" + E[bothStrong[0]].name + " 기운</b>이 강해요. 같은 성향이 부딪히면 한발 물러서는 사람이 없어 다툼이 길어질 수 있어요."); }
+    /* 5. 배우자 별 */
+    var spA = A.g === "m" ? (ea + 2) % 5 : (ea + 3) % 5, spB = B.g === "m" ? (eb + 2) % 5 : (eb + 3) % 5;
+    if (eb === spA) { score += 5; pros.push(esc(josa(nb, "은", "는")) + " " + esc(na) + "의 사주에서 <b>배우자를 뜻하는 기운</b>을 가진 사람이에요."); }
+    if (ea === spB) { score += 5; pros.push(esc(josa(na, "은", "는")) + " " + esc(nb) + "의 사주에서 <b>배우자를 뜻하는 기운</b>을 가진 사람이에요."); }
+    score = Math.max(22, Math.min(98, Math.round(score)));
+    var grade = score >= 85 ? ["아주 잘 맞는 궁합", "사주로 보면 아주 잘 맞는 궁합이에요. 서로에게 힘이 되어 주는 부분이 많아요."]
+      : score >= 70 ? ["잘 맞는 편인 궁합", "잘 맞는 편이에요. 맞춰 가야 할 부분도 조금 있으니 아래 '안 맞는 점'도 함께 봐 주세요."]
+      : score >= 55 ? ["노력하면 잘 맞는 궁합", "잘 맞는 점과 안 맞는 점이 반반이에요. 서로 다른 부분을 알고 맞춰 가면 충분히 좋은 짝이에요."]
+      : score >= 40 ? ["맞춰 가는 노력이 많이 필요한 궁합", "솔직히 말하면, 사주로는 안 맞는 부분이 꽤 많아요. 부딪히는 지점을 미리 알고 대화로 맞춰 가는 노력이 많이 필요해요."]
+      : ["잘 맞지 않는 궁합", "솔직히 말하면, 사주로는 잘 맞지 않는 궁합이에요. 기질이 부딪히는 곳이 여러 군데라 함께하려면 양보와 대화가 꼭 필요해요."];
+    if (!pros.length) pros.push("사주에서 크게 끌어당기는 부분은 없어요. 대신 사주 밖에서 쌓아 온 시간과 마음이 두 사람을 이어 주고 있을 거예요.");
+    if (!cons.length) cons.push("사주에서 크게 부딪히는 부분은 없어요. 그래도 작은 서운함은 그때그때 말로 풀어 주세요.");
+    return { na: na, nb: nb, ea: ea, eb: eb, score: score, grade: grade, pros: pros, cons: cons, type: type, dir: dir, palKey: palKey, zKey: zKey, fill: fill, both0: both0 };
+  }
+  window.WPCoupleAnalyze = analyze;
+  function run() {
+    var A = FA.read(), B = FB.read(); if (!A || !B) return;
+    var X = analyze(A, B), E = T.ELEM, P = T.PAIR[X.type];
+    $("r-who").textContent = X.na + " × " + X.nb;
+    $("r-num").textContent = X.score; $("r-score").style.setProperty("--p", X.score);
+    $("r-title").textContent = X.grade[0]; $("r-sum").textContent = X.grade[1];
+    var dateTxt = function (P) { return P.solar.y + "." + P.solar.m + "." + P.solar.d + (P.lunar ? " (음력 " + (P.lunar.leap ? "윤" : "") + P.lunar.m + "." + P.lunar.d + ")" : "") + " · " + S.ANIMAL[P.p.year[1]] + "띠"; };
+    $("r-na").textContent = X.na + " · " + dateTxt(A); $("r-nb").textContent = X.nb + " · " + dateTxt(B);
+    $("r-ta").innerHTML = U.table(A.p); $("r-tb").innerHTML = U.table(B.p);
+    $("r-pros").innerHTML = X.pros.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    $("r-cons").innerHTML = X.cons.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    var DA = T.DAY[A.p.day[0]], DB = T.DAY[B.p.day[0]];
+    $("r-duo").innerHTML = [[X.na, DA, A], [X.nb, DB, B]].map(function (x) { return '<div class="card"><div class="ico">' + x[1].icon + "</div><b>" + esc(x[0]) + "</b><br>" + x[1].nick + " · " + S.STEM[x[2].p.day[0]] + "(" + S.STEM_H[x[2].p.day[0]] + ")<br><small>" + x[1].key.join(" · ") + "</small></div>"; }).join("");
+    var fillT = function (s) { return s.replace("{A}", esc(X.dir ? X.dir[0] : X.na)).replace("{B}", esc(X.dir ? X.dir[1] : X.nb)).replace("{a}", E[X.dir ? X.dir[2] : X.ea].name).replace("{b}", E[X.dir ? X.dir[3] : X.eb].name); };
+    $("r-pair-h").textContent = P.t; $("r-pair-d").innerHTML = fillT(P.d); $("r-pair-tip").innerHTML = "<b>이렇게 해 보세요</b> · " + P.tip;
+    var PR = T.PALACE_REL[X.palKey];
+    $("r-pal-h").textContent = S.BR[A.p.day[1]] + "(" + S.ANIMAL[A.p.day[1]] + ") × " + S.BR[B.p.day[1]] + "(" + S.ANIMAL[B.p.day[1]] + ") · " + PR.t; $("r-pal-d").textContent = PR.d;
+    $("r-zod-h").textContent = S.ANIMAL[A.p.year[1]] + "띠 × " + S.ANIMAL[B.p.year[1]] + "띠"; $("r-zod-d").textContent = T.ZODIAC_REL[X.zKey] || T.ZODIAC_REL.none;
+    $("r-bars").innerHTML = U.bars2(A.c, B.c, X.na, X.nb);
+    $("r-elem").innerHTML = X.fill.length ? X.fill.join(". ") + "." : X.both0.length ? "두 사람이 함께 부족한 기운(" + X.both0.map(function (i) { return E[i].name; }).join("·") + ")이 있어요. 이런 커플은 그 기운이 많은 친구·가족의 조언이나, 함께하는 취미로 빈자리를 채우면 좋아요." : "서로의 부족한 기운을 크게 채워 주지는 않지만, 크게 겹치지도 않는 무난한 조합이에요.";
+    var adv = X.score >= 70 ? "지금처럼 서로를 아껴 주면 돼요. 잘 맞는 사이일수록 '고마워'라는 말을 아끼지 마세요." : X.score >= 55 ? "다른 점이 보일 때 고치려 하기보다 '우리는 이게 다르구나' 하고 먼저 인정해 보세요. 그게 맞춰 가는 첫걸음이에요." : "사주로 보면 쉽지 않은 궁합이에요. 그래도 궁합은 타고난 기질일 뿐, 두 사람이 어떻게 맞춰 가느냐가 훨씬 중요해요. 부딪히는 부분을 미리 알고 규칙을 정해 두면 큰 다툼을 막을 수 있어요.";
+    $("r-advice").innerHTML = '<p class="quote">' + adv + "</p><ul>" + X.cons.slice(0, 2).map(function (c) { return "<li>" + c.replace(/<[^>]+>/g, "").split(". ").slice(-1)[0] + "</li>"; }).join("") + "</ul>";
+    R = X; $("pv").innerHTML = ""; $("msg").textContent = "";
+    $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
+    try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
+  }
+  $("go").addEventListener("click", run);
+  $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
+  var plain = function (s) { return s.replace(/<[^>]+>/g, ""); };
+  U.bindSave($("save"), $("msg"), $("pv"), function () {
+    return U.image({ kicker: "커플 사주 궁합", big: R.score + "점", title: R.na + " × " + R.nb, chips: [R.grade[0]],
+      sections: [{ h: "💕 잘 맞는 점", lines: R.pros.slice(0, 2).map(plain) }, { h: "⚡ 안 맞는 점", lines: R.cons.slice(0, 2).map(plain) }] });
+  }, "커플궁합-결과.png");
+  U.bindShare($("share"), $("msg"), location.origin + "/saju/couple/", "커플 사주 궁합 | 웨딩 프로젝트");
+})();
+</script>
+</body>
+</html>

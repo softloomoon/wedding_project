@@ -436,7 +436,7 @@ async function readJson(request) {
 }
 
 /* ───────── 테스트별 공유 미리보기 ─────────
-   /values/, /test3/, /balance/ 로 들어오면 메인 화면(index.html)을 보내되, 링크 미리보기(og 태그)는 그 테스트 것으로 바꿔요.
+   /values/, /test3/, /balance/, /saju/ 로 들어오면 메인 화면(index.html)을 보내되, 링크 미리보기(og 태그)는 그 테스트 것으로 바꿔요.
    메인 화면이 주소를 보고 해당 테스트를 바로 열어요. 테스트 화면 자체는 ?embed=1 을 붙여 불러와요. */
 const PAGES = {
   "/values/": {
@@ -450,6 +450,18 @@ const PAGES = {
     title: "나의 결혼 우선순위 테스트 | 웨딩 프로젝트",
     desc: "안정, 자유, 가족, 성장 중 결혼에서 내가 가장 지키고 싶은 건 무엇일까요? 10가지 상황으로 나의 결혼 우선순위를 알아보세요.",
     image: "/og/test3.png",
+  },
+  "/saju/": {
+    id: "saju",
+    title: "내 사주로 보는 결혼운과 배우자 | 웨딩 프로젝트",
+    desc: "생년월일과 태어난 시간으로 보는 결혼 사주. 나와 잘 맞는 띠와 몇 년생, 맞지 않는 띠, 부족한 기운을 채워 줄 배우자상까지 알려 드려요.",
+    image: "/og/saju.png",
+  },
+  "/saju/couple/": {
+    id: "saju-couple",
+    title: "커플 사주 궁합 | 웨딩 프로젝트",
+    desc: "두 사람의 생년월일로 보는 사주 궁합. 일간, 배우자 자리, 띠, 오행으로 잘 맞는 점과 안 맞는 점을 솔직하게 알려 드려요.",
+    image: "/og/saju-couple.png",
   },
   "/balance/": {
     id: "balance",
@@ -565,7 +577,7 @@ async function qnaPage(env, url, board) {
   } catch (e) {}
   return htmlRes(page);
 }
-const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/talk/",
+const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/saju/", "/saju/couple/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/talk/",
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
 async function sitemap(url, board) {
   let qs = [];
