@@ -204,7 +204,7 @@
     });
   }
   var MEKEY = "wp-saju-me";
-  function saveMe(F) { try { sessionStorage.setItem(MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
-  function loadMe() { try { return JSON.parse(sessionStorage.getItem(MEKEY) || "null"); } catch (e) { return null; } }
-  G.WPSajuUI = { saveMe: saveMe, loadMe: loadMe, form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
+  function saveMe(F, key) { try { sessionStorage.setItem(key || MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
+  function loadMe(key) { try { return JSON.parse(sessionStorage.getItem(key || MEKEY) || "null"); } catch (e) { return null; } }
+  G.WPSajuUI = { saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
 })(window);

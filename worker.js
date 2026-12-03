@@ -463,6 +463,12 @@ const PAGES = {
     desc: "생년월일로 보는 2027년(정미년) 결혼운과 연애운. 달마다 인연이 깊어지는 달, 조심할 달, 상견례·프러포즈하기 좋은 달을 알려 드려요.",
     image: "/og/saju-2027.png",
   },
+  "/saju/wedding-day/": {
+    id: "saju-day",
+    title: "우리 결혼하기 좋은 날 · 결혼 택일 | 웨딩 프로젝트",
+    desc: "두 사람의 생년월일로 결혼식 날짜를 골라 드려요. 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따진 결혼 택일.",
+    image: "/og/saju-day.png",
+  },
   "/saju/couple/": {
     id: "saju-couple",
     title: "커플 사주 궁합 | 웨딩 프로젝트",
@@ -650,7 +656,7 @@ async function qnaPage(env, url, board) {
   } catch (e) {}
   return htmlRes(page);
 }
-const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/saju/", "/saju/2027/", "/saju/couple/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/talk/",
+const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/talk/",
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
 async function sitemap(url, board) {
   let qs = [];
