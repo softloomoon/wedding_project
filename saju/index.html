@@ -71,6 +71,7 @@
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">다른 생일로 다시 보기</button>
     </div>
+    <div class="next"><p>🗓️ 2027년, 나의 연애·결혼 흐름은 어떨까요?<br><small style="font-weight:400;color:var(--sub)">지금 넣은 생년월일로 바로 볼 수 있어요.</small></p><a class="btn sm" href="/saju/2027/" target="_top">2027년 결혼운 보러 가기 →</a></div>
     <div class="next"><p>만나는 사람이 있다면, 두 사람의 궁합도 볼까요?</p><a class="btn sm" href="/saju/couple/" target="_top">커플 사주 궁합 보기 →</a></div>
     <p class="fine">사주는 태어난 순간의 기운으로 성향을 풀어 보는 전통 풀이예요. 재미로 참고하고, 사람을 판단하는 기준으로 쓰지 마세요. 절기와 음력은 한국천문연구원 방식(한국 표준시)으로 계산하고, 태어난 시각은 서울 기준 태양시로 맞춰 봐요.</p>
   </section>
@@ -82,12 +83,14 @@
 (function () {
   var S = WPSaju, T = WPSajuText, U = WPSajuUI, esc = U.esc, $ = function (id) { return document.getElementById(id); };
   var F = U.form($("me"), { id: "me", title: "나의 정보", defYear: 1995 }), R = null;
+  F.fill(U.loadMe());
   function zodiacCard(br, cls, label, desc, by) {
     var ys = U.yearsOf(br, by - 9, by + 9).filter(function (y) { return y !== by; });
     return '<div class="z ' + cls + '"><span class="zn">' + S.ANIMAL[br] + "띠</span><span class=\"zy\">" + label + " · " + ys.map(function (y) { return String(y).slice(2) + "년생"; }).join(", ") + '</span><span class="zd">' + desc + "</span></div>";
   }
   function run() {
     var r = F.read(); if (!r) return;
+    U.saveMe(F);
     var p = r.p, me = p.day[0], meEl = S.STEM_EL[me], D = T.DAY[me], pal = T.PALACE[p.day[1]];
     var spEl = r.g === "m" ? (meEl + 2) % 5 : (meEl + 3) % 5;
     var stars = 0; ["year", "month", "day", "hour"].forEach(function (k) { if (!p[k]) return; if (k !== "day" && S.STEM_EL[p[k][0]] === spEl) stars++; if (S.BR_EL[p[k][1]] === spEl) stars++; });

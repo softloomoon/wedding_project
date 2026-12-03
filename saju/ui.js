@@ -51,7 +51,19 @@
       var p = S.pillars(inp);
       return { name: ($("name").value || "").trim(), g: st.g, solar: solar, lunar: st.cal === "l" ? { y: y, m: m, d: d, leap: $("leap").checked } : null, p: p, c: S.counts(p) };
     }
-    return { read: read };
+    /* 입력값 그대로 꺼내고 채우기 (다른 사주 테스트로 넘어갈 때 다시 입력하지 않게) */
+    function raw() { return { name: $("name").value, g: st.g, cal: st.cal, y: $("y").value, m: $("m").value, d: $("d").value, leap: $("leap").checked, t: $("t").value, nt: $("nt").checked }; }
+    function fill(r) {
+      if (!r) return false;
+      $("name").value = r.name || ""; $("y").value = r.y; $("m").value = r.m; $("d").value = r.d; $("leap").checked = !!r.leap; $("t").value = r.t || "12:00"; $("nt").checked = !!r.nt; $("t").disabled = !!r.nt;
+      root.querySelectorAll(".seg").forEach(function (seg) {
+        var v = seg.dataset.k === "g" ? r.g : r.cal; if (!v) return; st[seg.dataset.k] = v;
+        seg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === v); });
+      });
+      $("leapw").hidden = st.cal !== "l";
+      return true;
+    }
+    return { read: read, raw: raw, fill: fill };
   }
 
   function glyph(stemOrBr, isStem) {
@@ -191,5 +203,8 @@
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { msg.textContent = url; }); else msg.textContent = url;
     });
   }
-  G.WPSajuUI = { form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
+  var MEKEY = "wp-saju-me";
+  function saveMe(F) { try { sessionStorage.setItem(MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
+  function loadMe() { try { return JSON.parse(sessionStorage.getItem(MEKEY) || "null"); } catch (e) { return null; } }
+  G.WPSajuUI = { saveMe: saveMe, loadMe: loadMe, form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
 })(window);
