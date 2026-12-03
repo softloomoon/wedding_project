@@ -470,6 +470,53 @@ const PAGES = {
     image: "/og/balance.png",
   },
 };
+/* ───────── 테스트 주소의 안내 글 ─────────
+   테스트 화면은 iframe 안에서 그려져서, 검색엔진이 보면 바깥 페이지가 거의 비어 있어요 (Search Console "Soft 404").
+   테스트 아래에 어떤 테스트인지, 어떻게 하는지, 결과로 무엇을 알 수 있는지 HTML 글로 넣어 보내요. */
+const GUIDES = {
+  "/values/": {
+    h1: "결혼 가치관 맞춰보기",
+    lead: "결혼관, 돈, 결혼식에 대한 질문과 재정·거리 질문에 두 사람이 각자 답하고, 답이 어디서 같고 어디서 다른지 한눈에 비교하는 테스트예요. 맞고 틀린 답은 없어요. 결혼 전에 서로 다른 부분을 미리 알아 두는 것이 목적이에요.",
+    steps: ["먼저 한 사람이 질문에 답하고, 답을 마치면 짧은 코드를 받아요.", "그 코드를 예비 배우자에게 보내면, 상대가 코드를 넣고 같은 질문에 답해요. 휴대폰을 넘겨 이어서 풀어도 돼요.", "두 사람의 답이 모이면 같은 답, 다른 답, 이야기해 볼 점이 정리된 비교 결과가 나와요."],
+    learn: ["돈 관리 방식(합칠지, 생활비만 같이 낼지, 따로 관리할지)에 대한 생각", "신혼집, 전세와 매매, 사는 지역처럼 큰돈이 드는 결정의 우선순위", "양가 방문, 명절, 쉬는 날 보내는 방법 같은 생활 습관", "결혼식 규모와 예산, 커리어 계획에 대한 서로의 기대"],
+    faq: [["상대에게 내 답이 그대로 보이나요?", "네, 비교 결과에서 두 사람의 답이 나란히 보여요. 재정·거리 질문은 대략적으로 적어도 되고, 말하고 싶지 않은 칸은 비워 둘 수 있어요."], ["답이 많이 다르면 안 맞는 건가요?", "아니에요. 다른 부분을 결혼 전에 알게 된 것 자체가 이 테스트의 목적이에요. 결과에 함께 나오는 질문으로 이야기를 나눠 보세요."]],
+  },
+  "/balance/": {
+    h1: "신혼생활 밸런스 게임",
+    lead: "신혼 생활에서 마주칠 만한 상황 20가지를 두 가지 선택지 중 하나로 고르는 게임이에요. 정답은 없고, 두 사람의 답이 다를 뿐이에요. 2분이면 끝나요.",
+    steps: ["혼자 먼저 20문항을 골라요.", "초대 코드를 예비 배우자에게 보내면, 상대가 같은 20문항을 골라요.", "둘의 일치율과 커플 유형, 서로 엇갈린 문항이 결과로 나와요."],
+    learn: ["집안일, 식사, 쉬는 날처럼 매일 반복되는 생활에서의 취향 차이", "함께하는 시간과 각자의 시간을 얼마나 원하는지", "둘이 얼마나 닮았는지 보여 주는 커플 유형(찰떡궁합, 반반, 정반대 매력 등)"],
+    faq: [["일치율이 낮으면 어떡하죠?", "낮은 일치율은 서로에게 새로운 점이 많다는 뜻이에요. 엇갈린 문항을 하나씩 골라 왜 그렇게 골랐는지 이야기해 보세요."], ["혼자서도 할 수 있나요?", "네, 혼자 골라 본 뒤 나중에 상대에게 코드를 보내도 돼요."]],
+  },
+  "/test3/": {
+    h1: "나의 결혼 우선순위 테스트",
+    lead: "결혼 생활에서 생길 수 있는 10가지 상황에 답하면, 안정·자유·가족·성장 가운데 내가 결혼에서 가장 지키고 싶은 가치가 무엇인지 알려 드려요. 결과는 동물 카드로 나와요.",
+    steps: ["10가지 상황 질문에 하나씩 답해요. 이전 질문으로 돌아가 바꿀 수도 있어요.", "답을 모두 고르면 나의 결혼 우선순위 유형이 나와요.", "결과를 사진으로 저장하거나 예비 배우자와 공유해 서로의 유형을 비교해 보세요."],
+    learn: ["결혼 생활에서 내가 가장 중요하게 여기는 가치", "배우자의 어떤 행동이 나에게 특히 받아들이기 어려운지", "결혼 전에 꼭 이야기해 볼 질문"],
+    faq: [["둘이 유형이 다르면요?", "자연스러운 일이에요. 서로 무엇을 가장 지키고 싶은지 알면, 양보할 부분과 지켜 줄 부분을 미리 정할 수 있어요."]],
+  },
+  "/saju/": {
+    h1: "결혼 사주로 보는 배우자",
+    lead: "생년월일과 태어난 시간으로 사주 여덟 글자를 뽑아, 나의 연애·결혼 스타일과 배우자 자리, 나에게 부족한 기운, 잘 맞는 띠와 몇 년생, 인연이 깊어지는 해를 풀어 드려요.",
+    steps: ["생년월일(양력·음력)과 태어난 시간을 입력해요. 시간을 모르면 비워 둬도 돼요.", "사주 여덟 글자와 일곱 가지 항목의 풀이가 나와요.", "만나는 사람이 있다면 이어서 커플 사주 궁합도 볼 수 있어요."],
+    learn: ["연애할 때와 결혼 생활에서의 내 성향", "나와 잘 맞는 띠·몇 년생과 조금 맞춰 가야 하는 띠", "나에게 부족한 기운과 그 기운을 채워 줄 배우자상"],
+    faq: [["생년월일이 어딘가에 저장되나요?", "아니요. 계산은 이 기기 안에서만 하고, 어디에도 보내거나 저장하지 않아요."], ["띠는 언제부터 바뀌나요?", "사주에서 띠는 설날이 아니라 입춘(2월 4일 무렵)을 기준으로 바뀌어요. 1월~2월 초에 태어났다면 앞 해의 띠일 수 있어요."], ["사주 결과를 믿어야 하나요?", "사주는 태어난 순간의 기운으로 성향을 풀어 보는 전통 풀이예요. 재미로 참고하고, 사람을 판단하는 기준으로 쓰지 마세요."]],
+  },
+  "/saju/couple/": {
+    h1: "커플 사주 궁합",
+    lead: "두 사람의 생년월일로 사주 궁합을 보고 100점 만점의 궁합 점수를 알려 드려요. 잘 맞는 점뿐 아니라 안 맞는 점도 솔직하게 알려 드려요.",
+    steps: ["두 사람의 생년월일과 태어난 시간을 입력해요.", "궁합 점수와 함께 성격, 결혼 생활, 띠, 오행 궁합 풀이가 나와요.", "사주로 본 기질과 실제 생각이 같은지 결혼 가치관 맞춰보기로 확인해 보세요."],
+    learn: ["두 사람의 사주와 서로 잘 맞는 점, 안 맞는 점", "일간으로 보는 성격 궁합과 배우자 자리로 보는 결혼 생활 궁합", "오행에서 서로 채워 주는 기운"],
+    faq: [["점수가 낮으면 맞지 않는 사이인가요?", "아니에요. 점수는 타고난 기운의 어울림을 숫자로 보여 줄 뿐이에요. 서로를 더 이해하는 이야깃거리로 써 주세요."], ["입력한 정보는 저장되나요?", "아니요. 두 사람의 생년월일은 이 기기 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요."]],
+  },
+};
+function guideHtml(path) {
+  const g = GUIDES[path];
+  if (!g) return "";
+  const li = (a) => a.map((t) => `<li>${esc(t)}</li>`).join("");
+  const faq = g.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("");
+  return `<section class="test-guide" aria-labelledby="guide-title"><style>.test-guide{max-width:760px;margin:8px auto 0;padding:28px var(--gutter,20px) 8px;border-top:3px dashed var(--line);line-height:1.75}.test-guide h1{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2rem);margin:0 0 10px}.test-guide h2{font-size:1.15rem;margin:26px 0 8px}.test-guide h3{font-size:1rem;margin:16px 0 4px}.test-guide p,.test-guide li{color:var(--ink,#4a3a3e)}.test-guide ol,.test-guide ul{padding-left:1.3em;margin:0}</style><h1 id="guide-title">${esc(g.h1)}</h1><p>${esc(g.lead)}</p><h2>이렇게 해요</h2><ol>${li(g.steps)}</ol><h2>결과로 알 수 있는 것</h2><ul>${li(g.learn)}</ul><h2>자주 묻는 질문</h2>${faq}</section>`;
+}
 function ogBlock(origin, path, pg) {
   return `<!--og-->
 <meta name="description" content="${esc(pg.desc)}">
@@ -501,7 +548,7 @@ async function testPage(request, env, url) {
   if (h1 > -1 && h2 > h1) page = page.slice(0, h1) + '<main id="view-home" hidden></main>' + page.slice(h2 + "<!--/home-->".length);
   page = page.replace('<body class="is-home">', '<body class="playing">')
     .replace('<main id="view-test" class="test" hidden>', '<main id="view-test" class="test">')
-    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no" src="${path}?embed=1" data-preloaded="${pg.id}"></iframe>`);
+    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no" src="${path}?embed=1" data-preloaded="${pg.id}"></iframe>${guideHtml(path)}`);
   return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
 }
 
@@ -571,11 +618,16 @@ async function qnaPage(env, url, board) {
   if (!res.ok) return res;
   let page = await res.text();
   const id = Number(url.searchParams.get("id"));
-  if (url.searchParams.get("manage")) return htmlRes(page);
+  const noindex = (p) => p.replace("</head>", '<meta name="robots" content="noindex">\n</head>');
+  if (url.searchParams.get("manage")) return htmlRes(noindex(page));
   try {
     if (id) {
       const d = await board.getQuestion(id);
-      if (!d) return htmlRes(page);
+      /* 없거나 지워진 질문은 진짜 404로 보내요 (빈 페이지를 200으로 보내면 Search Console 이 "Soft 404" 로 잡아요) */
+      if (!d) {
+        page = page.replace('<main id="main" aria-live="polite"></main>', '<main id="main" aria-live="polite"><a class="back" href="./">← 질문 목록</a><article class="qn-card"><h1 class="qn-title">질문을 찾을 수 없어요</h1><p>삭제되었거나 주소가 잘못된 질문이에요.</p></article></main>');
+        return new Response(noindex(page), { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+      }
       const q = d.question;
       const comments = d.comments.map((c) => `<li class="qn-comment"><p class="qn-meta">${c.is_admin ? '<span class="qn-badge qn-admin">운영자</span>' : "익명"}<span>${ymd(c.created_at)}</span></p><p>${c.is_admin ? paraLinks(c.body) : para(c.body)}</p></li>`).join("");
       const body = `<a class="back" href="./">← 질문 목록</a><article class="qn-card q-detail"><p class="qn-meta">${esc(q.topic)}<span>${ymd(q.created_at)}</span><span>조회 ${q.views || 0}</span></p><h1 class="qn-title">${q.is_admin ? '<span class="qn-badge qn-admin">운영자 질문</span> ' : ""}${esc(q.title)}</h1><p>${q.is_admin || q.is_notice ? paraLinks(q.body) : para(q.body)}</p></article><section class="qn-card"><h2>의견 ${d.comments.length}개</h2>${comments ? `<ul class="qn-comments">${comments}</ul>` : "<p>아직 의견이 없어요. 첫 의견을 남겨 보세요.</p>"}</section><p><a href="/terms/">이용 규칙</a></p>`;
