@@ -168,7 +168,7 @@ window.WPInfoList = function (el, opts) {
 })();
 
 /* 글을 길게 눌러(드래그해서) 복사할 때도 글꼴·배경 없이 글자만 복사되게 해요 */
-document.addEventListener("copy", function (e) {
+if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("copy", function (e) {
   var sel = window.getSelection && window.getSelection();
   if (!sel || sel.isCollapsed || !e.clipboardData) return;
   var node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentNode);
