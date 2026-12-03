@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 결혼하기 좋은 날 (택일)</title>
+<meta name="description" content="두 사람의 생년월일로 결혼식 날짜를 골라 드려요. 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따진 결혼 택일 테스트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<style>
+.opts{display:grid;gap:12px;text-align:left;border:2px solid var(--line);border-radius:20px;padding:16px;background:#fff}
+.opts h2{margin:0;font-family:"Gaegu",cursive;font-size:1.45rem;color:var(--accent)}
+.range{display:grid;grid-template-columns:1.2fr 1fr auto 1fr;gap:6px;align-items:center}
+.range span{text-align:center;color:var(--sub)}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-weight:700;font-size:.92rem;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--accent)}
+.checks label:has(input:checked){border-color:var(--accent);background:#fdf3ea}
+.days{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.dy{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.dy.top{border-color:var(--accent);background:#fdf3ea}
+.dy .rk{grid-row:1/4;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-family:"Gaegu",cursive;font-weight:700;font-size:1.3rem}
+.dy:not(.top) .rk{background:#f3d6e2;color:var(--accent)}
+.dy .dt{font-family:"Gaegu",cursive;font-weight:700;font-size:1.45rem;line-height:1.1}
+.dy .dt small{display:block;margin-top:2px;font-family:"Noto Sans KR",sans-serif;font-size:.8rem;font-weight:500;color:var(--sub)}
+.dy .tags{display:flex;flex-wrap:wrap;gap:4px}
+.dy .tags span{font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 9px;background:#f4ece4;color:var(--sub)}
+.dy .tags .g{background:#e2f1e2;color:#3f8a4e}
+.dy .tags .p{background:#fbe0e6;color:var(--accent)}
+.dy p{margin:0;font-size:.86rem;line-height:1.5}
+.dy .act{grid-column:2;margin-top:2px}
+.dy .act button{font:inherit;font-size:.8rem;font-weight:700;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.mlist li{display:flex;gap:10px;align-items:baseline;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:.9rem}
+.mlist li b{flex:none;width:44px;font-family:"Gaegu",cursive;font-size:1.25rem;color:var(--accent)}
+.mlist li span{color:var(--ink)}
+.mlist li em{font-style:normal;color:var(--sub)}
+@media (max-width:560px){.range{grid-template-columns:1fr 1fr auto 1fr}}
+</style>
+<!--adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575656851182618" crossorigin="anonymous"></script><!--/adsense-->
+</head>
+<body>
+<div class="app">
+  <section class="box hero" id="intro">
+    <span class="kicker">결혼 택일</span>
+    <h1>우리 결혼하기 좋은 날은?</h1>
+    <p>두 사람의 생년월일로 결혼식 날짜를 골라 드려요. <b>손 없는 날</b>과 두 사람 사주에 맞는 날, 주말·공휴일을 함께 따져요.</p>
+    <img class="hero-art" src="/saju/wedding-day-card.svg" alt="" width="1500" height="1000">
+    <p class="f-hint" id="loaded" hidden style="margin-top:8px">💡 커플 궁합에서 넣은 정보를 불러왔어요. 그대로 보거나 바꿔도 돼요.</p>
+    <div class="form">
+      <div class="person" id="pa" style="text-align:left"></div>
+      <div class="person" id="pb" style="text-align:left"></div>
+      <div class="opts">
+        <h2>언제쯤 결혼하고 싶나요?</h2>
+        <div class="f-row"><span class="f-label">기간</span>
+          <div class="range"><select id="o-y" aria-label="해"></select><select id="o-m1" aria-label="시작 달"></select><span>~</span><select id="o-m2" aria-label="끝 달"></select></div></div>
+        <div class="f-row"><span class="f-label">요일</span>
+          <div class="checks"><label><input type="checkbox" id="o-sat" checked>토요일</label><label><input type="checkbox" id="o-sun" checked>일요일</label><label><input type="checkbox" id="o-hol" checked>공휴일</label><label><input type="checkbox" id="o-wk">평일도 보기</label></div></div>
+      </div>
+      <p class="f-err" id="o-err" role="alert" hidden></p>
+      <button type="button" class="btn wide" id="go">좋은 날 찾기</button>
+    </div>
+    <p class="note">생년월일은 이 기기 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요.</p>
+  </section>
+
+  <section class="box result" id="result" hidden aria-live="polite">
+    <div class="r-top">
+      <p class="who" id="r-who"></p>
+      <h2 id="r-title"></h2>
+      <ul class="chips" id="r-chips"></ul>
+    </div>
+
+    <div class="sec"><h3><span class="n">1</span>추천 날짜</h3>
+      <ul class="days" id="r-days"></ul>
+      <p class="save-msg" id="dmsg" role="status" style="margin-top:8px"></p>
+    </div>
+
+    <div class="sec"><h3><span class="n">2</span>달마다 좋은 날</h3>
+      <ul class="mlist" id="r-months"></ul>
+    </div>
+
+    <div class="sec"><h3><span class="n">3</span>이런 날은 뺐어요</h3>
+      <div class="card"><p id="r-skip"></p></div>
+    </div>
+
+    <div class="sec"><h3><span class="n">4</span>택일, 이렇게 봤어요</h3>
+      <div class="card"><h4>🏠 손 없는 날</h4><p>'손'은 날짜에 따라 방향을 옮겨 다니며 사람의 일을 방해한다고 믿었던 귀신이에요. 음력으로 끝자리가 9와 0인 날(9·10·19·20·29·30일)에는 손이 하늘로 올라가 없다고 해서, 예부터 이사와 혼례 날로 많이 골랐어요.</p></div>
+      <div class="card"><h4>🐾 두 사람 사주와 맞는 날</h4><p>그날의 기운(일진)이 두 사람의 배우자 자리(일지)와 합을 이루면 좋은 날로, 두 사람의 띠나 배우자 자리와 정면으로 부딪히는(충) 날은 피했어요.</p></div>
+      <div class="card"><h4>📅 그 밖에</h4><p>음력 5·14·23일(월기일)은 큰일을 피하는 날로 여겨 점수를 낮췄고, 설·추석 연휴는 하객이 오기 어려워 뺐어요. 대체공휴일은 따로 확인해 주세요.</p></div>
+    </div>
+
+    <div class="actions">
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 공유하기</button></div>
+      <p class="save-msg" id="msg" role="status"></p>
+      <div class="preview" id="pv"></div>
+      <button type="button" class="btn ghost sm" id="again">조건 바꿔서 다시 보기</button>
+    </div>
+    <div class="next"><p>날짜를 정했다면, 지금부터 할 일을 날짜별로 챙겨 볼까요?</p><a class="btn sm" href="/info/dday/" target="_top">결혼 D-day와 준비 일정 →</a></div>
+    <div class="next"><p>두 사람의 사주 궁합도 궁금하다면?</p><a class="btn sm" href="/saju/couple/" target="_top">커플 사주 궁합 보기 →</a></div>
+    <p class="fine">택일은 전통 풀이를 바탕으로 한 참고용이에요. 예식장 일정, 하객과 가족의 사정이 더 중요할 수 있어요. 음력과 일진은 한국천문연구원 방식(한국 표준시)으로 계산해요.</p>
+  </section>
+</div>
+<script src="/saju/saju.js"></script>
+<script src="/saju/data.js"></script>
+<script src="/saju/ui.js"></script>
+<script>
+(function () {
+  var S = WPSaju, T = WPSajuText, U = WPSajuUI, esc = U.esc, $ = function (id) { return document.getElementById(id); };
+  var DAY = 86400000, W = ["일", "월", "화", "수", "목", "금", "토"];
+  var FA = U.form($("pa"), { id: "a", title: "첫 번째 사람", defYear: 1995, defG: "f", namePh: "예: 지은" });
+  var FB = U.form($("pb"), { id: "b", title: "두 번째 사람", defYear: 1994, defG: "m", namePh: "예: 민준" });
+  var la = FA.fill(U.loadMe()), lb = FB.fill(U.loadMe(U.YOUKEY));
+  if (la && lb) $("loaded").hidden = false;
+  var now = new Date(), y0 = now.getFullYear() + (now.getMonth() >= 9 ? 1 : 0), yo = "", mo = "";
+  for (var y = now.getFullYear(); y <= now.getFullYear() + 3; y++) yo += '<option value="' + y + '"' + (y === y0 ? " selected" : "") + ">" + y + "년</option>";
+  for (var m = 1; m <= 12; m++) mo += '<option value="' + m + '">' + m + "월</option>";
+  $("o-y").innerHTML = yo; $("o-m1").innerHTML = mo; $("o-m2").innerHTML = mo; $("o-m2").value = "12";
+
+  /* 고정 공휴일 (양력) */
+  var FIXED = { "1-1": "신정", "3-1": "삼일절", "5-5": "어린이날", "6-6": "현충일", "8-15": "광복절", "10-3": "개천절", "10-9": "한글날", "12-25": "성탄절" };
+  function dayInfo(dt) {
+    var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), wd = dt.getUTCDay();
+    var L = S.solarToLunar(y, m, d), Ln = S.solarToLunar(new Date(+dt + DAY).getUTCFullYear(), new Date(+dt + DAY).getUTCMonth() + 1, new Date(+dt + DAY).getUTCDate());
+    var hol = FIXED[m + "-" + d] || "", feast = "";
+    if (!L.leap && L.m === 4 && L.d === 8) hol = "부처님오신날";
+    if (!L.leap && L.m === 1 && L.d <= 2) feast = "설 연휴";
+    if (Ln && !Ln.leap && Ln.m === 1 && Ln.d === 1) feast = "설 연휴";
+    if (!L.leap && L.m === 8 && L.d >= 14 && L.d <= 16) feast = "추석 연휴";
+    var di = ((Math.floor(+dt / DAY) + 2440588 + 49) % 60 + 60) % 60;
+    return { y: y, m: m, d: d, wd: wd, L: L, hol: hol || feast, feast: feast, stem: di % 10, br: di % 12 };
+  }
+  function run() {
+    var A = FA.read(), B = FB.read(); if (!A || !B) return;
+    U.saveMe(FA); U.saveMe(FB, U.YOUKEY);
+    var Y = +$("o-y").value, m1 = +$("o-m1").value, m2 = +$("o-m2").value, err = $("o-err");
+    var sat = $("o-sat").checked, sun = $("o-sun").checked, hol = $("o-hol").checked, wk = $("o-wk").checked;
+    err.hidden = true;
+    if (m2 < m1) { err.textContent = "끝 달이 시작 달보다 앞서요. 기간을 다시 골라 주세요."; err.hidden = false; return; }
+    if (!sat && !sun && !hol && !wk) { err.textContent = "요일을 하나 이상 골라 주세요."; err.hidden = false; return; }
+    var na = A.name || "첫 번째 사람", nb = B.name || "두 번째 사람";
+    var watch = [[A.p.day[1], na, "배우자 자리"], [B.p.day[1], nb, "배우자 자리"], [A.p.year[1], na, "띠"], [B.p.year[1], nb, "띠"]];
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var cand = [], skip = { chung: 0, feast: 0, past: 0 }, total = 0;
+    for (var t = Date.UTC(Y, m1 - 1, 1); t < Date.UTC(Y, m2, 1); t += DAY) {
+      var x = dayInfo(new Date(t));
+      var okDay = (sat && x.wd === 6) || (sun && x.wd === 0) || (hol && x.hol && !x.feast) || (wk && x.wd >= 1 && x.wd <= 5);
+      if (!okDay) continue;
+      total++;
+      if (t <= today) { skip.past++; continue; }
+      if (x.feast) { skip.feast++; continue; }
+      var clash = watch.filter(function (w) { return (w[0] + 6) % 12 === x.br; });
+      if (clash.length) { skip.chung++; continue; }
+      var score = 50, why = [], tags = [];
+      var son = x.L.d % 10 === 9 || x.L.d % 10 === 0;
+      if (son) { score += 22; tags.push(["p", "손 없는 날"]); }
+      [[A, na], [B, nb]].forEach(function (P) {
+        var r = S.brRel(P[0].p.day[1], x.br);
+        if (r === "yuk") { score += 12; why.push(P[1] + "의 배우자 자리와 합"); }
+        else if (r === "sam") { score += 6; why.push(P[1] + "의 배우자 자리와 삼합"); }
+        if (T.WONJIN[P[0].p.day[1]] === x.br) { score -= 8; }
+      });
+      if (S.HE6[A.p.year[1]] === x.br || S.HE6[B.p.year[1]] === x.br) { score += 4; why.push("띠와 합"); }
+      if (x.L.d === 5 || x.L.d === 14 || x.L.d === 23) { score -= 15; tags.push(["", "월기일"]); }
+      if (x.hol) tags.push(["", x.hol]);
+      if (why.length) tags.push(["g", "사주와 잘 맞아요"]);
+      cand.push({ x: x, t: t, score: score, why: why, tags: tags, son: son });
+    }
+    var dateTxt = function (x) { return x.y + "." + x.m + "." + x.d + " (" + W[x.wd] + ")"; };
+    var lunTxt = function (x) { return "음력 " + (x.L.leap ? "윤" : "") + x.L.m + "." + x.L.d; };
+    var top = cand.slice().sort(function (a, b) { return b.score - a.score || a.t - b.t; }).slice(0, 10);
+    var sw = U.esc;
+    $("r-who").textContent = na + " × " + nb + " · " + Y + "년 " + m1 + "월~" + m2 + "월";
+    $("r-title").innerHTML = top.length ? '<span class="t2">두 사람에게 가장 좋은 날은</span><span class="t1" style="white-space:normal"><b>' + dateTxt(top[0].x) + "</b></span>" : '<span class="t1" style="white-space:normal">조건에 맞는 날이 없어요</span>';
+    var sonN = cand.filter(function (c) { return c.son; }).length;
+    $("r-chips").innerHTML = ["후보 " + cand.length + "일", "손 없는 날 " + sonN + "일"].map(function (k) { return "<li>" + k + "</li>"; }).join("");
+    $("r-days").innerHTML = top.length ? top.map(function (c, i) {
+      var stars = c.score >= 80 ? "💗💗💗" : c.score >= 65 ? "💗💗" : "💗";
+      return '<li class="dy' + (i < 3 ? " top" : "") + '"><span class="rk">' + (i + 1) + '</span><span class="dt">' + dateTxt(c.x) + "<small>" + lunTxt(c.x) + " · " + S.STEM[c.x.stem] + S.BR[c.x.br] + "일</small></span>" +
+        '<span class="tags">' + c.tags.map(function (g) { return '<span class="' + g[0] + '">' + sw(g[1]) + "</span>"; }).join("") + "</span>" +
+        "<p>" + stars + " " + (c.why.length ? sw(c.why.join(", ")) + "." : c.son ? "두 사람 사주와 부딪히지 않는 손 없는 날이에요." : "두 사람 사주와 부딪히지 않는 무난한 날이에요.") + "</p>" +
+        '<span class="act"><button type="button" data-dday="' + c.x.y + "-" + String(c.x.m).padStart(2, "0") + "-" + String(c.x.d).padStart(2, "0") + '">이 날로 D-day 보기 →</button></span></li>';
+    }).join("") : '<li class="dy"><p>기간이나 요일을 넓혀서 다시 찾아보세요.</p></li>';
+    var byM = {}; cand.forEach(function (c) { (byM[c.x.m] = byM[c.x.m] || []).push(c); });
+    var ml = "";
+    for (var mm = m1; mm <= m2; mm++) {
+      var l = (byM[mm] || []).sort(function (a, b) { return b.score - a.score || a.t - b.t; }).slice(0, 3).sort(function (a, b) { return a.t - b.t; });
+      ml += "<li><b>" + mm + "월</b>" + (l.length ? "<span>" + l.map(function (c) { return c.x.d + "일(" + W[c.x.wd] + ")" + (c.son ? "✓" : ""); }).join(", ") + "</span>" : "<em>조건에 맞는 날이 없어요</em>") + "</li>";
+    }
+    $("r-months").innerHTML = ml + '<li style="border:0;background:none;padding:0 4px"><em>✓ 표시는 손 없는 날이에요.</em></li>';
+    var names = watch.map(function (w) { return S.ANIMAL[(w[0] + 6) % 12]; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    $("r-skip").textContent = "고른 요일 " + total + "일 중에서, 두 사람의 띠·배우자 자리와 부딪히는 날(일진이 " + names.join("·") + "인 날) " + skip.chung + "일" + (skip.feast ? ", 설·추석 연휴 " + skip.feast + "일" : "") + (skip.past ? ", 이미 지난 날 " + skip.past + "일" : "") + "을 뺐어요. 남은 " + cand.length + "일 가운데 점수가 높은 날을 골랐어요.";
+    R = { na: na, nb: nb, Y: Y, m1: m1, m2: m2, top: top, dateTxt: dateTxt, lunTxt: lunTxt, sonN: sonN, n: cand.length };
+    $("pv").innerHTML = ""; $("msg").textContent = ""; $("dmsg").textContent = "";
+    $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
+    try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
+  }
+  var R = null;
+  $("r-days").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dday]"); if (!b) return;
+    try { localStorage.setItem("wp-wedding-date", b.getAttribute("data-dday")); } catch (er) {}
+    (window.top || window).location.href = "/info/dday/";
+  });
+  $("go").addEventListener("click", run);
+  $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
+  U.bindSave($("save"), $("msg"), $("pv"), function () {
+    return U.image({ kicker: "우리 결혼하기 좋은 날", title: R.na + " × " + R.nb, chips: [R.Y + "년 " + R.m1 + "월~" + R.m2 + "월", "손 없는 날 " + R.sonN + "일"],
+      sections: [{ h: "💒 추천 날짜", lines: R.top.slice(0, 5).map(function (c, i) { return (i + 1) + ". " + R.dateTxt(c.x) + " · " + R.lunTxt(c.x) + (c.son ? " · 손 없는 날" : ""); }) }] });
+  }, "결혼택일-결과.png");
+  U.bindShare($("share"), $("msg"), location.origin + "/saju/wedding-day/", "우리 결혼하기 좋은 날 (택일) | 웨딩 프로젝트");
+})();
+</script>
+</body>
+</html>

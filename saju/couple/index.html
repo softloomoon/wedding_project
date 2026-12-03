@@ -67,6 +67,7 @@
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">다시 보기</button>
     </div>
+    <div class="next"><p>💒 두 사람에게 좋은 결혼식 날짜도 볼까요?<br><small style="font-weight:400;color:var(--sub)">손 없는 날과 두 사람 사주를 함께 따져 골라 드려요.</small></p><a class="btn sm" href="/saju/wedding-day/" target="_top">우리 결혼하기 좋은 날 →</a></div>
     <div class="next"><p>사주는 타고난 기질이에요. 실제 생각은 어떤지 같이 확인해 볼까요?</p><a class="btn sm" href="/values/" target="_top">결혼 가치관 맞춰보기 →</a></div>
     <p class="fine">사주 궁합은 두 사람이 태어난 순간의 기운으로 어울림을 풀어 보는 전통 풀이예요. 점수가 낮다고 맞지 않는 사람이라는 뜻은 아니에요. 재미로 참고하고, 서로를 더 이해하는 이야깃거리로 써 주세요.</p>
   </section>
@@ -79,6 +80,7 @@
   var S = WPSaju, T = WPSajuText, U = WPSajuUI, esc = U.esc, $ = function (id) { return document.getElementById(id); };
   var FA = U.form($("pa"), { id: "a", title: "첫 번째 사람", defYear: 1995, defG: "f", namePh: "예: 지은" });
   var FB = U.form($("pb"), { id: "b", title: "두 번째 사람", defYear: 1994, defG: "m", namePh: "예: 민준" });
+  FA.fill(U.loadMe()); FB.fill(U.loadMe(U.YOUKEY));
   var R = null;
   var josa = function (w, a, b) { var c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c <= 11171 && c % 28 ? a : b); };
   function analyze(A, B) {
@@ -132,6 +134,7 @@
   window.WPCoupleAnalyze = analyze;
   function run() {
     var A = FA.read(), B = FB.read(); if (!A || !B) return;
+    U.saveMe(FA); U.saveMe(FB, U.YOUKEY);
     var X = analyze(A, B), E = T.ELEM, P = T.PAIR[X.type];
     $("r-who").textContent = X.na + " × " + X.nb;
     $("r-num").textContent = X.score; $("r-score").style.setProperty("--p", X.score);
