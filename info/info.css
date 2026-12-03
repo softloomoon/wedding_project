@@ -274,7 +274,7 @@
 /* 청첩장 멘트 예시 (복사 버튼) */
 .msg{position:relative;margin:12px 0 0;padding:14px 16px 14px 16px;border-radius:16px;background:#fff;border:2px solid var(--line)}
 .post .msg-t{margin:0 0 10px;line-height:1.75;white-space:pre-wrap}
-.msg-copy{display:inline-flex;align-items:center;min-height:32px;padding:2px 14px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.msg-copy{-webkit-user-select:none;user-select:none;display:inline-flex;align-items:center;min-height:32px;padding:2px 14px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
 .msg-copy:hover{background:var(--accent);color:#fff}
 .msg-copy.ok{background:var(--green);border-color:var(--green);color:#fff}
 

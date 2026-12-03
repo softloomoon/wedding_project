@@ -129,7 +129,15 @@ document.querySelectorAll(".msg-copy").forEach(function (b) {
   b.addEventListener("click", function () {
     var t = b.parentNode.querySelector(".msg-t").textContent;
     var done = function () { b.textContent = "복사됨 ✓"; b.classList.add("ok"); setTimeout(function () { b.textContent = "복사"; b.classList.remove("ok"); }, 1600); };
-    try { navigator.clipboard.writeText(t).then(done, function () { b.textContent = "길게 눌러 복사"; }); } catch (e) { b.textContent = "길게 눌러 복사"; }
+    /* 글자만 복사해요. 클립보드 API가 막힌 앱 안 브라우저에서는 숨은 입력칸으로 한 번 더 시도해요 */
+    var fallback = function () {
+      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, t.length);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); if (ok) done(); else b.textContent = "길게 눌러 복사";
+    };
+    try { navigator.clipboard.writeText(t).then(done, fallback); } catch (e) { fallback(); }
   });
 });
 </script>
