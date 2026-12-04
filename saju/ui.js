@@ -84,15 +84,18 @@
   function gauge(v, max, E, mirror) {
     return '<span class="tr2' + (mirror ? " mirror" : "") + '">' + (v ? '<i style="width:' + (v / max * 100) + "%;background:" + E.color + '"><em>' + v + "</em></i>" : '<em class="none">0</em>') + "</span>";
   }
-  var lab = function (E) { return '<span class="lab"><i aria-hidden="true">' + E.icon + "</i>" + E.name + "</span>"; };
+  /* 오행 배지·띠 얼굴 손그림 */
+  var elImg = function (i, cls) { return '<img class="' + (cls || "elb") + '" src="/saju/img/el-' + i + '.webp" width="256" height="256" alt="">'; };
+  var zdImg = function (br, cls) { return '<img class="' + (cls || "zimg") + '" src="/saju/img/zd-' + br + '.webp" width="256" height="256" alt="' + S.ANIMAL[br] + '띠">'; };
+  var lab = function (E, i) { return '<span class="lab">' + elImg(i) + E.name + "</span>"; };
   function bars(c) {
     var max = Math.max.apply(null, c.concat([1]));
-    return '<div class="cmp one">' + T.ELEM.map(function (E, i) { return lab(E) + gauge(c[i], max, E); }).join("") + "</div>";
+    return '<div class="cmp one">' + T.ELEM.map(function (E, i) { return lab(E, i) + gauge(c[i], max, E); }).join("") + "</div>";
   }
   /* 두 사람 오행 비교 막대 */
   function bars2(a, b, na, nb) {
     var max = Math.max.apply(null, a.concat(b, [1]));
-    return '<div class="cmp"><span></span><b>' + esc(na) + "</b><b>" + esc(nb) + "</b>" + T.ELEM.map(function (E, i) { return lab(E) + gauge(a[i], max, E, true) + gauge(b[i], max, E); }).join("") + "</div>";
+    return '<div class="cmp"><span></span><b>' + esc(na) + "</b><b>" + esc(nb) + "</b>" + T.ELEM.map(function (E, i) { return lab(E, i) + gauge(a[i], max, E, true) + gauge(b[i], max, E); }).join("") + "</div>";
   }
   /* 일간 기질 카드: 그림 + 붓글씨 한자 + 기질 문구 */
   function dayCard(stem, who) {
@@ -216,5 +219,5 @@
   var MEKEY = "wp-saju-me";
   function saveMe(F, key) { try { sessionStorage.setItem(key || MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
   function loadMe(key) { try { return JSON.parse(sessionStorage.getItem(key || MEKEY) || "null"); } catch (e) { return null; } }
-  G.WPSajuUI = { dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
+  G.WPSajuUI = { elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
 })(window);

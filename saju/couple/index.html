@@ -151,7 +151,7 @@
     $("r-pair-h").textContent = P.t; $("r-pair-d").innerHTML = fillT(P.d); $("r-pair-tip").innerHTML = "<b>이렇게 해 보세요</b> · " + P.tip;
     var PR = T.PALACE_REL[X.palKey];
     $("r-pal-h").textContent = S.BR[A.p.day[1]] + "(" + S.ANIMAL[A.p.day[1]] + ") × " + S.BR[B.p.day[1]] + "(" + S.ANIMAL[B.p.day[1]] + ") · " + PR.t; $("r-pal-d").textContent = PR.d;
-    $("r-zod-h").textContent = S.ANIMAL[A.p.year[1]] + "띠 × " + S.ANIMAL[B.p.year[1]] + "띠"; $("r-zod-d").textContent = T.ZODIAC_REL[X.zKey] || T.ZODIAC_REL.none;
+    $("r-zod-h").innerHTML = '<span class="zpair">' + U.zdImg(A.p.year[1]) + "<span>×</span>" + U.zdImg(B.p.year[1]) + "</span>" + S.ANIMAL[A.p.year[1]] + "띠 × " + S.ANIMAL[B.p.year[1]] + "띠"; $("r-zod-d").textContent = T.ZODIAC_REL[X.zKey] || T.ZODIAC_REL.none;
     $("r-bars").innerHTML = U.bars2(A.c, B.c, X.na, X.nb);
     $("r-elem").innerHTML = X.fill.length ? X.fill.join(". ") + "." : X.both0.length ? "두 사람이 함께 부족한 기운(" + X.both0.map(function (i) { return E[i].name; }).join("·") + ")이 있어요. 이런 커플은 그 기운이 많은 친구·가족의 조언이나, 함께하는 취미로 빈자리를 채우면 좋아요." : "서로의 부족한 기운을 크게 채워 주지는 않지만, 크게 겹치지도 않는 무난한 조합이에요.";
     var adv = X.score >= 70 ? "지금처럼 서로를 아껴 주면 돼요. 잘 맞는 사이일수록 '고마워'라는 말을 아끼지 마세요." : X.score >= 55 ? "다른 점이 보일 때 고치려 하기보다 '우리는 이게 다르구나' 하고 먼저 인정해 보세요. 그게 맞춰 가는 첫걸음이에요." : "사주로 보면 쉽지 않은 궁합이에요. 그래도 궁합은 타고난 기질일 뿐, 두 사람이 어떻게 맞춰 가느냐가 훨씬 중요해요. 부딪히는 부분을 미리 알고 규칙을 정해 두면 큰 다툼을 막을 수 있어요.";

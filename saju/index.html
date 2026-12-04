@@ -88,7 +88,7 @@
   F.fill(U.loadMe());
   function zodiacCard(br, cls, label, desc, by) {
     var ys = U.yearsOf(br, by - 9, by + 9).filter(function (y) { return y !== by; });
-    return '<div class="z ' + cls + '"><span class="zn">' + S.ANIMAL[br] + "띠</span><span class=\"zy\">" + label + " · " + ys.map(function (y) { return String(y).slice(2) + "년생"; }).join(", ") + '</span><span class="zd">' + desc + "</span></div>";
+    return '<div class="z ' + cls + '">' + U.zdImg(br) + '<div class="zt"><span class="zn">' + S.ANIMAL[br] + "띠</span><span class=\"zy\">" + label + " · " + ys.map(function (y) { return String(y).slice(2) + "년생"; }).join(", ") + '</span><span class="zd">' + desc + "</span></div></div>";
   }
   function run() {
     var r = F.read(); if (!r) return;
@@ -114,7 +114,7 @@
     $("r-star-d").textContent = star.d + " (" + (r.g === "m" ? "남성은 재물의 기운" : "여성은 관의 기운") + "을 배우자 별로 봐요. 내 사주에서 " + T.ELEM[spEl].name + " 기운이 " + stars + "개예요.)";
     $("r-bars").innerHTML = U.bars(r.c);
     var lackTxt = sw.min === 0 ? "내 사주에는 <b>" + W.name + " 기운이 없어요</b>." : "내 사주에서는 <b>" + W.name + " 기운이 가장 약해요</b>.";
-    $("r-elem").innerHTML = "<h4>" + W.icon + " " + W.name + " 기운이 많은 사람과 잘 맞아요</h4><p>" + lackTxt + " " + W.lack + "</p><p><b>" + W.name + " 기운이 많은 사람</b>, 곧 " + W.people + "을 만나면 " + W.fill + " 사주에서는 " + W.stems + " 일간인 사람이 대표적이에요.</p>" +
+    $("r-elem").innerHTML = '<div class="el-head">' + U.elImg(weak, "elbig") + "<h4>" + W.name + " 기운이 많은 사람과 잘 맞아요</h4></div><p>" + lackTxt + " " + W.lack + "</p><p><b>" + W.name + " 기운이 많은 사람</b>, 곧 " + W.people + "을 만나면 " + W.fill + " 사주에서는 " + W.stems + " 일간인 사람이 대표적이에요.</p>" +
       (sw.max >= 3 ? "<p>반대로 " + T.ELEM[strong].name + " 기운은 넉넉한 편이라, 나와 똑같이 " + T.ELEM[strong].name + " 기운이 아주 많은 사람과는 부딪힐 때 둘 다 양보하지 않을 수 있어요.</p>" : "");
     var sam = S.SAM.filter(function (g) { return g.indexOf(yb) > -1; })[0].filter(function (b) { return b !== yb; });
     $("r-good").innerHTML = zodiacCard(S.HE6[yb], "good", "가장 잘 맞아요(육합)", "서로 끌어당기는 짝이에요. 함께 있으면 마음이 편하고 의지가 돼요.", by) +
@@ -134,7 +134,7 @@
     $("r-ideal").innerHTML = '<h4>💍 ' + esc(nm === "나" ? "나" : nm + " 님") + "에게 맞는 배우자</h4>" +
       '<p class="quote">“' + esc(pal.t) + "이면서, " + esc(W.people) + ".”</p><ul>" +
       "<li><b>성격</b> · " + esc(D.need) + "</li>" +
-      "<li><b>채워 줄 기운</b> · " + W.icon + " " + W.name + " 기운이 많은 사람 (" + W.stems + " 일간)</li>" +
+      "<li><b>채워 줄 기운</b> · " + U.elImg(weak, "elin") + W.name + " 기운이 많은 사람 (" + W.stems + " 일간)</li>" +
       "<li><b>잘 맞는 띠</b> · " + goodZ.join("띠, ") + "띠</li>" +
       "<li><b>맞춰 가야 할 띠</b> · " + S.ANIMAL[(yb + 6) % 12] + "띠, " + S.ANIMAL[T.WONJIN[yb]] + "띠</li>" +
       (goodYears.length ? "<li><b>인연이 깊어지는 해</b> · " + goodYears.join("년, ") + "년</li>" : "") + "</ul>";
