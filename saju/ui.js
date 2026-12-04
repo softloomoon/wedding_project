@@ -94,6 +94,13 @@
     var max = Math.max.apply(null, a.concat(b, [1]));
     return '<div class="cmp"><span></span><b>' + esc(na) + "</b><b>" + esc(nb) + "</b>" + T.ELEM.map(function (E, i) { return lab(E) + gauge(a[i], max, E, true) + gauge(b[i], max, E); }).join("") + "</div>";
   }
+  /* 일간 기질 카드: 그림 + 붓글씨 한자 + 기질 문구 */
+  function dayCard(stem, who) {
+    var D = T.DAY[stem], el = S.STEM_EL[stem], E = T.ELEM[el];
+    return '<figure class="dm-card" style="background:' + E.bg + '"><img src="/saju/img/' + D.img + '.webp" width="480" height="480" alt="' + esc(D.nick) + ' 그림">' +
+      '<figcaption><span class="dm-h" style="color:' + E.color + '">' + S.STEM_H[stem] + S.EL_H[el] + "</span>" +
+      "<b>" + (who ? esc(who) + " · " : "") + S.STEM[stem] + S.EL[el] + " · " + esc(D.nick) + '</b><span class="dm-t">' + esc(D.type) + "</span></figcaption></figure>";
+  }
   /* 가장 많은/부족한 오행 */
   function strongWeak(c) {
     var max = Math.max.apply(null, c), min = Math.min.apply(null, c);
@@ -112,13 +119,15 @@
   function image(d) {
     var GF = '"Gaegu",cursive', FN = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
     var ld = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 40px "Gaegu"'), document.fonts.load('400 28px "Noto Sans KR"'), document.fonts.load('700 28px "Noto Sans KR"')]).catch(function () {}) : Promise.resolve();
-    return ld.then(function () {
+    var heroP = d.hero ? new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = d.hero.src; }) : Promise.resolve(null);
+    return Promise.all([ld, heroP]).then(function (got) {
+      var hero = got[1];
       return new Promise(function (done) {
         var W = 1080, pad = 56, inner = W - pad * 2 - 96, cv = document.createElement("canvas"), c = cv.getContext("2d");
         /* 높이 먼저 재기 */
         c.font = "400 30px " + FN;
         var blocks = d.sections.map(function (s) { var ls = []; s.lines.forEach(function (l) { ls = ls.concat(wrapText(c, l, inner - 30)); }); return { h: s.h, ls: ls }; });
-        var H = pad + 70 + 56 + (d.big ? 120 : 0) + 90 + (d.chips && d.chips.length ? 70 : 0);
+        var H = pad + 70 + 56 + (hero ? 330 : 0) + (d.big ? 120 : 0) + 90 + (d.chips && d.chips.length ? 70 : 0);
         blocks.forEach(function (b) { H += 62 + b.ls.length * 46 + 24; });
         /* 사주표: 칸 높이 150, 머리글 44, 이름 줄 50, 색 안내 50 */
         var PT = (d.pillars || []);
@@ -131,6 +140,7 @@
         c.save(); c.setLineDash([12, 10]); c.lineWidth = 3; c.strokeStyle = "#a3265c"; rr(c, pad, pad, W - pad * 2, H - pad * 2, 40); c.stroke(); c.restore();
         var y = pad + 70, cx = W / 2, x0 = pad + 48;
         c.textAlign = "center"; c.fillStyle = "#a3265c"; c.font = "700 34px " + GF; c.fillText("✦ " + d.kicker + " ✦", cx, y); y += 56;
+        if (hero) { rr(c, cx - 150, y - 10, 300, 290, 48); c.fillStyle = d.hero.bg || "#fdf3ea"; c.fill(); c.drawImage(hero, cx - 135, y - 5, 270, 270); y += 330; }
         if (d.big) { c.font = "700 110px " + GF; c.fillText(d.big, cx, y + 90); y += 120; }
         c.fillStyle = "#3a2430"; c.font = "700 52px " + GF; c.fillText(d.title, cx, y + 40); y += 90;
         if (d.chips && d.chips.length) {
@@ -206,5 +216,5 @@
   var MEKEY = "wp-saju-me";
   function saveMe(F, key) { try { sessionStorage.setItem(key || MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
   function loadMe(key) { try { return JSON.parse(sessionStorage.getItem(key || MEKEY) || "null"); } catch (e) { return null; } }
-  G.WPSajuUI = { saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
+  G.WPSajuUI = { dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
 })(window);
