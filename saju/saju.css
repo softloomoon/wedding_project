@@ -125,3 +125,14 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
   select,input[type=text],input[type=time]{font-size:16px}
 }
 .actions .btn.sm{white-space:nowrap;font-size:1.1rem;padding:4px 12px}
+
+/* 일간 기질 카드 */
+.dm-card{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:12px 18px 12px 10px;border-radius:24px;text-align:left}
+.dm-card img{width:124px;height:124px;flex:none}
+.dm-card figcaption{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dm-h{font-family:"Yuji Syuku","Noto Serif KR",serif;font-size:2.4rem;line-height:1.05;letter-spacing:2px}
+.dm-card b{font-size:.98rem;color:var(--ink)}
+.dm-t{font-family:"Gaegu",cursive;font-weight:700;font-size:1.3rem;line-height:1.25;color:var(--ink)}
+.duo .ico img{width:76px;height:76px}
+.duo .ico{width:80px;height:80px}
+@media (max-width:560px){.dm-card img{width:104px;height:104px}.dm-h{font-size:2.1rem}.dm-t{font-size:1.18rem}}

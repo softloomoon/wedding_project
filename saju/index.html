@@ -7,6 +7,7 @@
 <meta name="description" content="생년월일과 태어난 시간으로 보는 결혼 사주. 나와 잘 맞는 띠와 몇 년생, 맞지 않는 띠, 내 사주에 부족한 기운을 채워 줄 배우자상까지 알려 드려요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E7%94%B2%E4%B9%99%E4%B8%99%E4%B8%81%E6%88%8A%E5%B7%B1%E5%BA%9A%E8%BE%9B%E5%A3%AC%E7%99%B8%E6%9C%A8%E7%81%AB%E5%9C%9F%E9%87%91%E6%B0%B4&display=swap">
 <link rel="stylesheet" href="/saju/saju.css">
 <!--adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575656851182618" crossorigin="anonymous"></script><!--/adsense-->
 </head>
@@ -29,6 +30,7 @@
       <p class="who" id="r-who"></p>
       <h2 id="r-title"></h2>
       <ul class="chips" id="r-chips"></ul>
+      <div id="r-card"></div>
     </div>
 
     <div class="sec"><h3><span class="n">1</span>나의 사주 여덟 글자</h3><div id="r-table"></div></div>
@@ -100,8 +102,9 @@
     /* 띠 기준 해: 입춘 기준 띠의 해 */
     var by = r.solar.y; while (((by - 4) % 12 + 12) % 12 !== yb) by--;
     $("r-who").textContent = (r.name ? r.name + " 님 · " : "") + r.solar.y + "." + r.solar.m + "." + r.solar.d + (r.lunar ? " (음력 " + (r.lunar.leap ? "윤" : "") + r.lunar.m + "." + r.lunar.d + ")" : "") + " · " + S.ANIMAL[yb] + "띠";
-    $("r-title").innerHTML = '<span class="t1">' + D.icon + " <b>" + D.nick + "</b> 같은 " + esc(nm === "나" ? "나" : nm + " 님") + '</span><span class="t2">' + esc(pal.t) + "과 인연</span>";
+    $("r-title").innerHTML = '<span class="t1"><b>'  + D.nick + "</b> 같은 " + esc(nm === "나" ? "나" : nm + " 님") + '</span><span class="t2">' + esc(pal.t) + "과 인연</span>";
     $("r-chips").innerHTML = D.key.concat([W.name + " 기운이 필요해요"]).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
+    $("r-card").innerHTML = U.dayCard(me);
     $("r-table").innerHTML = U.table(p);
     $("r-day-h").textContent = D.icon + " 나를 뜻하는 글자: " + S.STEM[me] + "(" + S.STEM_H[me] + ") · " + D.nick;
     $("r-day-me").textContent = D.me; $("r-day-love").textContent = D.love; $("r-day-home").textContent = D.home;
@@ -143,7 +146,7 @@
   $("go").addEventListener("click", run);
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
-    return U.image({ kicker: "내 사주로 보는 결혼운", title: R.D.icon + " " + R.D.nick + " 같은 " + (R.nm === "나" ? "나" : R.nm), chips: R.D.key, pillars: [{ label: "🔮 나의 사주 여덟 글자", p: R.r.p }],
+    return U.image({ kicker: "내 사주로 보는 결혼운", hero: { src: "/saju/img/" + R.D.img + ".webp", bg: T.ELEM[S.STEM_EL[R.r.p.day[0]]].bg }, title: R.D.nick + " 같은 " + (R.nm === "나" ? "나" : R.nm), chips: [R.D.type], pillars: [{ label: "🔮 나의 사주 여덟 글자", p: R.r.p }],
       sections: [
         { h: "💍 나에게 맞는 배우자", lines: ["“" + R.pal.t + "이면서, " + R.W.people + ".”", "성격: " + R.D.need] },
         { h: "🐾 잘 맞는 띠", lines: [R.goodZ.join("띠 · ") + "띠"] },
