@@ -104,6 +104,14 @@
       '<figcaption><span class="dm-h" style="color:' + E.color + '">' + S.STEM_H[stem] + S.EL_H[el] + "</span>" +
       "<b>" + (who ? esc(who) + " · " : "") + S.STEM[stem] + S.EL[el] + " · " + esc(D.nick) + '</b><span class="dm-t">' + esc(D.type) + "</span></figcaption></figure>";
   }
+  /* 입춘 전(1월~2월 초)에 태어나 사주의 띠가 달력의 띠와 다를 때 안내 문구. 같으면 빈 문자열 */
+  function ttiNote(P, who) {
+    var y = P.solar.y, cal = ((y - 4) % 12 + 12) % 12, saju = P.p.year[1];
+    if (cal === saju) return "";
+    var L = S.solarToLunar(y, P.solar.m, P.solar.d), beforeSeol = L && L.y < y;
+    return (who ? who + " 님은 " : "") + "입춘(2월 4일 무렵) 전에 태어나 사주로는 " + S.ANIMAL[saju] + "띠예요. " +
+      (beforeSeol ? "양력 해로 따지면 " + S.ANIMAL[cal] + "띠예요." : "설날·양력 기준으로는 " + S.ANIMAL[cal] + "띠예요.");
+  }
   /* 가장 많은/부족한 오행 */
   function strongWeak(c) {
     var max = Math.max.apply(null, c), min = Math.min.apply(null, c);
@@ -219,5 +227,5 @@
   var MEKEY = "wp-saju-me";
   function saveMe(F, key) { try { sessionStorage.setItem(key || MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
   function loadMe(key) { try { return JSON.parse(sessionStorage.getItem(key || MEKEY) || "null"); } catch (e) { return null; } }
-  G.WPSajuUI = { elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
+  G.WPSajuUI = { ttiNote: ttiNote, elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
 })(window);

@@ -28,6 +28,7 @@
   <section class="box result" id="result" hidden aria-live="polite">
     <div class="r-top">
       <p class="who" id="r-who"></p>
+      <p class="tti" id="r-tti" hidden></p>
       <h2 id="r-title"></h2>
       <ul class="chips" id="r-chips"></ul>
       <div id="r-card"></div>
@@ -102,6 +103,7 @@
     /* 띠 기준 해: 입춘 기준 띠의 해 */
     var by = r.solar.y; while (((by - 4) % 12 + 12) % 12 !== yb) by--;
     $("r-who").textContent = (r.name ? r.name + " 님 · " : "") + r.solar.y + "." + r.solar.m + "." + r.solar.d + (r.lunar ? " (음력 " + (r.lunar.leap ? "윤" : "") + r.lunar.m + "." + r.lunar.d + ")" : "") + " · " + S.ANIMAL[yb] + "띠";
+    var tn = U.ttiNote(r); $("r-tti").textContent = tn ? "💡 " + tn : ""; $("r-tti").hidden = !tn;
     $("r-title").innerHTML = '<span class="t1"><b>'  + D.nick + "</b> 같은 " + esc(nm === "나" ? "나" : nm + " 님") + '</span><span class="t2">' + esc(pal.t) + "과 인연</span>";
     $("r-chips").innerHTML = D.key.concat([W.name + " 기운이 필요해요"]).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
     $("r-card").innerHTML = U.dayCard(me);

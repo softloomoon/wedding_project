@@ -148,3 +148,6 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .zpair{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 8px}
 .zpair img{width:72px;height:72px}
 .zpair span{font-family:"Gaegu",cursive;font-weight:700;font-size:1.6rem;color:var(--accent)}
+
+.tti{margin:4px 0 8px;font-size:.8rem;line-height:1.5;color:var(--sub)}
+.r-top .tti{margin:2px auto 6px;max-width:30em}
