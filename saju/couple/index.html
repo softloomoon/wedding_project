@@ -35,8 +35,8 @@
     </div>
 
     <div class="sec"><h3><span class="n">1</span>두 사람의 사주</h3>
-      <div class="card"><h4 id="r-na"></h4><div id="r-ta"></div></div>
-      <div class="card"><h4 id="r-nb"></h4><div id="r-tb"></div></div>
+      <div class="card"><h4 id="r-na"></h4><p class="tti" id="r-na-t" hidden></p><div id="r-ta"></div></div>
+      <div class="card"><h4 id="r-nb"></h4><p class="tti" id="r-nb-t" hidden></p><div id="r-tb"></div></div>
     </div>
 
     <div class="sec"><h3><span class="n">2</span>잘 맞는 점</h3><div class="card"><ul class="pros" id="r-pros"></ul></div></div>
@@ -142,6 +142,7 @@
     $("r-title").innerHTML = X.grade[0]; $("r-sum").textContent = X.grade[1];
     var dateTxt = function (P) { return P.solar.y + "." + P.solar.m + "." + P.solar.d + (P.lunar ? " (음력 " + (P.lunar.leap ? "윤" : "") + P.lunar.m + "." + P.lunar.d + ")" : "") + " · " + S.ANIMAL[P.p.year[1]] + "띠"; };
     $("r-na").textContent = X.na + " · " + dateTxt(A); $("r-nb").textContent = X.nb + " · " + dateTxt(B);
+    [["r-na-t", A], ["r-nb-t", B]].forEach(function (x) { var t = U.ttiNote(x[1]); $(x[0]).textContent = t ? "💡 " + t : ""; $(x[0]).hidden = !t; });
     $("r-ta").innerHTML = U.table(A.p); $("r-tb").innerHTML = U.table(B.p);
     $("r-pros").innerHTML = X.pros.map(function (t) { return "<li>" + t + "</li>"; }).join("");
     $("r-cons").innerHTML = X.cons.map(function (t) { return "<li>" + t + "</li>"; }).join("");
