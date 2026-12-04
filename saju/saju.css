@@ -72,7 +72,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .cmp.one{grid-template-columns:70px 1fr}
 .cmp > b{text-align:center;font-size:.92rem}
 .cmp .lab{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.92rem}
-.cmp .lab i{display:inline-block;width:22px;text-align:center;font-style:normal}
+.cmp .lab .elb{width:26px;height:26px;flex:none}
 .tr2{display:flex;height:24px;border-radius:999px;background:var(--line);overflow:hidden}
 .tr2.mirror{justify-content:flex-end}
 .tr2 i{display:flex;align-items:center;justify-content:center;height:100%;min-width:26px;border-radius:999px}
@@ -136,3 +136,15 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .duo .ico img{width:76px;height:76px}
 .duo .ico{width:80px;height:80px}
 @media (max-width:560px){.dm-card img{width:104px;height:104px}.dm-h{font-size:2.1rem}.dm-t{font-size:1.18rem}}
+
+/* 오행 배지 · 띠 얼굴 */
+.el-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.el-head h4{margin:0}
+.elbig{width:64px;height:64px;flex:none}
+.elin{width:22px;height:22px;vertical-align:-5px;margin-right:2px}
+.z{display:flex;align-items:center;gap:12px}
+.z .zimg{width:64px;height:64px;flex:none}
+.z .zt{min-width:0}
+.zpair{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 8px}
+.zpair img{width:72px;height:72px}
+.zpair span{font-family:"Gaegu",cursive;font-weight:700;font-size:1.6rem;color:var(--accent)}
