@@ -1,0 +1,33 @@
+# 질문방에 질문·운영자 답변을 올리는 작업 (컴퓨터가 꺼져 있어도 GitHub 서버에서 돌아가요)
+#
+# Claude 가 3일마다 후보를 보내고, 사용자가 고른 글을 이 작업으로 올려요.
+# 직접 돌릴 때: Actions → "QnA 글 올리기" → Run workflow → posts 에 JSON 을 넣어요.
+#   [{"type":"question","topic":"예식 및 신혼생활","title":"혼인신고 시기","body":"..."},
+#    {"type":"answer","id":16,"body":"..."}]
+# 운영자 답변을 올리려면 저장소 Settings → Secrets and variables → Actions 에
+# QNA_ADMIN_KEY (관리자 페이지 비밀번호)를 등록해 두세요.
+
+name: QnA 글 올리기
+
+on:
+  workflow_dispatch:
+    inputs:
+      posts:
+        description: "올릴 글 (JSON 배열)"
+        required: true
+        type: string
+
+concurrency:
+  group: qna-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 질문방에 올리기
+        env:
+          POSTS: ${{ inputs.posts }}
+          QNA_ADMIN_KEY: ${{ secrets.QNA_ADMIN_KEY }}
+        run: python3 .github/scripts/qna_post.py
