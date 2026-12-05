@@ -1,0 +1,72 @@
+# 바뀐 페이지를 네이버·Bing 에 바로 알려 주는 자동 작업 (IndexNow)
+#
+# - main 에 올라오면(PR 합치기 포함) 이번에 바뀐 페이지(…/index.html)만 골라서 보내요.
+#   예: info/sdm/index.html 이 바뀌면 https://wedding-project.com/info/sdm/ 를 보내요.
+# - Cloudflare 배포가 끝날 때까지 3분 기다렸다가 보내요. (새 내용을 가져가게)
+# - GitHub 저장소 > Actions > "IndexNow" > Run workflow 로 직접 돌리면
+#   사이트맵(sitemap.xml)에 있는 주소 전체를 한 번에 보내요.
+# - 키 파일: 사이트 맨 위의 25fd95e14aeae18c5a8a047bb14761e2.txt (지우면 안 돼요)
+
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.html"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "사이트맵의 주소 전체 보내기"
+        type: boolean
+        default: true
+
+env:
+  HOST: wedding-project.com
+  KEY: 25fd95e14aeae18c5a8a047bb14761e2
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 보낼 주소 고르기
+        id: urls
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            curl -fsSL "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' \
+              | sed -e 's#<loc>##' -e 's#</loc>##' -e 's#&amp;#\&#g' > urls.txt
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              BEFORE="$(git rev-parse HEAD~1)"
+            fi
+            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" \
+              | grep -E '(^|/)index\.html$' \
+              | grep -vE '^(\.github|apps-script|tools|node_modules)/' \
+              | sed -e 's#index\.html$##' -e "s#^#https://$HOST/#" > urls.txt || true
+          fi
+          sort -u urls.txt -o urls.txt
+          echo "보낼 주소 $(wc -l < urls.txt)개:"
+          cat urls.txt
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Cloudflare 배포 기다리기
+        if: steps.urls.outputs.count != '0' && github.event_name == 'push'
+        run: sleep 180
+
+      - name: 네이버·Bing 에 보내기
+        if: steps.urls.outputs.count != '0'
+        run: |
+          BODY=$(jq -Rn --arg host "$HOST" --arg key "$KEY" \
+            '{host:$host, key:$key, keyLocation:("https://"+$host+"/"+$key+".txt"), urlList:[inputs | select(length>0)]}' < urls.txt)
+          for EP in https://searchadvisor.naver.com/indexnow https://www.bing.com/indexnow; do
+            CODE=$(curl -s -o resp.txt -w '%{http_code}' -X POST "$EP" \
+              -H 'Content-Type: application/json; charset=utf-8' --data "$BODY")
+            echo "$EP → $CODE"; cat resp.txt; echo
+            # 200·202 는 정상 접수예요
+          done
