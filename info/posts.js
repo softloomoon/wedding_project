@@ -62,6 +62,18 @@ window.WP_POSTS = [
     read: "약 6분",
   },
   {
+    id: "wedding-hall", path: "/info/wedding-hall/", tag: "웨딩홀", icon: "💒",
+    title: "웨딩홀 고르는 법, 투어부터 계약까지",
+    desc: "웨딩홀 종류 비교, 견적에서 꼭 볼 항목, 투어 체크리스트, 계약 전 확인할 표준약관 기준까지 정리했어요.",
+    date: "2026.12.5", read: "약 7분",
+  },
+  {
+    id: "snap", path: "/info/snap/", tag: "본식 스냅", icon: "📸",
+    title: "본식 스냅·영상, 어떻게 고를까?",
+    desc: "원판과 스냅의 차이, 본식 촬영 종류, 작가 고를 때 볼 것, 외부 업체 반입 확인, 당일 촬영 준비까지 정리했어요.",
+    date: "2026.12.5", read: "약 6분",
+  },
+  {
     id: "fair",
     path: "/info/fair/",
     tag: "웨딩 박람회",
@@ -78,10 +90,28 @@ window.WP_POSTS = [
     date: "2026.11.25", read: "약 5분",
   },
   {
+    id: "yemul-yedan", path: "/info/yemul-yedan/", tag: "예물·예단", icon: "💍",
+    title: "예물·예단, 요즘은 어떻게 할까?",
+    desc: "예물과 예단의 뜻, 요즘 많이 하는 방식, 두 사람과 양가가 정하는 순서, 다툼을 줄이는 대화법까지 정리했어요.",
+    date: "2026.12.5", read: "약 6분",
+  },
+  {
+    id: "pyebaek", path: "/info/pyebaek/", tag: "폐백", icon: "🌰",
+    title: "폐백과 이바지 음식, 꼭 해야 할까?",
+    desc: "폐백의 뜻과 요즘 방식, 할지 말지 정할 때 볼 것, 일반적인 진행 순서와 준비물, 이바지 음식까지 정리했어요.",
+    date: "2026.12.5", read: "약 5분",
+  },
+  {
     id: "home", path: "/info/home/", tag: "신혼집", icon: "🏠",
     title: "신혼집 구하기, 계약 전에 꼭 볼 것",
     desc: "지역·예산 정하기, 전세·월세·매매 비교, 등기부등본부터 전입신고·확정일자·보증보험까지 정리했어요.",
     date: "2026.11.25", read: "약 6분",
+  },
+  {
+    id: "honsu", path: "/info/honsu/", tag: "혼수", icon: "🛋️",
+    title: "혼수 가전·가구, 언제 무엇부터 살까?",
+    desc: "혼수 준비 시기, 먼저 살 것과 나중에 살 것, 사기 전 실측 체크리스트, 혼수 패키지 비교하는 법까지 정리했어요.",
+    date: "2026.12.5", read: "약 6분",
   },
   {
     id: "invitation-message", path: "/info/invitation-message/", tag: "청첩장 멘트", icon: "💬",
@@ -116,6 +146,12 @@ window.WP_POSTS = [
     title: "혼인신고, 언제 어떻게 할까?",
     desc: "준비물과 증인, 신고하는 곳, 신고 시기에 따라 달라지는 세액공제·청약·대출 기준까지 정리했어요.",
     date: "2026.11.25", read: "약 5분",
+  },
+  {
+    id: "conflict", path: "/info/conflict/", tag: "준비 갈등", icon: "🕊️",
+    title: "결혼 준비하다 싸울 때, 이렇게 풀어요",
+    desc: "결혼 준비 중 자주 부딪히는 주제, 미리 정하면 좋은 원칙, 다퉜을 때 푸는 법, 양가와 의견이 다를 때 말하는 법까지 정리했어요.",
+    date: "2026.12.5", read: "약 6분",
   },
 ];
 
