@@ -509,6 +509,13 @@ if (HAS_HOME && !INTL) (() => {
     a.href = I.langHref(l, base);
     li.appendChild(a); menu.appendChild(li);
   });
+  /* 한국어판: 맨 아래에도 언어 링크 (휴대폰에서는 상단 언어 메뉴를 숨겨요) */
+  const foot = document.querySelector("footer");
+  if (!INTL && foot && !foot.querySelector(".foot-lang")) {
+    const fl = document.createElement("nav"); fl.className = "foot-lang"; fl.setAttribute("aria-label", "Language");
+    list.filter(l => l !== "ko").forEach(l => { const a = document.createElement("a"); a.textContent = I.names[l]; a.lang = l; a.hreflang = l; a.href = I.langHref(l, base); fl.appendChild(a); });
+    foot.insertBefore(fl, foot.firstChild);
+  }
   btn.addEventListener("click", () => { const o = menu.hidden; menu.hidden = !o; btn.setAttribute("aria-expanded", String(o)); });
   document.addEventListener("click", e => { if (!box.contains(e.target)) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
   /* 언어판에서는 상단 메뉴가 '테스트' 하나예요 (한국어 전용 메뉴는 서버가 뺐어요) */
