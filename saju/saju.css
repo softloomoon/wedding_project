@@ -153,3 +153,10 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 
 .tti{margin:4px 0 8px;font-size:.8rem;line-height:1.5;color:var(--sub)}
 .r-top .tti{margin:2px auto 6px;max-width:30em}
+
+/* SNS 공유 버튼 */
+.sns{display:flex;gap:8px;justify-content:center;margin:12px 0 0}
+.sns a{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:40px;padding:4px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.sns .sns-x,.sns .sns-th{background:#111}
+.sns .sns-line{background:#06c755}
+.sns a:hover{opacity:.85}

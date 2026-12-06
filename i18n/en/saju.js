@@ -380,7 +380,9 @@ WPI18N.add({
 "설 연휴": "Seollal holiday",
 "추석 연휴": "Chuseok holiday",
 "띠": "Zodiac",
-"둘 다 같은 부분이 약해서 서로 채워 주기 어려워요.": "Since you're both weak in the same area, it's hard to fill it for each other."
+"둘 다 같은 부분이 약해서 서로 채워 주기 어려워요.": "Since you're both weak in the same area, it's hard to fill it for each other.",
+"SNS로 공유": "Share on social media",
+"{s}에 공유": "Share on {s}"
 });
 WPI18N.saju = {
 "DAY": [
