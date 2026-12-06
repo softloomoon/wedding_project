@@ -591,7 +591,7 @@ const I18N_META = {
     "/": ["Wedding Project | Fun Korean wedding tests for couples", "Korean-style wedding tests for couples: Saju (Korean Four Pillars) marriage reading, couple compatibility, a 2027 love forecast and a lucky wedding-date finder."],
     "/saju/": ["Your Saju marriage reading: what kind of spouse suits you? | Wedding Project", "Enter your birth date to read your marriage personality from Saju, the Korean Four Pillars of Destiny: your ideal spouse, best and worst zodiac matches, and lucky years for love."],
     "/saju/couple/": ["Saju couple compatibility test | Wedding Project", "Check your couple compatibility the Korean way. Based on both birth dates, Saju shows where you click and where you clash, honestly."],
-    "/saju/2027/": ["2027 love & marriage forecast (Year of the Fire Goat) | Wedding Project", "Your 2027 love and marriage luck by Korean Saju: the year's theme, month-by-month forecast, and the best months to propose or meet the parents."],
+    "/saju/2027/": ["2027 love & marriage forecast (Year of the Red Sheep) | Wedding Project", "Your 2027 love and marriage luck by Korean Saju: the year's theme, month-by-month forecast, and the best months to propose or meet the parents."],
     "/saju/wedding-day/": ["Find a lucky wedding date (Korean taegil) | Wedding Project", "Pick a wedding date the Korean way: 'Son-eomneun-nal' (spirit-free days), days that match both of your Saju, and weekends — all in one list."]
   },
   ja: {
@@ -617,7 +617,9 @@ const I18N_META = {
   }
 };
 /* 번역이 끝난 주소만 언어판을 열어요 (i18n/i18n.js 의 pages 와 같게) */
-const I18N_PATHS = ["/", "/saju/"];
+/* 언어판 공유 그림: /og/<키>-<언어>.png */
+const OG_KEY = { "/": "home", "/saju/": "saju", "/saju/couple/": "saju-couple", "/saju/2027/": "saju-2027", "/saju/wedding-day/": "saju-day" };
+const I18N_PATHS = ["/", "/saju/", "/saju/couple/", "/saju/2027/", "/saju/wedding-day/"];
 /* 같은 내용의 다른 언어 주소를 검색엔진에 알려요 */
 function hreflang(origin, path) {
   if (I18N_PATHS.indexOf(path) < 0) return "";
@@ -634,7 +636,7 @@ function intlize(page, origin, slug, path) {
     .replace('<html lang="ko">', `<html lang="${lang}">`)
     .replace("<head>", `<head>\n<script>window.WP_LANG=${JSON.stringify(lang)}</script>`)
     .replace(/(<meta property="og:site_name" content=")[^"]*/, `$1${SITE_NAME[lang]}`)
-    .replace(/(<meta property="og:image" content=")[^"]*/, `$1${origin}/og/intl-${slug}.png`);
+    .replace(/(<meta property="og:image" content=")[^"]*/, `$1${origin}/og/${OG_KEY[path] || "home"}-${slug}.png`);
   page = setMeta(page, m[0], m[1], url);
   return page.replace("<!--/og-->", `<meta property="og:locale" content="${lang.replace("-", "_")}">\n<!--/og-->`);
 }
@@ -773,8 +775,12 @@ const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/saju/"
 async function sitemap(url, board) {
   let qs = [];
   try { qs = (await board.listQuestions("latest", 500, 0)).items; } catch (e) {}
-  const u = (loc, last) => `<url><loc>${url.origin}${loc}</loc>${last ? `<lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod>` : ""}</url>`;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITE_PAGES.map((p) => u(p)).join("\n")}\n${qs.map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
+  /* 언어판이 있는 주소는 서로를 대체 언어로 알려 줘요 (구글이 나라·언어에 맞는 주소를 보여 줘요) */
+  const alts = (path) => I18N_PATHS.indexOf(path) < 0 ? "" : [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${path}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${path}"/>`), [`<xhtml:link rel="alternate" hreflang="x-default" href="${url.origin}${path}"/>`]).join("");
+  const u = (loc, last, alt) => `<url><loc>${url.origin}${loc}</loc>${last ? `<lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod>` : ""}${alt || ""}</url>`;
+  const intl = [];
+  for (const sl in LANG_SLUGS) for (const p of I18N_PATHS) intl.push(u(`/${sl}${p}`, 0, alts(p)));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0, alts(p))).join("\n")}\n${intl.join("\n")}\n${qs.map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }
 const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
