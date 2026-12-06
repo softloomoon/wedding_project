@@ -38,28 +38,4 @@
   });
 })();
 
-/* 언어 버튼: 홈처럼 따로 만든 페이지가 아니면 여기서 붙여요.
-   이 페이지의 다른 언어판(<link rel=alternate hreflang>)이 있으면 그쪽으로, 없으면 그 언어의 홈으로 가요. */
-(function () {
-  var inner = document.querySelector(".site-top .site-top-in");
-  if (!inner || inner.querySelector(".lang-sw, .gl-sw")) return;
-  var NAMES = { ko: "한국어", en: "English", ja: "日本語", "zh-Hans": "简体中文", "zh-Hant": "繁體中文" };
-  var SLUG = { en: "/en/", ja: "/ja/", "zh-Hans": "/zh-hans/", "zh-Hant": "/zh-hant/", ko: "/" };
-  var cur = (document.documentElement.lang || "ko").replace(/^zh-(hans|hant)$/i, function (m, x) { return "zh-" + x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); });
-  if (!NAMES[cur]) cur = "ko";
-  var alt = {};
-  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) { try { alt[l.hreflang] = new URL(l.href).pathname; } catch (e) {} });
-  var box = document.createElement("div"); box.className = "lang-sw";
-  box.innerHTML = '<button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span></span></button><ul class="lang-menu" hidden></ul>';
-  box.querySelector("span").textContent = NAMES[cur];
-  var btn = box.querySelector("button"), menu = box.querySelector("ul");
-  ["ko", "en", "ja", "zh-Hans", "zh-Hant"].forEach(function (l) {
-    var li = document.createElement("li"), a = document.createElement("a");
-    a.textContent = NAMES[l]; a.lang = l; a.hreflang = l; a.href = alt[l] || SLUG[l];
-    if (l === cur) a.setAttribute("aria-current", "true");
-    li.appendChild(a); menu.appendChild(li);
-  });
-  btn.addEventListener("click", function () { var o = menu.hidden; menu.hidden = !o; btn.setAttribute("aria-expanded", String(o)); });
-  document.addEventListener("click", function (e) { if (!box.contains(e.target)) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
-  inner.appendChild(box);
-})();
+/* 언어 버튼은 외국어판을 접으면서 뺐어요 (외국인은 브라우저 번역으로 봐요) */
