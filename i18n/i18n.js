@@ -21,7 +21,7 @@
   var I = {
     lang: lang, slug: SLUG[lang] || "", names: NAMES, slugs: SLUG, dict: dict,
     /* 언어판이 있는 주소 (worker.js 의 I18N_META 와 같게 유지) */
-    pages: ["/", "/saju/", "/saju/couple/", "/saju/2027/", "/saju/wedding-day/"],
+    pages: ["/", "/saju/", "/saju/couple/", "/saju/2027/", "/saju/wedding-day/", "/about/", "/privacy/", "/terms/", "/contact/"],
     add: function (o) { for (var k in o) dict[k] = o[k]; },
     t: function (ko, vars) {
       var s = lang !== "ko" && Object.prototype.hasOwnProperty.call(dict, ko) ? dict[ko] : ko;

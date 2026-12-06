@@ -6,6 +6,9 @@
   /* 다국어: 한국어 원문을 열쇠로 번역해요 (i18n.js 가 없으면 원문 그대로) */
   var I = G.WPI18N, t = I ? I.t : function (k, v) { return v ? String(k).replace(/\{(\w+)\}/g, function (m, x) { return v[x] != null ? v[x] : m; }) : k; };
   var CJK = I && /^(ja|zh)/.test(I.lang);
+  var AMPM = !!(I && I.lang !== "ko"), HH = "", MM = "";
+  for (var hi = 1; hi <= 12; hi++) HH += "<option" + (hi === 12 ? " selected" : "") + ">" + hi + "</option>";
+  for (var mi = 0; mi < 60; mi++) MM += "<option>" + (mi < 10 ? "0" : "") + mi + "</option>";
   var STEM_L = function (i) { return S.STEM_L ? S.STEM_L[i] : S.STEM[i]; }, BR_L = function (i) { return S.BR_L ? S.BR_L[i] : S.BR[i]; };
 
   /* 한 사람 입력칸. root 안에 그려요. 반환: { read() } */
@@ -22,7 +25,7 @@
       '<div class="f-row"><span class="f-label">' + t("생년월일") + '</span><div class="seg" data-k="cal" role="group" aria-label="' + t("양력 음력") + '"><button type="button" data-v="s" class="on">' + t("양력") + '</button><button type="button" data-v="l">' + t("음력") + "</button></div>" +
       '<div class="dates"><select id="' + id + '-y" aria-label="' + t("태어난 해") + '">' + yOpts + '</select><select id="' + id + '-m" aria-label="' + t("태어난 달") + '">' + mOpts + '</select><select id="' + id + '-d" aria-label="' + t("태어난 날") + '">' + dOpts + "</select></div>" +
       '<label class="chk" id="' + id + '-leapw" hidden><input type="checkbox" id="' + id + '-leap"> ' + t("윤달이에요") + "</label></div>" +
-      '<div class="f-row"><label class="f-label" for="' + id + '-t">' + t("태어난 시각") + '</label><div class="time-row"><input type="time" id="' + id + '-t" value="12:00"><label class="chk"><input type="checkbox" id="' + id + '-nt"> ' + t("시간을 몰라요") + "</label></div>" +
+      '<div class="f-row"><label class="f-label" for="' + id + (AMPM ? "-ap" : "-t") + '">' + t("태어난 시각") + '</label><div class="time-row">' + (AMPM ? '<input type="hidden" id="' + id + '-t" value="12:00"><span class="ampm"><select id="' + id + '-ap" aria-label="AM/PM"><option>AM</option><option selected>PM</option></select><select id="' + id + '-hh" aria-label="Hour">' + HH + '</select><select id="' + id + '-mm" aria-label="Minute">' + MM + "</select></span>" : '<input type="time" id="' + id + '-t" value="12:00">') + '<label class="chk"><input type="checkbox" id="' + id + '-nt"> ' + t("시간을 몰라요") + "</label></div>" +
       '<p class="f-hint">' + t("시간을 모르면 시주(태어난 시의 기둥)를 빼고 봐요.") + "</p></div>" +
       '<p class="f-err" id="' + id + '-err" role="alert" hidden></p>';
     var $ = function (s) { return root.querySelector("#" + id + "-" + s); };
@@ -35,7 +38,12 @@
         if (seg.dataset.k === "cal") $("leapw").hidden = st.cal !== "l";
       });
     });
-    $("nt").addEventListener("change", function () { $("t").disabled = this.checked; });
+    /* 외국어판: 브라우저 시간 칸이 '오전/오후'로 나와서 AM/PM 고르기로 바꿔요. 값은 숨은 칸(HH:MM)에 넣어요 */
+    function apSync() { if (!AMPM) return; var h = +$("hh").value % 12 + ($("ap").value === "PM" ? 12 : 0); $("t").value = (h < 10 ? "0" : "") + h + ":" + $("mm").value; }
+    function apFill() { if (!AMPM) return; var v = ($("t").value || "12:00").split(":"), h = +v[0]; $("ap").value = h >= 12 ? "PM" : "AM"; $("hh").value = String(h % 12 || 12); $("mm").value = (v[1] || "00").slice(0, 2); }
+    function apDis(on) { if (AMPM) ["ap", "hh", "mm"].forEach(function (k) { $(k).disabled = on; }); }
+    if (AMPM) ["ap", "hh", "mm"].forEach(function (k) { $(k).addEventListener("change", apSync); });
+    $("nt").addEventListener("change", function () { $("t").disabled = this.checked; apDis(this.checked); });
     function read() {
       var y = +$("y").value, m = +$("m").value, d = +$("d").value, err = $("err"), solar;
       err.hidden = true;
@@ -59,7 +67,7 @@
     function raw() { return { name: $("name").value, g: st.g, cal: st.cal, y: $("y").value, m: $("m").value, d: $("d").value, leap: $("leap").checked, t: $("t").value, nt: $("nt").checked }; }
     function fill(r) {
       if (!r) return false;
-      $("name").value = r.name || ""; $("y").value = r.y; $("m").value = r.m; $("d").value = r.d; $("leap").checked = !!r.leap; $("t").value = r.t || "12:00"; $("nt").checked = !!r.nt; $("t").disabled = !!r.nt;
+      $("name").value = r.name || ""; $("y").value = r.y; $("m").value = r.m; $("d").value = r.d; $("leap").checked = !!r.leap; $("t").value = r.t || "12:00"; $("nt").checked = !!r.nt; $("t").disabled = !!r.nt; apFill(); apDis(!!r.nt);
       root.querySelectorAll(".seg").forEach(function (seg) {
         var v = seg.dataset.k === "g" ? r.g : r.cal; if (!v) return; st[seg.dataset.k] = v;
         seg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === v); });

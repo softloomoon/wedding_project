@@ -181,3 +181,7 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 .sns .sns-x,.sns .sns-th{background:#111}
 .sns .sns-line{background:#06c755}
 .sns a:hover{opacity:.85}
+
+/* 외국어판 시간 고르기 (AM/PM · 시 · 분) */
+.ampm{display:flex;gap:6px;flex:1 1 220px;max-width:280px}
+.ampm select{min-width:0;flex:1}

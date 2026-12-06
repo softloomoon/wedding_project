@@ -618,6 +618,8 @@ const I18N_META = {
 };
 /* 번역이 끝난 주소만 언어판을 열어요 (i18n/i18n.js 의 pages 와 같게) */
 /* 외국어 가이드 글 (한국어판 없이 4개 언어만 있어요) */
+/* 언어별로 미리 만든 페이지 (소개·개인정보처리방침·이용 규칙·문의) */
+const INTL_STATIC = ["/about/", "/privacy/", "/terms/", "/contact/"];
 const INTL_GUIDES = ["what-is-saju", "korean-wedding-gift-money", "son-eomneun-nal"];
 /* 언어판 공유 그림: /og/<키>-<언어>.png */
 const OG_KEY = { "/": "home", "/saju/": "saju", "/saju/couple/": "saju-couple", "/saju/2027/": "saju-2027", "/saju/wedding-day/": "saju-day" };
@@ -645,7 +647,7 @@ function intlize(page, origin, slug, path) {
 async function intlPage(request, env, url, slug, rest) {
   const lang = LANG_SLUGS[slug];
   /* 외국어 가이드 글: 언어별로 미리 만든 페이지(/<언어>/guide/<글>/index.html)를 그대로 보내요 */
-  if (rest.startsWith("/guide/")) return env.ASSETS.fetch(request);
+  if (rest.startsWith("/guide/") || INTL_STATIC.indexOf(rest) > -1) return env.ASSETS.fetch(request);
   if (I18N_PATHS.indexOf(rest) < 0 || !I18N_META[lang][rest]) return Response.redirect(url.origin + rest + url.search, 302);
   let page;
   if (rest === "/") {
@@ -786,7 +788,9 @@ async function sitemap(url, board) {
   for (const sl in LANG_SLUGS) for (const p of I18N_PATHS) intl.push(u(`/${sl}${p}`, 0, alts(p)));
   const galts = (g) => Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}/guide/${g}/"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${url.origin}/en/guide/${g}/"/>`;
   for (const sl in LANG_SLUGS) for (const g of INTL_GUIDES) intl.push(u(`/${sl}/guide/${g}/`, 0, galts(g)));
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0, alts(p))).join("\n")}\n${intl.join("\n")}\n${qs.map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
+  const salts = (p) => [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${p}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${p}"/>`)).join("");
+  for (const sl in LANG_SLUGS) for (const p of INTL_STATIC) intl.push(u(`/${sl}${p}`, 0, salts(p)));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0, alts(p) || (INTL_STATIC.indexOf(p) > -1 ? salts(p) : ""))).join("\n")}\n${intl.join("\n")}\n${qs.map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }
 const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
