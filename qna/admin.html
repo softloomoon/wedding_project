@@ -55,6 +55,7 @@ button.ok{background:var(--green)}
       <button type="button" data-tab="public" aria-pressed="false">공개 중</button>
       <button type="button" data-tab="hidden" aria-pressed="false">숨김</button>
       <button type="button" data-tab="comments" aria-pressed="false">최근 의견</button>
+      <button type="button" data-tab="fb" aria-pressed="false">외국어판 알림</button>
       <button type="button" data-tab="ask" aria-pressed="false">운영자 질문 쓰기</button>
       <button type="button" data-tab="notice" aria-pressed="false">공지 쓰기</button>
       <button type="button" id="logout" class="ghost" style="margin-left:auto">나가기</button>
@@ -116,6 +117,33 @@ button.ok{background:var(--green)}
         document.getElementById("nm").textContent = r.ok ? "공지를 올렸어요. 공개 중 탭에서 확인·삭제할 수 있어요." : "올리지 못했어요.";
         if (r.ok){ document.getElementById("nb").value = ""; document.getElementById("nt").value = ""; }
       };
+      return;
+    }
+    if (tab === "fb"){
+      /* 외국어판 방문자가 알려 준 어색한 번역 */
+      const LN = { en: "영어", ja: "일본어", "zh-Hans": "중국어 간체", "zh-Hant": "중국어 번체" };
+      const r = await api("feedback?status=all&limit=100");
+      if (!r.items){ view.innerHTML = '<p class="warn">불러오지 못했어요.</p>'; return; }
+      view.innerHTML = r.items.length ? '<p class="mute" style="margin:0 0 10px">외국인 방문자가 "이상하거나 이해가 안 되는 글"이라고 알려 준 목록이에요. 고쳤으면 <b>처리 완료</b>를 눌러 주세요.</p>' : '<p class="mute">아직 알림이 없어요.</p>';
+      r.items.forEach(f => {
+        const d = document.createElement("div"); d.className = "item";
+        d.innerHTML = '<div class="meta"><span class="pill p-' + (f.status === "new" ? "pending" : "public") + '">' + (f.status === "new" ? "새 알림" : "처리 완료") + '</span><span>#' + f.id + '</span><span>' + esc(LN[f.lang] || f.lang) + '</span><a target="_blank"></a><span>' + date(f.created_at) + '</span></div>' +
+          (f.section ? '<p class="mute" style="margin:0 0 4px">위치: <span class="sec"></span></p>' : '') +
+          (f.quote ? '<p class="mute" style="margin:0">고른 글</p><p class="body q"></p>' : '') +
+          (f.message ? '<p class="mute" style="margin:0">남긴 말</p><p class="body m"></p>' : '') +
+          (f.shot ? '<a class="shot" target="_blank"><img alt="캡처" style="max-width:240px;border:2px solid var(--line);border-radius:10px;display:block;margin:6px 0"></a>' : '') +
+          '<div class="acts"></div>';
+        const a = d.querySelector(".meta a"); a.href = f.page; a.textContent = f.page;
+        if (f.section) d.querySelector(".sec").textContent = f.section;
+        if (f.quote) d.querySelector(".q").textContent = f.quote;
+        if (f.message) d.querySelector(".m").textContent = f.message;
+        if (f.shot){ d.querySelector(".shot img").src = f.shot; d.querySelector(".shot").onclick = e => { e.preventDefault(); const w = window.open(); if (w) w.document.write('<img src="' + f.shot + '" style="max-width:100%">'); }; }
+        const acts = d.querySelector(".acts");
+        const btn = (label, st, ghost) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (ghost) b.className = "ghost"; b.onclick = async () => { if (st === "delete" && !confirm("이 알림을 지울까요? 되돌릴 수 없어요.")) return; const x = await api("feedback", { id: f.id, status: st }); if (x.ok) show(); else alert("처리하지 못했어요."); }; acts.appendChild(b); };
+        if (f.status === "new") btn("처리 완료", "done"); else btn("새 알림으로", "new", true);
+        btn("삭제", "delete", true);
+        view.appendChild(d);
+      });
       return;
     }
     if (tab === "comments"){

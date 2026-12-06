@@ -116,6 +116,8 @@
     var dicts = ((me && me.getAttribute("data-dict")) || "").split(/\s+/).filter(Boolean);
     /* 사전은 화면을 그리기 전에 있어야 해서, 이 자리에서 바로(동기) 불러와요 */
     dicts.forEach(function (d) { document.write('<script src="/i18n/' + lang + "/" + d + '.js"><\/script>'); });
+    /* 어색한 번역 알려 주기 버튼 */
+    document.write('<script src="/i18n/feedback.js" defer><\/script>');
     document.addEventListener("DOMContentLoaded", function () { I.apply(document.body); });
   }
 })(window);

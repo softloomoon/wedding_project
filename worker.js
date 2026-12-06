@@ -21,6 +21,7 @@ const LIMITS = {
   question: { min: 5, max: 1000, gapMs: 2 * 60 * 1000, perDay: 5 },
   title: { min: 5, max: 60 },
   comment: { min: 2, max: 500, gapMs: 20 * 1000, perDay: 30 },
+  feedback: { max: 1000, gapMs: 10 * 1000, perDay: 20, shot: 600000 },
 };
 const MIN_FILL_MS = 3000; // 폼을 연 지 3초 안에 보낸 글은 자동 등록으로 봅니다
 const MAX_LINKS = 1;
@@ -79,6 +80,8 @@ export class QuestionBoard extends DurableObject {
       `CREATE TABLE IF NOT EXISTS qna_reports (kind TEXT NOT NULL, target_id INTEGER NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, reason TEXT, PRIMARY KEY(kind, target_id, key))`,
       /* 결혼 가치관 맞춰보기: 두 사람의 답을 초대 코드로 이어 주는 저장소 */
       `CREATE TABLE IF NOT EXISTS values_pairs (code TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT, created_at INTEGER NOT NULL, b_at INTEGER)`,
+      /* 외국어판 '이상한 글 알려 주기': 번역이 어색한 곳을 외국인 방문자가 알려 줘요 */
+      `CREATE TABLE IF NOT EXISTS i18n_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, lang TEXT NOT NULL, page TEXT NOT NULL, section TEXT, quote TEXT, message TEXT, shot TEXT, status TEXT NOT NULL DEFAULT 'new')`,
       `CREATE TABLE IF NOT EXISTS qna_views (question_id INTEGER NOT NULL, key TEXT NOT NULL, day INTEGER NOT NULL, PRIMARY KEY(question_id, key, day))`
     ];
     for (const q of schema) this.sql.exec(q);
@@ -318,6 +321,26 @@ export class QuestionBoard extends DurableObject {
       ...(status === "all" ? [] : [status]), limit, offset
     );
     return { items };
+  }
+
+  /* 번역 알려 주기 저장 (스팸 방지는 질문방과 같은 방식) */
+  addFeedback(key, f) {
+    const now = Date.now(), lim = LIMITS.feedback;
+    this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
+    const last = this.first("SELECT MAX(at) AS at FROM qna_rate WHERE key = ? AND kind = 'feedback'", key);
+    if (last && last.at && now - last.at < lim.gapMs) return { ok: false, reason: "too_fast" };
+    if (this.first("SELECT COUNT(*) AS n FROM qna_rate WHERE key = ? AND kind = 'feedback'", key).n >= lim.perDay) return { ok: false, reason: "daily_limit" };
+    this.hit(key, "feedback");
+    const r = this.first("INSERT INTO i18n_feedback (created_at, lang, page, section, quote, message, shot) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id", now, f.lang, f.page, f.section, f.quote, f.message, f.shot);
+    return { ok: true, id: r.id };
+  }
+  adminFeedback(status, limit, offset) {
+    return { items: this.rows(`SELECT id, created_at, lang, page, section, quote, message, shot, status FROM i18n_feedback ${status === "all" ? "" : "WHERE status = ?"} ORDER BY id DESC LIMIT ? OFFSET ?`, ...(status === "all" ? [] : [status]), limit, offset) };
+  }
+  feedbackStatus(id, status) {
+    if (status === "delete") this.sql.exec("DELETE FROM i18n_feedback WHERE id = ?", id);
+    else this.sql.exec("UPDATE i18n_feedback SET status = ? WHERE id = ?", status, id);
+    return { ok: true };
   }
 
   adminComments(limit, offset) {
@@ -819,6 +842,26 @@ export default {
     }
 
     let m0;
+    /* 외국어판 '이상한 글 알려 주기' */
+    if (path === "/api/feedback" && method === "POST") {
+      const len = Number(request.headers.get("content-length") || 0);
+      if (len > LIMITS.feedback.shot + 8000) return json({ ok: false, reason: "too_big" }, 413);
+      let d; try { d = await request.json(); } catch (e) { d = null; }
+      const str = (v, n) => String(v == null ? "" : v).replace(/\u0000/g, "").trim().slice(0, n);
+      const lang = ["en", "ja", "zh-Hans", "zh-Hant"].includes(d && d.lang) ? d.lang : "";
+      const message = str(d && d.message, LIMITS.feedback.max), quoteTxt = str(d && d.quote, 500);
+      const shot = d && typeof d.shot === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.shot) && d.shot.length <= LIMITS.feedback.shot ? d.shot : null;
+      if (!lang || !(message || quoteTxt || shot)) return json({ ok: false, reason: "bad_request" }, 400);
+      if (str(d.hp, 10)) return json({ ok: true }); /* 자동 등록 함정 칸 */
+      const f = { lang, page: str(d.page, 200) || "/", section: str(d.section, 120), quote: quoteTxt, message, shot };
+      const r = await board.addFeedback(await visitorKey(request, env), f);
+      if (!r.ok) return json(r, 429);
+      if (env.ADMIN_EMAIL) {
+        ctx.waitUntil(sendMail(env, env.ADMIN_EMAIL, `[웨딩 프로젝트] 외국어판 알림 #${r.id} (${lang}) ${f.page}`,
+          mailWrap(`<p><b>외국어판(${esc(lang)})에서 어색한 글을 알려 줬어요.</b></p><p>페이지: <a href="${origin}${esc(f.page)}">${esc(f.page)}</a>${f.section ? "<br>위치: " + esc(f.section) : ""}<br>캡처: ${shot ? "있음 (관리자 페이지에서 보기)" : "없음"}</p>${f.quote ? '<p style="color:#9a7d83">고른 글</p>' + quote(f.quote) : ""}${message ? '<p style="color:#9a7d83">남긴 말</p>' + quote(message) : ""}<p><a href="${origin}/qna/admin.html">관리자 페이지 → 외국어판 알림</a></p>`)));
+      }
+      return json({ ok: true });
+    }
     if (path === "/api/config" && method === "GET") {
       return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS });
     }
@@ -1027,6 +1070,15 @@ export default {
         return json(await board.adminList(["pending", "public", "hidden", "all"].includes(st) ? st : "pending", limit, offset));
       }
       if (path === "/api/admin/comments" && method === "GET") return json(await board.adminComments(limit, offset));
+      if (path === "/api/admin/feedback" && method === "GET") {
+        const st = url.searchParams.get("status");
+        return json(await board.adminFeedback(["new", "done", "all"].includes(st) ? st : "new", limit, offset));
+      }
+      if (path === "/api/admin/feedback" && method === "POST") {
+        const d = await readJson(request);
+        if (!d || !(Number(d.id) > 0) || !["new", "done", "delete"].includes(d.status)) return json({ ok: false, reason: "bad_request" }, 400);
+        return json(await board.feedbackStatus(Number(d.id), d.status));
+      }
       if (path === "/api/admin/delete" && method === "POST") {
         const d = await readJson(request);
         if (!d || !["q", "c"].includes(d.kind) || !(Number(d.id) > 0)) return json({ ok: false, reason: "bad_request" }, 400);
