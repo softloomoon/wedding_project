@@ -90,6 +90,16 @@ window.WP_POSTS = [
     date: "2026.11.25", read: "약 5분",
   },
   {
+    id: "health-check",
+    path: "/info/health-check/",
+    tag: "건강검진",
+    icon: "🩺",
+    title: "예비부부 건강검진, 무엇을 어디서 받을까?",
+    desc: "두 사람이 함께 받는 기본 검사, 여성 자궁·난소 검사와 남성 정액검사, 보건소 무료 검진과 검사비 지원 받는 법까지 정리했어요.",
+    date: "2026.12.6",
+    read: "약 6분",
+  },
+  {
     id: "yemul-yedan", path: "/info/yemul-yedan/", tag: "예물·예단", icon: "💍",
     title: "예물·예단, 요즘은 어떻게 할까?",
     desc: "예물과 예단의 뜻, 요즘 많이 하는 방식, 두 사람과 양가가 정하는 순서, 다툼을 줄이는 대화법까지 정리했어요.",

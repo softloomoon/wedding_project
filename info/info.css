@@ -330,6 +330,7 @@
 .gm-table th{background:#fdf3ea;color:var(--accent)}
 .gm-table td small{color:var(--ink-soft)}
 .gm-table td:not(:first-child){white-space:nowrap;font-weight:700}
+.gm-table.wrap td{white-space:normal;font-weight:400}.gm-table.wrap td:first-child{font-weight:700;white-space:nowrap}
 @media (max-width:560px){.gm-grid{grid-template-columns:1fr}.gm-calc{padding:16px 14px}.gm-table{font-size:.86rem}.gm-table th,.gm-table td{padding:8px}}
 
 /* ── 하객 명단 (/info/guests/) ── */
