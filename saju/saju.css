@@ -70,6 +70,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 /* 오행 막대 */
 .cmp{display:grid;grid-template-columns:70px 1fr 1fr;gap:10px 8px;align-items:center}
 .cmp.one{grid-template-columns:70px 1fr}
+html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-template-columns:84px 1fr}
 .cmp > b{text-align:center;font-size:.92rem}
 .cmp .lab{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.92rem}
 .cmp .lab .elb{width:26px;height:26px;flex:none}

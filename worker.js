@@ -558,7 +558,81 @@ function ogBlock(origin, path, pg) {
 <meta name="twitter:card" content="summary_large_image">
 <!--/og-->`;
 }
-async function testPage(request, env, url) {
+/* ───────── 다국어 (영어 · 일본어 · 중국어 간체/번체) ─────────
+   /en/…, /ja/…, /zh-hans/…, /zh-hant/… 주소는 같은 파일을 보내되, 언어를 넣고(window.WP_LANG) 제목·설명을 바꿔요.
+   I18N_META 에 있는 주소만 언어판이 있어요. 없는 주소로 오면 한국어 주소로 보내요. */
+const LANG_SLUGS = { en: "en", ja: "ja", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant" };
+const SITE_NAME = { ko: "웨딩 프로젝트", en: "Wedding Project", ja: "Wedding Project", "zh-Hans": "Wedding Project", "zh-Hant": "Wedding Project" };
+const I18N_META = {
+  en: {
+    "/": ["Wedding Project | Fun Korean wedding tests for couples", "Korean-style wedding tests for couples: Saju (Korean Four Pillars) marriage reading, couple compatibility, a 2027 love forecast and a lucky wedding-date finder."],
+    "/saju/": ["Your Saju marriage reading: what kind of spouse suits you? | Wedding Project", "Enter your birth date to read your marriage personality from Saju, the Korean Four Pillars of Destiny: your ideal spouse, best and worst zodiac matches, and lucky years for love."],
+    "/saju/couple/": ["Saju couple compatibility test | Wedding Project", "Check your couple compatibility the Korean way. Based on both birth dates, Saju shows where you click and where you clash, honestly."],
+    "/saju/2027/": ["2027 love & marriage forecast (Year of the Fire Goat) | Wedding Project", "Your 2027 love and marriage luck by Korean Saju: the year's theme, month-by-month forecast, and the best months to propose or meet the parents."],
+    "/saju/wedding-day/": ["Find a lucky wedding date (Korean taegil) | Wedding Project", "Pick a wedding date the Korean way: 'Son-eomneun-nal' (spirit-free days), days that match both of your Saju, and weekends — all in one list."]
+  },
+  ja: {
+    "/": ["Wedding Project｜カップルで楽しむ韓国式・結婚テスト", "韓国式の四柱推命（サジュ）で見る結婚運、カップル相性、2027年の恋愛・結婚運、結婚式の吉日選びまで。カップルで楽しめる結婚テスト。"],
+    "/saju/": ["四柱推命でわかる結婚運と運命の相手｜Wedding Project", "生年月日から韓国式の四柱推命（サジュ）であなたの結婚スタイル、相性のいい干支・合わない干支、ご縁が深まる年、理想のパートナー像を占います。"],
+    "/saju/couple/": ["四柱推命カップル相性診断｜Wedding Project", "ふたりの生年月日から韓国式の四柱推命で相性を診断。合うところも合わないところも正直にお伝えします。"],
+    "/saju/2027/": ["2027年の結婚運・恋愛運（丁未年）｜Wedding Project", "韓国式の四柱推命で見る2027年の結婚運。一年の流れ、月ごとの運勢、プロポーズや両家顔合わせにいい月をお伝えします。"],
+    "/saju/wedding-day/": ["結婚式の吉日選び（韓国式テギル）｜Wedding Project", "韓国で結婚式の日取りに選ばれる「ソン・オムヌン・ナル（悪霊のいない日）」と、ふたりの四柱推命に合う日を一緒に調べて候補日を選びます。"]
+  },
+  "zh-Hans": {
+    "/": ["Wedding Project｜情侣一起玩的韩式结婚测试", "用韩式四柱八字（Saju）看婚姻运、情侣合婚、2027年恋爱婚姻运，还能挑选结婚吉日。情侣一起玩的结婚测试。"],
+    "/saju/": ["四柱八字看婚姻运与理想另一半｜Wedding Project", "输入生日，用韩式四柱八字（Saju）看你的婚恋性格、合与不合的生肖、姻缘深厚的年份，以及适合你的另一半。"],
+    "/saju/couple/": ["四柱八字情侣合婚测试｜Wedding Project", "根据两人的生日，用韩式四柱八字看合婚结果。合得来的地方和合不来的地方都会坦白告诉你。"],
+    "/saju/2027/": ["2027年婚姻运·恋爱运（丁未年）｜Wedding Project", "用韩式四柱八字看2027年的婚恋运势：全年主题、每月运势，以及适合求婚、见家长的月份。"],
+    "/saju/wedding-day/": ["挑选结婚吉日（韩式择日）｜Wedding Project", "按韩国传统挑选婚期：「无鬼日（손 없는 날）」、与两人八字相合的日子、周末，一次列出候选日期。"]
+  },
+  "zh-Hant": {
+    "/": ["Wedding Project｜情侶一起玩的韓式結婚測驗", "用韓式四柱八字（Saju）看婚姻運、情侶合婚、2027年戀愛婚姻運，還能挑選結婚吉日。情侶一起玩的結婚測驗。"],
+    "/saju/": ["四柱八字看婚姻運與理想另一半｜Wedding Project", "輸入生日，用韓式四柱八字（Saju）看你的婚戀性格、合與不合的生肖、姻緣深厚的年份，以及適合你的另一半。"],
+    "/saju/couple/": ["四柱八字情侶合婚測驗｜Wedding Project", "根據兩人的生日，用韓式四柱八字看合婚結果。合得來的地方和合不來的地方都會坦白告訴你。"],
+    "/saju/2027/": ["2027年婚姻運·戀愛運（丁未年）｜Wedding Project", "用韓式四柱八字看2027年的婚戀運勢：全年主題、每月運勢，以及適合求婚、見家長的月份。"],
+    "/saju/wedding-day/": ["挑選結婚吉日（韓式擇日）｜Wedding Project", "按韓國傳統挑選婚期：「無鬼日（손 없는 날）」、與兩人八字相合的日子、週末，一次列出候選日期。"]
+  }
+};
+/* 번역이 끝난 주소만 언어판을 열어요 (i18n/i18n.js 의 pages 와 같게) */
+const I18N_PATHS = ["/", "/saju/"];
+/* 같은 내용의 다른 언어 주소를 검색엔진에 알려요 */
+function hreflang(origin, path) {
+  if (I18N_PATHS.indexOf(path) < 0) return "";
+  const l = [`<link rel="alternate" hreflang="ko" href="${origin}${path}">`];
+  for (const sl in LANG_SLUGS) l.push(`<link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${origin}/${sl}${path}">`);
+  l.push(`<link rel="alternate" hreflang="x-default" href="${origin}${path}">`);
+  return l.join("\n");
+}
+const withAlt = (page, origin, path) => page.replace("<!--/og-->", hreflang(origin, path) + "\n<!--/og-->");
+/* 언어판: 언어 표시, 한국어 전용 영역 빼기, 제목·설명 바꾸기 */
+function intlize(page, origin, slug, path) {
+  const lang = LANG_SLUGS[slug], m = I18N_META[lang][path], url = `${origin}/${slug}${path}`;
+  page = page.replace(/<!--ko-only-->[\s\S]*?<!--\/ko-only-->/g, "")
+    .replace('<html lang="ko">', `<html lang="${lang}">`)
+    .replace("<head>", `<head>\n<script>window.WP_LANG=${JSON.stringify(lang)}</script>`)
+    .replace(/(<meta property="og:site_name" content=")[^"]*/, `$1${SITE_NAME[lang]}`)
+    .replace(/(<meta property="og:image" content=")[^"]*/, `$1${origin}/og/intl-${slug}.png`);
+  page = setMeta(page, m[0], m[1], url);
+  return page.replace("<!--/og-->", `<meta property="og:locale" content="${lang.replace("-", "_")}">\n<!--/og-->`);
+}
+async function intlPage(request, env, url, slug, rest) {
+  const lang = LANG_SLUGS[slug];
+  if (I18N_PATHS.indexOf(rest) < 0 || !I18N_META[lang][rest]) return Response.redirect(url.origin + rest + url.search, 302);
+  let page;
+  if (rest === "/") {
+    const res = await env.ASSETS.fetch(new Request(url.origin + "/"));
+    if (!res.ok) return res;
+    page = await res.text();
+  } else {
+    const r = await testPage(request, env, new URL(url.origin + rest + url.search), lang);
+    if (!r || !r.ok) return r || env.ASSETS.fetch(request);
+    page = await r.text();
+  }
+  page = withAlt(intlize(page, url.origin, slug, rest), url.origin, rest);
+  return htmlRes(page);
+}
+
+async function testPage(request, env, url, lang) {
   const path = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
   const pg = PAGES[path];
   if (!pg || url.searchParams.has("embed") || request.method !== "GET") return null;
@@ -574,7 +648,8 @@ async function testPage(request, env, url) {
   if (h1 > -1 && h2 > h1) page = page.slice(0, h1) + '<main id="view-home" hidden></main>' + page.slice(h2 + "<!--/home-->".length);
   page = page.replace('<body class="is-home">', '<body class="playing">')
     .replace('<main id="view-test" class="test" hidden>', '<main id="view-test" class="test">')
-    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no" src="${path}?embed=1" data-preloaded="${pg.id}"></iframe>${guideHtml(path)}`);
+    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no" src="${path}?embed=1${lang ? "&amp;lang=" + lang : ""}" data-preloaded="${pg.id}"></iframe>${lang ? "" : guideHtml(path)}`);
+  if (!lang) page = withAlt(page, url.origin, path);
   return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
 }
 
@@ -637,7 +712,7 @@ async function homePage(env, url, board) {
       page = page.replace('<p class="qn-empty" id="hot-empty">', '<p class="qn-empty" id="hot-empty" hidden>');
     }
   } catch (e) {}
-  return htmlRes(page);
+  return htmlRes(withAlt(page, url.origin, "/"));
 }
 async function qnaPage(env, url, board) {
   const res = await env.ASSETS.fetch(new Request(url.origin + "/qna/"));
@@ -720,6 +795,13 @@ export default {
         if (path === "/sitemap.xml") return sitemap(url, board);
         if (path === "/ads.txt") return adsTxt(env);
         if (path === "/" || path === "/index.html") return homePage(env, url, board);
+        const lm = path.match(/^\/(en|ja|zh-hans|zh-hant)(\/.*)?$/);
+        if (lm) {
+          if (!lm[2]) return Response.redirect(url.origin + path + "/" + url.search, 301);
+          const rest = lm[2].endsWith("/") ? lm[2] : lm[2] + "/";
+          if (rest !== lm[2]) return Response.redirect(url.origin + "/" + lm[1] + rest + url.search, 301);
+          return intlPage(request, env, url, lm[1], rest);
+        }
         if (path === "/qna") return Response.redirect(url.origin + "/qna/" + url.search, 301);
         if (path === "/qna/" || path === "/qna/index.html") return qnaPage(env, url, board);
       }
