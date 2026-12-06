@@ -44,3 +44,13 @@
 .lang-sw .lang-menu a:hover{background:var(--soft,#fdf3ea)}
 .lang-sw .lang-menu a[aria-current]{color:var(--accent);font-weight:700}
 .lang-sw[hidden]{display:none}
+/* 외국어판: 메뉴가 테스트 하나뿐이라 메뉴 대신 "Wedding Project" 글자 로고를 보여요 (휴대폰에서도) */
+html.lang-intl .site-top .nav{display:none}
+html.lang-intl .site-top .brand-t{display:inline}
+html.lang-intl .site-top .brand{margin-right:auto}
+@media (max-width:940px){html.lang-intl .site-top .brand{font-size:1.5rem}}
+/* 한국어판 휴대폰: 상단 메뉴 4개가 한 줄에 다 보이도록 언어 메뉴는 맨 아래(푸터)로 옮겨요 */
+@media (max-width:600px){html:not(.lang-intl) .site-top .lang-sw{display:none}}
+.foot-lang{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:.9rem}
+.foot-lang a{color:var(--ink-soft,#9a7d83);text-decoration:none}
+.foot-lang a:hover{color:var(--accent);text-decoration:underline}
