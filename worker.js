@@ -624,8 +624,18 @@ const INTL_GUIDES = ["what-is-saju", "korean-wedding-gift-money", "son-eomneun-n
 /* 언어판 공유 그림: /og/<키>-<언어>.png */
 const OG_KEY = { "/": "home", "/saju/": "saju", "/saju/couple/": "saju-couple", "/saju/2027/": "saju-2027", "/saju/wedding-day/": "saju-day" };
 const I18N_PATHS = ["/", "/saju/", "/saju/couple/", "/saju/2027/", "/saju/wedding-day/"];
-/* 같은 내용의 다른 언어 주소를 검색엔진에 알려요 */
+/* 예전 외국어 주소 → 한국어 주소 */
+const GUIDE_TO_KO = { "what-is-saju": "/saju/", "korean-wedding-gift-money": "/info/gift-money/", "son-eomneun-nal": "/saju/wedding-day/" };
+function koPathFor(rest) {
+  const r = rest.endsWith("/") ? rest : rest + "/";
+  const g = r.match(/^\/guide\/([^/]+)\/$/);
+  if (g) return GUIDE_TO_KO[g[1]] || "/";
+  if (I18N_PATHS.indexOf(r) > -1 || INTL_STATIC.indexOf(r) > -1) return r;
+  return "/";
+}
+/* 같은 내용의 다른 언어 주소를 검색엔진에 알려요 — 외국어판을 접어서 지금은 아무것도 넣지 않아요 */
 function hreflang(origin, path) {
+  return "";
   if (I18N_PATHS.indexOf(path) < 0) return "";
   const l = [`<link rel="alternate" hreflang="ko" href="${origin}${path}">`];
   for (const sl in LANG_SLUGS) l.push(`<link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${origin}/${sl}${path}">`);
@@ -765,6 +775,7 @@ async function qnaPage(env, url, board) {
       const body = `<a class="back" href="./">← 질문 목록</a><article class="qn-card q-detail"><p class="qn-meta">${esc(q.topic)}<span>${ymd(q.created_at)}</span><span>조회 ${q.views || 0}</span></p><h1 class="qn-title">${q.is_admin ? '<span class="qn-badge qn-admin">운영자 질문</span> ' : ""}${esc(q.title)}</h1><p>${q.is_admin || q.is_notice ? paraLinks(q.body) : para(q.body)}</p></article><section class="qn-card"><h2>의견 ${d.comments.length}개</h2>${comments ? `<ul class="qn-comments">${comments}</ul>` : "<p>아직 의견이 없어요. 첫 의견을 남겨 보세요.</p>"}</section><p><a href="/terms/">이용 규칙</a></p>`;
       page = page.replace('<main id="main" aria-live="polite"></main>', `<main id="main" aria-live="polite">${body}</main>`);
       page = setMeta(page, `${q.title} - 익명 질문방 | 웨딩 프로젝트`, clip(q.body.replace(/\s+/g, " "), 140), `${url.origin}/qna/?id=${q.id}`);
+      if (d.comments.length < QNA_INDEX_MIN) page = noindex(page);
     } else {
       const data = await board.listQuestions("latest", 20, 0);
       const list = [...(data.notices || []), ...data.items].map(ssrItem).join("");
@@ -778,19 +789,22 @@ async function qnaPage(env, url, board) {
 }
 const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/talk/",
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
+/* 질문방 글은 의견이 이만큼 모여야 검색에 내보내요 (짧은 글이 많으면 사이트 전체가 얇게 보여요) */
+const QNA_INDEX_MIN = 2;
 async function sitemap(url, board) {
   let qs = [];
   try { qs = (await board.listQuestions("latest", 500, 0)).items; } catch (e) {}
   /* 언어판이 있는 주소는 서로를 대체 언어로 알려 줘요 (구글이 나라·언어에 맞는 주소를 보여 줘요) */
   const alts = (path) => I18N_PATHS.indexOf(path) < 0 ? "" : [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${path}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${path}"/>`), [`<xhtml:link rel="alternate" hreflang="x-default" href="${url.origin}${path}"/>`]).join("");
   const u = (loc, last, alt) => `<url><loc>${url.origin}${loc}</loc>${last ? `<lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod>` : ""}${alt || ""}</url>`;
-  const intl = [];
+  const intl = []; /* 외국어판을 접어서 비워 둬요 */
+  if (false)
   for (const sl in LANG_SLUGS) for (const p of I18N_PATHS) intl.push(u(`/${sl}${p}`, 0, alts(p)));
   const galts = (g) => Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}/guide/${g}/"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${url.origin}/en/guide/${g}/"/>`;
-  for (const sl in LANG_SLUGS) for (const g of INTL_GUIDES) intl.push(u(`/${sl}/guide/${g}/`, 0, galts(g)));
+  if (false) for (const sl in LANG_SLUGS) for (const g of INTL_GUIDES) intl.push(u(`/${sl}/guide/${g}/`, 0, galts(g)));
   const salts = (p) => [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${p}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${p}"/>`)).join("");
-  for (const sl in LANG_SLUGS) for (const p of INTL_STATIC) intl.push(u(`/${sl}${p}`, 0, salts(p)));
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0, alts(p) || (INTL_STATIC.indexOf(p) > -1 ? salts(p) : ""))).join("\n")}\n${intl.join("\n")}\n${qs.map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
+  if (false) for (const sl in LANG_SLUGS) for (const p of INTL_STATIC) intl.push(u(`/${sl}${p}`, 0, salts(p)));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0)).join("\n")}\n${intl.join("\n")}\n${qs.filter((q) => (q.comment_count || 0) >= QNA_INDEX_MIN).map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }
 const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -834,13 +848,9 @@ export default {
         if (path === "/sitemap.xml") return sitemap(url, board);
         if (path === "/ads.txt") return adsTxt(env);
         if (path === "/" || path === "/index.html") return homePage(env, url, board);
-        const lm = path.match(/^\/(en|ja|zh-hans|zh-hant)(\/.*)?$/);
-        if (lm) {
-          if (!lm[2]) return Response.redirect(url.origin + path + "/" + url.search, 301);
-          const rest = lm[2].endsWith("/") ? lm[2] : lm[2] + "/";
-          if (rest !== lm[2]) return Response.redirect(url.origin + "/" + lm[1] + rest + url.search, 301);
-          return intlPage(request, env, url, lm[1], rest);
-        }
+        /* 외국어판은 접었어요 (외국인은 브라우저 번역으로 봐요). 예전 외국어 주소는 같은 내용의 한국어 주소로 보내요 */
+        const lm = path.match(/^\/(en|ja|zh-hans|zh-hant)(\/.*)?$/i);
+        if (lm) return Response.redirect(url.origin + koPathFor(lm[2] || "/"), 301);
         if (path === "/qna") return Response.redirect(url.origin + "/qna/" + url.search, 301);
         if (path === "/qna/" || path === "/qna/index.html") return qnaPage(env, url, board);
       }
