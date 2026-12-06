@@ -151,7 +151,7 @@
 
   function mount() {
     document.body.appendChild(chip);
-    var host = document.querySelector(".app") || home();
+    var host = document.querySelector(".app") || home() || document.querySelector("main");
     if (!host || document.getElementById("wpfb-foot")) return;
     var f = document.createElement("div"); f.id = "wpfb-foot";
     f.innerHTML = "<div></div><button type=\"button\"></button>";

@@ -140,6 +140,15 @@ body.playing .test-frame{margin-top:6px;border:0;border-radius:0;background:tran
 @media (max-width:560px){:root{--gutter:24px}}
 /* 더 보기 버튼 (1번 게임, 2번 결혼 준비 정보) */
 .more-row{margin:20px 0 0}
+.g-home{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.g-home a{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:2px dashed var(--line,#ecd9ce);border-radius:18px;background:#fffaf2;text-decoration:none;color:inherit}
+.g-home a:hover{border-color:var(--accent,#a3265c)}
+.g-home .gi{font-size:1.8rem;line-height:1.1}
+.g-home .gt{display:flex;flex-direction:column;gap:2px}
+.g-home .gtag{color:var(--accent,#a3265c);font-weight:700}
+.g-home b{font-size:1.05rem}
+.g-home .gd{color:#7a5c64;font-size:.95rem}
+.g-home .gm{color:#9a7d83}
 .more-row.center{text-align:center}
 .more-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none;box-shadow:0 8px 18px -12px rgba(163,38,92,.8);transition:transform .15s}
 .more-btn:hover{transform:translateY(-2px)}
@@ -507,6 +516,29 @@ if (HAS_HOME && !INTL) (() => {
     const tab = document.querySelector(".site-top .nav a");
     if (tab) { tab.href = I.href("/"); tab.innerHTML = '<span class="l">' + tt("테스트 & 밸런스 게임") + '</span><span class="s">' + tt("테스트·게임") + "</span>"; }
     const more = document.querySelector("#cat-test .more-row"); if (more) more.hidden = true;
+    /* 외국어 가이드 글 목록: 테스트 아래에 붙여요 */
+    const GH = { en: ["Guides to Korean weddings", "Korean wedding culture, explained for visitors."], ja: ["韓国の結婚ガイド", "韓国の結婚文化を、わかりやすく解説します。"], "zh-Hans": ["韩国婚礼指南", "为你轻松解读韩国的婚礼文化。"], "zh-Hant": ["韓國婚禮指南", "為你輕鬆解讀韓國的婚禮文化。"] }[I.lang];
+    const MIN = { en: "{m} min read", ja: "約{m}分", "zh-Hans": "约{m}分钟", "zh-Hant": "約{m}分鐘" }[I.lang];
+    const testSec = document.getElementById("cat-test");
+    if (GH && testSec) {
+      const gs = document.createElement("script"); gs.src = "/i18n/guides.js";
+      gs.onload = () => {
+        const list = (window.WP_GUIDES || {})[I.lang] || []; if (!list.length) return;
+        const sec = document.createElement("section"); sec.className = "cat"; sec.id = "cat-guide"; sec.setAttribute("aria-labelledby", "cat-guide-title");
+        sec.innerHTML = '<div class="cat-head"><div><h2 class="cat-title" id="cat-guide-title"><span class="cat-no">2</span></h2><p class="cat-sub"></p></div></div><ul class="g-home"></ul>';
+        sec.querySelector(".cat-title").appendChild(document.createTextNode(GH[0])); sec.querySelector(".cat-sub").textContent = GH[1];
+        const ul = sec.querySelector("ul");
+        list.forEach(g => {
+          const li = document.createElement("li"), a = document.createElement("a");
+          a.href = "/" + I.slug + "/guide/" + g.slug + "/";
+          a.innerHTML = '<span class="gi"></span><span class="gt"><small class="gtag"></small><b></b><span class="gd"></span><small class="gm"></small></span>';
+          a.querySelector(".gi").textContent = g.icon; a.querySelector(".gtag").textContent = g.tag; a.querySelector("b").textContent = g.title; a.querySelector(".gd").textContent = g.card; a.querySelector(".gm").textContent = MIN.replace("{m}", g.min);
+          li.appendChild(a); ul.appendChild(li);
+        });
+        testSec.after(sec);
+      };
+      document.head.appendChild(gs);
+    }
     document.querySelectorAll(".brand").forEach(b => b.setAttribute("href", I.href("/")));
   }
 })();
