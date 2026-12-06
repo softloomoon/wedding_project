@@ -141,10 +141,12 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
   .f-hint{line-height:1.45;font-size:.75rem}
   .hero-art{max-width:180px;margin:2px auto -4px}
   /* 성별·양력/음력은 제목 옆 같은 줄에 */
-  .f-row:has(> .seg){grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+  .f-row:has(> .seg){grid-template-columns:4.3rem 1fr;align-items:center;column-gap:10px}
   .f-row:has(> .seg) > :not(.f-label):not(.seg){grid-column:1/-1}
   .f-row > .seg button{min-height:38px}
 }
+/* 성별·양력/음력 버튼이 같은 크기로 세로 한 줄에 서도록 제목 칸 폭을 언어별로 맞춰요 */
+@media (max-width:560px){html.lang-en .f-row:has(> .seg){grid-template-columns:6.4rem 1fr}}
 .actions .btn.sm{white-space:nowrap;font-size:1.1rem;padding:4px 12px}
 
 /* 일간 기질 카드 */
