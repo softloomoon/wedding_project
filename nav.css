@@ -57,3 +57,9 @@ html.lang-intl .site-top .brand{margin-right:auto}
 /* 목차 등 #주소로 이동할 때 위에 붙어 있는 상단 바가 제목을 가리지 않게 그만큼 띄워요 */
 html{scroll-padding-top:88px}
 @media (max-width:940px){html{scroll-padding-top:76px}}
+/* 휴대폰·태블릿: 아래로 내리면 상단 바가 위로 숨어요 (nav.js) */
+@media (max-width:940px){
+  .site-top{transition:transform .25s ease}
+  .site-top.is-hidden{transform:translateY(-110%)}
+}
+@media (max-width:940px) and (prefers-reduced-motion:reduce){.site-top{transition:none}}
