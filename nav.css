@@ -54,3 +54,6 @@ html.lang-intl .site-top .brand{margin-right:auto}
 .foot-lang{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:.9rem}
 .foot-lang a{color:var(--ink-soft,#9a7d83);text-decoration:none}
 .foot-lang a:hover{color:var(--accent);text-decoration:underline}
+/* 목차 등 #주소로 이동할 때 위에 붙어 있는 상단 바가 제목을 가리지 않게 그만큼 띄워요 */
+html{scroll-padding-top:88px}
+@media (max-width:940px){html{scroll-padding-top:76px}}
