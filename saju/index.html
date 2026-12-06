@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script src="/i18n/i18n.js" data-dict="saju"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>결혼 사주로 보는 배우자</title>
 <meta name="description" content="생년월일과 태어난 시간으로 보는 결혼 사주. 나와 잘 맞는 띠와 몇 년생, 맞지 않는 띠, 내 사주에 부족한 기운을 채워 줄 배우자상까지 알려 드려요.">
@@ -9,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E7%94%B2%E4%B9%99%E4%B8%99%E4%B8%81%E6%88%8A%E5%B7%B1%E5%BA%9A%E8%BE%9B%E5%A3%AC%E7%99%B8%E6%9C%A8%E7%81%AB%E5%9C%9F%E9%87%91%E6%B0%B4&display=swap">
 <link rel="stylesheet" href="/saju/saju.css">
+<style>.intl-only{display:none}html.lang-intl .intl-only{display:block}html.lang-intl .ko-only{display:none}.culture{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#fdf3ea;color:var(--ink);font-size:.93rem;line-height:1.6;text-align:left}.culture b{color:var(--accent)}</style>
 <!--adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575656851182618" crossorigin="anonymous"></script><!--/adsense-->
 </head>
 <body>
@@ -17,11 +19,13 @@
     <span class="kicker">결혼 사주</span>
     <h1>내 사주에 맞는 배우자는?</h1>
     <p>생년월일과 태어난 시간으로 나의 결혼 성향, 나와 잘 맞는 띠와 몇 년생, 나를 채워 줄 배우자상을 알려 드려요.</p>
+    <p class="culture intl-only" data-i18n="note.hero"></p>
     <img class="hero-art" src="/saju/card.svg" alt="" width="1500" height="1000">
     <div class="form">
       <div class="person" id="me" style="text-align:left"></div>
       <button type="button" class="btn wide" id="go">내 결혼 사주 보기</button>
     </div>
+    <p class="culture intl-only" data-i18n="note.tz"></p>
     <p class="note">생년월일은 이 기기 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요.</p>
   </section>
 
@@ -34,7 +38,7 @@
       <div id="r-card"></div>
     </div>
 
-    <div class="sec"><h3><span class="n">1</span>나의 사주 여덟 글자</h3><div id="r-table"></div></div>
+    <div class="sec"><h3><span class="n">1</span>나의 사주 여덟 글자</h3><div id="r-table"></div><p class="culture intl-only" data-i18n="note.palja"></p></div>
 
     <div class="sec"><h3><span class="n">2</span>나의 연애·결혼 스타일</h3>
       <div class="card"><h4 id="r-day-h"></h4><p id="r-day-me"></p></div>
@@ -57,10 +61,12 @@
       <h3 style="margin-top:18px;font-size:1.3rem">조금 맞춰 가야 하는 띠</h3>
       <div class="zgrid" id="r-bad"></div>
       <p class="f-hint" style="margin-top:8px">띠는 입춘(2월 4일 무렵)을 기준으로 바뀌어요. 1월~2월 초에 태어난 사람은 앞 해의 띠일 수 있어요.</p>
+      <p class="culture intl-only" data-i18n="note.tti"></p>
     </div>
 
     <div class="sec"><h3><span class="n">6</span>인연이 깊어지는 해</h3>
       <ul class="years" id="r-years"></ul>
+      <p class="culture intl-only" data-i18n="note.years"></p>
       <p class="f-hint" style="margin-top:8px" id="r-years-note"></p>
     </div>
 
@@ -74,8 +80,8 @@
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">다른 생일로 다시 보기</button>
     </div>
-    <div class="next"><p>🗓️ 2027년, 나의 연애·결혼 흐름은 어떨까요?<br><small style="font-weight:400;color:var(--sub)">지금 넣은 생년월일로 바로 볼 수 있어요.</small></p><a class="btn sm" href="/saju/2027/" target="_top">2027년 결혼운 보러 가기 →</a></div>
-    <div class="next"><p>만나는 사람이 있다면, 두 사람의 궁합도 볼까요?</p><a class="btn sm" href="/saju/couple/" target="_top">커플 사주 궁합 보기 →</a></div>
+    <div class="next ko-only"><p>🗓️ 2027년, 나의 연애·결혼 흐름은 어떨까요?<br><small style="font-weight:400;color:var(--sub)">지금 넣은 생년월일로 바로 볼 수 있어요.</small></p><a class="btn sm" href="/saju/2027/" target="_top">2027년 결혼운 보러 가기 →</a></div>
+    <div class="next ko-only"><p>만나는 사람이 있다면, 두 사람의 궁합도 볼까요?</p><a class="btn sm" href="/saju/couple/" target="_top">커플 사주 궁합 보기 →</a></div>
     <p class="fine">사주는 태어난 순간의 기운으로 성향을 풀어 보는 전통 풀이예요. 재미로 참고하고, 사람을 판단하는 기준으로 쓰지 마세요. 절기와 음력은 한국천문연구원 방식(한국 표준시)으로 계산하고, 태어난 시각은 서울 기준 태양시로 맞춰 봐요.</p>
   </section>
 </div>
@@ -85,11 +91,15 @@
 <script>
 (function () {
   var S = WPSaju, T = WPSajuText, U = WPSajuUI, esc = U.esc, $ = function (id) { return document.getElementById(id); };
+  var I = window.WPI18N, t = I.t, INTL = I.lang !== "ko";
+  var STEM_L = function (i) { return S.STEM_L ? S.STEM_L[i] : S.STEM[i]; }, BR_L = function (i) { return S.BR_L ? S.BR_L[i] : S.BR[i]; };
+  var tti = function (b) { return t("{a}띠", { a: S.ANIMAL[b] }); };
+  var list = function (arr) { return arr.join(t(", ")); };
   var F = U.form($("me"), { id: "me", title: "나의 정보", defYear: 1995 }), R = null;
   F.fill(U.loadMe());
   function zodiacCard(br, cls, label, desc, by) {
     var ys = U.yearsOf(br, by - 9, by + 9).filter(function (y) { return y !== by; });
-    return '<div class="z ' + cls + '">' + U.zdImg(br) + '<div class="zt"><span class="zn">' + S.ANIMAL[br] + "띠</span><span class=\"zy\">" + label + " · " + ys.map(function (y) { return String(y).slice(2) + "년생"; }).join(", ") + '</span><span class="zd">' + desc + "</span></div></div>";
+    return '<div class="z ' + cls + '">' + U.zdImg(br) + '<div class="zt"><span class="zn">' + esc(tti(br)) + '</span><span class="zy">' + t("{label} · {years}", { label: t(label), years: list(ys.map(function (y) { return t("{yy}년생", { yy: String(y).slice(2), y: y }); })) }) + '</span><span class="zd">' + t(desc) + "</span></div></div>";
   }
   function run() {
     var r = F.read(); if (!r) return;
@@ -99,25 +109,28 @@
     var stars = 0; ["year", "month", "day", "hour"].forEach(function (k) { if (!p[k]) return; if (k !== "day" && S.STEM_EL[p[k][0]] === spEl) stars++; if (S.BR_EL[p[k][1]] === spEl) stars++; });
     var star = T.STAR[stars === 0 ? 0 : stars <= 2 ? 1 : 2];
     var sw = U.strongWeak(r.c), weak = sw.weak[0], strong = sw.strong[0], W = T.ELEM[weak];
-    var nm = r.name || "나", yb = p.year[1], db = p.day[1];
+    var nm = r.name || "", yb = p.year[1], db = p.day[1];
+    var who = nm ? t("{n} 님", { n: nm }) : t("나");
     /* 띠 기준 해: 입춘 기준 띠의 해 */
     var by = r.solar.y; while (((by - 4) % 12 + 12) % 12 !== yb) by--;
-    $("r-who").textContent = (r.name ? r.name + " 님 · " : "") + r.solar.y + "." + r.solar.m + "." + r.solar.d + (r.lunar ? " (음력 " + (r.lunar.leap ? "윤" : "") + r.lunar.m + "." + r.lunar.d + ")" : "") + " · " + S.ANIMAL[yb] + "띠";
+    var lunar = r.lunar ? " (" + t(r.lunar.leap ? "음력 윤{d}" : "음력 {d}", { d: r.lunar.m + "." + r.lunar.d }) + ")" : "";
+    $("r-who").textContent = (nm ? who + " · " : "") + r.solar.y + "." + r.solar.m + "." + r.solar.d + lunar + " · " + tti(yb);
     var tn = U.ttiNote(r); $("r-tti").textContent = tn ? "💡 " + tn : ""; $("r-tti").hidden = !tn;
-    $("r-title").innerHTML = '<span class="t1"><b>'  + D.nick + "</b> 같은 " + esc(nm === "나" ? "나" : nm + " 님") + '</span><span class="t2">' + esc(pal.t) + "과 인연</span>";
-    $("r-chips").innerHTML = D.key.concat([W.name + " 기운이 필요해요"]).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
+    $("r-title").innerHTML = '<span class="t1">' + t("<b>{nick}</b> 같은 {who}", { nick: esc(D.nick), who: esc(who) }) + '</span><span class="t2">' + t("{pal}과 인연", { pal: esc(pal.t) }) + "</span>";
+    $("r-chips").innerHTML = D.key.concat([t("{W} 기운이 필요해요", { W: W.name })]).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
     $("r-card").innerHTML = U.dayCard(me);
     $("r-table").innerHTML = U.table(p);
-    $("r-day-h").textContent = D.icon + " 나를 뜻하는 글자: " + S.STEM[me] + "(" + S.STEM_H[me] + ") · " + D.nick;
+    $("r-day-h").textContent = t("{icon} 나를 뜻하는 글자: {k}({h}) · {nick}", { icon: D.icon, k: STEM_L(me), h: S.STEM_H[me], nick: D.nick });
     $("r-day-me").textContent = D.me; $("r-day-love").textContent = D.love; $("r-day-home").textContent = D.home;
-    $("r-pal-h").textContent = "배우자 자리에 " + S.BR[db] + "(" + S.BR_H[db] + ", " + S.ANIMAL[db] + ") → " + pal.t;
+    $("r-pal-h").textContent = t("배우자 자리에 {b}({bh}, {a}) → {pal}", { b: BR_L(db), bh: S.BR_H[db], a: S.ANIMAL[db], pal: pal.t });
     $("r-pal-d").textContent = pal.d;
     $("r-star-h").textContent = "✨ " + star.t;
-    $("r-star-d").textContent = star.d + " (" + (r.g === "m" ? "남성은 재물의 기운" : "여성은 관의 기운") + "을 배우자 별로 봐요. 내 사주에서 " + T.ELEM[spEl].name + " 기운이 " + stars + "개예요.)";
+    $("r-star-d").textContent = t(r.g === "m" ? "{d} (남성은 재물의 기운을 배우자 별로 봐요. 내 사주에서 {E} 기운이 {n}개예요.)" : "{d} (여성은 관의 기운을 배우자 별로 봐요. 내 사주에서 {E} 기운이 {n}개예요.)", { d: star.d, E: T.ELEM[spEl].name, n: stars });
     $("r-bars").innerHTML = U.bars(r.c);
-    var lackTxt = sw.min === 0 ? "내 사주에는 <b>" + W.name + " 기운이 없어요</b>." : "내 사주에서는 <b>" + W.name + " 기운이 가장 약해요</b>.";
-    $("r-elem").innerHTML = '<div class="el-head">' + U.elImg(weak, "elbig") + "<h4>" + W.name + " 기운이 많은 사람과 잘 맞아요</h4></div><p>" + lackTxt + " " + W.lack + "</p><p><b>" + W.name + " 기운이 많은 사람</b>, 곧 " + W.people + "을 만나면 " + W.fill + " 사주에서는 " + W.stems + " 일간인 사람이 대표적이에요.</p>" +
-      (sw.max >= 3 ? "<p>반대로 " + T.ELEM[strong].name + " 기운은 넉넉한 편이라, 나와 똑같이 " + T.ELEM[strong].name + " 기운이 아주 많은 사람과는 부딪힐 때 둘 다 양보하지 않을 수 있어요.</p>" : "");
+    var v = { W: W.name, people: W.people, fill: W.fill, stems: W.stems, S: T.ELEM[strong].name };
+    var lackTxt = t(sw.min === 0 ? "내 사주에는 <b>{W} 기운이 없어요</b>." : "내 사주에서는 <b>{W} 기운이 가장 약해요</b>.", v);
+    $("r-elem").innerHTML = '<div class="el-head">' + U.elImg(weak, "elbig") + "<h4>" + t("{W} 기운이 많은 사람과 잘 맞아요", v) + "</h4></div><p>" + lackTxt + " " + W.lack + "</p><p>" + t("<b>{W} 기운이 많은 사람</b>, 곧 {people}을 만나면 {fill} 사주에서는 {stems} 일간인 사람이 대표적이에요.", v) + "</p>" +
+      (sw.max >= 3 ? "<p>" + t("반대로 {S} 기운은 넉넉한 편이라, 나와 똑같이 {S} 기운이 아주 많은 사람과는 부딪힐 때 둘 다 양보하지 않을 수 있어요.", v) + "</p>" : "");
     var sam = S.SAM.filter(function (g) { return g.indexOf(yb) > -1; })[0].filter(function (b) { return b !== yb; });
     $("r-good").innerHTML = zodiacCard(S.HE6[yb], "good", "가장 잘 맞아요(육합)", "서로 끌어당기는 짝이에요. 함께 있으면 마음이 편하고 의지가 돼요.", by) +
       sam.map(function (b) { return zodiacCard(b, "good", "잘 맞아요(삼합)", "뜻이 잘 맞고 같은 방향을 보며 서로 힘이 되어 줘요.", by); }).join("");
@@ -128,19 +141,21 @@
       var b = ((y - 4) % 12 + 12) % 12, s = ((y - 4) % 10 + 10) % 10, why = "", rel = S.brRel(db, b);
       if (rel === "yuk") why = "배우자 자리와 합"; else if (rel === "sam") why = "배우자 자리와 삼합"; else if (S.STEM_EL[s] === spEl) why = "배우자 별이 들어와요";
       if (why) goodYears.push(y);
-      yrs += "<li" + (why ? ' class="on"' : "") + "><b>" + y + "</b>" + S.STEM[s] + S.BR[b] + "년 · " + S.ANIMAL[b] + "<br>" + (why || "차분히 준비") + "</li>";
+      yrs += "<li" + (why ? ' class="on"' : "") + "><b>" + y + "</b>" + t("{gz}년 · {a}", { gz: S.STEM[s] + S.BR[b], h: S.STEM_H[s] + S.BR_H[b], a: S.ANIMAL[b] }) + "<br>" + t(why || "차분히 준비") + "</li>";
     }
     $("r-years").innerHTML = yrs;
-    $("r-years-note").textContent = goodYears.length ? "표시한 해는 배우자 자리와 합이 들거나 배우자를 뜻하는 기운이 들어오는 해예요. 새로운 인연을 만나거나 관계가 한 걸음 나아가기 좋은 때로 봐요." : "앞으로 5년은 큰 변화보다 지금의 관계를 차근차근 다지기 좋은 때예요.";
-    var goodZ = [S.ANIMAL[S.HE6[yb]]].concat(sam.map(function (b) { return S.ANIMAL[b]; }));
-    $("r-ideal").innerHTML = '<h4>💍 ' + esc(nm === "나" ? "나" : nm + " 님") + "에게 맞는 배우자</h4>" +
-      '<p class="quote">“' + esc(pal.t) + "이면서, " + esc(W.people) + ".”</p><ul>" +
-      "<li><b>성격</b> · " + esc(D.need) + "</li>" +
-      "<li><b>채워 줄 기운</b> · " + U.elImg(weak, "elin") + W.name + " 기운이 많은 사람 (" + W.stems + " 일간)</li>" +
-      "<li><b>잘 맞는 띠</b> · " + goodZ.join("띠, ") + "띠</li>" +
-      "<li><b>맞춰 가야 할 띠</b> · " + S.ANIMAL[(yb + 6) % 12] + "띠, " + S.ANIMAL[T.WONJIN[yb]] + "띠</li>" +
-      (goodYears.length ? "<li><b>인연이 깊어지는 해</b> · " + goodYears.join("년, ") + "년</li>" : "") + "</ul>";
-    R = { r: r, D: D, pal: pal, W: W, goodZ: goodZ, by: by, yb: yb, goodYears: goodYears, nm: nm };
+    $("r-years-note").textContent = t(goodYears.length ? "표시한 해는 배우자 자리와 합이 들거나 배우자를 뜻하는 기운이 들어오는 해예요. 새로운 인연을 만나거나 관계가 한 걸음 나아가기 좋은 때로 봐요." : "앞으로 5년은 큰 변화보다 지금의 관계를 차근차근 다지기 좋은 때예요.");
+    var goodZ = [S.HE6[yb]].concat(sam).map(tti), badZ = [(yb + 6) % 12, T.WONJIN[yb]].map(tti);
+    var yearList = list(goodYears.map(function (y) { return t("{y}년", { y: y }); }));
+    var quote = t("“{pal}이면서, {people}.”", { pal: pal.t, people: W.people });
+    $("r-ideal").innerHTML = "<h4>💍 " + (nm ? t("{n} 님에게 맞는 배우자", { n: esc(nm) }) : t("나에게 맞는 배우자")) + "</h4>" +
+      '<p class="quote">' + esc(quote) + "</p><ul>" +
+      "<li><b>" + t("성격") + "</b> · " + esc(D.need) + "</li>" +
+      "<li><b>" + t("채워 줄 기운") + "</b> · " + U.elImg(weak, "elin") + t("{W} 기운이 많은 사람 ({stems} 일간)", v) + "</li>" +
+      "<li><b>" + t("잘 맞는 띠") + "</b> · " + esc(list(goodZ)) + "</li>" +
+      "<li><b>" + t("맞춰 가야 할 띠") + "</b> · " + esc(list(badZ)) + "</li>" +
+      (goodYears.length ? "<li><b>" + t("인연이 깊어지는 해") + "</b> · " + yearList + "</li>" : "") + "</ul>";
+    R = { r: r, D: D, pal: pal, W: W, v: v, goodZ: goodZ, quote: quote, yearList: yearList, goodYears: goodYears, who: who };
     $("pv").innerHTML = ""; $("msg").textContent = "";
     $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
     try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
@@ -148,14 +163,14 @@
   $("go").addEventListener("click", run);
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
-    return U.image({ kicker: "내 사주로 보는 결혼운", hero: { src: "/saju/img/" + R.D.img + ".webp", bg: T.ELEM[S.STEM_EL[R.r.p.day[0]]].bg }, title: R.D.nick + " 같은 " + (R.nm === "나" ? "나" : R.nm), chips: [R.D.type], pillars: [{ label: "🔮 나의 사주 여덟 글자", p: R.r.p }],
+    return U.image({ kicker: t("내 사주로 보는 결혼운"), hero: { src: "/saju/img/" + R.D.img + ".webp", bg: T.ELEM[S.STEM_EL[R.r.p.day[0]]].bg }, title: t("{nick} 같은 {who}", { nick: R.D.nick, who: R.who }), chips: [R.D.type], pillars: [{ label: t("🔮 나의 사주 여덟 글자"), p: R.r.p }],
       sections: [
-        { h: "💍 나에게 맞는 배우자", lines: ["“" + R.pal.t + "이면서, " + R.W.people + ".”", "성격: " + R.D.need] },
-        { h: "🐾 잘 맞는 띠", lines: [R.goodZ.join("띠 · ") + "띠"] },
-        { h: R.W.icon + " 나를 채워 줄 기운", lines: [R.W.name + " 기운이 많은 사람 (" + R.W.stems + " 일간)"] }
-      ].concat(R.goodYears.length ? [{ h: "📅 인연이 깊어지는 해", lines: [R.goodYears.join("년 · ") + "년"] }] : []) });
-  }, "결혼사주-결과.png");
-  U.bindShare($("share"), $("msg"), location.origin + "/saju/", "결혼 사주로 보는 배우자 | 웨딩 프로젝트");
+        { h: t("💍 나에게 맞는 배우자"), lines: [R.quote, t("성격: {need}", { need: R.D.need })] },
+        { h: t("🐾 잘 맞는 띠"), lines: [R.goodZ.join(t(" · "))] },
+        { h: R.W.icon + " " + t("나를 채워 줄 기운"), lines: [t("{W} 기운이 많은 사람 ({stems} 일간)", R.v)] }
+      ].concat(R.goodYears.length ? [{ h: t("📅 인연이 깊어지는 해"), lines: [R.goodYears.map(function (y) { return t("{y}년", { y: y }); }).join(t(" · "))] }] : []) });
+  }, t("결혼사주-결과.png"));
+  U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/"), t("결혼 사주로 보는 배우자") + " | " + t("웨딩 프로젝트"));
 })();
 </script>
 </body>

@@ -61,6 +61,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .pt .g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:92px;border-radius:14px;padding:6px 2px;line-height:1}
 .pt .g b{display:block;font-size:1.75rem;font-weight:900;font-family:"Noto Serif KR","Noto Sans KR",serif;line-height:1}
 .pt .g span{display:block;width:72%;padding-top:7px;border-top:1.5px solid currentColor;font-size:.76rem;font-weight:700;line-height:1;opacity:.9;white-space:nowrap}
+html.lang-en .pt .g span{white-space:normal;line-height:1.15;font-size:.7rem;width:86%}
 .pt .me .g:first-of-type{outline:3px solid var(--accent);outline-offset:-3px}
 .pt .empty{background:#f4ece4;color:var(--sub);display:grid;place-items:center;height:92px;border-radius:14px;font-size:.8rem;line-height:1.4}
 .pt-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:.82rem;font-weight:700}
@@ -70,6 +71,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 /* 오행 막대 */
 .cmp{display:grid;grid-template-columns:70px 1fr 1fr;gap:10px 8px;align-items:center}
 .cmp.one{grid-template-columns:70px 1fr}
+html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-template-columns:84px 1fr}
 .cmp > b{text-align:center;font-size:.92rem}
 .cmp .lab{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.92rem}
 .cmp .lab .elb{width:26px;height:26px;flex:none}

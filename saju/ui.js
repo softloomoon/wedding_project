@@ -3,23 +3,27 @@
   var S = G.WPSaju, T = G.WPSajuText;
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var NOW_Y = new Date().getFullYear();
+  /* 다국어: 한국어 원문을 열쇠로 번역해요 (i18n.js 가 없으면 원문 그대로) */
+  var I = G.WPI18N, t = I ? I.t : function (k, v) { return v ? String(k).replace(/\{(\w+)\}/g, function (m, x) { return v[x] != null ? v[x] : m; }) : k; };
+  var CJK = I && /^(ja|zh)/.test(I.lang);
+  var STEM_L = function (i) { return S.STEM_L ? S.STEM_L[i] : S.STEM[i]; }, BR_L = function (i) { return S.BR_L ? S.BR_L[i] : S.BR[i]; };
 
   /* 한 사람 입력칸. root 안에 그려요. 반환: { read() } */
   function form(root, o) {
     o = o || {};
     var id = o.id || "p", yOpts = "", mOpts = "", dOpts = "";
-    for (var y = NOW_Y - 18; y >= 1930; y--) yOpts += '<option value="' + y + '"' + (y === (o.defYear || 1995) ? " selected" : "") + ">" + y + "년</option>";
-    for (var m = 1; m <= 12; m++) mOpts += '<option value="' + m + '">' + m + "월</option>";
-    for (var d = 1; d <= 31; d++) dOpts += '<option value="' + d + '">' + d + "일</option>";
+    for (var y = NOW_Y - 18; y >= 1930; y--) yOpts += '<option value="' + y + '"' + (y === (o.defYear || 1995) ? " selected" : "") + ">" + t("{y}년", { y: y }) + "</option>";
+    for (var m = 1; m <= 12; m++) mOpts += '<option value="' + m + '">' + t("{m}월", { m: m, mn: "JanFebMarAprMayJunJulAugSepOctNovDec".substr(m * 3 - 3, 3) }) + "</option>";
+    for (var d = 1; d <= 31; d++) dOpts += '<option value="' + d + '">' + t("{d}일", { d: d }) + "</option>";
     root.innerHTML =
-      (o.title ? "<h2>" + esc(o.title) + "</h2>" : "") +
-      '<div class="f-row"><label class="f-label" for="' + id + '-name">이름 <small>(선택, 결과에만 보여요)</small></label><input type="text" id="' + id + '-name" maxlength="10" placeholder="' + esc(o.namePh || "예: 지은") + '" autocomplete="off"></div>' +
-      '<div class="f-row"><span class="f-label">성별</span><div class="seg" data-k="g" role="group" aria-label="성별"><button type="button" data-v="f"' + (o.defG === "m" ? "" : ' class="on"') + '>여성</button><button type="button" data-v="m"' + (o.defG === "m" ? ' class="on"' : "") + ">남성</button></div></div>" +
-      '<div class="f-row"><span class="f-label">생년월일</span><div class="seg" data-k="cal" role="group" aria-label="양력 음력"><button type="button" data-v="s" class="on">양력</button><button type="button" data-v="l">음력</button></div>' +
-      '<div class="dates"><select id="' + id + '-y" aria-label="태어난 해">' + yOpts + '</select><select id="' + id + '-m" aria-label="태어난 달">' + mOpts + '</select><select id="' + id + '-d" aria-label="태어난 날">' + dOpts + "</select></div>" +
-      '<label class="chk" id="' + id + '-leapw" hidden><input type="checkbox" id="' + id + '-leap"> 윤달이에요</label></div>' +
-      '<div class="f-row"><label class="f-label" for="' + id + '-t">태어난 시각</label><div class="time-row"><input type="time" id="' + id + '-t" value="12:00"><label class="chk"><input type="checkbox" id="' + id + '-nt"> 시간을 몰라요</label></div>' +
-      '<p class="f-hint">시간을 모르면 시주(태어난 시의 기둥)를 빼고 봐요.</p></div>' +
+      (o.title ? "<h2>" + esc(t(o.title)) + "</h2>" : "") +
+      '<div class="f-row"><label class="f-label" for="' + id + '-name">' + t("이름") + " <small>" + t("(선택, 결과에만 보여요)") + '</small></label><input type="text" id="' + id + '-name" maxlength="10" placeholder="' + esc(t(o.namePh || "예: 지은")) + '" autocomplete="off"></div>' +
+      '<div class="f-row"><span class="f-label">' + t("성별") + '</span><div class="seg" data-k="g" role="group" aria-label="' + t("성별") + '"><button type="button" data-v="f"' + (o.defG === "m" ? "" : ' class="on"') + ">" + t("여성") + '</button><button type="button" data-v="m"' + (o.defG === "m" ? ' class="on"' : "") + ">" + t("남성") + "</button></div></div>" +
+      '<div class="f-row"><span class="f-label">' + t("생년월일") + '</span><div class="seg" data-k="cal" role="group" aria-label="' + t("양력 음력") + '"><button type="button" data-v="s" class="on">' + t("양력") + '</button><button type="button" data-v="l">' + t("음력") + "</button></div>" +
+      '<div class="dates"><select id="' + id + '-y" aria-label="' + t("태어난 해") + '">' + yOpts + '</select><select id="' + id + '-m" aria-label="' + t("태어난 달") + '">' + mOpts + '</select><select id="' + id + '-d" aria-label="' + t("태어난 날") + '">' + dOpts + "</select></div>" +
+      '<label class="chk" id="' + id + '-leapw" hidden><input type="checkbox" id="' + id + '-leap"> ' + t("윤달이에요") + "</label></div>" +
+      '<div class="f-row"><label class="f-label" for="' + id + '-t">' + t("태어난 시각") + '</label><div class="time-row"><input type="time" id="' + id + '-t" value="12:00"><label class="chk"><input type="checkbox" id="' + id + '-nt"> ' + t("시간을 몰라요") + "</label></div>" +
+      '<p class="f-hint">' + t("시간을 모르면 시주(태어난 시의 기둥)를 빼고 봐요.") + "</p></div>" +
       '<p class="f-err" id="' + id + '-err" role="alert" hidden></p>';
     var $ = function (s) { return root.querySelector("#" + id + "-" + s); };
     var st = { g: o.defG || "f", cal: "s" };
@@ -37,12 +41,12 @@
       err.hidden = true;
       if (st.cal === "l") {
         var leap = $("leap").checked;
-        if (leap && S.leapMonthOf(y) !== m) { err.textContent = y + "년 음력에는 윤" + m + "월이 없어요." + (S.leapMonthOf(y) ? " (이 해의 윤달은 " + S.leapMonthOf(y) + "월이에요)" : ""); err.hidden = false; return null; }
+        if (leap && S.leapMonthOf(y) !== m) { err.textContent = t("{y}년 음력에는 윤{m}월이 없어요.", { y: y, m: m }) + (S.leapMonthOf(y) ? " " + t("(이 해의 윤달은 {l}월이에요)", { l: S.leapMonthOf(y) }) : ""); err.hidden = false; return null; }
         solar = S.lunarToSolar(y, m, d, leap);
-        if (!solar) { err.textContent = y + "년 음력 " + (leap ? "윤" : "") + m + "월은 " + S.lunarMonthLen(y, m, leap) + "일까지 있어요."; err.hidden = false; return null; }
+        if (!solar) { err.textContent = t(leap ? "{y}년 음력 윤{m}월은 {n}일까지 있어요." : "{y}년 음력 {m}월은 {n}일까지 있어요.", { y: y, m: m, n: S.lunarMonthLen(y, m, leap) }); err.hidden = false; return null; }
       } else {
         var dt = new Date(Date.UTC(y, m - 1, d));
-        if (dt.getUTCMonth() !== m - 1) { err.textContent = m + "월에는 " + d + "일이 없어요."; err.hidden = false; return null; }
+        if (dt.getUTCMonth() !== m - 1) { err.textContent = t("{m}월에는 {d}일이 없어요.", { m: m, d: d }); err.hidden = false; return null; }
         solar = { y: y, m: m, d: d };
       }
       var noT = $("nt").checked, tv = ($("t").value || "").split(":");
@@ -69,16 +73,17 @@
   function glyph(stemOrBr, isStem) {
     var el = isStem ? S.STEM_EL[stemOrBr] : S.BR_EL[stemOrBr], E = T.ELEM[el];
     var h = isStem ? S.STEM_H[stemOrBr] : S.BR_H[stemOrBr], k = isStem ? S.STEM[stemOrBr] : S.BR[stemOrBr];
+    k = isStem ? STEM_L(stemOrBr) : BR_L(stemOrBr);
     var sub = isStem ? k + " · " + E.name : k + " · " + S.ANIMAL[stemOrBr];
     return '<div class="g" style="background:' + E.bg + ";color:" + E.color + '"><b>' + h + "</b><span>" + sub + "</span></div>";
   }
   /* 사주표: 시주 일주 월주 연주 순서 */
   function table(p) {
-    var cols = [["시주", p.hour], ["일주", p.day, true], ["월주", p.month], ["연주", p.year]];
+    var cols = [[t("시주"), p.hour], [t("일주"), p.day, true], [t("월주"), p.month], [t("연주"), p.year]];
     return '<div class="pt">' + cols.map(function (c) {
-      if (!c[1]) return '<div class="col"><span class="h">' + c[0] + '</span><div class="empty">시간<br>모름</div><div class="empty">—</div></div>';
+      if (!c[1]) return '<div class="col"><span class="h">' + c[0] + '</span><div class="empty">' + t("시간<br>모름") + '</div><div class="empty">—</div></div>';
       return '<div class="col' + (c[2] ? " me" : "") + '"><span class="h">' + c[0] + "</span>" + glyph(c[1][0], true) + glyph(c[1][1], false) + "</div>";
-    }).join("") + '</div><ul class="pt-legend">' + T.ELEM.map(function (E) { return '<li><i style="background:' + E.color + '"></i>' + E.name + "</li>"; }).join("") + '</ul><p class="pt-cap">빨간 테두리가 나를 뜻하는 글자(일간)예요. 일간 아래 글자는 배우자 자리(일지)예요.</p>';
+    }).join("") + '</div><ul class="pt-legend">' + T.ELEM.map(function (E) { return '<li><i style="background:' + E.color + '"></i>' + E.name + "</li>"; }).join("") + '</ul><p class="pt-cap">' + t("빨간 테두리가 나를 뜻하는 글자(일간)예요. 일간 아래 글자는 배우자 자리(일지)예요.") + "</p>";
   }
   /* 게이지 한 칸: 숫자는 색 막대 가운데에 써요. mirror 는 오른쪽에서 왼쪽으로 차요 */
   function gauge(v, max, E, mirror) {
@@ -86,7 +91,7 @@
   }
   /* 오행 배지·띠 얼굴 손그림 */
   var elImg = function (i, cls) { return '<img class="' + (cls || "elb") + '" src="/saju/img/el-' + i + '.webp" width="256" height="256" alt="">'; };
-  var zdImg = function (br, cls) { return '<img class="' + (cls || "zimg") + '" src="/saju/img/zd-' + br + '.webp" width="256" height="256" alt="' + S.ANIMAL[br] + '띠">'; };
+  var zdImg = function (br, cls) { return '<img class="' + (cls || "zimg") + '" src="/saju/img/zd-' + br + '.webp" width="256" height="256" alt="' + esc(t("{a}띠", { a: S.ANIMAL[br] })) + '">'; };
   var lab = function (E, i) { return '<span class="lab">' + elImg(i) + E.name + "</span>"; };
   function bars(c) {
     var max = Math.max.apply(null, c.concat([1]));
@@ -100,17 +105,18 @@
   /* 일간 기질 카드: 그림 + 붓글씨 한자 + 기질 문구 */
   function dayCard(stem, who) {
     var D = T.DAY[stem], el = S.STEM_EL[stem], E = T.ELEM[el];
-    return '<figure class="dm-card" style="background:' + E.bg + '"><img src="/saju/img/' + D.img + '.webp" width="480" height="480" alt="' + esc(D.nick) + ' 그림">' +
+    return '<figure class="dm-card" style="background:' + E.bg + '"><img src="/saju/img/' + D.img + '.webp" width="480" height="480" alt="' + esc(t("{n} 그림", { n: D.nick })) + '">' +
       '<figcaption><span class="dm-h" style="color:' + E.color + '">' + S.STEM_H[stem] + S.EL_H[el] + "</span>" +
-      "<b>" + (who ? esc(who) + " · " : "") + S.STEM[stem] + S.EL[el] + " · " + esc(D.nick) + '</b><span class="dm-t">' + esc(D.type) + "</span></figcaption></figure>";
+      "<b>" + (who ? esc(who) + " · " : "") + (I && I.lang !== "ko" ? S.STEM_H[stem] + S.EL_H[el] : S.STEM[stem] + S.EL[el]) + " · " + esc(D.nick) + '</b><span class="dm-t">' + esc(D.type) + "</span></figcaption></figure>";
   }
   /* 입춘 전(1월~2월 초)에 태어나 사주의 띠가 달력의 띠와 다를 때 안내 문구. 같으면 빈 문자열 */
   function ttiNote(P, who) {
     var y = P.solar.y, cal = ((y - 4) % 12 + 12) % 12, saju = P.p.year[1];
     if (cal === saju) return "";
     var L = S.solarToLunar(y, P.solar.m, P.solar.d), beforeSeol = L && L.y < y;
-    return (who ? who + " 님은 " : "") + "입춘(2월 4일 무렵) 전에 태어나 사주로는 " + S.ANIMAL[saju] + "띠예요. " +
-      (beforeSeol ? "양력 해로 따지면 " + S.ANIMAL[cal] + "띠예요." : "설날·양력 기준으로는 " + S.ANIMAL[cal] + "띠예요.");
+    var v = { n: who, a: S.ANIMAL[saju], c: S.ANIMAL[cal] };
+    return t(who ? "{n} 님은 입춘(2월 4일 무렵) 전에 태어나 사주로는 {a}띠예요." : "입춘(2월 4일 무렵) 전에 태어나 사주로는 {a}띠예요.", v) + " " +
+      t(beforeSeol ? "양력 해로 따지면 {c}띠예요." : "설날·양력 기준으로는 {c}띠예요.", v);
   }
   /* 가장 많은/부족한 오행 */
   function strongWeak(c) {
@@ -121,6 +127,18 @@
 
   /* ── 결과 사진 ── */
   function wrapText(c, text, maxW) {
+    if (CJK) {
+      /* 일본어·중국어는 띄어쓰기가 없어서 글자 단위로 줄을 바꿔요 */
+      var toks = String(text).match(/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]|[^\s\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]+|\s+/g) || [], out = [], line = "";
+      toks.forEach(function (w) {
+        var n = line + w;
+        if (c.measureText(n.trim()).width > maxW && line.trim()) {
+          if (/^[、。，．！？）」』】,.!?)]$/.test(w)) { line = n; return; } /* 문장부호는 줄 머리에 두지 않아요 */
+          out.push(line.trim()); line = /^\s+$/.test(w) ? "" : w;
+        } else line = n;
+      });
+      if (line.trim()) out.push(line.trim()); return out;
+    }
     var words = String(text).split(" "), lines = [], cur = "";
     words.forEach(function (w) { var t = cur ? cur + " " + w : w; if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
     if (cur) lines.push(cur); return lines;
@@ -128,8 +146,9 @@
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   /* d: {kicker, title, big, chips:[], sections:[{h, lines:[] }]} */
   function image(d) {
-    var GF = '"Gaegu",cursive', FN = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    var ld = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 40px "Gaegu"'), document.fonts.load('400 28px "Noto Sans KR"'), document.fonts.load('700 28px "Noto Sans KR"')]).catch(function () {}) : Promise.resolve();
+    var GF = I && I.font ? I.font.hand : '"Gaegu",cursive', FN = I && I.font ? I.font.body : '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    var sample = (d.title || "") + (d.kicker || "");
+    var ld = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 40px " + GF, sample), document.fonts.load("400 28px " + FN, sample), document.fonts.load("700 28px " + FN, sample)]).catch(function () {}) : Promise.resolve();
     var heroP = d.hero ? new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = d.hero.src; }) : Promise.resolve(null);
     return Promise.all([ld, heroP]).then(function (got) {
       var hero = got[1];
@@ -165,7 +184,7 @@
           PT.forEach(function (x) {
             y += 10;
             if (x.label) { c.textAlign = "left"; c.fillStyle = "#a3265c"; c.font = "700 36px " + GF; c.fillText(x.label, x0, y + 30); y += 50; }
-            var cols = [["시주", x.p.hour], ["일주", x.p.day, 1], ["월주", x.p.month], ["연주", x.p.year]];
+            var cols = [[t("시주"), x.p.hour], [t("일주"), x.p.day, 1], [t("월주"), x.p.month], [t("연주"), x.p.year]];
             c.textAlign = "center"; c.fillStyle = "#9a7d83"; c.font = "700 24px " + FN;
             cols.forEach(function (col, i) { c.fillText(col[0], x0 + i * (cw + 14) + cw / 2, y + 26); });
             y += 44;
@@ -174,7 +193,7 @@
                 var cx0 = x0 + i * (cw + 14), cy0 = y + row * (ch + 14);
                 if (!col[1]) {
                   rr(c, cx0, cy0, cw, ch, 22); c.fillStyle = "#f4ece4"; c.fill();
-                  c.fillStyle = "#9a7d83"; c.font = "400 24px " + FN; c.fillText(row ? "—" : "시간 모름", cx0 + cw / 2, cy0 + ch / 2 + 8); return;
+                  c.fillStyle = "#9a7d83"; c.font = "400 24px " + FN; c.fillText(row ? "—" : t("시간 모름"), cx0 + cw / 2, cy0 + ch / 2 + 8); return;
                 }
                 var isStem = row === 0, v = col[1][row], el = isStem ? S.STEM_EL[v] : S.BR_EL[v], E = T.ELEM[el];
                 rr(c, cx0, cy0, cw, ch, 22); c.fillStyle = E.bg; c.fill();
@@ -182,7 +201,7 @@
                 c.fillStyle = E.color; c.font = '900 64px "Noto Serif KR","Noto Serif CJK KR","Batang","AppleMyungjo",serif';
                 c.fillText(isStem ? S.STEM_H[v] : S.BR_H[v], cx0 + cw / 2, cy0 + 76);
                 c.fillRect(cx0 + cw * 0.18, cy0 + 96, cw * 0.64, 2);
-                c.font = "700 24px " + FN; c.fillText((isStem ? S.STEM[v] : S.BR[v]) + " · " + (isStem ? E.name : S.ANIMAL[v]), cx0 + cw / 2, cy0 + 132);
+                c.font = "700 24px " + FN; c.fillText((isStem ? STEM_L(v) : BR_L(v)) + " · " + (isStem ? E.name : S.ANIMAL[v]), cx0 + cw / 2, cy0 + 132);
               });
             });
             y += ch * 2 + 14 + 24;
@@ -200,7 +219,7 @@
           b.ls.forEach(function (l) { c.fillText(l, x0 + 4, y + 30); y += 46; });
           y += 24;
         });
-        c.textAlign = "center"; c.fillStyle = "#9a7d83"; c.font = "400 24px " + FN; c.fillText("재미로 보는 사주예요 · wedding-project.com", cx, H - pad - 64);
+        c.textAlign = "center"; c.fillStyle = "#9a7d83"; c.font = "400 24px " + FN; c.fillText(t("재미로 보는 사주예요") + " · wedding-project.com", cx, H - pad - 64);
         c.fillStyle = "#a3265c"; c.font = "700 32px " + GF; c.fillText("Wedding Project", cx, H - pad - 26);
         cv.toBlob(function (bl) { done(bl); }, "image/png");
       });
@@ -208,19 +227,19 @@
   }
   function bindSave(btn, msg, wrap, make, fname) {
     btn.addEventListener("click", function () {
-      msg.textContent = "사진을 만드는 중이에요.";
+      msg.textContent = t("사진을 만드는 중이에요.");
       make().then(function (blob) {
         var url = URL.createObjectURL(blob);
-        wrap.innerHTML = '<img src="' + url + '" alt="결과 사진">';
-        try { var a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); msg.textContent = "사진을 저장했어요. 저장되지 않았다면 아래 사진을 길게 눌러 저장해 주세요."; }
-        catch (e) { msg.textContent = "아래 사진을 길게 눌러 저장해 주세요."; }
-      }).catch(function () { msg.textContent = "사진을 만들지 못했어요. 다시 시도해 주세요."; });
+        wrap.innerHTML = '<img src="' + url + '" alt="' + t("결과 사진") + '">';
+        try { var a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); msg.textContent = t("사진을 저장했어요. 저장되지 않았다면 아래 사진을 길게 눌러 저장해 주세요."); }
+        catch (e) { msg.textContent = t("아래 사진을 길게 눌러 저장해 주세요."); }
+      }).catch(function () { msg.textContent = t("사진을 만들지 못했어요. 다시 시도해 주세요."); });
     });
   }
   function bindShare(btn, msg, url, text) {
     btn.addEventListener("click", function () {
       if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function () {}); return; }
-      var done = function () { msg.textContent = "링크를 복사했어요. 원하는 곳에 붙여 넣어 주세요."; };
+      var done = function () { msg.textContent = t("링크를 복사했어요. 원하는 곳에 붙여 넣어 주세요."); };
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { msg.textContent = url; }); else msg.textContent = url;
     });
   }

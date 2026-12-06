@@ -113,4 +113,15 @@
   /* 원진: 자미 축오 인유 묘신 진해 사술 */
   var WONJIN = [7, 6, 9, 8, 11, 10, 1, 0, 3, 2, 5, 4];
   G.WPSajuText = { DAY: DAY, PALACE: PALACE, ELEM: ELEM, STAR: STAR, PAIR: PAIR, PALACE_REL: PALACE_REL, ZODIAC_REL: ZODIAC_REL, WONJIN: WONJIN };
+  /* 다국어: /i18n/<언어>/saju.js 가 WPI18N.saju 에 같은 모양으로 번역을 넣어 두면 덮어써요 */
+  var X = G.WPI18N && G.WPI18N.lang !== "ko" && G.WPI18N.saju, S = G.WPSaju;
+  if (X) {
+    var put = function (dst, src) { for (var k in src) if (src[k] && typeof src[k] === "object" && !Array.isArray(src[k]) && dst[k]) put(dst[k], src[k]); else dst[k] = src[k]; };
+    ["DAY", "PALACE", "ELEM", "STAR", "PAIR", "PALACE_REL", "ZODIAC_REL"].forEach(function (k) { if (X[k]) put(G.WPSajuText[k], X[k]); });
+    if (S) {
+      if (X.ANIMAL) S.ANIMAL.splice.apply(S.ANIMAL, [0, 12].concat(X.ANIMAL));
+      if (X.STEM_L) S.STEM_L = X.STEM_L;
+      if (X.BR_L) S.BR_L = X.BR_L;
+    }
+  }
 })(typeof window !== "undefined" ? window : globalThis);

@@ -21,6 +21,7 @@ const LIMITS = {
   question: { min: 5, max: 1000, gapMs: 2 * 60 * 1000, perDay: 5 },
   title: { min: 5, max: 60 },
   comment: { min: 2, max: 500, gapMs: 20 * 1000, perDay: 30 },
+  feedback: { max: 1000, gapMs: 10 * 1000, perDay: 20, shot: 600000 },
 };
 const MIN_FILL_MS = 3000; // 폼을 연 지 3초 안에 보낸 글은 자동 등록으로 봅니다
 const MAX_LINKS = 1;
@@ -79,6 +80,8 @@ export class QuestionBoard extends DurableObject {
       `CREATE TABLE IF NOT EXISTS qna_reports (kind TEXT NOT NULL, target_id INTEGER NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, reason TEXT, PRIMARY KEY(kind, target_id, key))`,
       /* 결혼 가치관 맞춰보기: 두 사람의 답을 초대 코드로 이어 주는 저장소 */
       `CREATE TABLE IF NOT EXISTS values_pairs (code TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT, created_at INTEGER NOT NULL, b_at INTEGER)`,
+      /* 외국어판 '이상한 글 알려 주기': 번역이 어색한 곳을 외국인 방문자가 알려 줘요 */
+      `CREATE TABLE IF NOT EXISTS i18n_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, lang TEXT NOT NULL, page TEXT NOT NULL, section TEXT, quote TEXT, message TEXT, shot TEXT, status TEXT NOT NULL DEFAULT 'new')`,
       `CREATE TABLE IF NOT EXISTS qna_views (question_id INTEGER NOT NULL, key TEXT NOT NULL, day INTEGER NOT NULL, PRIMARY KEY(question_id, key, day))`
     ];
     for (const q of schema) this.sql.exec(q);
@@ -320,6 +323,26 @@ export class QuestionBoard extends DurableObject {
     return { items };
   }
 
+  /* 번역 알려 주기 저장 (스팸 방지는 질문방과 같은 방식) */
+  addFeedback(key, f) {
+    const now = Date.now(), lim = LIMITS.feedback;
+    this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
+    const last = this.first("SELECT MAX(at) AS at FROM qna_rate WHERE key = ? AND kind = 'feedback'", key);
+    if (last && last.at && now - last.at < lim.gapMs) return { ok: false, reason: "too_fast" };
+    if (this.first("SELECT COUNT(*) AS n FROM qna_rate WHERE key = ? AND kind = 'feedback'", key).n >= lim.perDay) return { ok: false, reason: "daily_limit" };
+    this.hit(key, "feedback");
+    const r = this.first("INSERT INTO i18n_feedback (created_at, lang, page, section, quote, message, shot) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id", now, f.lang, f.page, f.section, f.quote, f.message, f.shot);
+    return { ok: true, id: r.id };
+  }
+  adminFeedback(status, limit, offset) {
+    return { items: this.rows(`SELECT id, created_at, lang, page, section, quote, message, shot, status FROM i18n_feedback ${status === "all" ? "" : "WHERE status = ?"} ORDER BY id DESC LIMIT ? OFFSET ?`, ...(status === "all" ? [] : [status]), limit, offset) };
+  }
+  feedbackStatus(id, status) {
+    if (status === "delete") this.sql.exec("DELETE FROM i18n_feedback WHERE id = ?", id);
+    else this.sql.exec("UPDATE i18n_feedback SET status = ? WHERE id = ?", status, id);
+    return { ok: true };
+  }
+
   adminComments(limit, offset) {
     return {
       items: this.rows(
@@ -558,7 +581,83 @@ function ogBlock(origin, path, pg) {
 <meta name="twitter:card" content="summary_large_image">
 <!--/og-->`;
 }
-async function testPage(request, env, url) {
+/* ───────── 다국어 (영어 · 일본어 · 중국어 간체/번체) ─────────
+   /en/…, /ja/…, /zh-hans/…, /zh-hant/… 주소는 같은 파일을 보내되, 언어를 넣고(window.WP_LANG) 제목·설명을 바꿔요.
+   I18N_META 에 있는 주소만 언어판이 있어요. 없는 주소로 오면 한국어 주소로 보내요. */
+const LANG_SLUGS = { en: "en", ja: "ja", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant" };
+const SITE_NAME = { ko: "웨딩 프로젝트", en: "Wedding Project", ja: "Wedding Project", "zh-Hans": "Wedding Project", "zh-Hant": "Wedding Project" };
+const I18N_META = {
+  en: {
+    "/": ["Wedding Project | Fun Korean wedding tests for couples", "Korean-style wedding tests for couples: Saju (Korean Four Pillars) marriage reading, couple compatibility, a 2027 love forecast and a lucky wedding-date finder."],
+    "/saju/": ["Your Saju marriage reading: what kind of spouse suits you? | Wedding Project", "Enter your birth date to read your marriage personality from Saju, the Korean Four Pillars of Destiny: your ideal spouse, best and worst zodiac matches, and lucky years for love."],
+    "/saju/couple/": ["Saju couple compatibility test | Wedding Project", "Check your couple compatibility the Korean way. Based on both birth dates, Saju shows where you click and where you clash, honestly."],
+    "/saju/2027/": ["2027 love & marriage forecast (Year of the Red Sheep) | Wedding Project", "Your 2027 love and marriage luck by Korean Saju: the year's theme, month-by-month forecast, and the best months to propose or meet the parents."],
+    "/saju/wedding-day/": ["Find a lucky wedding date (Korean taegil) | Wedding Project", "Pick a wedding date the Korean way: 'Son-eomneun-nal' (spirit-free days), days that match both of your Saju, and weekends — all in one list."]
+  },
+  ja: {
+    "/": ["Wedding Project｜カップルで楽しむ韓国式・結婚テスト", "韓国式の四柱推命（サジュ）で見る結婚運、カップル相性、2027年の恋愛・結婚運、結婚式の吉日選びまで。カップルで楽しめる結婚テスト。"],
+    "/saju/": ["四柱推命でわかる結婚運と運命の相手｜Wedding Project", "生年月日から韓国式の四柱推命（サジュ）であなたの結婚スタイル、相性のいい干支・合わない干支、ご縁が深まる年、理想のパートナー像を占います。"],
+    "/saju/couple/": ["四柱推命カップル相性診断｜Wedding Project", "ふたりの生年月日から韓国式の四柱推命で相性を診断。合うところも合わないところも正直にお伝えします。"],
+    "/saju/2027/": ["2027年の結婚運・恋愛運（丁未年）｜Wedding Project", "韓国式の四柱推命で見る2027年の結婚運。一年の流れ、月ごとの運勢、プロポーズや両家顔合わせにいい月をお伝えします。"],
+    "/saju/wedding-day/": ["結婚式の吉日選び（韓国式テギル）｜Wedding Project", "韓国で結婚式の日取りに選ばれる「ソン・オムヌン・ナル（悪霊のいない日）」と、ふたりの四柱推命に合う日を一緒に調べて候補日を選びます。"]
+  },
+  "zh-Hans": {
+    "/": ["Wedding Project｜情侣一起玩的韩式结婚测试", "用韩式四柱八字（Saju）看婚姻运、情侣合婚、2027年恋爱婚姻运，还能挑选结婚吉日。情侣一起玩的结婚测试。"],
+    "/saju/": ["四柱八字看婚姻运与理想另一半｜Wedding Project", "输入生日，用韩式四柱八字（Saju）看你的婚恋性格、合与不合的生肖、姻缘深厚的年份，以及适合你的另一半。"],
+    "/saju/couple/": ["四柱八字情侣合婚测试｜Wedding Project", "根据两人的生日，用韩式四柱八字看合婚结果。合得来的地方和合不来的地方都会坦白告诉你。"],
+    "/saju/2027/": ["2027年婚姻运·恋爱运（丁未年）｜Wedding Project", "用韩式四柱八字看2027年的婚恋运势：全年主题、每月运势，以及适合求婚、见家长的月份。"],
+    "/saju/wedding-day/": ["挑选结婚吉日（韩式择日）｜Wedding Project", "按韩国传统挑选婚期：「无鬼日（손 없는 날）」、与两人八字相合的日子、周末，一次列出候选日期。"]
+  },
+  "zh-Hant": {
+    "/": ["Wedding Project｜情侶一起玩的韓式結婚測驗", "用韓式四柱八字（Saju）看婚姻運、情侶合婚、2027年戀愛婚姻運，還能挑選結婚吉日。情侶一起玩的結婚測驗。"],
+    "/saju/": ["四柱八字看婚姻運與理想另一半｜Wedding Project", "輸入生日，用韓式四柱八字（Saju）看你的婚戀性格、合與不合的生肖、姻緣深厚的年份，以及適合你的另一半。"],
+    "/saju/couple/": ["四柱八字情侶合婚測驗｜Wedding Project", "根據兩人的生日，用韓式四柱八字看合婚結果。合得來的地方和合不來的地方都會坦白告訴你。"],
+    "/saju/2027/": ["2027年婚姻運·戀愛運（丁未年）｜Wedding Project", "用韓式四柱八字看2027年的婚戀運勢：全年主題、每月運勢，以及適合求婚、見家長的月份。"],
+    "/saju/wedding-day/": ["挑選結婚吉日（韓式擇日）｜Wedding Project", "按韓國傳統挑選婚期：「無鬼日（손 없는 날）」、與兩人八字相合的日子、週末，一次列出候選日期。"]
+  }
+};
+/* 번역이 끝난 주소만 언어판을 열어요 (i18n/i18n.js 의 pages 와 같게) */
+/* 언어판 공유 그림: /og/<키>-<언어>.png */
+const OG_KEY = { "/": "home", "/saju/": "saju", "/saju/couple/": "saju-couple", "/saju/2027/": "saju-2027", "/saju/wedding-day/": "saju-day" };
+const I18N_PATHS = ["/", "/saju/", "/saju/couple/", "/saju/2027/", "/saju/wedding-day/"];
+/* 같은 내용의 다른 언어 주소를 검색엔진에 알려요 */
+function hreflang(origin, path) {
+  if (I18N_PATHS.indexOf(path) < 0) return "";
+  const l = [`<link rel="alternate" hreflang="ko" href="${origin}${path}">`];
+  for (const sl in LANG_SLUGS) l.push(`<link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${origin}/${sl}${path}">`);
+  l.push(`<link rel="alternate" hreflang="x-default" href="${origin}${path}">`);
+  return l.join("\n");
+}
+const withAlt = (page, origin, path) => page.replace("<!--/og-->", hreflang(origin, path) + "\n<!--/og-->");
+/* 언어판: 언어 표시, 한국어 전용 영역 빼기, 제목·설명 바꾸기 */
+function intlize(page, origin, slug, path) {
+  const lang = LANG_SLUGS[slug], m = I18N_META[lang][path], url = `${origin}/${slug}${path}`;
+  page = page.replace(/<!--ko-only-->[\s\S]*?<!--\/ko-only-->/g, "")
+    .replace('<html lang="ko">', `<html lang="${lang}">`)
+    .replace("<head>", `<head>\n<script>window.WP_LANG=${JSON.stringify(lang)}</script>`)
+    .replace(/(<meta property="og:site_name" content=")[^"]*/, `$1${SITE_NAME[lang]}`)
+    .replace(/(<meta property="og:image" content=")[^"]*/, `$1${origin}/og/${OG_KEY[path] || "home"}-${slug}.png`);
+  page = setMeta(page, m[0], m[1], url);
+  return page.replace("<!--/og-->", `<meta property="og:locale" content="${lang.replace("-", "_")}">\n<!--/og-->`);
+}
+async function intlPage(request, env, url, slug, rest) {
+  const lang = LANG_SLUGS[slug];
+  if (I18N_PATHS.indexOf(rest) < 0 || !I18N_META[lang][rest]) return Response.redirect(url.origin + rest + url.search, 302);
+  let page;
+  if (rest === "/") {
+    const res = await env.ASSETS.fetch(new Request(url.origin + "/"));
+    if (!res.ok) return res;
+    page = await res.text();
+  } else {
+    const r = await testPage(request, env, new URL(url.origin + rest + url.search), lang);
+    if (!r || !r.ok) return r || env.ASSETS.fetch(request);
+    page = await r.text();
+  }
+  page = withAlt(intlize(page, url.origin, slug, rest), url.origin, rest);
+  return htmlRes(page);
+}
+
+async function testPage(request, env, url, lang) {
   const path = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
   const pg = PAGES[path];
   if (!pg || url.searchParams.has("embed") || request.method !== "GET") return null;
@@ -574,7 +673,8 @@ async function testPage(request, env, url) {
   if (h1 > -1 && h2 > h1) page = page.slice(0, h1) + '<main id="view-home" hidden></main>' + page.slice(h2 + "<!--/home-->".length);
   page = page.replace('<body class="is-home">', '<body class="playing">')
     .replace('<main id="view-test" class="test" hidden>', '<main id="view-test" class="test">')
-    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no" src="${path}?embed=1" data-preloaded="${pg.id}"></iframe>${guideHtml(path)}`);
+    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no" src="${path}?embed=1${lang ? "&amp;lang=" + lang : ""}" data-preloaded="${pg.id}"></iframe>${lang ? "" : guideHtml(path)}`);
+  if (!lang) page = withAlt(page, url.origin, path);
   return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
 }
 
@@ -637,7 +737,7 @@ async function homePage(env, url, board) {
       page = page.replace('<p class="qn-empty" id="hot-empty">', '<p class="qn-empty" id="hot-empty" hidden>');
     }
   } catch (e) {}
-  return htmlRes(page);
+  return htmlRes(withAlt(page, url.origin, "/"));
 }
 async function qnaPage(env, url, board) {
   const res = await env.ASSETS.fetch(new Request(url.origin + "/qna/"));
@@ -675,8 +775,12 @@ const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/saju/"
 async function sitemap(url, board) {
   let qs = [];
   try { qs = (await board.listQuestions("latest", 500, 0)).items; } catch (e) {}
-  const u = (loc, last) => `<url><loc>${url.origin}${loc}</loc>${last ? `<lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod>` : ""}</url>`;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITE_PAGES.map((p) => u(p)).join("\n")}\n${qs.map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
+  /* 언어판이 있는 주소는 서로를 대체 언어로 알려 줘요 (구글이 나라·언어에 맞는 주소를 보여 줘요) */
+  const alts = (path) => I18N_PATHS.indexOf(path) < 0 ? "" : [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${path}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${path}"/>`), [`<xhtml:link rel="alternate" hreflang="x-default" href="${url.origin}${path}"/>`]).join("");
+  const u = (loc, last, alt) => `<url><loc>${url.origin}${loc}</loc>${last ? `<lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod>` : ""}${alt || ""}</url>`;
+  const intl = [];
+  for (const sl in LANG_SLUGS) for (const p of I18N_PATHS) intl.push(u(`/${sl}${p}`, 0, alts(p)));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0, alts(p))).join("\n")}\n${intl.join("\n")}\n${qs.map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }
 const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -720,6 +824,13 @@ export default {
         if (path === "/sitemap.xml") return sitemap(url, board);
         if (path === "/ads.txt") return adsTxt(env);
         if (path === "/" || path === "/index.html") return homePage(env, url, board);
+        const lm = path.match(/^\/(en|ja|zh-hans|zh-hant)(\/.*)?$/);
+        if (lm) {
+          if (!lm[2]) return Response.redirect(url.origin + path + "/" + url.search, 301);
+          const rest = lm[2].endsWith("/") ? lm[2] : lm[2] + "/";
+          if (rest !== lm[2]) return Response.redirect(url.origin + "/" + lm[1] + rest + url.search, 301);
+          return intlPage(request, env, url, lm[1], rest);
+        }
         if (path === "/qna") return Response.redirect(url.origin + "/qna/" + url.search, 301);
         if (path === "/qna/" || path === "/qna/index.html") return qnaPage(env, url, board);
       }
@@ -737,6 +848,26 @@ export default {
     }
 
     let m0;
+    /* 외국어판 '이상한 글 알려 주기' */
+    if (path === "/api/feedback" && method === "POST") {
+      const len = Number(request.headers.get("content-length") || 0);
+      if (len > LIMITS.feedback.shot + 8000) return json({ ok: false, reason: "too_big" }, 413);
+      let d; try { d = await request.json(); } catch (e) { d = null; }
+      const str = (v, n) => String(v == null ? "" : v).replace(/\u0000/g, "").trim().slice(0, n);
+      const lang = ["en", "ja", "zh-Hans", "zh-Hant"].includes(d && d.lang) ? d.lang : "";
+      const message = str(d && d.message, LIMITS.feedback.max), quoteTxt = str(d && d.quote, 500);
+      const shot = d && typeof d.shot === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.shot) && d.shot.length <= LIMITS.feedback.shot ? d.shot : null;
+      if (!lang || !(message || quoteTxt || shot)) return json({ ok: false, reason: "bad_request" }, 400);
+      if (str(d.hp, 10)) return json({ ok: true }); /* 자동 등록 함정 칸 */
+      const f = { lang, page: str(d.page, 200) || "/", section: str(d.section, 120), quote: quoteTxt, message, shot };
+      const r = await board.addFeedback(await visitorKey(request, env), f);
+      if (!r.ok) return json(r, 429);
+      if (env.ADMIN_EMAIL) {
+        ctx.waitUntil(sendMail(env, env.ADMIN_EMAIL, `[웨딩 프로젝트] 외국어판 알림 #${r.id} (${lang}) ${f.page}`,
+          mailWrap(`<p><b>외국어판(${esc(lang)})에서 어색한 글을 알려 줬어요.</b></p><p>페이지: <a href="${origin}${esc(f.page)}">${esc(f.page)}</a>${f.section ? "<br>위치: " + esc(f.section) : ""}<br>캡처: ${shot ? "있음 (관리자 페이지에서 보기)" : "없음"}</p>${f.quote ? '<p style="color:#9a7d83">고른 글</p>' + quote(f.quote) : ""}${message ? '<p style="color:#9a7d83">남긴 말</p>' + quote(message) : ""}<p><a href="${origin}/qna/admin.html">관리자 페이지 → 외국어판 알림</a></p>`)));
+      }
+      return json({ ok: true });
+    }
     if (path === "/api/config" && method === "GET") {
       return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS });
     }
@@ -945,6 +1076,15 @@ export default {
         return json(await board.adminList(["pending", "public", "hidden", "all"].includes(st) ? st : "pending", limit, offset));
       }
       if (path === "/api/admin/comments" && method === "GET") return json(await board.adminComments(limit, offset));
+      if (path === "/api/admin/feedback" && method === "GET") {
+        const st = url.searchParams.get("status");
+        return json(await board.adminFeedback(["new", "done", "all"].includes(st) ? st : "new", limit, offset));
+      }
+      if (path === "/api/admin/feedback" && method === "POST") {
+        const d = await readJson(request);
+        if (!d || !(Number(d.id) > 0) || !["new", "done", "delete"].includes(d.status)) return json({ ok: false, reason: "bad_request" }, 400);
+        return json(await board.feedbackStatus(Number(d.id), d.status));
+      }
       if (path === "/api/admin/delete" && method === "POST") {
         const d = await readJson(request);
         if (!d || !["q", "c"].includes(d.kind) || !(Number(d.id) > 0)) return json({ ok: false, reason: "bad_request" }, 400);
