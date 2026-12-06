@@ -295,7 +295,13 @@ function makeCard(t, clone){
   a.querySelector(".card-desc").textContent = tt(t.desc);
   return a;
 }
-if (HAS_HOME) {
+if (HAS_HOME && INTL && TESTS.length < 3) {
+  /* 언어판에 번역된 테스트가 한두 개일 때는 슬라이드 없이 가운데에 그대로 보여 줘요 */
+  track.innerHTML = "";
+  TESTS.forEach(t => track.appendChild(makeCard(t, false)));
+  track.style.justifyContent = "center"; track.style.transform = "none";
+  [...track.children].forEach(el => el.classList.add("is-center"));
+} else if (HAS_HOME) {
 /* 가운데 자리(C)에 첫 테스트가 오도록 두 벌을 이어 붙입니다 */
 /* 처음 가운데 카드는 '결혼 가치관 맞춰보기'. 그림이 카드를 꽉 채워서, 슬라이드가 돌며 나오는 다른 카드보다 커요.
    (처음 카드가 더 작으면 브라우저가 나중 카드를 '가장 큰 그림'으로 다시 재서 LCP가 몇 초 뒤로 밀려요) */
