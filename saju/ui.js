@@ -236,7 +236,23 @@
       }).catch(function () { msg.textContent = t("사진을 만들지 못했어요. 다시 시도해 주세요."); });
     });
   }
+  /* X·Threads·LINE 공유 (각 서비스의 공식 공유 주소) */
+  var SNS = [
+    ["x", "X", "https://x.com/intent/tweet?text={t}&url={u}"],
+    ["th", "Threads", "https://www.threads.com/intent/post?text={t}&url={u}"],
+    ["line", "LINE", "https://social-plugins.line.me/lineit/share?url={u}&text={t}"]
+  ];
   function bindShare(btn, msg, url, text) {
+    var row = btn.parentNode, box = document.createElement("div");
+    box.className = "sns"; box.setAttribute("aria-label", t("SNS로 공유"));
+    SNS.forEach(function (s) {
+      var a = document.createElement("a");
+      a.className = "sns-" + s[0]; a.textContent = s[1]; a.target = "_blank"; a.rel = "noopener";
+      a.href = s[2].replace("{t}", encodeURIComponent(text)).replace("{u}", encodeURIComponent(url));
+      a.setAttribute("aria-label", t("{s}에 공유", { s: s[1] }));
+      box.appendChild(a);
+    });
+    if (row && row.parentNode) row.parentNode.insertBefore(box, row.nextSibling);
     btn.addEventListener("click", function () {
       if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function () {}); return; }
       var done = function () { msg.textContent = t("링크를 복사했어요. 원하는 곳에 붙여 넣어 주세요."); };
