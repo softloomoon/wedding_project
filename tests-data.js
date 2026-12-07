@@ -1,19 +1,19 @@
 /* 테스트 & 밸런스 게임 목록 — 메인 슬라이드, 게임 모아보기(/games/), 결과 화면 아래 추천에 함께 쓰여요.
    새 테스트는 여기에 한 줄 추가하면 돼요. game:true 면 '게임 하기' 버튼이 나와요.
-   about: 게임 모아보기(/games/)에 나오는 소개 글. done: 결과 화면이 나왔는지 알아보는 표시(이게 보이면 아래에 다른 게임 추천이 나와요) */
+   about: 게임 모아보기(/games/)에 나오는 소개 글. intro: 첫 화면(시작 전)인지 알아보는 표시(이게 사라지면 아래 테스트 설명을 숨겨요). done: 결과 화면이 나왔는지 알아보는 표시(이게 보이면 아래에 다른 게임 추천이 나와요) */
 window.WP_TESTS = [
-  { id:"majinoseon", title:"나의 결혼 우선순위 테스트", desc:"안정, 자유, 가족, 성장 중 결혼에서 내가 가장 지키고 싶은 건?", img:"test3/card.svg", src:"test3/", tone:"#ffffff", fit:true, done:"#screen-result.active",
+  { id:"majinoseon", title:"나의 결혼 우선순위 테스트", desc:"안정, 자유, 가족, 성장 중 결혼에서 내가 가장 지키고 싶은 건?", img:"test3/card.svg", src:"test3/", tone:"#ffffff", fit:true, done:"#screen-result.active", intro:"#screen-intro.active",
     about:"10가지 상황으로 알아보는 나의 결혼 가치 유형. 결과는 동물 카드로 나와요." },
-  { id:"values", title:"결혼 가치관 맞춰보기", desc:"우리, 결혼에 대해 같은 그림을 그리고 있을까?", img:"values/hero.jpg", src:"values/", tone:"#fffaf2", done:"#rs, #cp",
+  { id:"values", title:"결혼 가치관 맞춰보기", desc:"우리, 결혼에 대해 같은 그림을 그리고 있을까?", img:"values/hero.jpg", src:"values/", tone:"#fffaf2", done:"#rs, #cp", intro:"#s1",
     about:"같은 질문에 둘이 각자 답하고, 생각이 다른 부분을 미리 확인해요." },
-  { id:"balance", title:"신혼생활 밸런스 게임", desc:"정답은 없어요. 다만 둘의 답이 다를 뿐! 20문항, 2분이면 끝.", img:"balance/img/cover.png", src:"balance/", tone:"#ffffff", fit:true, game:true, done:"#resTitle, #retryBtn",
+  { id:"balance", title:"신혼생활 밸런스 게임", desc:"정답은 없어요. 다만 둘의 답이 다를 뿐! 20문항, 2분이면 끝.", img:"balance/img/cover.png", src:"balance/", tone:"#ffffff", fit:true, game:true, done:"#resTitle, #retryBtn", intro:"#startBtn",
     about:"20가지 신혼 선택으로 나의 신혼 스타일을 알고, 배우자와 일치율을 비교해요." },
-  { id:"saju", title:"결혼 사주로 보는 배우자", desc:"내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.", img:"saju/card.svg", src:"saju/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])",
+  { id:"saju", title:"결혼 사주로 보는 배우자", desc:"내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.", img:"saju/card.svg", src:"saju/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"생년월일과 태어난 시간으로 결혼 성향, 잘 맞는 띠·안 맞는 띠, 부족한 기운을 채워 줄 배우자상을 알려 드려요." },
-  { id:"saju-couple", title:"커플 사주 궁합", desc:"우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.", img:"saju/couple-card.svg", src:"saju/couple/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])",
+  { id:"saju-couple", title:"커플 사주 궁합", desc:"우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.", img:"saju/couple-card.svg", src:"saju/couple/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"두 사람의 일간·배우자 자리·띠·오행으로 궁합 점수와 잘 맞는 점, 안 맞는 점을 알려 드려요." },
-  { id:"saju-2027", title:"2027년 결혼운", desc:"2027년, 나의 연애·결혼 흐름은? 인연이 깊어지는 달을 알려 드려요.", img:"saju/2027-card.svg", src:"saju/2027/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])",
+  { id:"saju-2027", title:"2027년 결혼운", desc:"2027년, 나의 연애·결혼 흐름은? 인연이 깊어지는 달을 알려 드려요.", img:"saju/2027-card.svg", src:"saju/2027/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"생년월일로 2027년(정미년) 한 해의 결혼운과 달마다 인연이 깊어지는 달, 조심할 달, 결혼 준비하기 좋은 달을 알려 드려요." },
-  { id:"saju-day", title:"우리 결혼하기 좋은 날", desc:"손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.", img:"saju/wedding-day-card.svg", src:"saju/wedding-day/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])",
+  { id:"saju-day", title:"우리 결혼하기 좋은 날", desc:"손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.", img:"saju/wedding-day-card.svg", src:"saju/wedding-day/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"두 사람의 생년월일과 원하는 기간으로 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따져 결혼식 날짜를 추천해 드려요." }
 ];

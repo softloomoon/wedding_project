@@ -564,7 +564,7 @@ function guideHtml(path) {
   if (!g) return "";
   const li = (a) => a.map((t) => `<li>${esc(t)}</li>`).join("");
   const faq = g.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("");
-  return `<section class="test-guide" aria-labelledby="guide-title"><style>.test-guide{max-width:760px;margin:8px auto 0;padding:28px var(--gutter,20px) 8px;border-top:3px dashed var(--line);line-height:1.75}.test-guide h1{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2rem);margin:0 0 10px}.test-guide h2{font-size:1.15rem;margin:26px 0 8px}.test-guide h3{font-size:1rem;margin:16px 0 4px}.test-guide p,.test-guide li{color:var(--ink,#4a3a3e)}.test-guide ol,.test-guide ul{padding-left:1.3em;margin:0}</style><h1 id="guide-title">${esc(g.h1)}</h1><p>${esc(g.lead)}</p><h2>이렇게 해요</h2><ol>${li(g.steps)}</ol><h2>결과로 알 수 있는 것</h2><ul>${li(g.learn)}</ul><h2>자주 묻는 질문</h2>${faq}</section>`;
+  return `<section class="test-guide" data-for="${path}" aria-labelledby="guide-title"><style>.test-guide{max-width:760px;margin:8px auto 0;padding:28px var(--gutter,20px) 8px;border-top:3px dashed var(--line);line-height:1.75}.test-guide h1{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2rem);margin:0 0 10px}.test-guide h2{font-size:1.15rem;margin:26px 0 8px}.test-guide h3{font-size:1rem;margin:16px 0 4px}.test-guide p,.test-guide li{color:var(--ink,#4a3a3e)}.test-guide ol,.test-guide ul{padding-left:1.3em;margin:0}</style><h1 id="guide-title">${esc(g.h1)}</h1><p>${esc(g.lead)}</p><h2>이렇게 해요</h2><ol>${li(g.steps)}</ol><h2>결과로 알 수 있는 것</h2><ul>${li(g.learn)}</ul><h2>자주 묻는 질문</h2>${faq}</section>`;
 }
 function ogBlock(origin, path, pg) {
   return `<!--og-->
