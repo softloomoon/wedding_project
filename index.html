@@ -396,6 +396,9 @@ function route(){
   viewHome.hidden = true; viewTest.hidden = false; document.body.classList.add("playing");
   document.title = tt(t.title) + " | " + tt("웨딩 프로젝트");
   buildRecs(t);
+  /* 다른 테스트로 옮기면 처음 테스트의 설명은 지워요 */
+  const g0 = document.querySelector(".test-guide");
+  if (g0 && g0.dataset.for && g0.dataset.for !== "/" + t.src) g0.remove();
   if (openId !== t.id && frame.dataset.preloaded === t.id && !location.search){
     /* 서버가 이미 테스트 화면을 넣어 보냈으면 다시 불러오지 않아요 */
     openId = t.id; frame.title = tt(t.title); delete frame.dataset.preloaded;
@@ -445,6 +448,14 @@ function checkDone(){
   let done = false;
   try { const d = frame.contentDocument; done = !!(t && t.done && d && d.querySelector(t.done)); } catch (e) {}
   if (recs.hidden === done) recs.hidden = !done;
+  /* 게임을 시작하면(첫 화면이 사라지면) 아래 테스트 설명은 숨겨서 게임만 보이게 해요 */
+  const guide = document.querySelector(".test-guide");
+  if (guide && !guide.hidden && t && t.intro){
+    try {
+      const d = frame.contentDocument;
+      if (d && d.readyState === "complete" && d.location.pathname === "/" + t.src && !d.querySelector(t.intro)) guide.hidden = true;
+    } catch (e) {}
+  }
 }
 setInterval(checkDone, 400);
 function fitFrame(){
