@@ -498,6 +498,12 @@ const PAGES = {
     desc: "두 사람의 생년월일로 보는 사주 궁합. 일간, 배우자 자리, 띠, 오행으로 잘 맞는 점과 안 맞는 점을 솔직하게 알려 드려요.",
     image: "/og/saju-couple.png",
   },
+  "/mbti/": {
+    id: "mbti",
+    title: "MBTI 연애 궁합 순위 · 나와 잘 맞는 유형은? | 웨딩 프로젝트",
+    desc: "내 MBTI를 고르면 잘 맞는 연애 상대 유형을 1위부터 16위까지 알려 드려요. 남자친구·여자친구 유형을 고르면 잘 맞는 점과 부딪히기 쉬운 점을 자세히 비교해요.",
+    image: "/og/mbti.png",
+  },
   "/balance/": {
     id: "balance",
     title: "신혼생활 밸런스 게임 | 웨딩 프로젝트",
@@ -515,6 +521,13 @@ const GUIDES = {
     steps: ["먼저 한 사람이 질문에 답하고, 답을 마치면 짧은 코드를 받아요.", "그 코드를 예비 배우자에게 보내면, 상대가 코드를 넣고 같은 질문에 답해요. 휴대폰을 넘겨 이어서 풀어도 돼요.", "두 사람의 답이 모이면 같은 답, 다른 답, 이야기해 볼 점이 정리된 비교 결과가 나와요."],
     learn: ["돈 관리 방식(합칠지, 생활비만 같이 낼지, 따로 관리할지)에 대한 생각", "신혼집, 전세와 매매, 사는 지역처럼 큰돈이 드는 결정의 우선순위", "양가 방문, 명절, 쉬는 날 보내는 방법 같은 생활 습관", "결혼식 규모와 예산, 커리어 계획에 대한 서로의 기대"],
     faq: [["상대에게 내 답이 그대로 보이나요?", "네, 비교 결과에서 두 사람의 답이 나란히 보여요. 재정·거리 질문은 대략적으로 적어도 되고, 말하고 싶지 않은 칸은 비워 둘 수 있어요."], ["답이 많이 다르면 안 맞는 건가요?", "아니에요. 다른 부분을 결혼 전에 알게 된 것 자체가 이 테스트의 목적이에요. 결과에 함께 나오는 질문으로 이야기를 나눠 보세요."]],
+  },
+  "/mbti/": {
+    h1: "MBTI 연애 궁합 순위",
+    lead: "16가지 성격 유형 가운데 내 유형을 고르면, 나와 잘 맞는 연애 상대 유형을 1위부터 16위까지 점수와 함께 알려 드려요. 남자친구나 여자친구의 유형을 고르면 두 사람의 연애 스타일, 잘 맞는 점, 부딪히기 쉬운 점, 다툴 때 푸는 법까지 자세히 비교해요. 공식 MBTI® 검사와는 관련 없는 재미용 콘텐츠예요.",
+    steps: ["16개 유형 가운데 내 유형을 눌러요.", "잘 맞는 순서대로 1위부터 16위까지 순위와 한 줄 이유가 나와요.", "'다른 유형과 비교하기'에서 상대의 유형을 누르면 두 사람의 궁합을 자세히 볼 수 있어요."],
+    learn: ["나와 가장 잘 맞는 연애 상대 유형 TOP 3와 가장 부딪히기 쉬운 유형", "두 사람의 연애 스타일과 사랑을 표현하는 방법", "잘 맞는 점, 부딪히기 쉬운 점, 다툴 때 이렇게 풀면 좋은 방법"],
+    faq: [["궁합 점수는 어떻게 정하나요?", "에너지 방향(E/I), 정보를 받아들이는 방식(S/N), 판단 방식(T/F), 생활 방식(J/P) 네 가지가 서로 어떻게 어울리는지 웨딩 프로젝트가 직접 기준을 만들어 계산해요. 대화가 잘 통하는지를 가장 크게 봐요."], ["점수가 낮으면 안 맞는 사이인가요?", "아니에요. 성향이 다른 만큼 서로에게 없는 면을 채워 줄 수 있어요. 다른 점을 미리 알고 이야기하는 데 써 주세요."], ["내 유형을 모르면요?", "이미 알고 있는 유형을 고르는 방식이라, 유형을 모르면 먼저 다른 성격 검사로 알아본 뒤 이용해 주세요."]],
   },
   "/balance/": {
     h1: "신혼생활 밸런스 게임",
@@ -787,7 +800,7 @@ async function qnaPage(env, url, board) {
   } catch (e) {}
   return htmlRes(page);
 }
-const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/parents-gift/", "/info/thanks-message/", "/talk/",
+const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/mbti/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/parents-gift/", "/info/thanks-message/", "/talk/",
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
 /* 질문방 글은 의견이 이만큼 모여야 검색에 내보내요 (짧은 글이 많으면 사이트 전체가 얇게 보여요) */
 const QNA_INDEX_MIN = 2;

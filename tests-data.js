@@ -8,6 +8,8 @@ window.WP_TESTS = [
     about:"같은 질문에 둘이 각자 답하고, 생각이 다른 부분을 미리 확인해요." },
   { id:"balance", title:"신혼생활 밸런스 게임", desc:"정답은 없어요. 다만 둘의 답이 다를 뿐! 20문항, 2분이면 끝.", img:"balance/img/cover.png", src:"balance/", tone:"#ffffff", fit:true, game:true, done:"#resTitle, #retryBtn", intro:"#startBtn",
     about:"20가지 신혼 선택으로 나의 신혼 스타일을 알고, 배우자와 일치율을 비교해요." },
+  { id:"mbti", title:"MBTI 연애 궁합 순위", desc:"내 유형을 누르면 잘 맞는 연애 상대 순위가 1위부터 16위까지!", img:"mbti/card.svg", src:"mbti/", tone:"#fffaf2", fit:true, done:"#rank:not([hidden]), #detail:not([hidden])", intro:"#pick:not([hidden])",
+    about:"내 MBTI를 고르면 잘 맞는 연애 상대 순위가 나오고, 상대 유형을 고르면 잘 맞는 점과 부딪히기 쉬운 점을 자세히 비교해요." },
   { id:"saju", title:"결혼 사주로 보는 배우자", desc:"내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.", img:"saju/card.svg", src:"saju/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"생년월일과 태어난 시간으로 결혼 성향, 잘 맞는 띠·안 맞는 띠, 부족한 기운을 채워 줄 배우자상을 알려 드려요." },
   { id:"saju-couple", title:"커플 사주 궁합", desc:"우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.", img:"saju/couple-card.svg", src:"saju/couple/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
