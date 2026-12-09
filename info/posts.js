@@ -90,6 +90,16 @@ window.WP_POSTS = [
     date: "2026.11.25", read: "약 5분",
   },
   {
+    id: "invitation-wrap",
+    path: "/info/invitation-wrap/",
+    tag: "청첩장 포장",
+    icon: "🎀",
+    title: "청첩장 포장 방법: 실링왁스·스티커·봉투 고르기",
+    desc: "수제 실링왁스, 실링 스티커, 이니셜 스티커, 반투명·크라프트 봉투, 봉투 없는 청첩장까지 비용과 장단점을 비교했어요.",
+    date: "2026.12.9",
+    read: "약 6분",
+  },
+  {
     id: "invitation-paper",
     path: "/info/invitation-paper/",
     tag: "종이 청첩장",
