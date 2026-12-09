@@ -2,7 +2,7 @@
 
 예약 목록은 threads-queue 브랜치의 queue.json 에 있어요.
   [{"id": "2026-12-11-1", "at": "2026-12-11T12:30:00+09:00",
-    "text": "본문", "reply": "첫 댓글 (선택, 링크는 여기에)"}]
+    "text": "본문", "reply": "첫 댓글 (선택, 링크는 여기에)", "topic": "결혼준비 (주제 태그, 선택)"}]
 시간이 된 글을 올리고 posted.json 으로 옮겨요. 3번 실패하면 failed.json 으로 옮겨요.
 """
 import json
@@ -35,8 +35,10 @@ def call(method, path, params):
         raise RuntimeError(f"HTTP {e.code}: {body[:300]}")
 
 
-def publish(text, reply_to=None):
+def publish(text, reply_to=None, topic=None):
     params = {"media_type": "TEXT", "text": text}
+    if topic:  # 주제 태그 (글 하나에 하나, 마침표·& 는 쓸 수 없어요)
+        params["topic_tag"] = topic.replace(".", "").replace("&", "")[:50]
     if reply_to:
         params["reply_to_id"] = reply_to
     container = call("POST", "me/threads", params)["id"]
@@ -141,7 +143,7 @@ def main():
             keep.append(item)
             continue
         try:
-            mid = item.get("media_id") or publish(item["text"])
+            mid = item.get("media_id") or publish(item["text"], topic=item.get("topic"))
             item["media_id"] = mid
             if item.get("reply") and not item.get("reply_id"):
                 time.sleep(20)
