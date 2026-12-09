@@ -1,0 +1,46 @@
+# 스레드 예약 글 올리기
+#
+# 매시간 threads-queue 브랜치의 queue.json 을 확인하고, 시간이 된 글을 스레드에 올려요.
+# (본문을 올리고, reply 가 있으면 첫 댓글로 달아요. 링크는 reply 에 넣어요.)
+# 필요한 시크릿: THREADS_TOKEN (스레드 장기 접속 토큰)
+# GitHub 예약 실행은 몇 분~수십 분 늦게 돌 수 있어요.
+
+name: Threads 예약 글 올리기
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: threads-post
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: threads-queue
+          path: queue
+      - name: 시간이 된 글 올리기
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          QUEUE_DIR: queue
+        run: python3 .github/scripts/threads_post.py
+      - name: 예약 목록 저장
+        if: always()
+        working-directory: queue
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "스레드 예약 목록 갱신"
+            git push
+          fi

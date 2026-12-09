@@ -1,0 +1,39 @@
+# 스레드 접속 토큰 자동 연장 (매주 월요일)
+#
+# 스레드 장기 토큰은 60~90일이 지나면 만료돼서, 매주 연장해 둬요.
+# 연장할 때 새 토큰이 나오면 THREADS_TOKEN 시크릿을 새 값으로 바꿔요.
+# 시크릿을 바꾸려면 GH_SECRETS_PAT 시크릿(이 저장소의 Secrets 쓰기 권한이 있는 GitHub 토큰)이 필요해요.
+
+name: Threads 토큰 연장
+
+on:
+  schedule:
+    - cron: "41 1 * * 1"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 토큰 연장
+        env:
+          OLD: ${{ secrets.THREADS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          if [ -z "$OLD" ]; then echo "THREADS_TOKEN 시크릿이 없어요"; exit 1; fi
+          RES=$(curl -s "https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=$OLD")
+          NEW=$(echo "$RES" | jq -r '.access_token // empty')
+          if [ -z "$NEW" ]; then
+            echo "연장 실패: $(echo "$RES" | jq -c '.error // .' | head -c 300)"
+            exit 1
+          fi
+          echo "::add-mask::$NEW"
+          DAYS=$(( $(echo "$RES" | jq -r '.expires_in // 0') / 86400 ))
+          echo "연장 성공: 앞으로 약 ${DAYS}일 유효"
+          if [ "$NEW" != "$OLD" ]; then
+            if [ -z "$GH_TOKEN" ]; then
+              echo "새 토큰이 나왔지만 GH_SECRETS_PAT 시크릿이 없어서 저장하지 못했어요"; exit 1
+            fi
+            gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
+            echo "THREADS_TOKEN 시크릿을 새 토큰으로 바꿨어요"
+          fi
