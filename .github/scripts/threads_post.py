@@ -125,6 +125,11 @@ def main():
     if not TOKEN:
         print("THREADS_TOKEN 시크릿이 없어요. 저장소 Settings → Secrets → Actions 에 등록해 주세요.")
         sys.exit(1)
+    try:
+        print(f"연결된 스레드 계정: @{call('GET', 'me', {'fields': 'username'}).get('username')}")
+    except Exception as e:  # noqa: BLE001
+        print(f"스레드 연결 실패 (토큰을 확인해 주세요): {e}")
+        sys.exit(1)
     queue, posted, failed = load("queue.json"), load("posted.json"), load("failed.json")
     now = datetime.now(timezone.utc)
     keep, problems = [], 0
