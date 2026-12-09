@@ -1,6 +1,6 @@
 # 스레드 예약 글 올리기
 #
-# 매시간 threads-queue 브랜치의 queue.json 을 확인하고, 시간이 된 글을 스레드에 올려요.
+# 매시간 50분쯤 threads-queue 브랜치의 queue.json 을 확인하고, 시간이 된 글을 스레드에 올려요.
 # (본문을 올리고, reply 가 있으면 첫 댓글로 달아요. 링크는 reply 에 넣어요.)
 # 필요한 시크릿: THREADS_TOKEN (스레드 장기 접속 토큰)
 # GitHub 예약 실행은 몇 분~수십 분 늦게 돌 수 있어요.
@@ -9,7 +9,7 @@ name: Threads 예약 글 올리기
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "50 * * * *"
   workflow_dispatch:
 
 concurrency:
