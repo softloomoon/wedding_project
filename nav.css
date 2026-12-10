@@ -1,5 +1,5 @@
 /* 모든 페이지 공통 상단 바: 로고(누르면 메인) + 카테고리 4개.
-   PC는 "Wedding Project" 글자 로고만, 좁은 화면·휴대폰은 글자 대신 집 모양만 보여 한 줄 유지. */
+   PC는 "Wedding Project" 글자 로고만, 좁은 화면·휴대폰은 글자 대신 W 로고만 보여 한 줄 유지. */
 .site-top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px dashed var(--line)}
 .site-top-in{max-width:1080px;margin:0 auto;padding:12px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .site-top .brand{display:flex;align-items:center;gap:8px;flex:none;font-family:var(--display);font-weight:700;font-size:1.7rem;text-decoration:none;line-height:1.1;color:var(--accent);white-space:nowrap}
