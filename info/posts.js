@@ -126,6 +126,16 @@ window.WP_POSTS = [
     date: "2026.12.5", read: "약 6분",
   },
   {
+    id: "wedding-day-items",
+    path: "/info/wedding-day-items/",
+    tag: "당일 준비물",
+    icon: "🧳",
+    title: "결혼식 당일 준비물 체크리스트: 웨딩홀에 챙겨갈 것",
+    desc: "신부·신랑 가방, 축의대·접수대 준비물, 감사 봉투, 가방순이에게 맡길 일, 당일 아침 마지막 체크까지 정리했어요.",
+    date: "2026.12.10",
+    read: "약 6분",
+  },
+  {
     id: "pyebaek", path: "/info/pyebaek/", tag: "폐백", icon: "🌰",
     title: "폐백과 이바지 음식, 꼭 해야 할까?",
     desc: "폐백의 뜻과 요즘 방식, 할지 말지 정할 때 볼 것, 일반적인 진행 순서와 준비물, 이바지 음식까지 정리했어요.",
@@ -198,6 +208,52 @@ window.WP_POSTS = [
 ];
 
 /* 목록 그리기: current 를 주면 그 글은 '지금 보는 글'로 표시해요 */
+/* 결혼 준비 정보 목록(/info/)을 준비 순서대로 묶는 단계예요. 메뉴 바와 묶음 제목이 이 순서대로 나와요.
+   새 글을 쓰면 알맞은 단계의 ids 에 글 id 를 넣어 주세요. 어느 단계에도 없는 글은 맨 끝 '더 보기'에 모여요. */
+window.WP_STAGES = [
+  { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict"] },
+  { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["meeting", "yemul-yedan"] },
+  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-hall", "sdm", "snap"] },
+  { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money"] },
+  { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물과 폐백", ids: ["wedding-day-items", "pyebaek"] },
+  { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "honsu", "honeymoon", "registration"] },
+  { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사와 부모님 선물", ids: ["thanks-message", "parents-gift"] }
+];
+window.WPStageGroups = function () {
+  var posts = window.WP_POSTS || [], by = {}, used = {}, out = [];
+  posts.forEach(function (p) { by[p.id] = p; });
+  (window.WP_STAGES || []).forEach(function (st) {
+    var list = st.ids.map(function (id) { return by[id]; }).filter(Boolean);
+    list.forEach(function (p) { used[p.id] = 1; });
+    if (list.length) out.push({ stage: st, posts: list });
+  });
+  var rest = posts.filter(function (p) { return !used[p.id]; });
+  if (rest.length) out.push({ stage: { id: "more", icon: "📚", label: "더 보기", desc: "그 밖의 준비 정보" }, posts: rest });
+  return out;
+};
+/* /info/ 목록: 단계별 묶음으로 그려요 (검색엔진용으로 같은 내용이 HTML에 미리 들어 있어요) */
+window.WPInfoGroups = function (el) {
+  el.innerHTML = "";
+  window.WPStageGroups().forEach(function (g, i) {
+    var sec = document.createElement("section");
+    sec.className = "ip-stage";
+    sec.id = "st-" + g.stage.id;
+    sec.setAttribute("aria-labelledby", "st-" + g.stage.id + "-t");
+    var h = document.createElement("h2");
+    h.className = "ip-stage-title";
+    h.id = "st-" + g.stage.id + "-t";
+    h.innerHTML = '<span class="ip-stage-no"></span><span class="ip-stage-name"></span><small></small><a class="ip-stage-top" href="#ip-nav">메뉴 ↑</a>';
+    h.querySelector(".ip-stage-no").textContent = g.stage.icon;
+    h.querySelector(".ip-stage-name").textContent = g.stage.label;
+    h.querySelector("small").textContent = g.stage.desc;
+    sec.appendChild(h);
+    var list = document.createElement("div");
+    list.className = "ip-list";
+    sec.appendChild(list);
+    el.appendChild(sec);
+    var tmp = window.WP_POSTS; window.WP_POSTS = g.posts; window.WPInfoList(list); window.WP_POSTS = tmp;
+  });
+};
 window.WPInfoList = function (el, opts) {
   opts = opts || {};
   el.innerHTML = "";

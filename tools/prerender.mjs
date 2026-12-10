@@ -41,7 +41,13 @@ fill("index.html", {
   talkq: `<p class="tk-q">${esc(t0.qs[0])}</p>`,
 });
 fill("games/index.html", { games: TESTS.map(gameCard).join("") });
-fill("info/index.html", { infoall: POSTS.map((p) => infoItem(p)).join("") });
+/* /info/ 목록: 준비 단계 메뉴 바와 단계별 묶음 (info/posts.js 의 WP_STAGES 순서) */
+const GROUPS = win.WPStageGroups();
+const stageNo = (g) => g.stage.icon;
+fill("info/index.html", {
+  infonav: GROUPS.map((g, i) => `<a href="#st-${g.stage.id}"><span class="ic" aria-hidden="true">${g.stage.icon}</span><span class="lb">${esc(g.stage.label)}</span></a>`).join(""),
+  infoall: GROUPS.map((g, i) => `<section class="ip-stage" id="st-${g.stage.id}" aria-labelledby="st-${g.stage.id}-t"><h2 class="ip-stage-title" id="st-${g.stage.id}-t"><span class="ip-stage-no">${stageNo(g, i)}</span><span class="ip-stage-name">${esc(g.stage.label)}</span><small>${esc(g.stage.desc)}</small><a class="ip-stage-top" href="#ip-nav">메뉴 ↑</a></h2><div class="ip-list">${g.posts.map((p) => infoItem(p)).join("")}</div></section>`).join(""),
+});
 for (const p of POSTS) fill(p.path.replace(/^\//, "") + "index.html", { infomore: POSTS.map((x) => infoItem(x, p.id)).join("") });
 
 /* 사이트 검색용 목록 (/search/ 페이지가 읽어요). 글 본문은 각 페이지 HTML에서 글자만 뽑아요. */
