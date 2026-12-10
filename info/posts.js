@@ -211,7 +211,7 @@ window.WP_POSTS = [
 /* 결혼 준비 정보 목록(/info/)을 준비 순서대로 묶는 단계예요. 메뉴 바와 묶음 제목이 이 순서대로 나와요.
    새 글을 쓰면 알맞은 단계의 ids 에 글 id 를 넣어 주세요. 어느 단계에도 없는 글은 맨 끝 '더 보기'에 모여요. */
 window.WP_STAGES = [
-  { id: "start", icon: "🧭", label: "준비 시작", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict"] },
+  { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["meeting", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-hall", "sdm", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money"] },
@@ -243,7 +243,7 @@ window.WPInfoGroups = function (el) {
     h.className = "ip-stage-title";
     h.id = "st-" + g.stage.id + "-t";
     h.innerHTML = '<span class="ip-stage-no"></span><span class="ip-stage-name"></span><small></small><a class="ip-stage-top" href="#ip-nav">메뉴 ↑</a>';
-    h.querySelector(".ip-stage-no").textContent = g.stage.id === "more" ? g.stage.icon : g.stage.icon + " " + (i + 1);
+    h.querySelector(".ip-stage-no").textContent = g.stage.icon;
     h.querySelector(".ip-stage-name").textContent = g.stage.label;
     h.querySelector("small").textContent = g.stage.desc;
     sec.appendChild(h);
