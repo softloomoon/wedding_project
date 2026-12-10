@@ -149,11 +149,12 @@ def main():
     queue, posted, failed = load("queue.json"), load("posted.json"), load("failed.json")
     now = datetime.now(timezone.utc)
     keep, problems = [], 0
+    published = 0
     for item in sorted(queue, key=lambda x: x.get("at", "")):
         at = datetime.fromisoformat(item["at"])
         if at.tzinfo is None:
             at = at.replace(tzinfo=timezone.utc)
-        if at > now:
+        if at > now or published >= 1:  # 한 번 실행에 새 글은 1개만 (밀린 글이 한꺼번에 올라가지 않게)
             keep.append(item)
             continue
         try:
@@ -165,6 +166,7 @@ def main():
             link = call("GET", mid, {"fields": "permalink"}).get("permalink", "")
             item["permalink"], item["posted_at"] = link, now.isoformat()
             posted.append(item)
+            published += 1
             print(f"올림: {item['id']} → {link}")
         except Exception as e:  # noqa: BLE001
             problems += 1
