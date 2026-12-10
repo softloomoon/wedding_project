@@ -7,6 +7,7 @@
 """
 import json
 import os
+import random
 import sys
 import time
 import urllib.error
@@ -78,7 +79,9 @@ THANKS = [
     "감사합니다! 오늘도 화이팅이에요 💪",
 ]
 REPLY_DAYS = 14   # 올린 지 이만큼 지난 글까지 댓글을 확인해요
-REPLY_MAX = 10    # 한 번 실행에 다는 답글 수
+REPLY_MAX = 2     # 한 번 실행에 다는 답글 수 (새 계정은 적게, 천천히)
+# 자동 감사 답글은 저장소 변수 THREADS_AUTO_REPLY 가 1 일 때만 달아요 (기본: 끔)
+AUTO_REPLY = os.environ.get("THREADS_AUTO_REPLY", "0") == "1"
 
 
 def thank_replies(posted, now):
@@ -114,7 +117,7 @@ def thank_replies(posted, now):
                 done.add(rid)
                 continue
             try:
-                time.sleep(15)
+                time.sleep(random.randint(60, 150))
                 publish(THANKS[len(done) % len(THANKS)], reply_to=rid)
                 sent += 1
                 print(f"감사 답글: @{who}")
@@ -164,7 +167,9 @@ def main():
     save("posted.json", posted)
     save("failed.json", failed)
     try:
-        thank_replies(posted, now)
+        # 답글은 한 시간에 한 번(매시 0~9분 실행)만, 켜져 있을 때만 달아요
+        if AUTO_REPLY and datetime.now(timezone.utc).minute < 10:
+            thank_replies(posted, now)
     except Exception as e:  # noqa: BLE001
         print(f"댓글 답글 단계 오류: {e}")
     sys.exit(1 if problems else 0)

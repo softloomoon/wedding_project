@@ -32,6 +32,7 @@ jobs:
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           QUEUE_DIR: queue
+          THREADS_AUTO_REPLY: ${{ vars.THREADS_AUTO_REPLY }}
         run: python3 .github/scripts/threads_post.py
       - name: 예약 목록 저장
         if: always()
