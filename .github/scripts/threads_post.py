@@ -80,8 +80,8 @@ THANKS = [
 ]
 REPLY_DAYS = 14   # 올린 지 이만큼 지난 글까지 댓글을 확인해요
 REPLY_MAX = 2     # 한 번 실행에 다는 답글 수 (새 계정은 적게, 천천히)
-# 자동 감사 답글은 저장소 변수 THREADS_AUTO_REPLY 가 1 일 때만 달아요 (기본: 끔)
-AUTO_REPLY = os.environ.get("THREADS_AUTO_REPLY", "0") == "1"
+# 자동 감사 답글: 기본으로 켜져 있어요. 끄려면 저장소 변수 THREADS_AUTO_REPLY 를 0 으로 만들어요
+AUTO_REPLY = (os.environ.get("THREADS_AUTO_REPLY") or "1") != "0"
 
 
 def thank_replies(posted, now):
