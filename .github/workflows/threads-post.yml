@@ -1,8 +1,9 @@
 # 스레드 예약 글 올리기
 #
-# 하루 5번만 threads-queue 브랜치의 queue.json 을 확인해요 (계정 보호를 위해 자주 돌지 않게).
+# 하루 4번만 threads-queue 브랜치의 queue.json 을 확인해요 (계정 보호를 위해 자주 돌지 않게).
 #   글 올리는 시간: 평일 아침 8시 52분, 주말 오전 10시 52분 (예약은 8시·10시 36~47분으로 잡아 둬요) (한국 시간)
-#   댓글 확인(감사 답글): 오후 1시 17분, 4시 17분, 7시 17분, 10시 17분 (한국 시간)
+#   댓글 확인(감사 답글): 오전 10시 7분, 오후 3시 7분, 저녁 8시 7분 (한국 시간)
+#   답글이 아직 없는 댓글에만 감사 답글을 달아요 (물음표 있는 댓글은 직접 답하도록 모아 둬요).
 # 시간이 된 예약 글을 올리고 (reply 가 있으면 첫 댓글로 링크), 감사 답글을 달아요.
 # 필요한 시크릿: THREADS_TOKEN (스레드 장기 접속 토큰)
 # GitHub 예약 실행은 몇 분~수십 분 늦게 돌 수 있어요.
@@ -14,7 +15,7 @@ on:
     # cron 은 UTC 기준이에요 (한국 시간 = UTC + 9시간)
     - cron: "52 23 * * 0-4"   # 평일(월~금) 08:52
     - cron: "52 1 * * 0,6"    # 주말(토·일) 10:52
-    - cron: "17 4,7,10,13 * * *"  # 매일 13:17, 16:17, 19:17, 22:17
+    - cron: "7 1,6,11 * * *"  # 매일 10:07, 15:07, 20:07 (댓글 확인)
   workflow_dispatch:
 
 concurrency:
@@ -37,6 +38,7 @@ jobs:
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           QUEUE_DIR: queue
+          RUN_KIND: ${{ github.event_name == 'workflow_dispatch' && 'manual' || (github.event.schedule == '7 1,6,11 * * *' && 'reply' || 'post') }}
           THREADS_AUTO_REPLY: ${{ vars.THREADS_AUTO_REPLY }}
         run: python3 .github/scripts/threads_post.py
       - name: 예약 목록 저장
