@@ -79,20 +79,15 @@ THANKS = [
     "감사합니다! 오늘도 화이팅이에요 💪",
 ]
 REPLY_DAYS = 14   # 올린 지 이만큼 지난 글까지 댓글을 확인해요
-REPLY_MAX = 1     # 한 번 실행에 다는 답글 수
-REPLY_PER_HOUR = 2  # 최근 1시간 동안 다는 답글 최대 수
-REPLY_CHANCE = 0.4  # 10분마다 실행될 때 답글을 달 확률 (시간이 랜덤하게 흩어지도록)
+REPLY_MAX = 6     # 한 번 확인에 다는 답글 최대 수 (답글 사이 1~3분 랜덤 간격)
+# 댓글 확인은 하루 3번(10시·15시·20시) 실행에서만 해요. 이미 답글이 달린 댓글은 건너뛰어요.
+REPLY_RUN = os.environ.get("RUN_KIND", "") in ("reply", "manual")
 # 자동 감사 답글: 기본으로 켜져 있어요. 끄려면 저장소 변수 THREADS_AUTO_REPLY 를 0 으로 만들어요
 AUTO_REPLY = (os.environ.get("THREADS_AUTO_REPLY") or "1") != "0"
 
 
 def thank_replies(posted, now):
     """내 글에 달린 댓글에 감사 답글을 달아요. 물음표(?)가 있는 댓글은 직접 답하도록 남겨 둬요."""
-    log = [t for t in load("reply_log.json")
-           if (now - datetime.fromisoformat(t)).total_seconds() < 3600]
-    if len(log) >= REPLY_PER_HOUR or random.random() > REPLY_CHANCE:
-        save("reply_log.json", log)
-        return
     done = set(load("replied.json"))
     asks = load("questions.json")
     asked = {a["id"] for a in asks}
@@ -106,7 +101,7 @@ def thank_replies(posted, now):
         if (now - datetime.fromisoformat(item["posted_at"])).days > REPLY_DAYS:
             continue
         try:
-            replies = call("GET", f"{item['media_id']}/replies", {"fields": "id,text,username"}).get("data", [])
+            replies = call("GET", f"{item['media_id']}/replies", {"fields": "id,text,username,has_replies"}).get("data", [])
         except Exception as e:  # noqa: BLE001
             print(f"댓글 읽기 실패: {item['id']} - {e}")
             continue
@@ -116,6 +111,9 @@ def thank_replies(posted, now):
             rid, who, text = r.get("id"), r.get("username", ""), r.get("text", "") or ""
             if not rid or rid in done or who == me or rid == item.get("reply_id"):
                 continue
+            if r.get("has_replies"):  # 이미 답글이 달린 댓글 (직접 답했거나 다른 사람이 단 경우)
+                done.add(rid)
+                continue
             if "?" in text or "？" in text:
                 if rid not in asked:
                     asks.append({"id": rid, "post": item.get("permalink", ""), "username": who, "text": text})
@@ -124,16 +122,15 @@ def thank_replies(posted, now):
                 done.add(rid)
                 continue
             try:
-                time.sleep(random.randint(20, 240))
+                if sent:
+                    time.sleep(random.randint(60, 180))
                 publish(random.choice(THANKS), reply_to=rid)
                 sent += 1
-                log.append(datetime.now(timezone.utc).isoformat())
                 print(f"감사 답글: @{who}")
             except Exception as e:  # noqa: BLE001
                 print(f"답글 실패: @{who} - {e}")
             done.add(rid)
     save("replied.json", sorted(done))
-    save("reply_log.json", log)
     save("questions.json", asks)
 
 
@@ -178,8 +175,8 @@ def main():
     save("posted.json", posted)
     save("failed.json", failed)
     try:
-        # 답글은 켜져 있을 때만, 한 시간에 최대 2개를 랜덤한 시간에 달아요
-        if AUTO_REPLY:
+        # 답글은 켜져 있고, 댓글 확인 시간(10시·15시·20시) 실행일 때만 달아요
+        if AUTO_REPLY and REPLY_RUN:
             thank_replies(posted, now)
     except Exception as e:  # noqa: BLE001
         print(f"댓글 답글 단계 오류: {e}")
