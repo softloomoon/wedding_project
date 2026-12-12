@@ -482,10 +482,12 @@ async function brevoAddContact(env, email, source) {
     });
   } catch (e) {}
 }
+/* 상세 풀이 메일 색 (포인트는 핑크, 배경은 차분하게) */
+const MAIL_COLORS = { ink: "#3a2430", sub: "#8a6f76", accent: "#a3265c", line: "#ecd9ce", paper: "#fbf5ee", soft: "#fdf3ea", pink: "#fdf6f8", empty: "#e0cfc6" };
 function fortuneMailHtml(X, v, origin) {
-  const C = { ink: "#3a2430", sub: "#8a6f76", accent: "#a3265c", line: "#ecd9ce", paper: "#fbf5ee", soft: "#fdf3ea", pink: "#fdf6f8" };
+  const C = MAIL_COLORS;
   const utm = (path, c) => `${origin}${path}?utm_source=brevo&utm_medium=email&utm_campaign=fortune2027&utm_content=${c}`;
-  const stars = (n) => `<span style="color:${C.accent};letter-spacing:1px">${"★".repeat(n)}</span><span style="color:#e0cfc6;letter-spacing:1px">${"★".repeat(5 - n)}</span>`;
+  const stars = (n) => `<span style="color:${C.accent};letter-spacing:1px">${"★".repeat(n)}</span><span style="color:${C.empty};letter-spacing:1px">${"★".repeat(5 - n)}</span>`;
   const h2 = (n, t) => `<h2 style="margin:30px 0 12px;font-size:19px;color:${C.ink}"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:${C.accent};color:#fff;font-size:14px;margin-right:8px">${n}</span>${esc(t)}</h2>`;
   const box = (inner, hl) => `<div style="margin:0 0 10px;padding:14px 16px;border-radius:14px;border:2px solid ${hl ? C.accent : C.line};background:${hl ? C.soft : "#fff"}">${inner}</div>`;
   const btn = (href, label) => `<a href="${href}" style="display:inline-block;margin:4px 0;padding:12px 22px;border-radius:999px;background:${C.accent};color:#fff;text-decoration:none;font-weight:700">${esc(label)}</a>`;
@@ -496,9 +498,9 @@ function fortuneMailHtml(X, v, origin) {
   const elRow = ELK.map((e, i) => `<td style="padding:10px 0 8px;text-align:center;vertical-align:top"><span style="font-size:22px;font-weight:700;color:${ELC[i]};font-family:serif">${ELH[i]}</span><br><span style="font-size:11px;color:${C.sub}">${e}</span><br><b style="font-size:17px;color:${C.ink}">${E[i]}</b></td>`).join("");
   /* 사주팔자 8글자: 시주 일주 월주 연주 순서 (오른쪽에서 왼쪽으로 읽는 전통 순서) */
   const P = X.p, cols = [["시주", P.hour], ["일주", P.day], ["월주", P.month], ["연주", P.year]];
-  const cell = (ch, kr, el, me) => `<td style="padding:8px 2px;text-align:center;border:2px solid ${me ? C.accent : C.line};background:${me ? C.soft : "#fff"};border-radius:10px"><span style="font-size:26px;font-weight:700;line-height:1.2;color:${el == null ? C.sub : ELC[el]};font-family:serif">${ch}</span><br><span style="font-size:11px;color:${C.sub}">${kr}</span></td>`;
-  const pillarTable = `<table role="presentation" width="100%" style="border-collapse:separate;border-spacing:6px;margin:0 0 6px">
-    <tr>${cols.map(([h]) => `<td style="text-align:center;font-size:12px;color:${C.sub}">${h}${h === "일주" ? ' <b style="color:' + C.accent + '">(나)</b>' : ""}</td>`).join("")}</tr>
+  const cell = (ch, kr, el, me) => `<td width="25%" style="width:25%;padding:8px 2px;text-align:center;border:2px solid ${me ? C.accent : C.line};background:${me ? C.soft : "#fff"};border-radius:10px"><span style="font-size:26px;font-weight:700;line-height:1.2;color:${el == null ? C.sub : ELC[el]};font-family:serif">${ch}</span><br><span style="font-size:11px;color:${C.sub}">${kr}</span></td>`;
+  const pillarTable = `<table role="presentation" width="100%" style="border-collapse:separate;border-spacing:6px;margin:0 0 6px;table-layout:fixed">
+    <tr>${cols.map(([h]) => `<td width="25%" style="width:25%;text-align:center;font-size:12px;color:${C.sub}">${h}${h === "일주" ? ' <b style="color:' + C.accent + '">(나)</b>' : ""}</td>`).join("")}</tr>
     <tr>${cols.map(([h, x]) => x ? cell(S.STEM_H[x[0]], S.STEM[x[0]] + "·" + ELK[S.STEM_EL[x[0]]], S.STEM_EL[x[0]], h === "일주") : cell("?", "모름", null, false)).join("")}</tr>
     <tr>${cols.map(([h, x]) => x ? cell(S.BR_H[x[1]], S.BR[x[1]] + "·" + ELK[S.BR_EL[x[1]]], S.BR_EL[x[1]], false) : cell("?", "모름", null, false)).join("")}</tr>
   </table>
