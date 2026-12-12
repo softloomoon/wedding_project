@@ -34,7 +34,8 @@
 .fd.love{margin:0 0 10px;border-color:var(--accent)}
 .fd.hi{border-color:var(--accent);background:#fdf3ea}.fd.lo{border-color:#f0d3dc;background:#fdf6f8}
 @media (max-width:560px){.fields{grid-template-columns:1fr}}
-.mailbox{margin:26px 0 6px;padding:18px 16px;border-radius:20px;border:2px dashed var(--accent);background:#fff;text-align:left}
+.mailbox + .actions{margin-top:14px}
+.mailbox{margin:26px 0 0;padding:18px 16px;border-radius:20px;border:2px dashed var(--accent);background:#fff;text-align:left}
 .mailbox h3{margin:0 0 6px;font-size:1.15rem}
 .mailbox ul{margin:6px 0 12px;padding-left:1.2em;font-size:.9rem;line-height:1.6}
 .mailbox input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font:inherit;font-size:1rem;background:#fffdf9}
@@ -45,6 +46,7 @@
 .mailbox .btn{margin-top:14px}
 .mailbox .mf-msg{margin:10px 0 0;font-size:.9rem;font-weight:700;color:var(--accent);min-height:1.2em}
 .mailbox .mf-msg.err{color:#c23b5a}
+.mailbox .mf-msg:empty{display:none}
 .mailbox .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .plan{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .plan li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
