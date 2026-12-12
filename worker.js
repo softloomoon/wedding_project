@@ -482,19 +482,39 @@ async function brevoAddContact(env, email, source) {
     });
   } catch (e) {}
 }
+/* 상세 풀이 메일 색: 라벤더 그레이 (포인트는 핑크, 배경은 차분하게) */
+const MAIL_COLORS = { ink: "#332a35", sub: "#7d7486", accent: "#a3265c", line: "#e5e0ec", paper: "#f6f5f9", soft: "#f5f2f9", pink: "#fbf7fb", empty: "#ddd7e6" };
 function fortuneMailHtml(X, v, origin) {
-  const C = { ink: "#3a2430", sub: "#8a6f76", accent: "#a3265c", line: "#ecd9ce", paper: "#fbf5ee", soft: "#fdf3ea", pink: "#fdf6f8" };
+  const C = MAIL_COLORS;
   const utm = (path, c) => `${origin}${path}?utm_source=brevo&utm_medium=email&utm_campaign=fortune2027&utm_content=${c}`;
-  const stars = (n) => `<span style="color:${C.accent};letter-spacing:1px">${"★".repeat(n)}</span><span style="color:#e0cfc6;letter-spacing:1px">${"★".repeat(5 - n)}</span>`;
+  const stars = (n) => `<span style="color:${C.accent};letter-spacing:1px">${"★".repeat(n)}</span><span style="color:${C.empty};letter-spacing:1px">${"★".repeat(5 - n)}</span>`;
   const h2 = (n, t) => `<h2 style="margin:30px 0 12px;font-size:19px;color:${C.ink}"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:${C.accent};color:#fff;font-size:14px;margin-right:8px">${n}</span>${esc(t)}</h2>`;
   const box = (inner, hl) => `<div style="margin:0 0 10px;padding:14px 16px;border-radius:14px;border:2px solid ${hl ? C.accent : C.line};background:${hl ? C.soft : "#fff"}">${inner}</div>`;
   const btn = (href, label) => `<a href="${href}" style="display:inline-block;margin:4px 0;padding:12px 22px;border-radius:999px;background:${C.accent};color:#fff;text-decoration:none;font-weight:700">${esc(label)}</a>`;
   const nm = v.name ? esc(v.name) + " 님" : "";
   const D = X.D, E = X.counts;
-  const elRow = globalThis.WPSaju2027.EL.map((e, i) => `<td style="padding:6px 0;text-align:center;font-size:13px;color:${C.sub}">${e}<br><b style="font-size:17px;color:${C.ink}">${E[i]}</b></td>`).join("");
+  const S = globalThis.WPSaju, ELH = ["木", "火", "土", "金", "水"], ELK = globalThis.WPSaju2027.EL;
+  const ELC = ["#3f8a4e", "#c23b5a", "#a86b1f", "#5b6573", "#2f6fa8"];
+  const elRow = ELK.map((e, i) => `<td style="padding:10px 0 8px;text-align:center;vertical-align:top"><span style="font-size:22px;font-weight:700;color:${ELC[i]};font-family:serif">${ELH[i]}</span><br><span style="font-size:11px;color:${C.sub}">${e}</span><br><b style="font-size:17px;color:${C.ink}">${E[i]}</b></td>`).join("");
+  /* 사주팔자 8글자: 시주 일주 월주 연주 순서 (오른쪽에서 왼쪽으로 읽는 전통 순서) */
+  const P = X.p, cols = [["시주", P.hour], ["일주", P.day], ["월주", P.month], ["연주", P.year]];
+  const cell = (ch, kr, el, me) => `<td width="25%" style="width:25%;padding:8px 2px;text-align:center;border:2px solid ${me ? C.accent : C.line};background:${me ? C.soft : "#fff"};border-radius:10px"><span style="font-size:26px;font-weight:700;line-height:1.2;color:${el == null ? C.sub : ELC[el]};font-family:serif">${ch}</span><br><span style="font-size:11px;color:${C.sub}">${kr}</span></td>`;
+  const pillarTable = `<table role="presentation" width="100%" style="border-collapse:separate;border-spacing:6px;margin:0 0 6px;table-layout:fixed">
+    <tr>${cols.map(([h]) => `<td width="25%" style="width:25%;text-align:center;font-size:12px;color:${C.sub}">${h}${h === "일주" ? ' <b style="color:' + C.accent + '">(나)</b>' : ""}</td>`).join("")}</tr>
+    <tr>${cols.map(([h, x]) => x ? cell(S.STEM_H[x[0]], S.STEM[x[0]] + "·" + ELK[S.STEM_EL[x[0]]], S.STEM_EL[x[0]], h === "일주") : cell("?", "모름", null, false)).join("")}</tr>
+    <tr>${cols.map(([h, x]) => x ? cell(S.BR_H[x[1]], S.BR[x[1]] + "·" + ELK[S.BR_EL[x[1]]], S.BR_EL[x[1]], false) : cell("?", "모름", null, false)).join("")}</tr>
+  </table>
+  <p style="margin:0 0 10px;font-size:12px;color:${C.sub}">위 칸은 하늘의 기운(천간), 아래 칸은 땅의 기운(지지)이에요. 분홍 테두리가 나를 뜻하는 글자(일간)예요.${P.hour ? "" : " 태어난 시간을 모르면 시주는 비워 두고 6글자로 풀어요."}</p>`;
+  /* 연애·결혼에서 유의할 점과 넘어서면 좋아지는 점 */
+  const care = `${box(`<p style="margin:0 0 8px;font-size:16px"><b>⚠️ 연애·결혼에서 가장 유의할 점</b></p><ol style="margin:0;padding-left:20px">${X.care.warn.map((t) => `<li style="margin:0 0 6px">${esc(t)}</li>`).join("")}${X.many ? `<li style="margin:0 0 6px">${esc(X.many)}</li>` : ""}</ol>`)}
+  ${box(`<p style="margin:0 0 8px;font-size:16px"><b>🌱 이걸 넘어서면 이렇게 좋아져요</b></p><ol style="margin:0;padding-left:20px">${X.care.grow.map((t) => `<li style="margin:0 0 6px">${esc(t)}</li>`).join("")}</ol>`, true)}
+  ${box(`<p style="margin:0 0 6px"><b>🧩 내 사주의 기운으로 보면</b></p><p style="margin:0">내 사주에는 <b>${X.strong}</b> 기운이 가장 많고, <b>${X.weak}</b> 기운이 가장 적어요. ${X.lackTxt ? esc(X.lackTxt) + " " : ""}부족한 <b>${X.weak}</b> 기운을 가진 사람을 만나면 ${esc(X.fillTxt)}</p>`)}`;
+  const SYM = { l3: ["♥", "최고", C.accent], l2: ["◎", "좋아요", "#c25b88"], l1: ["○", "무난", C.sub], l0: ["△", "준비", C.sub], warn: ["⚠", "주의", "#c23b5a"] };
+  const bestSet = new Set(X.best.map((o) => o.m));
   const months = X.months.map((o) => {
-    const col = o.warn ? "#c23b5a" : o.lv[0] === "l3" ? C.accent : o.lv[0] === "l2" ? "#c25b88" : C.sub;
-    return `<tr><td style="padding:9px 8px;border-top:1px solid ${C.line};white-space:nowrap;vertical-align:top"><b>${o.m}월</b><br><span style="font-size:11px;color:${C.sub}">${o.range}</span></td><td style="padding:9px 8px;border-top:1px solid ${C.line};vertical-align:top;white-space:nowrap"><b style="color:${col}">${o.lv[1]}</b></td><td style="padding:9px 8px;border-top:1px solid ${C.line};font-size:14px;vertical-align:top">${esc(o.note)}<br><span style="font-size:12px;color:${C.accent}">${o.warn ? "쉬어 가기" : esc(o.todo)}</span></td></tr>`;
+    const [sym, lab, col] = SYM[o.lv[0]], top = bestSet.has(o.m);
+    const bg = top ? C.soft : o.warn ? C.pink : "#fff", bd = top ? `border-left:4px solid ${C.accent};` : "";
+    return `<tr style="background:${bg}"><td style="${bd}padding:9px 8px;border-top:1px solid ${C.line};white-space:nowrap;vertical-align:top"><b>${o.m}월</b>${top ? ` <span style="display:inline-block;padding:0 6px;border-radius:999px;background:${C.accent};color:#fff;font-size:10px;font-weight:700;vertical-align:2px">BEST</span>` : ""}<br><span style="font-size:11px;color:${C.sub}">${o.range}</span></td><td style="padding:9px 6px;border-top:1px solid ${C.line};vertical-align:top;white-space:nowrap;text-align:center"><span style="font-size:20px;line-height:1;color:${col}">${sym}</span><br><span style="font-size:11px;font-weight:700;color:${col}">${lab}</span></td><td style="padding:9px 8px;border-top:1px solid ${C.line};font-size:14px;vertical-align:top">${esc(o.note)}<br><span style="font-size:12px;color:${C.accent}">${o.warn ? "쉬어 가기" : esc(o.todo)}</span></td></tr>`;
   }).join("");
   const fields = X.fields.map((f) => box(`<p style="margin:0 0 6px;font-size:16px"><b>${f.name}</b> &nbsp;${stars(f.star)}</p><p style="margin:0 0 8px">${esc(f.text)}</p><p style="margin:0 0 8px">${esc(f.more)}</p><p style="margin:0;font-size:13px;color:${C.sub}">📅 이 분야가 가장 좋은 달: <b style="color:${C.accent}">${f.bestMonth}</b><br>👉 ${esc(f.tip)}</p>`, f.lvl === 2)).join("");
   const plan = X.plan.map((x) => `<tr><td style="padding:8px;border-top:1px solid ${C.line}">${esc(x[0])}</td><td style="padding:8px;border-top:1px solid ${C.line};white-space:nowrap"><b style="color:${C.accent}">${esc(x[1])}</b></td><td style="padding:8px;border-top:1px solid ${C.line};font-size:13px;color:${C.sub}">${esc(x[2])}</td></tr>`).join("");
@@ -508,29 +528,34 @@ function fortuneMailHtml(X, v, origin) {
   <p style="margin:8px 0 0;color:${C.sub};font-size:13px">${v.birth.y}.${v.birth.m}.${v.birth.d} · ${D.icon} ${esc(D.nick)} 같은 사람</p>
 
   ${h2(1, "내 사주 한눈에")}
-  ${box(`<p style="margin:0 0 6px"><b>${D.icon} ${esc(D.nick)}</b> · ${esc(D.type)}</p><p style="margin:0">${esc(D.home)}</p>`)}
+  ${box(`<p style="margin:0 0 6px;font-size:16px;color:${C.ink}"><b>${D.icon} ${esc(D.nick)} · ${esc(D.type)}</b></p><p style="margin:0">${esc(D.me)}</p>`)}
+  ${pillarTable}
   <table role="presentation" width="100%" style="border-collapse:collapse;background:${C.soft};border-radius:12px;margin:0 0 8px"><tr>${elRow}</tr></table>
-  <p style="margin:0;font-size:14px">내 사주에는 <b>${X.strong}</b> 기운이 가장 많고, <b>${X.weak}</b> 기운이 가장 적어요. 2027년에는 부족한 <b>${X.weak}</b> 기운을 채워 주면 흐름이 한결 부드러워져요. (아래 6번 행운 키워드 참고)</p>
+  <p style="margin:0;font-size:14px">내 사주에는 <b>${X.strong}(${ELH[X.strongI]})</b> 기운이 가장 많고, <b>${X.weak}(${ELH[X.weakI]})</b> 기운이 가장 적어요. 2027년에는 부족한 <b>${X.weak}</b> 기운을 채워 주면 흐름이 한결 부드러워져요. (아래 7번 행운 키워드 참고)</p>
 
-  ${h2(2, "2027년 총운")}
+  ${h2(2, "연애·결혼, 이것만은 꼭")}
+  ${care}
+
+  ${h2(3, "2027년 총운")}
   ${box(`<p style="margin:0 0 6px"><b>🐑 정미년(丁未) · ${esc(X.yt[0])}</b></p><p style="margin:0">${esc(X.yt[1])}</p>`, true)}
   ${box(`<p style="margin:0 0 6px"><b>🏠 ${esc(X.pal[0])}</b></p><p style="margin:0">${esc(X.pal[1])}</p>`)}
   ${box(`<p style="margin:0 0 6px;font-size:16px"><b>💕 연애·결혼운</b> &nbsp;${stars(X.star)}</p><p style="margin:0">${esc(X.loveTxt)}${X.best.length ? " 특히 " + X.mlist(X.best, "·") + "이 좋아요." : ""}</p>${X.warn.length ? `<p style="margin:6px 0 0;font-size:13px;color:${C.sub}">⚡ ${X.mlist(X.warn, "·")}에는 서운함이나 다툼이 생기기 쉬워요. 큰 결정은 미루고 이야기를 먼저 들어 주세요.</p>` : ""}`)}
 
-  ${h2(3, "분야별 상세 풀이")}
+  ${h2(4, "분야별 상세 풀이")}
   ${fields}
 
-  ${h2(4, "12달 결혼운 달력")}
+  ${h2(5, "12달 결혼운 달력")}
+  <p style="margin:0 0 8px;font-size:13px;color:${C.sub}"><span style="color:${C.accent}">♥ 최고</span> · <span style="color:#c25b88">◎ 좋아요</span> · ○ 무난 · △ 준비 · <span style="color:#c23b5a">⚠ 주의</span> &nbsp;|&nbsp; <b style="color:${C.accent}">BEST</b> = 인연이 가장 깊어지는 달${X.best.length ? " (" + X.mlist(X.best, "·") + ")" : ""}</p>
   <table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px">${months}</table>
   <p style="margin:6px 0 0;font-size:12px;color:${C.sub}">사주의 달은 절기(입춘·경칩…)로 바뀌어서 달마다 시작하는 날이 5일 무렵이에요.</p>
 
-  ${h2(5, "2027 결혼 준비 달력")}
+  ${h2(6, "2027 결혼 준비 달력")}
   <table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px">${plan}</table>
 
-  ${h2(6, "2027 행운 키워드")}
+  ${h2(7, "2027 행운 키워드")}
   ${box(`<p style="margin:0 0 4px">부족한 <b>${L.el}</b> 기운을 채워 주는 것들이에요.</p><p style="margin:0">🎨 행운의 색: <b>${L.color}</b><br>🧭 행운의 방향: <b>${L.dir}</b><br>🔢 행운의 숫자: <b>${L.num}</b><br>💑 추천 데이트: <b>${L.place}</b><br>🎁 곁에 두면 좋은 것: <b>${L.item}</b></p>`)}
 
-  ${h2(7, "2027년을 위한 한마디")}
+  ${h2(8, "2027년을 위한 한마디")}
   <p style="margin:0 0 18px;padding:14px 16px;border-left:4px solid ${C.accent};background:${C.pink};border-radius:0 12px 12px 0">${esc(X.adv)}</p>
 
   <div style="text-align:center;margin:28px 0 8px;padding:20px 12px;border-radius:16px;background:${C.soft}">
