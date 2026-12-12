@@ -14,7 +14,7 @@ window.WP_TESTS = [
     about:"생년월일과 태어난 시간으로 결혼 성향, 잘 맞는 띠·안 맞는 띠, 부족한 기운을 채워 줄 배우자상을 알려 드려요." },
   { id:"saju-couple", title:"커플 사주 궁합", desc:"우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.", img:"saju/couple-card.svg", src:"saju/couple/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"두 사람의 일간·배우자 자리·띠·오행으로 궁합 점수와 잘 맞는 점, 안 맞는 점을 알려 드려요." },
-  { id:"saju-2027", title:"2027년 결혼운", desc:"2027년, 나의 연애·결혼 흐름은? 인연이 깊어지는 달을 알려 드려요.", img:"saju/2027-card.svg", src:"saju/2027/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
+  { id:"saju-2027", title:"2027 신년운세 · 결혼운", desc:"2027년 연애·결혼운부터 재물운, 직장운, 건강운까지! 인연이 깊어지는 달도 알려 드려요.", img:"saju/2027-card.svg", src:"saju/2027/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"생년월일로 2027년(정미년) 한 해의 결혼운과 달마다 인연이 깊어지는 달, 조심할 달, 결혼 준비하기 좋은 달을 알려 드려요." },
   { id:"saju-day", title:"우리 결혼하기 좋은 날", desc:"손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.", img:"saju/wedding-day-card.svg", src:"saju/wedding-day/", tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"두 사람의 생년월일과 원하는 기간으로 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따져 결혼식 날짜를 추천해 드려요." }

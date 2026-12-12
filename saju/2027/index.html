@@ -5,8 +5,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/i18n/i18n.js" data-dict="saju"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027년 결혼운 · 연애운</title>
-<meta name="description" content="생년월일로 보는 2027년(정미년) 결혼운과 연애운. 한 해의 흐름과 달마다 인연이 깊어지는 달, 조심할 달, 상견례·프러포즈하기 좋은 달을 알려 드려요.">
+<title>2027 신년운세 · 결혼운 · 연애운</title>
+<meta name="description" content="생년월일로 보는 2027년(정미년) 신년운세. 결혼운·연애운을 중심으로 재물운, 일·직장운, 가족운, 건강운과 달마다 인연이 깊어지는 달, 조심할 달을 알려 드려요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/saju/saju.css">
@@ -24,6 +24,16 @@
 .mo.l3{border-color:var(--accent);background:#fdf3ea}.mo.l3 .lv{background:var(--accent);color:#fff}
 .mo.l2{border-color:#e7b9cb}.mo.l2 .lv{background:#f3d6e2;color:var(--accent)}
 .mo.warn{border-color:#f0d3dc;background:#fdf6f8}.mo.warn .lv{background:#fbe0e6;color:#c23b5a}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fd{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;line-height:1.5}
+.fd .fh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px}
+.fd .fh b{font-size:1rem}
+.fd .fs{color:var(--accent);letter-spacing:1px;font-size:.95rem;white-space:nowrap}.fd .fs span{color:var(--line)}
+.fd p{margin:0;font-size:.88rem}
+.fd .tip2{display:block;margin-top:6px;font-size:.8rem;color:var(--sub)}
+.fd.love{margin:0 0 10px;border-color:var(--accent)}
+.fd.hi{border-color:var(--accent);background:#fdf3ea}.fd.lo{border-color:#f0d3dc;background:#fdf6f8}
+@media (max-width:560px){.fields{grid-template-columns:1fr}}
 .plan{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .plan li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 .plan li b{flex:none;min-width:92px}
@@ -36,15 +46,15 @@
 <body>
 <div class="app">
   <section class="box hero" id="intro">
-    <span class="kicker">2027년 결혼운</span>
-    <h1>2027년, 나의 결혼운은?</h1>
-    <p>생년월일로 2027년(정미년) 한 해의 연애·결혼 흐름과, 인연이 깊어지는 달과 조심할 달을 달마다 알려 드려요.</p>
+    <span class="kicker">2027 신년운세</span>
+    <h1>2027년 신년운세,<br>나의 연애·결혼운은?</h1>
+    <p>생년월일로 2027년(정미년) 한 해의 <b>연애·결혼운</b>을 중심으로 <b>재물운, 일·직장운, 가족운, 건강운</b>까지 보고, 인연이 깊어지는 달과 조심할 달을 달마다 알려 드려요.</p>
     <p class="culture intl-only" data-i18n="note.years"></p>
     <img class="hero-art" src="/saju/2027-card.svg" alt="" width="1500" height="1000">
     <p class="f-hint" id="loaded" hidden style="margin-top:8px">💡 결혼 사주에서 넣은 정보를 불러왔어요. 그대로 보거나 바꿔도 돼요.</p>
     <div class="form">
       <div class="person" id="me" style="text-align:left"></div>
-      <button type="button" class="btn wide" id="go">2027년 결혼운 보기</button>
+      <button type="button" class="btn wide" id="go">2027 신년운세 보기</button>
     </div>
     <p class="culture intl-only" data-i18n="note.tz"></p>
     <p class="note">생년월일은 이 기기 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요.</p>
@@ -63,22 +73,27 @@
       <div class="card"><h4 id="r-pal-h"></h4><p id="r-pal-d"></p></div>
     </div>
 
-    <div class="sec"><h3><span class="n">2</span>달마다 보는 결혼운</h3>
+    <div class="sec"><h3><span class="n">2</span>2027 분야별 운세</h3>
+      <div class="fd love" id="r-love"></div>
+      <div class="fields" id="r-fields"></div>
+    </div>
+
+    <div class="sec"><h3><span class="n">3</span>달마다 보는 결혼운</h3>
       <div class="months" id="r-months"></div>
       <p class="f-hint" style="margin-top:8px">사주의 달은 절기(입춘·경칩…)로 바뀌어서, 달마다 시작하는 날이 5일 무렵이에요.</p>
     </div>
 
-    <div class="sec"><h3><span class="n">3</span>인연이 깊어지는 달 · 조심할 달</h3>
+    <div class="sec"><h3><span class="n">4</span>인연이 깊어지는 달 · 조심할 달</h3>
       <div class="card hl"><h4>💕 인연이 깊어지는 달</h4><p id="r-best"></p></div>
       <div class="card"><h4>⚡ 조심할 달</h4><p id="r-warn"></p></div>
     </div>
 
-    <div class="sec"><h3><span class="n">4</span>2027 결혼 준비 달력</h3>
+    <div class="sec"><h3><span class="n">5</span>2027 결혼 준비 달력</h3>
       <ul class="plan" id="r-plan"></ul>
       <p class="culture intl-only" data-i18n="note.sanggyeon"></p>
     </div>
 
-    <div class="sec"><h3><span class="n">5</span>2027년을 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
+    <div class="sec"><h3><span class="n">6</span>2027년을 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
 
     <div class="actions">
       <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 공유하기</button></div>
@@ -129,6 +144,30 @@
     if (c === 3) return g === "f" ? ["연애운이 살아나는 달이에요.", "데이트·인연"] : ["약속하고 결정하기 좋은 달이에요.", "날짜·예식장 정하기"];
     return ["가족·어른과의 자리가 잘 풀리는 달이에요.", "상견례·인사"];
   }
+  /* 분야별 운세: 2027년 천간(丁, 불)과 지지(未, 흙)가 나에게 어떤 기운인지로 점수를 매겨요 */
+  var FW = {
+    money: { 0: -1, 1: 1, 2: 2, 3: 0, 4: 0 },
+    work: { 0: 0, 1: -1, 2: 1, 3: 2, 4: 1 },
+    family: { 0: 0.5, 1: 0, 2: -1, 3: -0.5, 4: 2 },
+    health: { 0: 0.5, 1: 0, 2: 0, 3: -1, 4: 1 }
+  };
+  var FT = {
+    money: ["💰 재물운", ["나가는 돈이 늘기 쉬운 해예요. 모임, 경조사, 충동구매로 지출이 커질 수 있어요.", "큰 지출과 투자는 한 번 더 따져 보고, 돈거래는 피하세요."], ["크게 늘지도 줄지도 않는 무난한 해예요. 새는 돈만 잘 막으면 차곡차곡 모을 수 있어요.", "구독, 보험 같은 고정비를 한 번 정리해 보세요."], ["돈이 들어오는 길이 넓어지는 해예요. 수입이 늘거나 모으는 감각이 좋아져요. 결혼 자금이나 신혼집 계획을 세우기 좋아요.", "들어온 돈은 바로 쓰지 말고 목표 통장을 따로 만들어 두세요."]],
+    work: ["💼 일·직장운", ["일에서 답답함이나 마찰을 느끼기 쉬운 해예요. 말 한마디로 오해가 생길 수 있어요.", "윗사람과 부딪힐 땐 바로 맞서기보다 시간을 두고 이야기하세요."], ["하던 일을 꾸준히 다지기 좋은 해예요. 눈에 띄는 변화보다 실력을 쌓는 시간이에요.", "배우고 싶던 공부나 자격증을 시작하기 좋아요."], ["일에서 인정받고 책임이 커지는 해예요. 승진, 이직, 새 역할 같은 기회가 오기 쉬워요.", "기회가 오면 잡되, 쉬는 시간도 꼭 챙기세요."]],
+    family: ["👪 가족운", ["가족 일로 신경 쓸 일이 생기기 쉬운 해예요. 의견이 엇갈려도 감정 싸움으로 번지지 않게 조심해요.", "양가가 얽힌 일은 두 사람이 먼저 의견을 맞춘 뒤 이야기하세요."], ["가족과 무난하게 지내는 해예요. 작은 일도 함께 나누면 더 가까워져요.", "한 달에 한 번은 가족과 식사하는 날을 잡아 보세요."], ["가족과 어른의 도움이 든든한 해예요. 양가 어른과 가까워지고 집안일이 잘 풀려요.", "부모님께 먼저 연락하고 고마운 마음을 표현해 보세요."]],
+    health: ["🌿 건강운", ["스트레스와 피로가 쌓이기 쉬운 해예요. 변화가 많아 몸이 먼저 신호를 보낼 수 있어요.", "정기 건강검진을 챙기고, 결혼을 앞두고 있다면 예비부부 건강검진도 함께 받아 보세요."], ["무리하지 않으면 무난한 해예요. 바쁜 달에는 피로가 쌓일 수 있어요.", "잠자는 시간과 식사 시간을 일정하게 지켜 주세요."], ["몸과 마음의 기운이 안정적인 해예요. 새로운 운동 습관을 들이기 좋아요.", "좋은 컨디션이 이어지도록 규칙적인 생활을 지켜 가세요."]]
+  };
+  function fields(meEl, ys, yb, pKey) {
+    var cs = [cat(meEl, S.STEM_EL[ys]), cat(meEl, S.BR_EL[yb])];
+    return ["money", "work", "family", "health"].map(function (k) {
+      var sc = FW[k][cs[0]] + FW[k][cs[1]];
+      if (k === "health") sc += pKey === "chung" ? -1 : pKey === "wonjin" ? -0.5 : 0;
+      if (k === "family") sc += pKey === "yuk" ? 0.5 : 0;
+      var st = Math.max(1, Math.min(5, Math.round(3 + sc * 0.7))), lvl = st >= 4 ? 2 : st === 3 ? 1 : 0;
+      return { k: k, name: FT[k][0], star: st, lvl: lvl, text: FT[k][lvl + 1][0], tip: FT[k][lvl + 1][1] };
+    });
+  }
+  var starStr = function (n) { return "★".repeat(n) + "<span>" + "★".repeat(5 - n) + "</span>"; };
   /* 2027년 1~12월의 사주 달 (1월은 2026년 소한부터의 축월) */
   var JIE = [315, 345, 15, 45, 75, 105, 135, 165, 195, 225, 255];
   function months() {
@@ -161,6 +200,10 @@
     $("r-year-d").textContent = yt[1];
     $("r-pal-h").textContent = "🏠 " + t(PAL[pKey][0]);
     $("r-pal-d").textContent = t(PAL[pKey][1]);
+    var FL = fields(meEl, ys, yb, pKey);
+    $("r-fields").innerHTML = FL.map(function (f) {
+      return '<div class="fd' + (f.lvl === 2 ? " hi" : f.lvl === 0 ? " lo" : "") + '"><div class="fh"><b>' + f.name + '</b><span class="fs" aria-label="5점 중 ' + f.star + '점">' + starStr(f.star) + "</span></div><p>" + esc(f.text) + '</p><span class="tip2">👉 ' + esc(f.tip) + "</span></div>";
+    }).join("");
     var list = months(), html = "";
     list.forEach(function (o) {
       var c = cat(meEl, S.STEM_EL[o.stem]), love = (S.STEM_EL[o.stem] === spEl ? 1 : 0) + (S.BR_EL[o.br] === spEl ? 1 : 0);
@@ -187,7 +230,9 @@
     var adv = t(star >= 4 ? "2027년은 결혼운이 활짝 열리는 해예요. 마음에 둔 일이 있다면 미루지 말고 한 걸음 내디뎌 보세요." : star === 3 ? "2027년은 무난하게 흘러가는 해예요. 좋은 달을 잘 골라 중요한 일을 계획하면 더 순조로워요." : "2027년은 조금 천천히 가는 해예요. 서두르기보다 지금의 관계를 단단히 다지는 데 마음을 쓰면 좋아요.");
     $("r-advice").innerHTML = '<p class="quote">' + adv + "</p><ul><li>" + esc(D.home) + "</li></ul>";
     $("r-chips").innerHTML = [t("정미년 🐑"), yt[0]].concat(best.length ? [t("{ms} 좋아요", { ms: mlist(best, "·") })] : []).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
-    R = { nm: nm, yt: yt, star: star, best: best, warn: warn, plan: plan, D: D, mlist: mlist };
+    var loveTxt = star >= 4 ? "연애·결혼운이 활짝 열리는 해예요. 새 인연이 생기거나, 만나는 사람과 결혼 이야기가 오가기 좋아요." : star === 3 ? "연애·결혼운이 무난하게 흐르는 해예요. 좋은 달을 골라 마음을 표현하면 관계가 한 걸음 나아가요." : "연애·결혼운이 잠시 쉬어 가는 해예요. 서두르기보다 서로를 더 깊이 알아 가는 데 마음을 쓰면 좋아요.";
+    $("r-love").innerHTML = '<div class="fh"><b>💕 연애·결혼운</b><span class="fs" aria-label="5점 중 ' + star + '점">' + starStr(star) + "</span></div><p>" + esc(t(loveTxt)) + (best.length ? " " + esc(t("특히 {ms}이 좋아요.", { ms: mlist(best, "·") })) : "") + '</p><span class="tip2">👉 ' + esc(t("자세한 흐름은 아래 '달마다 보는 결혼운'에서 확인하세요.")) + "</span>";
+    R = { FL: FL, nm: nm, yt: yt, star: star, best: best, warn: warn, plan: plan, D: D, mlist: mlist };
     $("pv").innerHTML = ""; $("msg").textContent = "";
     $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
     try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
@@ -195,14 +240,15 @@
   $("go").addEventListener("click", run);
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
-    return U.image({ kicker: t("2027년 결혼운"), big: "★".repeat(R.star) + "☆".repeat(5 - R.star), title: R.nm ? t("{n}의 2027년", { n: R.nm }) : t("나의 2027년"), chips: [R.yt[0]],
+    return U.image({ kicker: t("2027 신년운세"), big: "★".repeat(R.star) + "☆".repeat(5 - R.star), title: R.nm ? t("{n}의 2027년", { n: R.nm }) : t("나의 2027년"), chips: [R.yt[0]],
       sections: [
+        { h: t("⭐ 분야별 운세"), lines: [t("연애·결혼") + " " + "★".repeat(R.star)].concat(R.FL.map(function (f) { return f.name.replace(/^\S+\s/, "") + " " + "★".repeat(f.star); })) },
         { h: t("💕 인연이 깊어지는 달"), lines: [R.best.length ? R.mlist(R.best, " · ") : t("고르게 흘러가는 해")] },
         { h: t("⚡ 조심할 달"), lines: [R.warn.length ? R.mlist(R.warn, " · ") : t("크게 조심할 달 없음")] },
         { h: t("📅 결혼 준비 달력"), lines: R.plan.map(function (x) { return x[0].replace(/^\S+\s/, "") + ": " + x[1]; }) }
       ] });
-  }, t("2027결혼운-결과.png"));
-  U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/2027/"), t("2027년 결혼운") + " | " + t("웨딩 프로젝트"));
+  }, t("2027신년운세-결과.png"));
+  U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/2027/"), t("2027 신년운세 · 결혼운") + " | " + t("웨딩 프로젝트"));
 })();
 </script>
 </body>
