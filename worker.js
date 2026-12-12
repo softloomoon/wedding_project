@@ -460,7 +460,7 @@ async function brevoSend(env, to, toName, subject, html, tag) {
       method: "POST",
       headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
-        sender: { name: env.MAIL_FROM_NAME || "웨딩 프로젝트", email: env.MAIL_FROM || "hello@wedding-project.com" },
+        sender: { name: env.MAIL_FROM_NAME || "웨딩 프로젝트", email: env.MAIL_FROM || "contact@wedding-project.com" },
         to: [toName ? { email: to, name: toName } : { email: to }],
         subject, htmlContent: html, tags: [tag],
       }),
