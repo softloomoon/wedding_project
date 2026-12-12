@@ -34,6 +34,18 @@
 .fd.love{margin:0 0 10px;border-color:var(--accent)}
 .fd.hi{border-color:var(--accent);background:#fdf3ea}.fd.lo{border-color:#f0d3dc;background:#fdf6f8}
 @media (max-width:560px){.fields{grid-template-columns:1fr}}
+.mailbox{margin:26px 0 6px;padding:18px 16px;border-radius:20px;border:2px dashed var(--accent);background:#fff;text-align:left}
+.mailbox h3{margin:0 0 6px;font-size:1.15rem}
+.mailbox ul{margin:6px 0 12px;padding-left:1.2em;font-size:.9rem;line-height:1.6}
+.mailbox input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font:inherit;font-size:1rem;background:#fffdf9}
+.mailbox input[type=email]:focus{outline:none;border-color:var(--accent)}
+.mailbox label{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.84rem;line-height:1.5;color:var(--ink);cursor:pointer}
+.mailbox label input{margin-top:3px;flex:none;width:17px;height:17px;accent-color:var(--accent)}
+.mailbox .mf-fine{margin:4px 0 0 25px;font-size:.76rem;color:var(--sub);line-height:1.5}
+.mailbox .btn{margin-top:14px}
+.mailbox .mf-msg{margin:10px 0 0;font-size:.9rem;font-weight:700;color:var(--accent);min-height:1.2em}
+.mailbox .mf-msg.err{color:#c23b5a}
+.mailbox .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .plan{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .plan li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 .plan li b{flex:none;min-width:92px}
@@ -57,7 +69,7 @@
       <button type="button" class="btn wide" id="go">2027 신년운세 보기</button>
     </div>
     <p class="culture intl-only" data-i18n="note.tz"></p>
-    <p class="note">생년월일은 이 기기 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요.</p>
+    <p class="note">생년월일은 이 기기 안에서만 계산하고 저장하지 않아요. 결과 화면에서 "상세 풀이 메일로 받기"를 누를 때만 풀이를 만들기 위해 보내요.</p>
   </section>
 
   <section class="box result" id="result" hidden aria-live="polite">
@@ -95,6 +107,19 @@
 
     <div class="sec"><h3><span class="n">6</span>2027년을 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
 
+    <div class="mailbox" id="mailbox" hidden>
+      <h3>📩 더 자세한 풀이를 메일로 받아 보세요</h3>
+      <p style="margin:0;font-size:.9rem;color:var(--sub)">화면에는 없는 내용까지 담아 보내 드려요.</p>
+      <ul><li>분야별 <b>상세 풀이</b>와 분야마다 <b>가장 좋은 달</b></li><li><b>12달 결혼운 달력</b>과 결혼 준비 달력</li><li>내 사주의 <b>오행 분포</b>와 <b>2027 행운 키워드</b> (색·방향·숫자·데이트)</li></ul>
+      <input type="email" id="mf-email" placeholder="메일 주소를 입력해 주세요" autocomplete="email" inputmode="email" maxlength="254" aria-label="메일 주소">
+      <input type="text" id="mf-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label><input type="checkbox" id="mf-agree"><span><b>(필수)</b> 상세 풀이를 보내기 위해 메일 주소와 생년월일·태어난 시간·성별·이름을 이용하는 데 동의해요.</span></label>
+      <p class="mf-fine">보내는 데만 쓰고 웨딩 프로젝트에 저장하지 않아요. 메일은 발송 업체 Brevo(프랑스)를 통해 보내져요. 동의하지 않으면 메일을 받을 수 없지만, 화면의 결과는 그대로 볼 수 있어요. <a href="/privacy/#fortune-mail" target="_top" style="color:var(--accent)">개인정보처리방침</a></p>
+      <label id="mf-news-w" hidden><input type="checkbox" id="mf-news"><span><b>(선택)</b> 웨딩 프로젝트의 운세·결혼 준비 소식(광고성 정보 포함)을 메일로 받을게요. 언제든 수신 거부할 수 있어요.</span></label>
+      <button type="button" class="btn wide" id="mf-send">상세 풀이 메일로 받기</button>
+      <p class="mf-msg" id="mf-msg" role="status" aria-live="polite"></p>
+    </div>
+
     <div class="actions">
       <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 공유하기</button></div>
       <p class="save-msg" id="msg" role="status"></p>
@@ -109,6 +134,7 @@
 <script src="/saju/saju.js"></script>
 <script src="/saju/data.js"></script>
 <script src="/saju/ui.js"></script>
+<script src="/saju/y2027.js"></script>
 <script>
 (function () {
   var S = WPSaju, T = WPSajuText, U = WPSajuUI, esc = U.esc, $ = function (id) { return document.getElementById(id); };
@@ -118,122 +144,42 @@
   var F = U.form($("me"), { id: "me", title: "나의 정보", defYear: 1995 }), R = null;
   if (F.fill(U.loadMe())) $("loaded").hidden = false;
 
-  /* 일간 기준 관계: 0 같은 기운 1 내가 낳는 기운 2 내가 이기는 기운 3 나를 이기는 기운 4 나를 낳는 기운 */
-  var cat = function (me, el) { return ((el - me) % 5 + 5) % 5; };
-  function yearText(c, g) {
-    if (c === 0) return ["사람이 모이는 해", "새로운 사람을 만날 기회가 많은 해예요. 친구나 지인의 소개로 인연이 닿기 쉬워요. 연인이 있다면 모임이 많아지는 만큼 둘만의 시간도 꼭 챙겨 주세요."];
-    if (c === 1) return ["매력이 빛나는 해", "표현력이 좋아지고 마음을 전하기 쉬운 해예요. 고백이나 프러포즈처럼 마음을 말로 꺼내기 좋아요. 말이 앞서지 않게 한 번 더 생각하고 말하면 더 좋아요."];
-    if (c === 2) return g === "m" ? ["결혼 기운이 들어오는 해", "남성에게 재물의 기운은 배우자를 뜻해요. 2027년에는 이 기운이 들어와서 새 인연이 생기거나, 만나는 사람과 결혼 이야기가 오가기 좋은 해예요."]
-      : ["현실 준비가 잘 풀리는 해", "돈과 생활을 꾸리는 감각이 좋아지는 해예요. 결혼 예산, 신혼집, 살림 준비처럼 현실적인 일을 차근차근 해 나가기 좋아요."];
-    if (c === 3) return g === "f" ? ["결혼 기운이 들어오는 해", "여성에게 관의 기운은 배우자를 뜻해요. 2027년에는 이 기운이 들어와서 새 인연이 생기거나, 만나는 사람과 결혼 이야기가 오가기 좋은 해예요."]
-      : ["책임과 결심의 해", "약속과 책임을 무겁게 느끼는 해예요. 진지한 관계를 시작하거나 결혼을 결심하기 좋아요. 일이 바빠질 수 있으니 연인과의 시간을 일부러 챙겨 주세요."];
-    return ["든든한 도움이 따르는 해", "가족과 어른의 도움이 따르는 해예요. 양가 인사, 상견례, 혼인신고처럼 집안과 서류가 얽힌 일이 잘 풀리기 좋아요."];
-  }
-  var PAL = {
-    yuk: ["배우자 자리와 해가 합을 이뤄요", "올해의 기운(未, 양)이 내 배우자 자리와 끌어당기는 합을 이뤄요. 인연 기운이 한층 강해지는 해예요."],
-    sam: ["배우자 자리와 해가 같은 방향을 봐요", "올해의 기운(未, 양)이 내 배우자 자리와 같은 무리(삼합)예요. 함께 계획한 일이 잘 풀리기 좋아요."],
-    same: ["배우자 자리와 해가 같아요", "올해의 기운(未, 양)이 내 배우자 자리와 같은 글자예요. 바라던 관계의 모습이 또렷해지는 해예요."],
-    chung: ["배우자 자리가 흔들리는 해", "올해의 기운(未, 양)이 내 배우자 자리와 정면으로 부딪혀요(충). 이사·이직 같은 변화가 생기기 쉽고, 연인과의 생활 리듬이 흔들릴 수 있어요. 큰 결정은 충분히 이야기한 뒤에 하세요."],
-    wonjin: ["서운함을 조심할 해", "올해의 기운(未, 양)이 내 배우자 자리와 원진이에요. 작은 일에 서운함이 쌓이기 쉬우니, 감정은 그날그날 풀어 주세요."],
-    none: ["무난하게 흘러가는 해", "올해의 기운(未, 양)과 내 배우자 자리는 크게 끌어당기지도, 부딪히지도 않아요. 내 속도대로 관계를 가꿔 가기 좋아요."]
-  };
-  function monthHint(c, g) {
-    if (c === 0) return ["친구 모임이나 소개에서 인연이 닿기 쉬워요.", "소개팅"];
-    if (c === 1) return ["마음을 표현하면 잘 통하는 달이에요.", "고백·프러포즈"];
-    if (c === 2) return g === "m" ? ["연애운이 살아나는 달이에요.", "데이트·인연"] : ["예산·신혼집 같은 현실 준비가 잘 풀려요.", "예산·집 알아보기"];
-    if (c === 3) return g === "f" ? ["연애운이 살아나는 달이에요.", "데이트·인연"] : ["약속하고 결정하기 좋은 달이에요.", "날짜·예식장 정하기"];
-    return ["가족·어른과의 자리가 잘 풀리는 달이에요.", "상견례·인사"];
-  }
-  /* 분야별 운세: 2027년 천간(丁, 불)과 지지(未, 흙)가 나에게 어떤 기운인지로 점수를 매겨요 */
-  var FW = {
-    money: { 0: -1, 1: 1, 2: 2, 3: 0, 4: 0 },
-    work: { 0: 0, 1: -1, 2: 1, 3: 2, 4: 1 },
-    family: { 0: 0.5, 1: 0, 2: -1, 3: -0.5, 4: 2 },
-    health: { 0: 0.5, 1: 0, 2: 0, 3: -1, 4: 1 }
-  };
-  var FT = {
-    money: ["💰 재물운", ["나가는 돈이 늘기 쉬운 해예요. 모임, 경조사, 충동구매로 지출이 커질 수 있어요.", "큰 지출과 투자는 한 번 더 따져 보고, 돈거래는 피하세요."], ["크게 늘지도 줄지도 않는 무난한 해예요. 새는 돈만 잘 막으면 차곡차곡 모을 수 있어요.", "구독, 보험 같은 고정비를 한 번 정리해 보세요."], ["돈이 들어오는 길이 넓어지는 해예요. 수입이 늘거나 모으는 감각이 좋아져요. 결혼 자금이나 신혼집 계획을 세우기 좋아요.", "들어온 돈은 바로 쓰지 말고 목표 통장을 따로 만들어 두세요."]],
-    work: ["💼 일·직장운", ["일에서 답답함이나 마찰을 느끼기 쉬운 해예요. 말 한마디로 오해가 생길 수 있어요.", "윗사람과 부딪힐 땐 바로 맞서기보다 시간을 두고 이야기하세요."], ["하던 일을 꾸준히 다지기 좋은 해예요. 눈에 띄는 변화보다 실력을 쌓는 시간이에요.", "배우고 싶던 공부나 자격증을 시작하기 좋아요."], ["일에서 인정받고 책임이 커지는 해예요. 승진, 이직, 새 역할 같은 기회가 오기 쉬워요.", "기회가 오면 잡되, 쉬는 시간도 꼭 챙기세요."]],
-    family: ["👪 가족운", ["가족 일로 신경 쓸 일이 생기기 쉬운 해예요. 의견이 엇갈려도 감정 싸움으로 번지지 않게 조심해요.", "양가가 얽힌 일은 두 사람이 먼저 의견을 맞춘 뒤 이야기하세요."], ["가족과 무난하게 지내는 해예요. 작은 일도 함께 나누면 더 가까워져요.", "한 달에 한 번은 가족과 식사하는 날을 잡아 보세요."], ["가족과 어른의 도움이 든든한 해예요. 양가 어른과 가까워지고 집안일이 잘 풀려요.", "부모님께 먼저 연락하고 고마운 마음을 표현해 보세요."]],
-    health: ["🌿 건강운", ["스트레스와 피로가 쌓이기 쉬운 해예요. 변화가 많아 몸이 먼저 신호를 보낼 수 있어요.", "정기 건강검진을 챙기고, 결혼을 앞두고 있다면 예비부부 건강검진도 함께 받아 보세요."], ["무리하지 않으면 무난한 해예요. 바쁜 달에는 피로가 쌓일 수 있어요.", "잠자는 시간과 식사 시간을 일정하게 지켜 주세요."], ["몸과 마음의 기운이 안정적인 해예요. 새로운 운동 습관을 들이기 좋아요.", "좋은 컨디션이 이어지도록 규칙적인 생활을 지켜 가세요."]]
-  };
-  function fields(meEl, ys, yb, pKey) {
-    var cs = [cat(meEl, S.STEM_EL[ys]), cat(meEl, S.BR_EL[yb])];
-    return ["money", "work", "family", "health"].map(function (k) {
-      var sc = FW[k][cs[0]] + FW[k][cs[1]];
-      if (k === "health") sc += pKey === "chung" ? -1 : pKey === "wonjin" ? -0.5 : 0;
-      if (k === "family") sc += pKey === "yuk" ? 0.5 : 0;
-      var st = Math.max(1, Math.min(5, Math.round(3 + sc * 0.7))), lvl = st >= 4 ? 2 : st === 3 ? 1 : 0;
-      return { k: k, name: FT[k][0], star: st, lvl: lvl, text: FT[k][lvl + 1][0], tip: FT[k][lvl + 1][1] };
-    });
-  }
+  var Y27 = WPSaju2027;
   var starStr = function (n) { return "★".repeat(n) + "<span>" + "★".repeat(5 - n) + "</span>"; };
-  /* 2027년 1~12월의 사주 달 (1월은 2026년 소한부터의 축월) */
-  var JIE = [315, 345, 15, 45, 75, 105, 135, 165, 195, 225, 255];
-  function months() {
-    var out = [];
-    for (var k = 0; k < 12; k++) {
-      var i = k === 0 ? 11 : k - 1, ys = k === 0 ? ((Y - 1 - 4) % 10 + 10) % 10 : ((Y - 4) % 10 + 10) % 10;
-      var start = S._termAt(k === 0 ? 285 : JIE[k - 1], Date.UTC(Y, k, 5));
-      out.push({ m: k + 1, stem: ((ys % 5) * 2 + 2 + i) % 10, br: (i + 2) % 12, start: start });
-    }
-    out.forEach(function (o, k) { o.end = (k < 11 ? out[k + 1].start : S._termAt(285, Date.UTC(Y + 1, 0, 5))) - DAY; });
-    return out;
-  }
-  var md = function (ms) { var d = new Date(ms + 9 * 3600000); return (d.getUTCMonth() + 1) + "." + d.getUTCDate(); };
+  /* 계산은 /saju/y2027.js 에 있어요 (상세 풀이 메일도 같은 계산을 써요). 여기서는 화면에 그리기만 해요. */
   function run() {
     var r = F.read(); if (!r) return;
     U.saveMe(F);
-    var p = r.p, me = p.day[0], meEl = S.STEM_EL[me], db = p.day[1], g = r.g, nm = r.name || "";
-    var spEl = g === "m" ? (meEl + 2) % 5 : (meEl + 3) % 5;
-    var ys = ((Y - 4) % 10 + 10) % 10, yb = ((Y - 4) % 12 + 12) % 12; /* 丁未 */
-    var yc = cat(meEl, S.STEM_EL[ys]), yt = yearText(yc, g).map(function (x) { return t(x); });
-    var pr = S.brRel(db, yb), pKey = pr === "none" && T.WONJIN[db] === yb ? "wonjin" : pr;
-    var star = 3 + (S.STEM_EL[ys] === spEl ? 1.5 : 0) + (yc === 1 || yc === 4 ? 0.5 : 0) + ({ yuk: 1, sam: 0.5, same: 0.3, chung: -1, wonjin: -0.5 }[pKey] || 0);
-    star = Math.max(1, Math.min(5, Math.round(star)));
-    var D = T.DAY[me];
+    var g = r.g, nm = r.name || "", X = Y27.compute(r.p, g), D = X.D, star = X.star;
+    var yt = X.yt.map(function (x) { return t(x); }), list = X.months, best = X.best, warn = X.warn;
+    var mlist = function (a, sep) { return a.map(function (o) { return mon(o.m); }).join(t(sep)); };
     $("r-who").textContent = (nm ? t("{n} 님", { n: nm }) + " · " : "") + r.solar.y + "." + r.solar.m + "." + r.solar.d + " · " + t("{icon} {nick} 같은 사람", { icon: D.icon, nick: D.nick });
     $("r-title").innerHTML = '<span class="t2">' + (nm ? t("2027년, {n} 님에게는", { n: esc(nm) }) : t("2027년, 나에게는")) + '</span><span class="t1" style="white-space:normal"><b>' + esc(yt[0]) + "</b></span>";
-    $("r-stars").innerHTML = "★".repeat(star) + "<span>" + "★".repeat(5 - star) + "</span>";
+    $("r-stars").innerHTML = starStr(star);
     $("r-stars").setAttribute("aria-label", t("결혼운 별점 5점 중 {n}점", { n: star }));
     $("r-year-h").textContent = t("🐑 정미년(丁未) · {t}", { t: yt[0] });
     $("r-year-d").textContent = yt[1];
-    $("r-pal-h").textContent = "🏠 " + t(PAL[pKey][0]);
-    $("r-pal-d").textContent = t(PAL[pKey][1]);
-    var FL = fields(meEl, ys, yb, pKey);
+    $("r-pal-h").textContent = "🏠 " + t(X.pal[0]);
+    $("r-pal-d").textContent = t(X.pal[1]);
+    var FL = X.fields;
     $("r-fields").innerHTML = FL.map(function (f) {
       return '<div class="fd' + (f.lvl === 2 ? " hi" : f.lvl === 0 ? " lo" : "") + '"><div class="fh"><b>' + f.name + '</b><span class="fs" aria-label="5점 중 ' + f.star + '점">' + starStr(f.star) + "</span></div><p>" + esc(f.text) + '</p><span class="tip2">👉 ' + esc(f.tip) + "</span></div>";
     }).join("");
-    var list = months(), html = "";
+    var html = "";
     list.forEach(function (o) {
-      var c = cat(meEl, S.STEM_EL[o.stem]), love = (S.STEM_EL[o.stem] === spEl ? 1 : 0) + (S.BR_EL[o.br] === spEl ? 1 : 0);
-      var rel = S.brRel(db, o.br), wj = T.WONJIN[db] === o.br;
-      var pts = love + (rel === "yuk" ? 2 : rel === "sam" ? 1 : 0) - (rel === "chung" ? 2 : 0) - (wj ? 1 : 0);
-      var h = monthHint(c, g), note = h[0];
-      if (rel === "yuk") note = "배우자 자리와 합이 드는 달. 관계가 한 걸음 나아가요.";
-      if (rel === "chung") note = "생활 리듬이 흔들리기 쉬워요. 큰 결정은 한 번 더 이야기해요.";
-      else if (wj) note = "작은 말에 서운해지기 쉬워요. 마음을 말로 표현해 주세요.";
-      o.pts = pts; o.warn = rel === "chung" || wj; o.todo = t(h[1]); o.c = c;
-      o.lv = o.warn ? ["warn", "주의"] : pts >= 3 ? ["l3", "최고"] : pts === 2 ? ["l2", "좋아요"] : pts === 1 ? ["l1", "무난"] : ["l0", "준비"];
-      html += '<div class="mo ' + o.lv[0] + '"><div class="mh"><span class="mn">' + mon(o.m) + '</span><span class="lv">' + t(o.lv[1]) + '</span></div><span class="md">' + md(o.start) + " ~ " + md(o.end) + " · " + t("{gz}월", { gz: S.STEM[o.stem] + S.BR[o.br], h: S.STEM_H[o.stem] + S.BR_H[o.br] }) + "</span><p>" + t(note) + '</p><span class="todo">' + (o.warn ? t("쉬어 가기") : o.todo) + "</span></div>";
+      html += '<div class="mo ' + o.lv[0] + '"><div class="mh"><span class="mn">' + mon(o.m) + '</span><span class="lv">' + t(o.lv[1]) + '</span></div><span class="md">' + o.range + " · " + t("{gz}월", { gz: o.gz }) + "</span><p>" + t(o.note) + '</p><span class="todo">' + (o.warn ? t("쉬어 가기") : t(o.todo)) + "</span></div>";
     });
     $("r-months").innerHTML = html;
-    var best = list.filter(function (o) { return !o.warn && o.pts >= 1; }).sort(function (a, b) { return b.pts - a.pts || a.m - b.m; }).slice(0, 3).sort(function (a, b) { return a.m - b.m; });
-    var warn = list.filter(function (o) { return o.warn; });
-    var mlist = function (a, sep) { return a.map(function (o) { return mon(o.m); }).join(t(sep)); };
     $("r-best").textContent = best.length ? t("{ms}에 인연과 관계가 깊어지기 좋아요. 소개팅, 고백, 결혼 이야기를 꺼내기 좋은 때예요.", { ms: mlist(best, ", ") }) : t("크게 튀는 달 없이 고르게 흘러가는 해예요. 마음이 가는 때가 바로 좋은 때예요.");
     $("r-warn").textContent = warn.length ? t("{ms}에는 서운함이나 다툼이 생기기 쉬워요. 이때는 큰 결정을 미루고 서로의 이야기를 먼저 들어 주세요.", { ms: mlist(warn, ", ") }) : t("올해는 크게 조심할 달이 없어요. 작은 서운함만 그때그때 풀어 주세요.");
-    /* 결혼 준비 달력: 할 일마다 가장 잘 맞는 달 */
-    var pick = function (cats) { var c = list.filter(function (o) { return !o.warn && cats.indexOf(o.c) > -1; }).sort(function (a, b) { return b.pts - a.pts || a.m - b.m; }); return c.length ? mon(c[0].m) : "—"; };
-    var plan = [["💍 프러포즈", pick([1]), "마음을 표현하는 기운이 살아나는 달"], ["👪 상견례·양가 인사", pick([4]), "가족·어른과의 자리가 잘 풀리는 달"], ["💰 예산·신혼집", pick(g === "m" ? [3, 4] : [2]), "현실적인 준비가 잘 풀리는 달"], ["📅 날짜·예식장 정하기", pick(g === "m" ? [3] : [3, 2]), "약속하고 결정하기 좋은 달"]].map(function (x) { return [t(x[0]), x[1], t(x[2])]; });
+    var plan = X.plan.map(function (x) { return [t(x[0]), x[1], t(x[2])]; });
     $("r-plan").innerHTML = plan.map(function (x) { return "<li><b>" + x[0] + "</b><span><b style=\"color:var(--accent);min-width:0\">" + x[1] + "</b> · " + x[2] + "</span></li>"; }).join("");
-    var adv = t(star >= 4 ? "2027년은 결혼운이 활짝 열리는 해예요. 마음에 둔 일이 있다면 미루지 말고 한 걸음 내디뎌 보세요." : star === 3 ? "2027년은 무난하게 흘러가는 해예요. 좋은 달을 잘 골라 중요한 일을 계획하면 더 순조로워요." : "2027년은 조금 천천히 가는 해예요. 서두르기보다 지금의 관계를 단단히 다지는 데 마음을 쓰면 좋아요.");
-    $("r-advice").innerHTML = '<p class="quote">' + adv + "</p><ul><li>" + esc(D.home) + "</li></ul>";
+    $("r-advice").innerHTML = '<p class="quote">' + t(X.adv) + "</p><ul><li>" + esc(D.home) + "</li></ul>";
+    $("r-love").innerHTML = '<div class="fh"><b>💕 연애·결혼운</b><span class="fs" aria-label="5점 중 ' + star + '점">' + starStr(star) + "</span></div><p>" + esc(t(X.loveTxt)) + (best.length ? " " + esc(t("특히 {ms}이 좋아요.", { ms: mlist(best, "·") })) : "") + '</p><span class="tip2">👉 ' + esc(t("자세한 흐름은 아래 '달마다 보는 결혼운'에서 확인하세요.")) + "</span>";
     $("r-chips").innerHTML = [t("정미년 🐑"), yt[0]].concat(best.length ? [t("{ms} 좋아요", { ms: mlist(best, "·") })] : []).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
-    var loveTxt = star >= 4 ? "연애·결혼운이 활짝 열리는 해예요. 새 인연이 생기거나, 만나는 사람과 결혼 이야기가 오가기 좋아요." : star === 3 ? "연애·결혼운이 무난하게 흐르는 해예요. 좋은 달을 골라 마음을 표현하면 관계가 한 걸음 나아가요." : "연애·결혼운이 잠시 쉬어 가는 해예요. 서두르기보다 서로를 더 깊이 알아 가는 데 마음을 쓰면 좋아요.";
-    $("r-love").innerHTML = '<div class="fh"><b>💕 연애·결혼운</b><span class="fs" aria-label="5점 중 ' + star + '점">' + starStr(star) + "</span></div><p>" + esc(t(loveTxt)) + (best.length ? " " + esc(t("특히 {ms}이 좋아요.", { ms: mlist(best, "·") })) : "") + '</p><span class="tip2">👉 ' + esc(t("자세한 흐름은 아래 '달마다 보는 결혼운'에서 확인하세요.")) + "</span>";
-    R = { FL: FL, nm: nm, yt: yt, star: star, best: best, warn: warn, plan: plan, D: D, mlist: mlist };
+    R = { FL: FL, nm: nm, yt: yt, star: star, best: best, warn: warn, plan: plan, D: D, mlist: mlist, input: r };
     $("pv").innerHTML = ""; $("msg").textContent = "";
+    if (window.WPFortuneMail) WPFortuneMail.reset();
     $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
     try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
   }
@@ -248,6 +194,34 @@
         { h: t("📅 결혼 준비 달력"), lines: R.plan.map(function (x) { return x[0].replace(/^\S+\s/, "") + ": " + x[1]; }) }
       ] });
   }, t("2027신년운세-결과.png"));
+  /* 상세 풀이 메일 받기 (서버에 Brevo 키가 있을 때만 보여요) */
+  (function () {
+    var box = $("mailbox"), btn = $("mf-send"), msg = $("mf-msg"), busy = false;
+    var say = function (t2, err) { msg.textContent = t2; msg.className = "mf-msg" + (err ? " err" : ""); };
+    window.WPFortuneMail = { reset: function () { say(""); btn.disabled = false; } };
+    fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) {
+      if (!c || !c.mail) return;
+      box.hidden = false; $("mf-news-w").hidden = !c.mailNews;
+    }).catch(function () {});
+    btn.addEventListener("click", function () {
+      if (busy || !R) return;
+      var email = $("mf-email").value.trim();
+      if (!/^[^\s@<>"']+@[^\s@<>"']+\.[a-zA-Z]{2,}$/.test(email)) { say("메일 주소를 다시 확인해 주세요.", true); $("mf-email").focus(); return; }
+      if (!$("mf-agree").checked) { say("필수 동의에 체크해 주세요.", true); return; }
+      var raw = F.raw(), r = R.input, body = { email: email, agree: true, news: !$("mf-news-w").hidden && $("mf-news").checked, y: r.solar.y, m: r.solar.m, d: r.solar.d, g: r.g, name: r.name || "", hp: $("mf-hp").value };
+      if (!raw.nt && raw.t && raw.t.indexOf(":") > 0) { body.hh = +raw.t.split(":")[0]; body.mm = +raw.t.split(":")[1]; }
+      busy = true; btn.disabled = true; say("보내는 중이에요…");
+      fetch("/api/fortune-mail", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok && d.ok, reason: d.reason }; }); })
+        .then(function (o) {
+          busy = false;
+          if (o.ok) { say("메일을 보냈어요! 몇 분 안에 도착해요. 안 보이면 스팸함도 확인해 주세요. 📬"); return; }
+          btn.disabled = false;
+          say(o.reason === "rate_limited" ? "오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요." : o.reason === "daily_full" ? "오늘 보낼 수 있는 메일이 모두 나갔어요. 내일 다시 시도해 주세요." : "메일을 보내지 못했어요. 메일 주소를 확인하고 잠시 뒤 다시 시도해 주세요.", true);
+        })
+        .catch(function () { busy = false; btn.disabled = false; say("연결이 불안정해요. 잠시 뒤 다시 시도해 주세요.", true); });
+    });
+  })();
   U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/2027/"), t("2027 신년운세 · 결혼운") + " | " + t("웨딩 프로젝트"));
 })();
 </script>

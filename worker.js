@@ -14,6 +14,10 @@
    공개 API 는 이메일 주소를 절대 돌려주지 않습니다.
 */
 import { DurableObject } from "cloudflare:workers";
+/* 사주 계산 (브라우저와 같은 파일). 상세 풀이 메일을 만들 때 써요. */
+import "./saju/saju.js";
+import "./saju/data.js";
+import "./saju/y2027.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 const TOPICS = ["결혼 준비 및 비용", "연인 관계 및 가치관", "예식 및 신혼생활", "기타 궁금한 점"];
@@ -131,6 +135,16 @@ export class QuestionBoard extends DurableObject {
     if (n >= 60) return "daily_limit";
     this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, 'pair', ?)", key, now);
     return null;
+  }
+  /* 상세 풀이 메일: 하루 보내는 양 제한 (같은 접속 5통, 같은 메일 주소 2통, 전체 250통 — Brevo 무료 하루 300통 안에서) */
+  mailQuota(ipKey, toKey, max) {
+    const now = Date.now(), DAY = 86400000;
+    this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
+    const n = (key, kind) => this.first("SELECT COUNT(*) AS n FROM qna_rate WHERE key = ? AND kind = ?", key, kind).n;
+    if (n("all", "mail-all") >= (max || 250)) return { ok: false, reason: "daily_full" };
+    if (n(ipKey, "mail-ip") >= 5 || n(toKey, "mail-to") >= 2) return { ok: false, reason: "rate_limited" };
+    for (const [k, kind] of [["all", "mail-all"], [ipKey, "mail-ip"], [toKey, "mail-to"]]) this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, ?, ?)", k, kind, now);
+    return { ok: true };
   }
   pairCreate(a, key) {
     /* 6개월이 지난 기록은 지워요 (개인정보처리방침 3번) */
@@ -418,6 +432,120 @@ async function sendMail(env, to, subject, body) {
 const mailWrap = (inner) =>
   `<div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.7;color:#3a2430;max-width:560px">${inner}<p style="color:#9a7d83;font-size:13px;margin-top:24px">Wedding Project 익명 질문방</p></div>`;
 const quote = (t) => `<blockquote style="margin:12px 0;padding:12px 16px;background:#f8efe2;border-radius:12px;white-space:pre-wrap">${esc(t)}</blockquote>`;
+
+/* ---------- 2027 신년운세 상세 풀이 메일 ---------- */
+function fortuneInput(d) {
+  if (!d || typeof d !== "object") return null;
+  const email = String(d.email || "").trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(email)) return null;
+  if (d.agree !== true) return null; /* 개인정보 수집·이용 동의(필수) */
+  const y = +d.y, m = +d.m, day = +d.d;
+  if (!(y >= 1930 && y <= 2050 && m >= 1 && m <= 12 && day >= 1 && day <= 31)) return null;
+  const dt = new Date(Date.UTC(y, m - 1, day));
+  if (dt.getUTCMonth() !== m - 1) return null;
+  const birth = { y, m, d: day };
+  if (d.hh != null && d.hh !== "") {
+    const hh = +d.hh, mm = +(d.mm || 0);
+    if (!(hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59)) return null;
+    birth.hh = hh; birth.mm = mm;
+  }
+  const g = d.g === "m" ? "m" : d.g === "f" ? "f" : "";
+  if (!g) return null;
+  const name = String(d.name || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 12);
+  return { email, birth, g, name, news: d.news === true };
+}
+async function brevoSend(env, to, toName, subject, html, tag) {
+  try {
+    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        sender: { name: env.MAIL_FROM_NAME || "웨딩 프로젝트", email: env.MAIL_FROM || "hello@wedding-project.com" },
+        to: [toName ? { email: to, name: toName } : { email: to }],
+        subject, htmlContent: html, tags: [tag],
+      }),
+    });
+    if (!r.ok) console.log("brevo send failed", r.status, (await r.text()).slice(0, 300));
+    return r.ok;
+  } catch (e) {
+    console.log("brevo send error", e && e.message);
+    return false;
+  }
+}
+/* 운세 소식 받기에 동의한 사람만 Brevo 연락처 목록(BREVO_LIST_ID)에 넣어요. 수신 거부는 Brevo가 메일마다 붙여 줘요. */
+async function brevoAddContact(env, email, source) {
+  try {
+    await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ email, listIds: [+env.BREVO_LIST_ID], updateEnabled: true, attributes: { SOURCE: source, OPTIN_AT: new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) } }),
+    });
+  } catch (e) {}
+}
+function fortuneMailHtml(X, v, origin) {
+  const C = { ink: "#3a2430", sub: "#8a6f76", accent: "#a3265c", line: "#ecd9ce", paper: "#fbf5ee", soft: "#fdf3ea", pink: "#fdf6f8" };
+  const utm = (path, c) => `${origin}${path}?utm_source=brevo&utm_medium=email&utm_campaign=fortune2027&utm_content=${c}`;
+  const stars = (n) => `<span style="color:${C.accent};letter-spacing:1px">${"★".repeat(n)}</span><span style="color:#e0cfc6;letter-spacing:1px">${"★".repeat(5 - n)}</span>`;
+  const h2 = (n, t) => `<h2 style="margin:30px 0 12px;font-size:19px;color:${C.ink}"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:${C.accent};color:#fff;font-size:14px;margin-right:8px">${n}</span>${esc(t)}</h2>`;
+  const box = (inner, hl) => `<div style="margin:0 0 10px;padding:14px 16px;border-radius:14px;border:2px solid ${hl ? C.accent : C.line};background:${hl ? C.soft : "#fff"}">${inner}</div>`;
+  const btn = (href, label) => `<a href="${href}" style="display:inline-block;margin:4px 0;padding:12px 22px;border-radius:999px;background:${C.accent};color:#fff;text-decoration:none;font-weight:700">${esc(label)}</a>`;
+  const nm = v.name ? esc(v.name) + " 님" : "";
+  const D = X.D, E = X.counts;
+  const elRow = globalThis.WPSaju2027.EL.map((e, i) => `<td style="padding:6px 0;text-align:center;font-size:13px;color:${C.sub}">${e}<br><b style="font-size:17px;color:${C.ink}">${E[i]}</b></td>`).join("");
+  const months = X.months.map((o) => {
+    const col = o.warn ? "#c23b5a" : o.lv[0] === "l3" ? C.accent : o.lv[0] === "l2" ? "#c25b88" : C.sub;
+    return `<tr><td style="padding:9px 8px;border-top:1px solid ${C.line};white-space:nowrap;vertical-align:top"><b>${o.m}월</b><br><span style="font-size:11px;color:${C.sub}">${o.range}</span></td><td style="padding:9px 8px;border-top:1px solid ${C.line};vertical-align:top;white-space:nowrap"><b style="color:${col}">${o.lv[1]}</b></td><td style="padding:9px 8px;border-top:1px solid ${C.line};font-size:14px;vertical-align:top">${esc(o.note)}<br><span style="font-size:12px;color:${C.accent}">${o.warn ? "쉬어 가기" : esc(o.todo)}</span></td></tr>`;
+  }).join("");
+  const fields = X.fields.map((f) => box(`<p style="margin:0 0 6px;font-size:16px"><b>${f.name}</b> &nbsp;${stars(f.star)}</p><p style="margin:0 0 8px">${esc(f.text)}</p><p style="margin:0 0 8px">${esc(f.more)}</p><p style="margin:0;font-size:13px;color:${C.sub}">📅 이 분야가 가장 좋은 달: <b style="color:${C.accent}">${f.bestMonth}</b><br>👉 ${esc(f.tip)}</p>`, f.lvl === 2)).join("");
+  const plan = X.plan.map((x) => `<tr><td style="padding:8px;border-top:1px solid ${C.line}">${esc(x[0])}</td><td style="padding:8px;border-top:1px solid ${C.line};white-space:nowrap"><b style="color:${C.accent}">${esc(x[1])}</b></td><td style="padding:8px;border-top:1px solid ${C.line};font-size:13px;color:${C.sub}">${esc(x[2])}</td></tr>`).join("");
+  const L = X.luck;
+  const body = `
+<div style="background:${C.paper};padding:24px 12px;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:${C.ink};font-size:15px;line-height:1.7">
+<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:22px;padding:28px 22px;border:2px solid ${C.line}">
+  <p style="margin:0;color:${C.accent};font-weight:700;font-size:13px">WEDDING PROJECT · 2027 신년운세 상세 풀이</p>
+  <h1 style="margin:8px 0 6px;font-size:24px;line-height:1.35">${nm ? nm + "의 " : ""}2027년,<br><span style="color:${C.accent}">${esc(X.yt[0])}</span></h1>
+  <p style="margin:0;font-size:22px">${stars(X.star)}</p>
+  <p style="margin:8px 0 0;color:${C.sub};font-size:13px">${v.birth.y}.${v.birth.m}.${v.birth.d} · ${D.icon} ${esc(D.nick)} 같은 사람</p>
+
+  ${h2(1, "내 사주 한눈에")}
+  ${box(`<p style="margin:0 0 6px"><b>${D.icon} ${esc(D.nick)}</b> · ${esc(D.type)}</p><p style="margin:0">${esc(D.home)}</p>`)}
+  <table role="presentation" width="100%" style="border-collapse:collapse;background:${C.soft};border-radius:12px;margin:0 0 8px"><tr>${elRow}</tr></table>
+  <p style="margin:0;font-size:14px">내 사주에는 <b>${X.strong}</b> 기운이 가장 많고, <b>${X.weak}</b> 기운이 가장 적어요. 2027년에는 부족한 <b>${X.weak}</b> 기운을 채워 주면 흐름이 한결 부드러워져요. (아래 6번 행운 키워드 참고)</p>
+
+  ${h2(2, "2027년 총운")}
+  ${box(`<p style="margin:0 0 6px"><b>🐑 정미년(丁未) · ${esc(X.yt[0])}</b></p><p style="margin:0">${esc(X.yt[1])}</p>`, true)}
+  ${box(`<p style="margin:0 0 6px"><b>🏠 ${esc(X.pal[0])}</b></p><p style="margin:0">${esc(X.pal[1])}</p>`)}
+  ${box(`<p style="margin:0 0 6px;font-size:16px"><b>💕 연애·결혼운</b> &nbsp;${stars(X.star)}</p><p style="margin:0">${esc(X.loveTxt)}${X.best.length ? " 특히 " + X.mlist(X.best, "·") + "이 좋아요." : ""}</p>${X.warn.length ? `<p style="margin:6px 0 0;font-size:13px;color:${C.sub}">⚡ ${X.mlist(X.warn, "·")}에는 서운함이나 다툼이 생기기 쉬워요. 큰 결정은 미루고 이야기를 먼저 들어 주세요.</p>` : ""}`)}
+
+  ${h2(3, "분야별 상세 풀이")}
+  ${fields}
+
+  ${h2(4, "12달 결혼운 달력")}
+  <table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px">${months}</table>
+  <p style="margin:6px 0 0;font-size:12px;color:${C.sub}">사주의 달은 절기(입춘·경칩…)로 바뀌어서 달마다 시작하는 날이 5일 무렵이에요.</p>
+
+  ${h2(5, "2027 결혼 준비 달력")}
+  <table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px">${plan}</table>
+
+  ${h2(6, "2027 행운 키워드")}
+  ${box(`<p style="margin:0 0 4px">부족한 <b>${L.el}</b> 기운을 채워 주는 것들이에요.</p><p style="margin:0">🎨 행운의 색: <b>${L.color}</b><br>🧭 행운의 방향: <b>${L.dir}</b><br>🔢 행운의 숫자: <b>${L.num}</b><br>💑 추천 데이트: <b>${L.place}</b><br>🎁 곁에 두면 좋은 것: <b>${L.item}</b></p>`)}
+
+  ${h2(7, "2027년을 위한 한마디")}
+  <p style="margin:0 0 18px;padding:14px 16px;border-left:4px solid ${C.accent};background:${C.pink};border-radius:0 12px 12px 0">${esc(X.adv)}</p>
+
+  <div style="text-align:center;margin:28px 0 8px;padding:20px 12px;border-radius:16px;background:${C.soft}">
+    <p style="margin:0 0 10px"><b>만나는 사람이 있다면, 두 사람의 궁합도 볼까요?</b></p>
+    ${btn(utm("/saju/couple/", "couple"), "커플 사주 궁합 보기 →")}
+    <p style="margin:16px 0 10px"><b>결혼을 준비 중이라면</b></p>
+    ${btn(utm("/saju/wedding-day/", "weddingday"), "결혼하기 좋은 날 고르기 →")}<br>
+    ${btn(utm("/info/checklist/", "checklist"), "결혼 준비 체크리스트 →")}
+  </div>
+  <p style="margin:18px 0 0;font-size:13px;text-align:center"><a href="${utm("/saju/2027/", "again")}" style="color:${C.accent}">웨딩 프로젝트에서 2027 신년운세 다시 보기</a></p>
+</div>
+<p style="max-width:600px;margin:14px auto 0;font-size:12px;color:${C.sub};line-height:1.6;text-align:center">이 메일은 웨딩 프로젝트(wedding-project.com)에서 직접 요청하신 상세 풀이예요. 사주는 재미로 참고하는 전통 풀이이고, 중요한 결정은 두 분의 마음과 상황을 먼저 봐 주세요.<br>메일 주소와 생년월일은 이 메일을 보내는 데만 쓰고 웨딩 프로젝트에 저장하지 않아요. 문의: <a href="${origin}/contact/" style="color:${C.sub}">${origin.replace(/^https?:\/\//, "")}/contact</a></p>
+</div>`;
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0">${body}</body></html>`;
+}
 
 async function modLink(env, origin, kind, id, action) {
   return `${origin}/api/mod?k=${kind}&id=${id}&a=${action}&t=${await sign(env, `mod|${kind}|${id}|${action}`)}`;
@@ -901,8 +1029,24 @@ export default {
       }
       return json({ ok: true });
     }
+    /* 2027 신년운세 상세 풀이를 메일로 보내요 (Brevo). 생년월일과 메일 주소는 보내는 데만 쓰고 저장하지 않아요. */
+    if (path === "/api/fortune-mail" && method === "POST") {
+      if (!env.BREVO_API_KEY) return json({ ok: false, reason: "not_ready" }, 503);
+      const d = await readJson(request);
+      const v = fortuneInput(d);
+      if (!v) return json({ ok: false, reason: "bad_request" }, 400);
+      if (d.hp) return json({ ok: true }); /* 자동 등록 함정 칸 */
+      const q = await board.mailQuota(await visitorKey(request, env), (await sha("mail|" + v.email)).slice(0, 24), +env.MAIL_DAILY_MAX || 250);
+      if (!q.ok) return json(q, 429);
+      let X;
+      try { X = globalThis.WPSaju2027.compute(globalThis.WPSaju.pillars(v.birth), v.g); } catch (e) { return json({ ok: false, reason: "bad_request" }, 400); }
+      const sent = await brevoSend(env, v.email, v.name, `${v.name ? v.name + " 님의 " : ""}2027 신년운세 상세 풀이가 도착했어요`, fortuneMailHtml(X, v, origin), "fortune-2027");
+      if (!sent) return json({ ok: false, reason: "send_failed" }, 502);
+      if (v.news && env.BREVO_LIST_ID) ctx.waitUntil(brevoAddContact(env, v.email, "2027 신년운세"));
+      return json({ ok: true });
+    }
     if (path === "/api/config" && method === "GET") {
-      return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS });
+      return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS, mail: !!env.BREVO_API_KEY, mailNews: !!(env.BREVO_API_KEY && env.BREVO_LIST_ID) });
     }
 
     /* 결혼 가치관 맞춰보기: 답 저장(코드 만들기) · 불러오기 · 상대 답 저장 */
