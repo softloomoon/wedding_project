@@ -36,7 +36,14 @@
 @media (max-width:560px){.fields{grid-template-columns:1fr}}
 .mailbox{margin:26px 0 6px;padding:18px 16px;border-radius:20px;border:2px dashed var(--accent);background:#fff;text-align:left}
 .mailbox h3{margin:0 0 6px;font-size:1.15rem}
-.mailbox ul{margin:6px 0 12px;padding-left:1.2em;font-size:.9rem;line-height:1.6}
+.mf-teaser{margin:12px 0 14px;display:grid;gap:8px}
+.mf-t{padding:10px 12px;border-radius:14px;background:#fdf6f8;border:1.5px solid #f0d3dc;font-size:.86rem;line-height:1.55}
+.mf-t b.h{display:block;margin:0 0 3px;font-size:.92rem;color:var(--ink)}
+.mf-t .hz{font-family:serif;font-size:1.15rem;font-weight:700;color:var(--accent)}
+.mf-t ol{margin:4px 0 0;padding-left:1.2em}
+.mf-t .blur{filter:blur(4.5px);user-select:none;color:var(--sub)}
+.mf-t .more{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--accent)}
+.mailbox .mf-limit{margin:8px 0 0;font-size:.76rem;color:var(--sub);text-align:center}
 .mailbox input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font:inherit;font-size:1rem;background:#fffdf9}
 .mailbox input[type=email]:focus{outline:none;border-color:var(--accent)}
 .mailbox label{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.84rem;line-height:1.5;color:var(--ink);cursor:pointer}
@@ -108,15 +115,16 @@
     <div class="sec"><h3><span class="n">6</span>2027년을 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
 
     <div class="mailbox" id="mailbox" hidden>
-      <h3>📩 더 자세한 풀이를 메일로 받아 보세요</h3>
-      <p style="margin:0;font-size:.9rem;color:var(--sub)">화면에는 없는 내용까지 담아 보내 드려요.</p>
-      <ul><li>한자로 보는 내 <b>사주팔자 8글자</b>와 오행 분포</li><li>내 사주로 본 <b>연애·결혼에서 유의할 점</b>과 넘어서면 좋아지는 점</li><li>분야별 <b>상세 풀이</b>와 분야마다 <b>가장 좋은 달</b></li><li><b>12달 결혼운 달력</b>(BEST 달 표시)과 <b>2027 행운 키워드</b></li></ul>
+      <h3 id="mf-title">📩 나만을 위한 상세 풀이가 준비됐어요</h3>
+      <p style="margin:0;font-size:.9rem;color:var(--sub)">화면에는 없는 내용이에요. 메일로 보내 드려요.</p>
+      <div class="mf-teaser" id="mf-teaser"></div>
       <input type="email" id="mf-email" placeholder="메일 주소를 입력해 주세요" autocomplete="email" inputmode="email" maxlength="254" aria-label="메일 주소">
       <input type="text" id="mf-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label><input type="checkbox" id="mf-agree"><span><b>(필수)</b> 상세 풀이를 보내기 위해 메일 주소와 생년월일·태어난 시간·성별·이름을 이용하는 데 동의해요.</span></label>
       <p class="mf-fine">보내는 데만 쓰고 웨딩 프로젝트에 저장하지 않아요. 메일은 발송 업체 Brevo(프랑스)를 통해 보내져요. 동의하지 않으면 메일을 받을 수 없지만, 화면의 결과는 그대로 볼 수 있어요. <a href="/privacy/#fortune-mail" target="_top" style="color:var(--accent)">개인정보처리방침</a></p>
       <label id="mf-news-w" hidden><input type="checkbox" id="mf-news"><span><b>(선택)</b> 웨딩 프로젝트의 운세·결혼 준비 소식(광고성 정보 포함)을 메일로 받을게요. 언제든 수신 거부할 수 있어요.</span></label>
       <button type="button" class="btn wide" id="mf-send">상세 풀이 메일로 받기</button>
+      <p class="mf-limit">같은 메일 주소로는 하루 2번까지 받을 수 있어요. 메일이 안 보이면 스팸함도 확인해 주세요.</p>
       <p class="mf-msg" id="mf-msg" role="status" aria-live="polite"></p>
     </div>
 
@@ -179,7 +187,7 @@
     $("r-chips").innerHTML = [t("정미년 🐑"), yt[0]].concat(best.length ? [t("{ms} 좋아요", { ms: mlist(best, "·") })] : []).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("");
     R = { FL: FL, nm: nm, yt: yt, star: star, best: best, warn: warn, plan: plan, D: D, mlist: mlist, input: r };
     $("pv").innerHTML = ""; $("msg").textContent = "";
-    if (window.WPFortuneMail) WPFortuneMail.reset();
+    if (window.WPFortuneMail) WPFortuneMail.reset(X, nm);
     $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
     try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
   }
@@ -198,7 +206,21 @@
   (function () {
     var box = $("mailbox"), btn = $("mf-send"), msg = $("mf-msg"), busy = false;
     var say = function (t2, err) { msg.textContent = t2; msg.className = "mf-msg" + (err ? " err" : ""); };
-    window.WPFortuneMail = { reset: function () { say(""); btn.disabled = false; } };
+    /* 결과마다 그 사람 사주로 메일 내용 일부를 맛보기로 보여 줘요 */
+    function teaser(X, nm) {
+      var S = WPSaju, D = X.D, who = (nm ? esc(nm) + " 님" : "나");
+      var warn = X.care.warn.concat(X.many ? [X.many] : []);
+      var stars = X.fields.filter(function (f) { return f.lvl === 2; }).map(function (f) { return f.name.replace(/^\S+\s/, ""); });
+      $("mf-title").innerHTML = "📩 " + D.icon + " " + esc(D.nick) + "인 " + who + "만을 위한 상세 풀이";
+      $("mf-teaser").innerHTML =
+        '<div class="mf-t"><b class="h">⚠️ 연애·결혼, 이것만은 꼭 알아야 해요</b>' +
+          '<ol><li>' + esc(warn[0]) + '</li>' + warn.slice(1).map(function (w) { return '<li class="blur" aria-hidden="true">' + esc(w) + "</li>"; }).join("") + '</ol>' +
+          '<span class="more">🌱 이걸 넘어서면 좋아지는 점 ' + X.care.grow.length + "가지까지 메일로</span></div>" +
+        '<div class="mf-t"><b class="h">🀄 한자로 보는 내 사주팔자</b>나를 뜻하는 글자 <span class="hz">' + S.STEM_H[X.p.day[0]] + "</span>(" + S.STEM[X.p.day[0]] + ") 외 " + (X.p.hour ? 7 : 5) + "글자와 오행 분포, 가장 많은 기운·부족한 기운</div>" +
+        '<div class="mf-t"><b class="h">📅 12달 결혼운 달력 · 분야별 가장 좋은 달</b>인연이 가장 깊어지는 <b>BEST 달 ' + X.best.length + "개</b>" + (stars.length ? ", 올해 특히 좋은 <b>" + esc(stars.join("·")) + "</b>이 가장 빛나는 달" : "") + "</div>" +
+        '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 <b>' + X.weak + '</b> 기운을 채워 줄 <span class="blur" aria-hidden="true">행운의 색 · 숫자 · 방향</span>, 추천 데이트 장소</div>';
+    }
+    window.WPFortuneMail = { reset: function (X, nm) { say(""); btn.disabled = false; if (X) teaser(X, nm); } };
     fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) {
       if (!c || !c.mail) return;
       box.hidden = false; $("mf-news-w").hidden = !c.mailNews;
