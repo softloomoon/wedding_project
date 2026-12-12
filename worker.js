@@ -482,8 +482,8 @@ async function brevoAddContact(env, email, source) {
     });
   } catch (e) {}
 }
-/* 상세 풀이 메일 색 (포인트는 핑크, 배경은 차분하게) */
-const MAIL_COLORS = { ink: "#3a2430", sub: "#8a6f76", accent: "#a3265c", line: "#ecd9ce", paper: "#fbf5ee", soft: "#fdf3ea", pink: "#fdf6f8", empty: "#e0cfc6" };
+/* 상세 풀이 메일 색: 라벤더 그레이 (포인트는 핑크, 배경은 차분하게) */
+const MAIL_COLORS = { ink: "#332a35", sub: "#7d7486", accent: "#a3265c", line: "#e5e0ec", paper: "#f6f5f9", soft: "#f5f2f9", pink: "#fbf7fb", empty: "#ddd7e6" };
 function fortuneMailHtml(X, v, origin) {
   const C = MAIL_COLORS;
   const utm = (path, c) => `${origin}${path}?utm_source=brevo&utm_medium=email&utm_campaign=fortune2027&utm_content=${c}`;
