@@ -18,6 +18,8 @@ import { DurableObject } from "cloudflare:workers";
 import "./saju/saju.js";
 import "./saju/data.js";
 import "./saju/y2027.js";
+/* 테스트 목록 (iframe 처음 높이를 미리 잡는 데 써요) */
+import "./tests-data.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 const TOPICS = ["결혼 준비 및 비용", "연인 관계 및 가치관", "예식 및 신혼생활", "기타 궁금한 점"];
@@ -434,6 +436,11 @@ const mailWrap = (inner) =>
 const quote = (t) => `<blockquote style="margin:12px 0;padding:12px 16px;background:#f8efe2;border-radius:12px;white-space:pre-wrap">${esc(t)}</blockquote>`;
 
 /* ---------- 2027 신년운세 상세 풀이 메일 ---------- */
+/* 테스트 화면 높이를 처음부터 잡아 둬요 (tests-data.js 의 fh). 휴대폰·PC 높이는 CSS 가 골라 써요. */
+function frameVars(path) {
+  const t = (globalThis.WP_TESTS || []).find((x) => "/" + x.src === path);
+  return t && t.fh ? ` style="--fh-m:${t.fh[0]}px;--fh-d:${t.fh[1]}px"` : "";
+}
 function fortuneInput(d) {
   if (!d || typeof d !== "object") return null;
   const email = String(d.email || "").trim().toLowerCase();
@@ -855,7 +862,7 @@ async function testPage(request, env, url, lang) {
   if (h1 > -1 && h2 > h1) page = page.slice(0, h1) + '<main id="view-home" hidden></main>' + page.slice(h2 + "<!--/home-->".length);
   page = page.replace('<body class="is-home">', '<body class="playing">')
     .replace('<main id="view-test" class="test" hidden>', '<main id="view-test" class="test">')
-    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no" src="${path}?embed=1${lang ? "&amp;lang=" + lang : ""}" data-preloaded="${pg.id}"></iframe>${lang ? "" : guideHtml(path)}`);
+    .replace('<iframe class="test-frame" id="test-frame" title="테스트" scrolling="no"></iframe>', `<iframe class="test-frame" id="test-frame" title="${esc(pg.title.split(" | ")[0])}" scrolling="no"${frameVars(path)} src="${path}?embed=1${lang ? "&amp;lang=" + lang : ""}" data-preloaded="${pg.id}"></iframe>${lang ? "" : guideHtml(path)}`);
   if (!lang) page = withAlt(page, url.origin, path);
   return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
 }

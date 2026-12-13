@@ -191,7 +191,12 @@
     $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
     try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
   }
-  $("go").addEventListener("click", run);
+  /* 누르자마자 "풀이 중…"을 먼저 보여 주고 계산해요 (버튼 반응이 느려 보이지 않게) */
+  $("go").addEventListener("click", function () {
+    var b = $("go"), txt = b.textContent; if (b.disabled) return;
+    b.disabled = true; b.textContent = "풀이 중…";
+    requestAnimationFrame(function () { setTimeout(function () { try { run(); } finally { b.disabled = false; b.textContent = txt; } }, 0); });
+  });
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
     return U.image({ kicker: t("2027 신년운세"), big: "★".repeat(R.star) + "☆".repeat(5 - R.star), title: R.nm ? t("{n}의 2027년", { n: R.nm }) : t("나의 2027년"), chips: [R.yt[0]],
@@ -220,7 +225,9 @@
         '<div class="mf-t"><b class="h">📅 12달 결혼운 달력 · 분야별 가장 좋은 달</b>인연이 가장 깊어지는 <b>BEST 달 ' + X.best.length + "개</b>" + (stars.length ? ", 올해 특히 좋은 <b>" + esc(stars.join("·")) + "</b>이 가장 빛나는 달" : "") + "</div>" +
         '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 <b>' + X.weak + '</b> 기운을 채워 줄 <span class="blur" aria-hidden="true">행운의 색 · 숫자 · 방향</span>, 추천 데이트 장소</div>';
     }
-    window.WPFortuneMail = { reset: function (X, nm) { say(""); btn.disabled = false; if (X) teaser(X, nm); } };
+    window.WPFortuneMail = { reset: function (X, nm) { say(""); btn.disabled = false; btn.textContent = "상세 풀이 메일로 받기"; if (X) teaser(X, nm); } };
+    /* 주소를 고치면 안내를 지우고 다시 보낼 수 있게 해요 */
+    $("mf-email").addEventListener("input", function () { if (!busy) { btn.disabled = false; if (msg.textContent) say(""); btn.textContent = "상세 풀이 메일로 받기"; } });
     fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) {
       if (!c || !c.mail) return;
       box.hidden = false; $("mf-news-w").hidden = !c.mailNews;
@@ -237,8 +244,8 @@
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok && d.ok, reason: d.reason }; }); })
         .then(function (o) {
           busy = false;
-          if (o.ok) { say("메일을 보냈어요! 몇 분 안에 도착해요. 안 보이면 스팸함도 확인해 주세요. 📬"); return; }
           btn.disabled = false;
+          if (o.ok) { say(email + " 으로 메일을 보냈어요! 몇 분 안에 도착해요. 안 보이면 스팸함도 확인해 주세요. 주소가 틀렸다면 고쳐서 다시 눌러 주세요. 📬"); btn.textContent = "다시 보내기"; return; }
           say(o.reason === "rate_limited" ? "오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요." : o.reason === "daily_full" ? "오늘 보낼 수 있는 메일이 모두 나갔어요. 내일 다시 시도해 주세요." : "메일을 보내지 못했어요. 메일 주소를 확인하고 잠시 뒤 다시 시도해 주세요.", true);
         })
         .catch(function () { busy = false; btn.disabled = false; say("연결이 불안정해요. 잠시 뒤 다시 시도해 주세요.", true); });

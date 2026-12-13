@@ -109,7 +109,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .test-box{margin-top:24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,48px);align-items:center;border:2px dashed var(--line);border-radius:26px;overflow:hidden;background:var(--card-bg)}
 .test-art{background:var(--tone);align-self:stretch;display:grid;place-items:center;padding:24px}
 .test-art svg{width:86%;height:auto}
-.test-frame{display:block;width:100%;height:760px;margin-top:20px;border:2px dashed var(--line);border-radius:22px;background:var(--card-bg);overflow:hidden}
+@media (max-width:600px){.test-frame{height:var(--fh-m,760px)}}
+.test-frame{display:block;width:100%;height:var(--fh-d,760px);margin-top:20px;border:2px dashed var(--line);border-radius:22px;background:var(--card-bg);overflow:hidden}
 /* 테스트·게임을 하는 동안: 상단 카테고리 바와 바깥 여백·테두리를 없애고 게임 화면만 보여 줍니다 */
 body.playing .site-top,body.playing footer{display:none}
 body.playing .wrap{max-width:1080px;padding:0}
@@ -405,7 +406,8 @@ function route(){
     openId = t.id; frame.title = tt(t.title); delete frame.dataset.preloaded;
   }
   if (openId !== t.id){
-    frame.style.height = "760px"; frame.title = tt(t.title);
+    /* 테스트마다 잰 높이로 처음 자리를 잡아요 (tests-data.js 의 fh) */
+    frame.style.height = (t.fh ? t.fh[window.matchMedia("(max-width:600px)").matches ? 0 : 1] : 760) + "px"; frame.title = tt(t.title);
     /* 테스트 화면은 ?embed=1 을 붙여 불러와요. 결과 코드(?code=…) 같은 값은 그대로 넘겨요. */
     const src = "/" + t.src + "?embed=1" + (INTL ? "&lang=" + I.lang : "") + (location.search ? "&" + location.search.slice(1) : "");
     /* frame.src 를 직접 바꾸면 iframe 탐색이 브라우저 히스토리에 별도로 쌓여 뒤로가기가 한 번에 안 먹는 문제가 생겨서, replace 로 같은 자리에서만 바꿉니다 */
