@@ -215,15 +215,18 @@
     function teaser(X, nm) {
       var S = WPSaju, D = X.D, who = (nm ? esc(nm) + " 님" : "나");
       var warn = X.care.warn.concat(X.many ? [X.many] : []);
+      var sal = X.sal.filter(function (o) { return o.has; });
       var stars = X.fields.filter(function (f) { return f.lvl === 2; }).map(function (f) { return f.name.replace(/^\S+\s/, ""); });
       $("mf-title").innerHTML = "📩 " + D.icon + " " + esc(D.nick) + "인 " + who + "만을 위한 상세 풀이";
       $("mf-teaser").innerHTML =
         '<div class="mf-t"><b class="h">⚠️ 연애·결혼, 이것만은 꼭 알아야 해요</b>' +
           '<ol><li>' + esc(warn[0]) + '</li>' + warn.slice(1).map(function (w) { return '<li class="blur" aria-hidden="true">' + esc(w) + "</li>"; }).join("") + '</ol>' +
           '<span class="more">🌱 이걸 넘어서면 좋아지는 점 ' + X.care.grow.length + "가지까지 메일로</span></div>" +
+        '<div class="mf-t"><b class="h">✨ 내 사주에 숨은 살과 귀인</b>' + (sal.length ? who + "의 사주에는 <b>" + sal.length + "개</b>가 숨어 있어요: <b>" + sal[0].icon + " " + sal[0].n + "</b>" + (sal.length > 1 ? ' <span class="blur" aria-hidden="true">' + sal.slice(1).map(function (o) { return o.n; }).join(" · ") + "</span>" : "") + " — 어디에 있고 연애에서 어떤 매력이 되는지까지" : "도화살·홍염살·천을귀인 등 7가지를 살펴본 결과와 그 뜻") + "</div>" +
         '<div class="mf-t"><b class="h">🀄 한자로 보는 내 사주팔자</b>나를 뜻하는 글자 <span class="hz">' + S.STEM_H[X.p.day[0]] + "</span>(" + S.STEM[X.p.day[0]] + ") 외 " + (X.p.hour ? 7 : 5) + "글자와 오행 분포, 가장 많은 기운·부족한 기운</div>" +
         '<div class="mf-t"><b class="h">📅 12달 결혼운 달력 · 분야별 가장 좋은 달</b>인연이 가장 깊어지는 <b>BEST 달 ' + X.best.length + "개</b>" + (stars.length ? ", 올해 특히 좋은 <b>" + esc(stars.join("·")) + "</b>이 가장 빛나는 달" : "") + "</div>" +
-        '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 <b>' + X.weak + '</b> 기운을 채워 줄 <span class="blur" aria-hidden="true">행운의 색 · 숫자 · 방향</span>, 추천 데이트 장소</div>';
+        '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 <b>' + X.weak + '</b> 기운을 채워 줄 <span class="blur" aria-hidden="true">행운의 색 · 숫자 · 방향</span>, 추천 데이트 장소</div>' +
+        '<div class="mf-t"><b class="h">👰 오행으로 고른 웨딩 스타일</b>부족한 <b>' + X.weak + '</b> 기운을 채우는 <b>' + esc(X.wstyle.mood) + '</b> — <span class="blur" aria-hidden="true">컬러 · 드레스 · 부케 · 신혼여행지</span></div>';
     }
     window.WPFortuneMail = { reset: function (X, nm) { say(""); btn.disabled = false; btn.textContent = "상세 풀이 메일로 받기"; if (X) teaser(X, nm); } };
     /* 주소를 고치면 안내를 지우고 다시 보낼 수 있게 해요 */

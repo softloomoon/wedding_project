@@ -84,6 +84,67 @@
     { el: "수", color: "검정·남색", dir: "북쪽", num: "1, 6", place: "바다, 강가 카페, 아쿠아리움", item: "물병, 파란 소품" }
   ];
 
+  /* 상세 풀이 메일: 내 사주에 숨은 살(殺)과 귀인(貴人). 무섭지 않게 '매력 포인트'로 풀어요.
+     기준: 도화·역마·화개는 연지·일지의 삼합, 홍염·천을귀인·문창귀인은 일간, 괴강은 일주 */
+  var SAL = {
+    dohwa: { n: "도화살", h: "桃花", kind: "살", icon: "🌸", short: "사람을 끄는 매력",
+      txt: "복숭아꽃처럼 사람을 끄는 매력이 있다는 뜻이에요. 첫인상이 좋고 주변에 호감을 보이는 사람이 많아요.",
+      love: "인기가 많은 만큼 연인이 불안해하지 않게, 연락과 표현을 조금 더 자주 해 주면 좋아요." },
+    hongyeom: { n: "홍염살", h: "紅艶", kind: "살", icon: "💋", short: "은은한 분위기 미인",
+      txt: "말하지 않아도 풍기는 은은한 분위기와 감성이 있다는 뜻이에요. 한번 빠지면 오래 기억에 남는 사람이에요.",
+      love: "감정이 깊은 만큼 서운함도 깊게 느껴요. 마음을 담아 두지 말고 그때그때 말로 풀어 주세요." },
+    yeokma: { n: "역마살", h: "驛馬", kind: "살", icon: "✈️", short: "새로운 곳을 좋아하는 자유로움",
+      txt: "움직이고 떠나는 기운이에요. 여행·이사·출장이 많고, 새로운 환경에서 더 빛나는 사람이에요.",
+      love: "함께 여행하며 가까워지는 커플이에요. 신혼여행과 주말 나들이를 넉넉히 계획해 보세요." },
+    hwagae: { n: "화개살", h: "華蓋", kind: "살", icon: "🎨", short: "예술가 같은 깊은 감성",
+      txt: "꽃 덮개라는 뜻으로, 예술·종교·학문처럼 혼자 깊이 파고드는 감성과 재능이 있다는 뜻이에요.",
+      love: "혼자만의 시간이 꼭 필요한 사람이에요. 서로의 취미 시간을 존중해 주면 관계가 더 단단해져요." },
+    goegang: { n: "괴강살", h: "魁罡", kind: "살", icon: "👑", short: "타고난 카리스마",
+      txt: "북두칠성의 머리라는 뜻으로, 강한 추진력과 리더십을 타고났다는 뜻이에요. 위기에 강하고 결단이 빨라요.",
+      love: "결정을 혼자 내리기 쉬워요. 결혼 준비처럼 둘이 하는 일은 '어떻게 생각해?'를 먼저 물어봐 주세요." },
+    cheoneul: { n: "천을귀인", h: "天乙貴人", kind: "귀인", icon: "🌟", short: "어려울 때 돕는 사람이 나타나는 복",
+      txt: "사주에서 가장 좋은 길신으로 꼽혀요. 힘든 순간마다 도와주는 사람이 나타나고, 위기가 기회로 바뀌어요.",
+      love: "좋은 배우자를 만날 복이 있어요. 소개나 모임처럼 사람을 통해 오는 인연을 놓치지 마세요." },
+    munchang: { n: "문창귀인", h: "文昌貴人", kind: "귀인", icon: "📚", short: "똑똑하고 말을 잘하는 복",
+      txt: "글과 배움의 별이에요. 머리가 좋고 말과 글로 마음을 잘 전하는 사람이에요.",
+      love: "편지나 긴 메시지로 마음을 전하면 효과가 커요. 프러포즈나 청첩장 문구를 직접 써 보세요." }
+  };
+  var SAL_ORDER = ["cheoneul", "munchang", "dohwa", "hongyeom", "yeokma", "hwagae", "goegang"];
+  function groupOf(b) { return [[8, 0, 4], [2, 6, 10], [11, 3, 7], [5, 9, 1]].filter(function (g) { return g.indexOf(b) > -1; })[0]; }
+  /* 삼합 그룹의 첫 글자(신·인·해·사) 기준 */
+  var DOHWA = { 8: 9, 2: 3, 11: 0, 5: 6 }, YEOKMA = { 8: 2, 2: 8, 11: 5, 5: 11 }, HWAGAE = { 8: 4, 2: 10, 11: 7, 5: 1 };
+  var HONG = [6, 6, 2, 7, 4, 4, 10, 9, 0, 8];                       /* 甲午 乙午 丙寅 丁未 戊辰 己辰 庚戌 辛酉 壬子 癸申 */
+  var CHEON = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [2, 6], [3, 5], [3, 5]];
+  var MUN = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+  var POS = [["year", "연주"], ["month", "월주"], ["day", "일주"], ["hour", "시주"]];
+  function sals(p) {
+    var found = {};
+    function add(k, posName) { (found[k] = found[k] || []).indexOf(posName) < 0 && found[k].push(posName); }
+    function scan(k, targets, skip) {
+      POS.forEach(function (x) { if (p[x[0]] && x[0] !== skip && targets.indexOf(p[x[0]][1]) > -1) add(k, x[1]); });
+    }
+    ["year", "day"].forEach(function (base) {
+      var g = groupOf(p[base][1]);
+      scan("dohwa", [DOHWA[g[0]]], base); scan("yeokma", [YEOKMA[g[0]]], base); scan("hwagae", [HWAGAE[g[0]]], base);
+    });
+    var me = p.day[0];
+    scan("hongyeom", [HONG[me]]); scan("cheoneul", CHEON[me]); scan("munchang", [MUN[me]]);
+    var dn = S.name(p.day);
+    if (["경진", "경술", "임진", "임술", "무술"].indexOf(dn) > -1) add("goegang", "일주");
+    return SAL_ORDER.map(function (k) {
+      var o = SAL[k]; return { k: k, n: o.n, h: o.h, kind: o.kind, icon: o.icon, short: o.short, txt: o.txt, love: o.love, has: !!found[k], where: (found[k] || []).sort(function (a, b) { return "연월일시".indexOf(a[0]) - "연월일시".indexOf(b[0]); }) };
+    });
+  }
+
+  /* 상세 풀이 메일: 부족한 기운을 채워 주는 웨딩 스타일 */
+  var WSTYLE = [
+    { el: "목", sw: ["#9caf88", "#f4efe1", "#5f7f5a"], mood: "싱그럽고 자연스러운 가든 무드", color: "세이지 그린 · 아이보리", dress: "A라인 · 내추럴 레이스", suit: "라이트 그레이 · 베이지 수트", bouquet: "유칼립투스 그린 부케 · 화이트 라넌큘러스", hall: "가든 · 야외 · 하우스 웨딩", acc: "꽃 헤어피스 · 나뭇잎 모티프 귀걸이", trip: "동쪽 · 하와이, 미국 서부" },
+    { el: "화", sw: ["#f08a7e", "#f7c6c0", "#8c1c3a"], mood: "따뜻하고 화사한 로맨틱 무드", color: "코랄 핑크 · 버건디 포인트", dress: "머메이드 · 오프숄더", suit: "버건디 보타이 · 블랙 턱시도", bouquet: "붉은 장미 · 핑크 작약", hall: "샹들리에 호텔 · 캔들이 많은 저녁 예식", acc: "로즈골드 · 루비 포인트", trip: "남쪽 · 발리, 몰디브, 푸껫" },
+    { el: "토", sw: ["#e9dcc4", "#d6b878", "#a9825a"], mood: "포근하고 단정한 클래식 무드", color: "베이지 · 샴페인 골드", dress: "벨라인 · 미카도 실크", suit: "카멜 · 브라운 톤 수트", bouquet: "피치 장미 · 드라이플라워", hall: "한옥 · 전통 혼례 · 웜톤 홀", acc: "골드 주얼리 · 진주", trip: "가까운 곳 · 제주, 국내 한옥 스테이" },
+    { el: "금", sw: ["#ffffff", "#d5d8de", "#efe9e1"], mood: "깔끔하고 세련된 모던 무드", color: "퓨어 화이트 · 실버 · 펄", dress: "슬립 · 미니멀 실크", suit: "화이트 셔츠 · 차콜 슬림 수트", bouquet: "화이트 카라 · 은방울꽃", hall: "모던 화이트 홀 · 미술관 · 스몰 웨딩", acc: "티아라 · 플래티넘 · 다이아 포인트", trip: "서쪽 · 파리, 스위스, 이탈리아" },
+    { el: "수", sw: ["#9fb4cc", "#dfe7f0", "#1f2f55"], mood: "차분하고 몽환적인 블루 무드", color: "더스티 블루 · 네이비", dress: "엠파이어 · 쉬폰 · 시스루 롱 베일", suit: "네이비 수트 · 블루 넥타이", bouquet: "블루 수국 · 델피니움", hall: "오션뷰 · 루프탑 · 물가 채플", acc: "진주 · 사파이어 블루", trip: "북쪽 · 핀란드 오로라, 캐나다, 홋카이도" }
+  ];
+
   /* 상세 풀이 메일: 일간(나를 뜻하는 글자)별로 연애·결혼에서 유의할 점과, 그걸 넘어서면 좋아지는 점 */
   var CARE = [
     /* 갑 큰 나무 */ { warn: ["내 계획대로 끌고 가다 보면, 상대는 '내 의견은 묻지 않는다'고 느끼기 쉬워요.", "자존심이 강해서 다툰 뒤 먼저 사과하기가 어려워요.", "일과 책임에 몰두하면 연애가 자꾸 뒤로 밀려요."],
@@ -169,7 +230,8 @@
       Y: Y, p: p, me: me, meEl: meEl, D: T.DAY[me], yt: yt, pKey: pKey, pal: PAL[pKey], star: star, loveTxt: loveTxt,
       months: list, best: best, warn: warn, mlist: mlist, plan: plan, fields: fields, adv: adv,
       counts: c, strong: EL[strong], weak: EL[weak], luck: LUCK[weak], strongI: strong, weakI: weak,
-      care: CARE[me], many: c[strong] >= 3 ? MANY[strong] : "", lackTxt: c[weak] === 0 ? T.ELEM[weak].lack : "", fillTxt: T.ELEM[weak].fill
+      care: CARE[me], many: c[strong] >= 3 ? MANY[strong] : "", lackTxt: c[weak] === 0 ? T.ELEM[weak].lack : "", fillTxt: T.ELEM[weak].fill,
+      sal: sals(p), wstyle: WSTYLE[weak]
     };
   }
   G.WPSaju2027 = { Y: Y, compute: compute, EL: EL };
