@@ -47,7 +47,11 @@
 .tip b{color:var(--accent)}
 .note{margin:28px 0 0;padding:14px 18px;border-radius:14px;background:#fdf3ea;font-size:.9rem;color:var(--ink-soft);line-height:1.7}
 .post-cta{margin:26px 0 0;padding:18px 20px;border-radius:18px;background:#fff;border:2px dashed var(--accent)}
-.post-cta p{margin:0 0 10px}
+.post-cta p{margin:0 0 12px;color:var(--ink-soft);font-size:.94rem}
+/* 질문은 한 줄, 설명은 다음 줄에 */
+.post-cta p b{display:block;margin:0 0 2px;color:var(--ink);font-size:1.02rem}
+/* 버튼은 글자 길이만큼만 */
+.post-cta .btn{width:auto;min-height:40px;padding:4px 18px;font-size:1rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff !important;font-family:var(--display);font-weight:700;font-size:1.1rem;text-decoration:none;cursor:pointer}
 .btn.ghost{background:none;color:var(--accent) !important;border:2px dashed var(--accent)}
 .more-posts{margin:36px 0 0}
