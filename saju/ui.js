@@ -249,7 +249,7 @@
   /* 결과 화면을 그대로 찍어서 스토리·사진 비율(9:16)로 여러 장 나눠 저장해요.
      - 화면의 결과 칸을 복사해 보이지 않는 곳에 '페이지'로 채우고, 넘치면 다음 장으로 넘겨요 (긴 칸은 '이어서'로 나눠요)
      - 찍는 건 /saju/html-to-image.js (MIT) 가 해요. 누를 때만 불러와요 */
-  var CAP_WS = [420, 450, 480, 510], CAP_MAX = 5; /* 5장을 넘으면 폭을 넓혀 다시 나눠요 */
+  var CAP_WS = [420, 450, 480, 510, 540, 570, 600], CAP_MAX = 4; /* 4장을 넘으면 폭을 넓혀 다시 나눠요 */
   function loadLib() {
     if (G.htmlToImage) return Promise.resolve(G.htmlToImage);
     return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/saju/html-to-image.js"; s.onload = function () { ok(G.htmlToImage); }; s.onerror = no; document.head.appendChild(s); });
@@ -301,10 +301,11 @@
       if (fits()) return null;
       var tall = node.offsetHeight, cs = getComputedStyle(node);
       /* 테두리·배경이 있는 카드는 한 덩어리로 봐요 */
-      var boxy = parseFloat(cs.borderTopWidth) > 0 || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor);
+      var boxy = parseFloat(cs.borderTopWidth) > 0 || cs.backgroundImage !== "none" || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor);
       box.removeChild(node);
       /* 작은 칸(260px 미만)이나 카드는 자르지 않고 통째로 다음 장으로 */
-      if (!splittable(node) || boxy || tall < 260) return node;
+      /* 한 칸은 한 번만 나눠요 (두 장까지만 걸치게) */
+      if (!splittable(node) || boxy || tall < 260 || node.hasAttribute("data-cap-rest")) return node;
       var trial = node.cloneNode(true), shell = trial.cloneNode(false), kids = [].slice.call(trial.children), rem = null, i = 0;
       box.appendChild(shell);
       for (; i < kids.length; i++) { rem = place(shell, kids[i]); if (rem) break; }
@@ -323,8 +324,10 @@
       var useful = [].filter.call(shell.children, function (c) { return !isHead(c); }).length;
       if (!useful) { box.removeChild(shell); return node; }
       var rest = trial.cloneNode(false), head = shell.children[0];
+      rest.setAttribute("data-cap-rest", "");
       if (isHead(head) && kids[0] === head) { var h = head.cloneNode(true); h.insertAdjacentHTML("beforeend", ' <small class="cap-cont">' + esc(t("이어서")) + "</small>"); rest.appendChild(h); }
       moved.forEach(function (m) { rest.appendChild(m); });
+      if (rem.setAttribute) rem.setAttribute("data-cap-rest", "");
       rest.appendChild(rem); for (var j = i + 1; j < kids.length; j++) rest.appendChild(kids[j]);
       return rest;
     }
