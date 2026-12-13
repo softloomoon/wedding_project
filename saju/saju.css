@@ -177,6 +177,9 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 
 /* SNS 공유 버튼 */
 .sns{display:flex;gap:8px;justify-content:center;margin:12px 0 0}
+/* 결과 아래 버튼 줄은 모두 같은 간격(10px)으로: 비어 있는 안내문·미리보기 칸은 자리를 차지하지 않게 */
+.actions .sns{margin:0}
+.actions .save-msg:empty,.actions .preview:empty{display:none}
 .sns a{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:40px;padding:4px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
 .sns .sns-x,.sns .sns-th{background:#111}
 .sns .sns-line{background:#06c755}
