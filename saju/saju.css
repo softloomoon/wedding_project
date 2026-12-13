@@ -196,13 +196,37 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 
 /* 사진으로 저장: 결과를 휴대폰 화면 비율로 여러 장 (화면 밖에서 그려요) */
 .cap-stage{position:fixed;left:-10000px;top:0;pointer-events:none}
-.cap-page{box-sizing:border-box;padding:16px 14px 12px;background:var(--bg);display:flex;flex-direction:column;gap:10px;margin:0 0 20px}
+.cap-page{box-sizing:border-box;padding:12px 12px 10px;background:var(--bg);display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
 .cap-h{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.02em;padding:0 6px}
 .cap-h b{font-size:.72rem;color:var(--sub)}
-.cap-body{flex:1;overflow:hidden;margin:0;padding:20px 16px;box-sizing:border-box;min-height:0;display:flex;flex-direction:column}
+.cap-body{flex:1;overflow:hidden;margin:0;padding:16px 14px;box-sizing:border-box;min-height:0;display:flex;flex-direction:column}
 .cap-body > *{flex:none}
 .cap-body > :first-child{margin-top:0}
-.cap-body .sec{margin-top:20px}
+.cap-body .sec{margin-top:16px}
+.cap-body .sec h3{margin-bottom:8px}
+/* 사진 속에서는 조금 촘촘하게 */
+.cap-body .card,.cap-body .fd{padding:10px 12px}
+.cap-body .months{grid-template-columns:1fr 1fr;gap:6px}
+.cap-body .mo{padding:8px 10px;border-radius:14px}
+.cap-body .mo .md{margin:1px 0 3px}
+.cap-body .mo .todo{margin-top:3px}
+/* 결혼 준비 달력은 한 줄씩 */
+.cap-body .plan{gap:6px}
+.cap-body .plan li{flex-direction:row;align-items:center;gap:8px;padding:8px 12px;white-space:nowrap;font-size:.84rem}
+.cap-body .plan li > b{min-width:0}
+.cap-body .plan li span{overflow:hidden;text-overflow:ellipsis}
+/* 결혼 사주: 띠 카드·사주표·배우자상도 촘촘하게 */
+.cap-body .zgrid{gap:6px}
+.cap-body .z{padding:8px 10px;gap:8px;border-radius:14px}
+.cap-body .z .zimg{width:44px;height:44px}
+.cap-body .z .zd{font-size:.78rem;margin-top:2px;line-height:1.45}
+.cap-body .pt .g,.cap-body .pt .empty{height:74px;gap:6px}
+.cap-body .years li{padding:6px 4px}
+.cap-body .ideal{padding:14px 14px}
+.cap-body .zgrid{grid-template-columns:1fr 1fr}
+.cap-body .z{align-items:flex-start}
+/* 사진에서는 작은 안내 문구를 빼요 */
+.cap-body .f-hint,.cap-body .pt-cap,.cap-body .tti,.cap-body .culture{display:none}
 .cap-f{text-align:center;font-size:.7rem;color:var(--sub);letter-spacing:.04em}
 .cap-cont{font-family:"Noto Sans KR",sans-serif;font-size:.75rem;font-weight:500;color:var(--sub)}
 .cap-list{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
