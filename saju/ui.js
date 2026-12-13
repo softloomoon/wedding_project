@@ -157,15 +157,16 @@
     var GF = I && I.font ? I.font.hand : '"Gaegu",cursive', FN = I && I.font ? I.font.body : '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
     var sample = (d.title || "") + (d.kicker || "");
     var ld = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 40px " + GF, sample), document.fonts.load("400 28px " + FN, sample), document.fonts.load("700 28px " + FN, sample)]).catch(function () {}) : Promise.resolve();
+    var bigP = d.bigSvg ? new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.bigSvg); }) : Promise.resolve(null);
     var heroP = d.hero ? new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = d.hero.src; }) : Promise.resolve(null);
-    return Promise.all([ld, heroP]).then(function (got) {
-      var hero = got[1];
+    return Promise.all([ld, heroP, bigP]).then(function (got) {
+      var hero = got[1], bigIm = got[2];
       return new Promise(function (done) {
         var W = 1080, pad = 56, inner = W - pad * 2 - 96, cv = document.createElement("canvas"), c = cv.getContext("2d");
         /* 높이 먼저 재기 */
         c.font = "400 30px " + FN;
         var blocks = d.sections.map(function (s) { var ls = []; s.lines.forEach(function (l) { ls = ls.concat(wrapText(c, l, inner - 30)); }); return { h: s.h, ls: ls }; });
-        var H = pad + 70 + 56 + (hero ? 330 : 0) + (d.big ? 120 : 0) + 90 + (d.chips && d.chips.length ? 70 : 0);
+        var H = pad + 70 + 56 + (hero ? 330 : 0) + (bigIm ? 140 : d.big ? 120 : 0) + 90 + (d.chips && d.chips.length ? 70 : 0);
         blocks.forEach(function (b) { H += 62 + b.ls.length * 46 + 24; });
         /* 사주표: 칸 높이 150, 머리글 44, 이름 줄 50, 색 안내 50 */
         var PT = (d.pillars || []);
@@ -179,7 +180,8 @@
         var y = pad + 70, cx = W / 2, x0 = pad + 48;
         c.textAlign = "center"; c.fillStyle = "#a3265c"; c.font = "700 34px " + GF; c.fillText("✦ " + d.kicker + " ✦", cx, y); y += 56;
         if (hero) { rr(c, cx - 150, y - 10, 300, 290, 48); c.fillStyle = d.hero.bg || "#fdf3ea"; c.fill(); c.drawImage(hero, cx - 135, y - 5, 270, 270); y += 330; }
-        if (d.big) { c.font = "700 110px " + GF; c.fillText(d.big, cx, y + 90); y += 120; }
+        if (bigIm) { c.drawImage(bigIm, cx - 302, y + 4, 604, 100); y += 140; }
+        else if (d.big) { c.font = "700 110px " + GF; c.fillText(d.big, cx, y + 90); y += 120; }
         c.fillStyle = "#3a2430"; c.font = "700 52px " + GF; c.fillText(d.title, cx, y + 40); y += 90;
         if (d.chips && d.chips.length) {
           c.font = "700 26px " + FN; var ws = d.chips.map(function (t) { return c.measureText(t).width + 40; }), tot = ws.reduce(function (a, b) { return a + b + 12; }, -12), xx = cx - tot / 2;
@@ -261,14 +263,51 @@
       box.appendChild(a);
     });
     if (row && row.parentNode) row.parentNode.insertBefore(box, row.nextSibling);
+    var note = document.createElement("p");
+    note.className = "share-note"; note.textContent = t("🔒 게임 링크만 공유돼요. 내 결과는 보이지 않아요. 결과를 보여 주고 싶다면 📷 사진으로 저장해 주세요.");
+    if (box.parentNode) box.parentNode.insertBefore(note, box.nextSibling);
     btn.addEventListener("click", function () {
       if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function () {}); return; }
       var done = function () { msg.textContent = t("링크를 복사했어요. 원하는 곳에 붙여 넣어 주세요."); };
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { msg.textContent = url; }); else msg.textContent = url;
     });
   }
+  /* 2027 정미년(양의 해) 점수 아이콘 */
+  function sheep(on) {
+  /* 받은 점수: 하얀 양 + 옅은 검은 테두리 / 남은 점수: 흐린 양 */
+  var O = on ? "#a0929a" : "#ddd3d3", W = on ? "#ffffff" : "#f7f2ef", F = on ? "#fffaf6" : "#f7f2ef", E = on ? "#3a2a31" : "#d9cfcf", L = on ? "#7a6a70" : "#e2d9d8", K = on ? "#f7bfcc" : "#f3e7e4";
+  var wool = [[30,46,15],[46,38,16],[64,38,16],[78,48,14],[72,63,15],[54,68,16],[36,64,15],[50,52,18]];
+  var top = [[54,31,9],[45,33,7],[63,33,7]];
+  var circ = function (a, fill, sw) { return a.map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="' + fill + '"' + (sw ? ' stroke="' + O + '" stroke-width="' + sw + '"' : "") + "/>"; }).join(""); };
+  var ear = function (x, rot, fill, sw) { return '<ellipse cx="' + x + '" cy="44" rx="11" ry="5.5" fill="' + fill + '"' + (sw ? ' stroke="' + O + '" stroke-width="' + sw + '"' : "") + ' transform="rotate(' + rot + " " + x + ' 44)"/>'; };
+  return '<svg viewBox="0 0 108 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect x="36" y="72" width="8" height="20" rx="4" fill="' + L + '"/><rect x="64" y="72" width="8" height="20" rx="4" fill="' + L + '"/>' +
+    circ(wool, W, 4) + circ(wool, W) +
+    ear(22, -25, F, 2.6) + ear(86, 25, F, 2.6) +
+    '<ellipse cx="54" cy="50" rx="17" ry="20" fill="' + F + '" stroke="' + O + '" stroke-width="2.4"/>' +
+    circ(top, W, 3.4) + circ(top, W) +
+    '<circle cx="47" cy="48" r="2.8" fill="' + E + '"/><circle cx="61" cy="48" r="2.8" fill="' + E + '"/>' +
+    '<ellipse cx="42" cy="57" rx="3.6" ry="2.2" fill="' + K + '"/><ellipse cx="66" cy="57" rx="3.6" ry="2.2" fill="' + K + '"/>' +
+    '<path d="M51.5 55.5 h5 l-2.5 2.8 z" fill="' + E + '" stroke="' + E + '" stroke-width="1.2" stroke-linejoin="round"/>' +
+    '<path d="M54 58.3 v2.2 M54 60.5 q-2.6 2.6 -5 0.4 M54 60.5 q2.6 2.6 5 0.4" stroke="' + E + '" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  }
+  /* 양 n마리 + 흐린 양 (5-n)마리를 한 장의 SVG로 (사진 저장용) */
+  function sheepRow(n) {
+    var out = "";
+    for (var i = 0; i < 5; i++) out += sheep(i < n).replace("<svg ", '<svg x="' + i * 124 + '" y="0" width="108" height="100" ');
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="604" height="100" viewBox="0 0 604 100">' + out + "</svg>";
+  }
+  /* 한 줄에 들어가게 글자 크기를 줄여요 (휴대폰에서 이름·생일 줄) */
+  function fitLine(el, min) {
+    if (!el) return;
+    el.style.whiteSpace = "nowrap"; el.style.fontSize = "";
+    if (!el.clientWidth) return;
+    var fs = parseFloat(getComputedStyle(el).fontSize), lo = min || 12;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > lo) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+    if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = "";
+  }
   var MEKEY = "wp-saju-me";
   function saveMe(F, key) { try { sessionStorage.setItem(key || MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
   function loadMe(key) { try { return JSON.parse(sessionStorage.getItem(key || MEKEY) || "null"); } catch (e) { return null; } }
-  G.WPSajuUI = { ttiNote: ttiNote, elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc };
+  G.WPSajuUI = { ttiNote: ttiNote, elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc, sheep: sheep, sheepRow: sheepRow, fitLine: fitLine };
 })(window);
