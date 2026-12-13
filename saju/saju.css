@@ -185,3 +185,6 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 /* 외국어판 시간 고르기 (AM/PM · 시 · 분) */
 .ampm{display:flex;gap:6px;flex:1 1 220px;max-width:280px}
 .ampm select{min-width:0;flex:1}
+/* 생년월일 입력 칸은 스크립트가 그려서, 그리기 전에도 자리를 미리 잡아 둬요 (버튼이 아래로 밀리는 화면 흔들림 방지) */
+.person:empty{min-height:493px}
+@media (max-width:560px){.person:empty{min-height:405px}}
