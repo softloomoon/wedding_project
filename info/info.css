@@ -3,7 +3,7 @@
 .ip-item{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:var(--ink);background:var(--card-bg);border:2px dashed var(--line);border-radius:20px;transition:border-color .2s,transform .2s}
 .ip-item:hover{border-color:var(--accent);transform:translateY(-2px)}
 .ip-item.is-current{border-color:var(--accent);background:#fff}
-.ip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--pink);font-size:1.7rem}
+.ip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-sizing:border-box;font-size:1.7rem}
 .ip-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ip-tag{align-self:flex-start;font-size:.76rem;font-weight:700;padding:1px 10px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
 .ip-title{font-weight:700;font-size:1.05rem;line-height:1.4}
