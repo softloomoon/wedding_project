@@ -224,6 +224,7 @@ WPI18N.add({
 "2027년, {n} 님에게는": "In 2027, for {n}, it's",
 "2027년, 나에게는": "In 2027, for you, it's",
 "결혼운 별점 5점 중 {n}점": "Marriage luck: {n} out of 5 stars",
+"결혼운 양 5마리 중 {n}마리": "Marriage luck: {n} out of 5 sheep",
 "🐑 정미년(丁未) · {t}": "🐑 Year of 丁未 (red sheep) · {t}",
 "{gz}월": "{h} month",
 "쉬어 가기": "Take it easy",

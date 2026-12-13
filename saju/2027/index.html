@@ -11,8 +11,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/saju/saju.css">
 <style>
-.stars{margin:6px 0 0;font-size:1.6rem;letter-spacing:4px;color:var(--accent)}
-.stars span{color:var(--line)}
+.stars{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:10px 0 0}
+.stars .sh{display:block;width:42px;height:39px}
+.stars .sh svg{display:block;width:100%;height:100%}
+.stars .sc{margin:0 0 4px 4px;font-size:.82rem;font-weight:700;color:var(--sub)}
+@media (max-width:380px){.stars .sh{width:36px;height:33px}}
 .months{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mo{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;line-height:1.45}
 .mo .mh{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
@@ -154,7 +157,8 @@
   if (F.fill(U.loadMe())) $("loaded").hidden = false;
 
   var Y27 = WPSaju2027;
-  var starStr = function (n) { return "★".repeat(n) + "<span>" + "★".repeat(5 - n) + "</span>"; };
+  /* 2027년은 양의 해라서 별 대신 양으로 점수를 보여 줘요 */
+  var starStr = function (n) { var h = ""; for (var i = 0; i < 5; i++) h += '<span class="sh' + (i < n ? " on" : "") + '">' + U.sheep(i < n) + "</span>"; return h + '<span class="sc">' + n + "/5</span>"; };
   /* 계산은 /saju/y2027.js 에 있어요 (상세 풀이 메일도 같은 계산을 써요). 여기서는 화면에 그리기만 해요. */
   function run() {
     var r = F.read(); if (!r) return;
@@ -165,7 +169,7 @@
     $("r-who").textContent = (nm ? t("{n} 님", { n: nm }) + " · " : "") + r.solar.y + "." + r.solar.m + "." + r.solar.d + " · " + t("{icon} {nick} 같은 사람", { icon: D.icon, nick: D.nick });
     $("r-title").innerHTML = '<span class="t2">' + (nm ? t("2027년, {n} 님에게는", { n: esc(nm) }) : t("2027년, 나에게는")) + '</span><span class="t1" style="white-space:normal"><b>' + esc(yt[0]) + "</b></span>";
     $("r-stars").innerHTML = starStr(star);
-    $("r-stars").setAttribute("aria-label", t("결혼운 별점 5점 중 {n}점", { n: star }));
+    $("r-stars").setAttribute("aria-label", t("결혼운 양 5마리 중 {n}마리", { n: star }));
     $("r-year-h").textContent = t("🐑 정미년(丁未) · {t}", { t: yt[0] });
     $("r-year-d").textContent = yt[1];
     $("r-pal-h").textContent = "🏠 " + t(X.pal[0]);
@@ -200,7 +204,7 @@
   });
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
-    return U.image({ kicker: t("2027 신년운세"), big: "★".repeat(R.star) + "☆".repeat(5 - R.star), title: R.nm ? t("{n}의 2027년", { n: R.nm }) : t("나의 2027년"), chips: [R.yt[0]],
+    return U.image({ kicker: t("2027 신년운세"), big: "★".repeat(R.star) + "☆".repeat(5 - R.star), bigSvg: U.sheepRow(R.star), title: R.nm ? t("{n}의 2027년", { n: R.nm }) : t("나의 2027년"), chips: [R.yt[0]],
       sections: [
         { h: t("⭐ 분야별 운세"), lines: [t("연애·결혼") + " " + "★".repeat(R.star)].concat(R.FL.map(function (f) { return f.name.replace(/^\S+\s/, "") + " " + "★".repeat(f.star); })) },
         { h: t("💕 인연이 깊어지는 달"), lines: [R.best.length ? R.mlist(R.best, " · ") : t("고르게 흘러가는 해")] },
