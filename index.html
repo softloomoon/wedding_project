@@ -83,14 +83,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 82%,transparent 100%)}
 @media (max-width:560px){.slider{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%)}}
 .track{display:flex;gap:var(--gap);will-change:transform}
-.card{flex:none;width:var(--card-w);display:flex;flex-direction:column;text-decoration:none;border:2px dashed var(--line);border-radius:22px;overflow:hidden;background:var(--card-bg);opacity:.45;transform:scale(.9);transition:transform .6s ease,opacity .6s ease}
-.card.is-center{opacity:1;transform:none;border-color:var(--accent)}
+.card{flex:none;width:var(--card-w);display:flex;flex-direction:column;text-decoration:none;border:2px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card-bg);opacity:.45;transform:scale(.9);transition:transform .6s ease,opacity .6s ease}
+.card.is-center{opacity:1;transform:none}
 .track.no-anim .card{transition:none}
 .card.is-center:hover{transform:translateY(-4px)}
 .card-art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--tone)}
 .card-art{overflow:hidden}
 .card-art img{width:100%;height:100%;object-fit:cover;display:block}
-.card-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-top:2px dashed var(--line);flex:1}
+.card-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-top:2px solid var(--line);flex:1}
 .card-title{font-family:var(--display);font-size:1.4rem;line-height:1.3;margin:0}
 .card-desc{margin:0;font-size:.92rem;color:var(--ink-soft);line-height:1.5}
 .pill{align-self:flex-start;margin-top:auto;font-family:var(--display);font-weight:700;font-size:.9rem;padding:3px 14px;border-radius:999px;background:var(--accent);color:#fff}
@@ -282,7 +282,10 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
 /* 1번 카테고리(테스트 & 밸런스 게임) 목록. game:true 인 항목은 버튼이 '게임 하기'로 나옵니다. */
 const I = window.WPI18N, INTL = I.lang !== "ko", tt = I.t;
 /* 언어판에서는 번역된 테스트만 보여요 */
-const TESTS = INTL ? window.WP_TESTS.filter(x => I.pages.indexOf("/" + x.src) > -1) : window.WP_TESTS;
+const TESTS0 = INTL ? window.WP_TESTS.filter(x => I.pages.indexOf("/" + x.src) > -1) : window.WP_TESTS;
+/* 최근 30일 동안 결과까지 본 횟수(WP_POP, 서버가 넣어 줘요)가 많은 테스트부터. 횟수가 같으면 원래 순서대로 */
+const POP = window.WP_POP || {}, HAS_POP = Object.keys(POP).length > 0;
+const TESTS = TESTS0.map((t, i) => [t, i]).sort((a, b) => (POP[b[0].id] || 0) - (POP[a[0].id] || 0) || a[1] - b[1]).map(x => x[0]);
 const INTERVAL = 2000;
 
 const artSvg = t => '<img src="' + t.img + '" alt="">';
@@ -316,7 +319,7 @@ if (HAS_HOME && INTL && TESTS.length < 3) {
 /* 가운데 자리(C)에 첫 테스트가 오도록 두 벌을 이어 붙입니다 */
 /* 처음 가운데 카드는 '결혼 가치관 맞춰보기'. 그림이 카드를 꽉 채워서, 슬라이드가 돌며 나오는 다른 카드보다 커요.
    (처음 카드가 더 작으면 브라우저가 나중 카드를 '가장 큰 그림'으로 다시 재서 LCP가 몇 초 뒤로 밀려요) */
-const START = Math.max(0, TESTS.findIndex(t => t.id === "values"));
+const START = HAS_POP ? 0 : Math.max(0, TESTS.findIndex(t => t.id === "values")); /* 이용 횟수가 있으면 가장 많이 한 테스트가 가운데 */
 const C = 3, N = TESTS.length, OFFSET = (START - C % N + N) % N;
 track.innerHTML = ""; /* 검색엔진용으로 미리 넣어 둔 카드를 지우고 슬라이드용으로 다시 만들어요 */
 /* 한 바퀴(N칸)를 다 돌 때까지 가운데(C)와 오른쪽에 보이는 카드(최대 4장)가 비지 않도록, 테스트 수에 맞춰 충분히 이어 붙여요 */
@@ -445,12 +448,18 @@ function buildRecs(cur){
     recList.appendChild(a);
   });
 }
+const playSent = {};
 function checkDone(){
   if (viewTest.hidden || !openId) return;
   const t = TESTS.find(x => x.id === openId);
   let done = false;
   try { const d = frame.contentDocument; done = !!(t && t.done && d && d.querySelector(t.done)); } catch (e) {}
   if (recs.hidden === done) recs.hidden = !done;
+  /* 결과까지 본 테스트를 한 번만 서버에 알려요 (많이 한 순서를 정하는 데 써요) */
+  if (done && t && !playSent[t.id]) {
+    playSent[t.id] = true;
+    try { const body = JSON.stringify({ id: t.id }); if (!(navigator.sendBeacon && navigator.sendBeacon("/api/play", new Blob([body], { type: "application/json" })))) fetch("/api/play", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {}); } catch (e) {}
+  }
   /* 게임을 시작하면(첫 화면이 사라지면) 아래 테스트 설명은 숨겨서 게임만 보이게 해요 */
   const guide = document.querySelector(".test-guide");
   if (guide && !guide.hidden && t && t.intro){

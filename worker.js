@@ -88,7 +88,9 @@ export class QuestionBoard extends DurableObject {
       `CREATE TABLE IF NOT EXISTS values_pairs (code TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT, created_at INTEGER NOT NULL, b_at INTEGER)`,
       /* 외국어판 '이상한 글 알려 주기': 번역이 어색한 곳을 외국인 방문자가 알려 줘요 */
       `CREATE TABLE IF NOT EXISTS i18n_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, lang TEXT NOT NULL, page TEXT NOT NULL, section TEXT, quote TEXT, message TEXT, shot TEXT, status TEXT NOT NULL DEFAULT 'new')`,
-      `CREATE TABLE IF NOT EXISTS qna_views (question_id INTEGER NOT NULL, key TEXT NOT NULL, day INTEGER NOT NULL, PRIMARY KEY(question_id, key, day))`
+      `CREATE TABLE IF NOT EXISTS qna_views (question_id INTEGER NOT NULL, key TEXT NOT NULL, day INTEGER NOT NULL, PRIMARY KEY(question_id, key, day))`,
+      /* 테스트를 끝까지 한(결과를 본) 횟수: 날짜별로 세요. 홈 슬라이드를 많이 한 순서로 보여 주는 데 써요 */
+      `CREATE TABLE IF NOT EXISTS test_plays (day INTEGER NOT NULL, id TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, id))`
     ];
     for (const q of schema) this.sql.exec(q);
     /* 제목 칸이 생기기 전에 만든 저장소에는 title 칸을 추가합니다 (이미 있으면 그냥 넘어가요) */
@@ -147,6 +149,23 @@ export class QuestionBoard extends DurableObject {
     if (n("all", "mail-all") >= (max || 250)) return { ok: false, reason: "daily_full" };
     if (n(ipKey, "mail-ip") >= 6 || n(toKey, "mail-to") >= 3) return { ok: false, reason: "rate_limited" };
     return { ok: true };
+  }
+  /* 테스트 결과를 본 횟수 +1. 같은 접속자가 같은 테스트를 하루에 여러 번 해도 한 번만 세요 */
+  play(key, id) {
+    const now = Date.now(), day = Math.floor((now + 9 * 3600000) / DAY);
+    this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
+    if (this.first("SELECT 1 AS x FROM qna_rate WHERE key = ? AND kind = ?", key, "play:" + id)) return { ok: true, dup: true };
+    this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, ?, ?)", key, "play:" + id, now);
+    this.sql.exec("INSERT INTO test_plays (day, id, n) VALUES (?, ?, 1) ON CONFLICT(day, id) DO UPDATE SET n = n + 1", day, id);
+    this.sql.exec("DELETE FROM test_plays WHERE day < ?", day - 120);
+    return { ok: true };
+  }
+  /* 최근 days일 동안 테스트별로 결과를 본 횟수 */
+  popular(days) {
+    const day = Math.floor((Date.now() + 9 * 3600000) / DAY);
+    const out = {};
+    for (const r of this.rows("SELECT id, SUM(n) AS n FROM test_plays WHERE day > ? GROUP BY id", day - (days || 30))) out[r.id] = r.n;
+    return out;
   }
   mailUsed(ipKey, toKey) {
     const now = Date.now();
@@ -963,6 +982,11 @@ async function homePage(env, url, board) {
       }
     }
   } catch (e) {}
+  /* 홈 슬라이드: 최근 30일 동안 많이 한 테스트부터 보여 줘요 */
+  try {
+    const pop = await board.popular(30);
+    page = page.replace("</head>", `<script>window.WP_POP=${JSON.stringify(pop).replace(/</g, "\\u003c")};</script></head>`);
+  } catch (e) {}
   try {
     const data = await board.listQuestions("popular", 3, 0);
     if (data.items.length) {
@@ -1122,6 +1146,13 @@ export default {
       await board.mailUsed(ipKey, toKey);
       if (v.news && env.BREVO_LIST_ID) ctx.waitUntil(brevoAddContact(env, v.email, "2027 신년운세"));
       return json({ ok: true });
+    }
+    /* 테스트 결과를 봤어요 (홈 화면이 보내요) */
+    if (path === "/api/play" && method === "POST") {
+      let d; try { d = await request.json(); } catch (e) { d = null; }
+      const id = String((d && d.id) || "").slice(0, 40);
+      if (!(globalThis.WP_TESTS || []).some((t) => t.id === id)) return json({ ok: false, reason: "bad_request" }, 400);
+      return json(await board.play(await visitorKey(request, env), id));
     }
     if (path === "/api/config" && method === "GET") {
       return json({ turnstileSiteKey: env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY || "" : "", review: reviewOn(env), topics: TOPICS, mail: !!env.BREVO_API_KEY, mailNews: !!(env.BREVO_API_KEY && env.BREVO_LIST_ID) });
