@@ -205,7 +205,7 @@
   });
   window.addEventListener("resize", function () { if (!$("result").hidden) U.fitLine($("r-who"), 12); });
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
-  /* 사진으로 저장: 보고 있는 결과 화면을 휴대폰 화면 비율로 여러 장 나눠 저장해요 */
+  /* 사진으로 저장: 보고 있는 결과 화면을 9:16 비율로 여러 장 나눠 저장해요 */
   U.savePages($("save"), $("msg"), $("pv"), { kicker: t("2027 신년운세"), fname: t("2027신년운세"), blocks: function () {
     return [].filter.call($("result").children, function (el) { return /(^| )(r-top|sec)( |$)/.test(el.className) && !el.hidden && el.offsetParent !== null; });
   } });
