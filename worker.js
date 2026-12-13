@@ -965,6 +965,8 @@ function setMeta(page, title, desc, url) {
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${esc(url)}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${esc(url)}`);
 }
+/* Cloudflare Web Analytics 주소별 방문 수(2026.12.14 확인)를 10으로 나눈 값 */
+const POP_SEED = { "saju-couple": 41, saju: 31, "saju-2027": 25, "saju-day": 17, values: 12, balance: 8, majinoseon: 7, mbti: 1 };
 async function homePage(env, url, board) {
   const res = await env.ASSETS.fetch(new Request(url.origin + "/"));
   if (!res.ok) return res;
@@ -985,6 +987,9 @@ async function homePage(env, url, board) {
   /* 홈 슬라이드: 최근 30일 동안 많이 한 테스트부터 보여 줘요 */
   try {
     const pop = await board.popular(30);
+    /* 세기 시작하기 전(2026.12.14까지) Cloudflare 방문 수로 만든 시작 점수. 실제 기록이 쌓이도록 30일에 걸쳐 0으로 줄어요 */
+    const fade = Math.max(0, 1 - (Date.now() - Date.UTC(2026, 11, 14)) / (30 * 86400000));
+    if (fade > 0) for (const [id, n] of Object.entries(POP_SEED)) pop[id] = (pop[id] || 0) + Math.round(n * fade);
     page = page.replace("</head>", `<script>window.WP_POP=${JSON.stringify(pop).replace(/</g, "\\u003c")};</script></head>`);
   } catch (e) {}
   try {
