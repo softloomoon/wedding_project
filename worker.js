@@ -138,13 +138,18 @@ export class QuestionBoard extends DurableObject {
     this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, 'pair', ?)", key, now);
     return null;
   }
-  /* 상세 풀이 메일: 하루 보내는 양 제한 (같은 접속 5통, 같은 메일 주소 2통, 전체 250통 — Brevo 무료 하루 300통 안에서) */
+  /* 상세 풀이 메일: 하루 보내는 양 제한 (같은 접속 5통, 같은 메일 주소 3통, 전체 250통 — Brevo 무료 하루 300통 안에서)
+     mailQuota 는 남은 양만 확인하고, 실제로 보내진 뒤에 mailUsed 로 셉니다. 보내기에 실패하면 횟수를 쓰지 않아요. */
   mailQuota(ipKey, toKey, max) {
     const now = Date.now(), DAY = 86400000;
     this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
     const n = (key, kind) => this.first("SELECT COUNT(*) AS n FROM qna_rate WHERE key = ? AND kind = ?", key, kind).n;
     if (n("all", "mail-all") >= (max || 250)) return { ok: false, reason: "daily_full" };
-    if (n(ipKey, "mail-ip") >= 5 || n(toKey, "mail-to") >= 2) return { ok: false, reason: "rate_limited" };
+    if (n(ipKey, "mail-ip") >= 5 || n(toKey, "mail-to") >= 3) return { ok: false, reason: "rate_limited" };
+    return { ok: true };
+  }
+  mailUsed(ipKey, toKey) {
+    const now = Date.now();
     for (const [k, kind] of [["all", "mail-all"], [ipKey, "mail-ip"], [toKey, "mail-to"]]) this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, ?, ?)", k, kind, now);
     return { ok: true };
   }
@@ -1094,12 +1099,14 @@ export default {
       const v = fortuneInput(d);
       if (!v) return json({ ok: false, reason: "bad_request" }, 400);
       if (d.hp) return json({ ok: true }); /* 자동 등록 함정 칸 */
-      const q = await board.mailQuota(await visitorKey(request, env), (await sha("mail|" + v.email)).slice(0, 24), +env.MAIL_DAILY_MAX || 250);
+      const ipKey = await visitorKey(request, env), toKey = (await sha("mail|" + v.email)).slice(0, 24);
+      const q = await board.mailQuota(ipKey, toKey, +env.MAIL_DAILY_MAX || 250);
       if (!q.ok) return json(q, 429);
       let X;
       try { X = globalThis.WPSaju2027.compute(globalThis.WPSaju.pillars(v.birth), v.g); } catch (e) { return json({ ok: false, reason: "bad_request" }, 400); }
       const sent = await brevoSend(env, v.email, v.name, `${v.name ? v.name + " 님의 " : ""}2027 신년운세 상세 풀이가 도착했어요`, fortuneMailHtml(X, v, origin), "fortune-2027");
       if (!sent) return json({ ok: false, reason: "send_failed" }, 502);
+      await board.mailUsed(ipKey, toKey);
       if (v.news && env.BREVO_LIST_ID) ctx.waitUntil(brevoAddContact(env, v.email, "2027 신년운세"));
       return json({ ok: true });
     }
