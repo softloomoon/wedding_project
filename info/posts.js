@@ -165,9 +165,15 @@ window.WP_POSTS = [
     tag: "축의금",
     icon: "💌",
     title: "축의금, 얼마가 적당할까? 관계별 기준과 계산기",
-    desc: "친구·동료·친척 관계별 축의금 기준과, 참석·동반 인원·식대에 따라 바로 계산해 보는 축의금 계산기예요.",
+    desc: "친구·동료·친척 관계별 축의금 기준표와, 참석·동반 인원·식대에 따라 바로 계산해 보는 축의금 계산기. 못 갈 때, 부부 동반, 공직자 한도까지 정리했어요.",
     date: "2026.12.1",
     read: "약 4분",
+  },
+  {
+    id: "gift-envelope", path: "/info/gift-envelope/", tag: "축의금 봉투", icon: "🖋️",
+    title: "축의금 봉투 쓰는 법: 앞면 문구, 이름 위치, 돈 넣는 방향",
+    desc: "앞면 문구(축 결혼·축 화혼), 뒷면 이름 위치, 부부·단체로 낼 때 이름 쓰는 법, 지폐 넣는 방향과 못 갈 때 송금 메시지까지 그림으로 정리했어요.",
+    date: "2026.12.14", read: "약 5분",
   },
   {
     id: "invitation", path: "/info/invitation/", tag: "청첩장", icon: "💌",
@@ -214,7 +220,7 @@ window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["meeting", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-hall", "sdm", "snap"] },
-  { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money"] },
+  { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물과 폐백", ids: ["wedding-day-items", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "honsu", "honeymoon", "registration"] },
   { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사와 부모님 선물", ids: ["thanks-message", "parents-gift"] }
