@@ -37,11 +37,12 @@
 .mailbox{margin:26px 0 6px;padding:18px 16px;border-radius:20px;border:2px dashed var(--accent);background:#fff;text-align:left}
 .mailbox h3{margin:0 0 6px;font-size:1.15rem}
 .mf-teaser{margin:12px 0 14px;display:grid;gap:8px}
+@media (min-width:560px){.mf-teaser{grid-template-columns:1fr 1fr}.mf-teaser .mf-t:first-child,.mf-teaser .mf-t:last-child{grid-column:1/-1}}
 .mf-t{padding:10px 12px;border-radius:14px;background:#fdf6f8;border:1.5px solid #f0d3dc;font-size:.86rem;line-height:1.55}
 .mf-t b.h{display:block;margin:0 0 3px;font-size:.92rem;color:var(--ink)}
 .mf-t .hz{font-family:serif;font-size:1.15rem;font-weight:700;color:var(--accent)}
 .mf-t ol{margin:4px 0 0;padding-left:1.2em}
-.mf-t .blur{filter:blur(4.5px);user-select:none;color:var(--sub)}
+.mf-t .dots{display:block;margin:-2px 0 0 1.2em;font-size:1.1rem;line-height:1;color:var(--sub);letter-spacing:2px}
 .mf-t .more{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--accent)}
 .mailbox .mf-limit{margin:8px 0 0;font-size:.76rem;color:var(--sub);text-align:center}
 .mailbox input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font:inherit;font-size:1rem;background:#fffdf9}
@@ -129,7 +130,7 @@
     </div>
 
     <div class="actions">
-      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 공유하기</button></div>
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 게임 공유하기</button></div>
       <p class="save-msg" id="msg" role="status"></p>
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">다른 생일로 다시 보기</button>
@@ -216,17 +217,16 @@
       var S = WPSaju, D = X.D, who = (nm ? esc(nm) + " 님" : "나");
       var warn = X.care.warn.concat(X.many ? [X.many] : []);
       var sal = X.sal.filter(function (o) { return o.has; });
-      var stars = X.fields.filter(function (f) { return f.lvl === 2; }).map(function (f) { return f.name.replace(/^\S+\s/, ""); });
       $("mf-title").innerHTML = "📩 " + D.icon + " " + esc(D.nick) + "인 " + who + "만을 위한 상세 풀이";
       $("mf-teaser").innerHTML =
         '<div class="mf-t"><b class="h">⚠️ 연애·결혼, 이것만은 꼭 알아야 해요</b>' +
-          '<ol><li>' + esc(warn[0]) + '</li>' + warn.slice(1).map(function (w) { return '<li class="blur" aria-hidden="true">' + esc(w) + "</li>"; }).join("") + '</ol>' +
-          '<span class="more">🌱 이걸 넘어서면 좋아지는 점 ' + X.care.grow.length + "가지까지 메일로</span></div>" +
-        '<div class="mf-t"><b class="h">✨ 내 사주에 숨은 살과 귀인</b>' + (sal.length ? who + "의 사주에는 <b>" + sal.length + "개</b>가 숨어 있어요: <b>" + sal[0].icon + " " + sal[0].n + "</b>" + (sal.length > 1 ? ' <span class="blur" aria-hidden="true">' + sal.slice(1).map(function (o) { return o.n; }).join(" · ") + "</span>" : "") + " — 어디에 있고 연애에서 어떤 매력이 되는지까지" : "도화살·홍염살·천을귀인 등 7가지를 살펴본 결과와 그 뜻") + "</div>" +
-        '<div class="mf-t"><b class="h">🀄 한자로 보는 내 사주팔자</b>나를 뜻하는 글자 <span class="hz">' + S.STEM_H[X.p.day[0]] + "</span>(" + S.STEM[X.p.day[0]] + ") 외 " + (X.p.hour ? 7 : 5) + "글자와 오행 분포, 가장 많은 기운·부족한 기운</div>" +
-        '<div class="mf-t"><b class="h">📅 12달 결혼운 달력 · 분야별 가장 좋은 달</b>인연이 가장 깊어지는 <b>BEST 달 ' + X.best.length + "개</b>" + (stars.length ? ", 올해 특히 좋은 <b>" + esc(stars.join("·")) + "</b>이 가장 빛나는 달" : "") + "</div>" +
-        '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 <b>' + X.weak + '</b> 기운을 채워 줄 <span class="blur" aria-hidden="true">행운의 색 · 숫자 · 방향</span>, 추천 데이트 장소</div>' +
-        '<div class="mf-t"><b class="h">👰 오행으로 고른 웨딩 스타일</b>부족한 <b>' + X.weak + '</b> 기운을 채우는 <b>' + esc(X.wstyle.mood) + '</b> — <span class="blur" aria-hidden="true">컬러 · 드레스 · 부케 · 신혼여행지</span></div>';
+          '<ol><li>' + esc(warn[0]) + '</li></ol><span class="dots" aria-hidden="true">⋯</span>' +
+          '<span class="more">🌱 나머지 ' + (warn.length - 1) + "가지와 이걸 넘어서면 좋아지는 점까지 메일로</span></div>" +
+        '<div class="mf-t"><b class="h">✨ 내 사주에 숨은 살과 귀인</b>' + (sal.length ? "<b>" + sal.length + "개</b>가 숨어 있어요. 무엇일까요?" : "어떤 살과 귀인이 숨어 있는지 알려 드려요.") + "</div>" +
+        '<div class="mf-t"><b class="h">🀄 한자로 보는 내 사주팔자</b>나를 뜻하는 글자 <span class="hz">' + S.STEM_H[X.p.day[0]] + "</span>(" + S.STEM[X.p.day[0]] + "), 나에게 부족한 기운은?</div>" +
+        '<div class="mf-t"><b class="h">📅 12달 결혼운 달력</b>결혼하기 좋은 <b>BEST 달 ' + X.best.length + "개</b>, 재물운이 가장 좋은 달은?</div>" +
+        '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 기운을 채워 줄 행운의 색·숫자·장소는?</div>' +
+        '<div class="mf-t"><b class="h">👰 오행으로 고른 웨딩 스타일</b>나에게 어울리는 웨딩 컬러·드레스·신혼여행지는?</div>';
     }
     window.WPFortuneMail = { reset: function (X, nm) { say(""); btn.disabled = false; btn.textContent = "상세 풀이 메일로 받기"; if (X) teaser(X, nm); } };
     /* 주소를 고치면 안내를 지우고 다시 보낼 수 있게 해요 */

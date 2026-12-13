@@ -261,6 +261,9 @@
       box.appendChild(a);
     });
     if (row && row.parentNode) row.parentNode.insertBefore(box, row.nextSibling);
+    var note = document.createElement("p");
+    note.className = "share-note"; note.textContent = t("🔒 게임 링크만 공유돼요. 내 결과는 보이지 않아요. 결과를 보여 주고 싶다면 📷 사진으로 저장해 주세요.");
+    if (box.parentNode) box.parentNode.insertBefore(note, box.nextSibling);
     btn.addEventListener("click", function () {
       if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function () {}); return; }
       var done = function () { msg.textContent = t("링크를 복사했어요. 원하는 곳에 붙여 넣어 주세요."); };
