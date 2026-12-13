@@ -254,19 +254,20 @@
     if (G.htmlToImage) return Promise.resolve(G.htmlToImage);
     return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/saju/html-to-image.js"; s.onload = function () { ok(G.htmlToImage); }; s.onerror = no; document.head.appendChild(s); });
   }
-  /* 손글씨 글꼴(Gaegu)만 화면에 쓰인 글자 범위로 골라 넣어요. 본문은 휴대폰 기본 한글 글꼴로 그려져요. */
+  /* 손글씨 글꼴(Gaegu)과 한자 붓글씨(Yuji Syuku)만 화면에 쓰인 글자 범위로 골라 넣어요. 본문은 휴대폰 기본 한글 글꼴로 그려져요. */
   var fontCSS = null;
   function inRange(ranges, cps) {
     return ranges.some(function (r) { var m = r.trim().replace(/^U\+/i, "").split("-"), a = parseInt(m[0].replace(/\?/g, "0"), 16), b = m[1] ? parseInt(m[1], 16) : parseInt(m[0].replace(/\?/g, "F"), 16); return cps.some(function (c) { return c >= a && c <= b; }); });
   }
   function handFontCSS(text) {
     if (fontCSS !== null) return Promise.resolve(fontCSS);
-    var link = [].filter.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return /fonts\.googleapis\.com/.test(l.href); })[0];
-    if (!link || !G.fetch) return Promise.resolve(fontCSS = "");
+    var links = [].filter.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return /fonts\.googleapis\.com/.test(l.href); });
+    if (!links.length || !G.fetch) return Promise.resolve(fontCSS = "");
     var cps = []; for (var i = 0; i < text.length; i++) { var c = text.charCodeAt(i); if (cps.indexOf(c) < 0) cps.push(c); }
-    return fetch(link.href).then(function (r) { return r.text(); }).then(function (css) {
+    return Promise.all(links.map(function (l) { return fetch(l.href).then(function (r) { return r.text(); }).catch(function () { return ""; }); })).then(function (all) {
+      var css = all.join("\n");
       var faces = (css.match(/@font-face\s*{[^}]*}/g) || []).filter(function (f) {
-        if (!/font-family:\s*['"]?Gaegu/i.test(f)) return false;
+        if (!/font-family:\s*['"]?(Gaegu|Yuji Syuku)/i.test(f)) return false;
         var ur = /unicode-range:\s*([^;}]+)/.exec(f); return !ur || inRange(ur[1].split(","), cps);
       });
       return Promise.all(faces.map(function (f) {
@@ -283,12 +284,13 @@
     for (var i = 0; i < n.childNodes.length; i++) if (n.childNodes[i].nodeType === 3 && n.childNodes[i].textContent.trim()) return false;
     return true;
   }
-  function paginate(blocks, kicker, W) {
+  function paginate(blocks, kicker, W, fill) {
     var stage = document.createElement("div");
     stage.className = "cap-stage"; stage.setAttribute("aria-hidden", "true");
     document.body.appendChild(stage);
     var pages = [], body;
-    var fits = function () { return body.scrollHeight <= body.clientHeight + 1; };
+    /* fill: 한 장에 채울 높이 비율 (장마다 고르게 나누려고 1보다 작게 줄여 봐요) */
+    var fits = function () { return body.scrollHeight <= body.clientHeight * (fill || 1) + 1; };
     function newPage() {
       var pg = document.createElement("div"); pg.className = "cap-page"; pg.style.width = W + "px"; pg.style.height = Math.round(W * 19.5 / 9) + "px";
       pg.innerHTML = '<div class="cap-h"><span>✦ WEDDING PROJECT · ' + esc(kicker) + ' ✦</span><b class="cap-n"></b></div><section class="box result cap-body"></section><div class="cap-f">wedding-project.com</div>';
@@ -297,18 +299,32 @@
     function place(box, node) {
       box.appendChild(node);
       if (fits()) return null;
-      var tall = node.offsetHeight;
+      var tall = node.offsetHeight, cs = getComputedStyle(node);
+      /* 테두리·배경이 있는 카드는 한 덩어리로 봐요 */
+      var boxy = parseFloat(cs.borderTopWidth) > 0 || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor);
       box.removeChild(node);
-      /* 작은 카드(260px 미만)는 자르지 않고 통째로 다음 장으로 */
-      if (!splittable(node) || tall < 260) return node;
+      /* 작은 칸(260px 미만)이나 카드는 자르지 않고 통째로 다음 장으로 */
+      if (!splittable(node) || boxy || tall < 260) return node;
       var trial = node.cloneNode(true), shell = trial.cloneNode(false), kids = [].slice.call(trial.children), rem = null, i = 0;
       box.appendChild(shell);
       for (; i < kids.length; i++) { rem = place(shell, kids[i]); if (rem) break; }
       if (!rem) return null;
-      var useful = [].filter.call(shell.children, function (c) { return !/^H[1-6]$/.test(c.tagName); }).length;
+      /* 다음 장으로 안내 문구만 넘어가면 어색하니 바로 앞 칸도 같이 넘기고, 장 끝에 소제목만 남지 않게 해요 */
+      var moved = [], isHead = function (el) { return el && /^H[1-6]$/.test(el.tagName); };
+      var notes = kids.slice(i);
+      if (rem === kids[i] && notes.every(function (k) { return k.tagName === "P"; })) {
+        /* 끝에 남은 짧은 안내 문구는 같은 장 아래 여백(안쪽 여백)에 붙여요 */
+        notes.forEach(function (k) { shell.appendChild(k); });
+        if (body.scrollHeight <= body.clientHeight * (fill || 1) + 24) return null;
+        notes.forEach(function (k) { shell.removeChild(k); });
+        if (i > 0 && kids[i - 1].parentNode === shell && kids[i - 1].offsetHeight < 140 && shell.children.length > 2) moved.unshift(shell.removeChild(kids[i - 1]));
+      }
+      while (shell.children.length > 1 && isHead(shell.lastElementChild)) moved.unshift(shell.removeChild(shell.lastElementChild));
+      var useful = [].filter.call(shell.children, function (c) { return !isHead(c); }).length;
       if (!useful) { box.removeChild(shell); return node; }
       var rest = trial.cloneNode(false), head = shell.children[0];
-      if (head && /^H[1-6]$/.test(head.tagName) && kids[0] === head) { var h = head.cloneNode(true); h.insertAdjacentHTML("beforeend", ' <small class="cap-cont">' + esc(t("이어서")) + "</small>"); rest.appendChild(h); }
+      if (isHead(head) && kids[0] === head) { var h = head.cloneNode(true); h.insertAdjacentHTML("beforeend", ' <small class="cap-cont">' + esc(t("이어서")) + "</small>"); rest.appendChild(h); }
+      moved.forEach(function (m) { rest.appendChild(m); });
       rest.appendChild(rem); for (var j = i + 1; j < kids.length; j++) rest.appendChild(kids[j]);
       return rest;
     }
@@ -331,7 +347,16 @@
       var blocks = o.blocks(), text = blocks.map(function (b) { return b.textContent; }).join("") + o.kicker + "WEDDINGPROJECT0123456789/ ·✦";
       Promise.all([loadLib(), handFontCSS(text)]).then(function (got) {
         var lib = got[0], css = got[1], P, W;
-        for (var wi = 0; wi < CAP_WS.length; wi++) { W = CAP_WS[wi]; P = paginate(blocks, o.kicker, W); if (P.pages.length <= CAP_MAX || wi === CAP_WS.length - 1) break; P.stage.remove(); }
+        for (var wi = 0; wi < CAP_WS.length; wi++) { W = CAP_WS[wi]; P = paginate(blocks, o.kicker, W, 1); if (P.pages.length <= CAP_MAX || wi === CAP_WS.length - 1) break; P.stage.remove(); }
+        /* 장수는 그대로 두고, 한 장에 채우는 높이를 줄여 가며 장마다 내용이 고르게 들어가게 해요 */
+        var lo = 0.55, hi = 1, N = P.pages.length;
+        for (var it = 0; it < 7; it++) { var mid = (lo + hi) / 2, Q = paginate(blocks, o.kicker, W, mid); if (Q.pages.length <= N) { P.stage.remove(); P = Q; hi = mid; } else { Q.stage.remove(); lo = mid; } }
+        /* 남는 공간은 칸 사이에 나누고(한 칸에 최대 32px), 그래도 남으면 위아래로 똑같이 나눠요 */
+        P.pages.forEach(function (pg) {
+          var bd = pg.querySelector(".cap-body"), n = bd.children.length, r = bd.clientHeight - bd.scrollHeight;
+          if (r > 0 && n > 1) bd.style.gap = Math.min(r / (n + 1), 32) + "px";
+          bd.style.justifyContent = "center";
+        });
         var opt = { pixelRatio: 1080 / W, width: W, height: Math.round(W * 19.5 / 9), backgroundColor: getComputedStyle(document.body).backgroundColor || "#f8efe2", cacheBust: false };
         if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true;
         var safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);

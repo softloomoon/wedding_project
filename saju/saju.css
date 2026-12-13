@@ -199,7 +199,8 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 .cap-page{box-sizing:border-box;padding:16px 14px 12px;background:var(--bg);display:flex;flex-direction:column;gap:10px;margin:0 0 20px}
 .cap-h{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.02em;padding:0 6px}
 .cap-h b{font-size:.72rem;color:var(--sub)}
-.cap-body{flex:1;overflow:hidden;margin:0;padding:20px 16px;box-sizing:border-box;min-height:0}
+.cap-body{flex:1;overflow:hidden;margin:0;padding:20px 16px;box-sizing:border-box;min-height:0;display:flex;flex-direction:column}
+.cap-body > *{flex:none}
 .cap-body > :first-child{margin-top:0}
 .cap-body .sec{margin-top:20px}
 .cap-f{text-align:center;font-size:.7rem;color:var(--sub);letter-spacing:.04em}
