@@ -138,14 +138,14 @@ export class QuestionBoard extends DurableObject {
     this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, 'pair', ?)", key, now);
     return null;
   }
-  /* 상세 풀이 메일: 하루 보내는 양 제한 (같은 접속 5통, 같은 메일 주소 3통, 전체 250통 — Brevo 무료 하루 300통 안에서)
+  /* 상세 풀이 메일: 하루 보내는 양 제한 (같은 접속 6통, 같은 메일 주소 3통, 전체 250통 — Brevo 무료 하루 300통 안에서)
      mailQuota 는 남은 양만 확인하고, 실제로 보내진 뒤에 mailUsed 로 셉니다. 보내기에 실패하면 횟수를 쓰지 않아요. */
   mailQuota(ipKey, toKey, max) {
     const now = Date.now(), DAY = 86400000;
     this.sql.exec("DELETE FROM qna_rate WHERE at < ?", now - DAY);
     const n = (key, kind) => this.first("SELECT COUNT(*) AS n FROM qna_rate WHERE key = ? AND kind = ?", key, kind).n;
     if (n("all", "mail-all") >= (max || 250)) return { ok: false, reason: "daily_full" };
-    if (n(ipKey, "mail-ip") >= 5 || n(toKey, "mail-to") >= 3) return { ok: false, reason: "rate_limited" };
+    if (n(ipKey, "mail-ip") >= 6 || n(toKey, "mail-to") >= 3) return { ok: false, reason: "rate_limited" };
     return { ok: true };
   }
   mailUsed(ipKey, toKey) {
