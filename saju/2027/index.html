@@ -193,7 +193,7 @@
     R = { FL: FL, nm: nm, yt: yt, star: star, best: best, warn: warn, plan: plan, D: D, mlist: mlist, input: r };
     $("pv").innerHTML = ""; $("msg").textContent = "";
     if (window.WPFortuneMail) WPFortuneMail.reset(X, nm);
-    $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0);
+    $("intro").hidden = true; $("result").hidden = false; window.scrollTo(0, 0); U.fitLine($("r-who"), 12);
     try { window.parent && window.parent !== window && window.parent.scrollTo(0, 0); } catch (e) {}
   }
   /* 누르자마자 "풀이 중…"을 먼저 보여 주고 계산해요 (버튼 반응이 느려 보이지 않게) */
@@ -202,6 +202,7 @@
     b.disabled = true; b.textContent = "풀이 중…";
     requestAnimationFrame(function () { setTimeout(function () { try { run(); } finally { b.disabled = false; b.textContent = txt; } }, 0); });
   });
+  window.addEventListener("resize", function () { if (!$("result").hidden) U.fitLine($("r-who"), 12); });
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
     return U.image({ kicker: t("2027 신년운세"), big: "★".repeat(R.star) + "☆".repeat(5 - R.star), bigSvg: U.sheepRow(R.star), title: R.nm ? t("{n}의 2027년", { n: R.nm }) : t("나의 2027년"), chips: [R.yt[0]],
