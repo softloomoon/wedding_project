@@ -205,15 +205,10 @@
   });
   window.addEventListener("resize", function () { if (!$("result").hidden) U.fitLine($("r-who"), 12); });
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
-  U.bindSave($("save"), $("msg"), $("pv"), function () {
-    return U.image({ kicker: t("2027 신년운세"), big: "★".repeat(R.star) + "☆".repeat(5 - R.star), bigSvg: U.sheepRow(R.star), title: R.nm ? t("{n}의 2027년", { n: R.nm }) : t("나의 2027년"), chips: [R.yt[0]],
-      sections: [
-        { h: t("⭐ 분야별 운세"), lines: [t("연애·결혼") + " " + "★".repeat(R.star)].concat(R.FL.map(function (f) { return f.name.replace(/^\S+\s/, "") + " " + "★".repeat(f.star); })) },
-        { h: t("💕 인연이 깊어지는 달"), lines: [R.best.length ? R.mlist(R.best, " · ") : t("고르게 흘러가는 해")] },
-        { h: t("⚡ 조심할 달"), lines: [R.warn.length ? R.mlist(R.warn, " · ") : t("크게 조심할 달 없음")] },
-        { h: t("📅 결혼 준비 달력"), lines: R.plan.map(function (x) { return x[0].replace(/^\S+\s/, "") + ": " + x[1]; }) }
-      ] });
-  }, t("2027신년운세-결과.png"));
+  /* 사진으로 저장: 보고 있는 결과 화면을 휴대폰 화면 비율로 여러 장 나눠 저장해요 */
+  U.savePages($("save"), $("msg"), $("pv"), { kicker: t("2027 신년운세"), fname: t("2027신년운세"), blocks: function () {
+    return [].filter.call($("result").children, function (el) { return /(^| )(r-top|sec)( |$)/.test(el.className) && !el.hidden && el.offsetParent !== null; });
+  } });
   /* 상세 풀이 메일 받기 (서버에 Brevo 키가 있을 때만 보여요) */
   (function () {
     var box = $("mailbox"), btn = $("mf-send"), msg = $("mf-msg"), busy = false;

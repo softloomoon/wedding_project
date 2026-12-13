@@ -193,3 +193,17 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 /* 생년월일 입력 칸은 스크립트가 그려서, 그리기 전에도 자리를 미리 잡아 둬요 (버튼이 아래로 밀리는 화면 흔들림 방지) */
 .person:empty{min-height:493px}
 @media (max-width:560px){.person:empty{min-height:405px}}
+
+/* 사진으로 저장: 결과를 휴대폰 화면 비율로 여러 장 (화면 밖에서 그려요) */
+.cap-stage{position:fixed;left:-10000px;top:0;pointer-events:none}
+.cap-page{box-sizing:border-box;padding:16px 14px 12px;background:var(--bg);display:flex;flex-direction:column;gap:10px;margin:0 0 20px}
+.cap-h{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.02em;padding:0 6px}
+.cap-h b{font-size:.72rem;color:var(--sub)}
+.cap-body{flex:1;overflow:hidden;margin:0;padding:20px 16px;box-sizing:border-box;min-height:0}
+.cap-body > :first-child{margin-top:0}
+.cap-body .sec{margin-top:20px}
+.cap-f{text-align:center;font-size:.7rem;color:var(--sub);letter-spacing:.04em}
+.cap-cont{font-family:"Noto Sans KR",sans-serif;font-size:.75rem;font-weight:500;color:var(--sub)}
+.cap-list{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.cap-list img{flex:none;width:46%;max-width:220px;border-radius:12px;box-shadow:0 4px 14px rgba(58,36,48,.14);scroll-snap-align:start}
+.cap-share{margin:0 auto 10px;display:flex}
