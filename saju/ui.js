@@ -354,10 +354,20 @@
         /* 장수는 그대로 두고, 한 장에 채우는 높이를 줄여 가며 장마다 내용이 고르게 들어가게 해요 */
         var lo = 0.55, hi = 1, N = P.pages.length;
         for (var it = 0; it < 7; it++) { var mid = (lo + hi) / 2, Q = paginate(blocks, o.kicker, W, mid); if (Q.pages.length <= N) { P.stage.remove(); P = Q; hi = mid; } else { Q.stage.remove(); lo = mid; } }
-        /* 남는 공간은 칸 사이에 나누고(한 칸에 최대 32px), 그래도 남으면 위아래로 똑같이 나눠요 */
+        /* 남는 공간은 소제목(섹션) 사이에 크게, 카드 사이에 조금씩 나눠서 장을 고르게 채워요 */
         P.pages.forEach(function (pg) {
-          var bd = pg.querySelector(".cap-body"), n = bd.children.length, r = bd.clientHeight - bd.scrollHeight;
-          if (r > 0 && n > 1) bd.style.gap = Math.min(r / (n + 1), 32) + "px";
+          var bd = pg.querySelector(".cap-body"), items = [];
+          [].forEach.call(bd.children, function (c, i) {
+            if (i > 0) items.push([c, 3]);
+            if (/(^| )sec( |$)/.test(c.className)) [].forEach.call(c.children, function (cc, j) { if (j > 1) items.push([cc, 1]); });
+          });
+          items.forEach(function (x) { x[2] = parseFloat(getComputedStyle(x[0]).marginTop) || 0; });
+          /* 달 카드·띠 카드처럼 격자로 놓인 카드 사이(세로 간격)도 같이 벌려요 */
+          var grids = [].map.call(bd.querySelectorAll(".months,.zgrid,.fields,.plan,.years"), function (g) { return [g, parseFloat(getComputedStyle(g).rowGap) || 0]; });
+          var apply = function (k) { items.forEach(function (x) { x[0].style.marginTop = (x[2] + Math.min(k * x[1], x[1] > 1 ? 56 : 20)) + "px"; }); grids.forEach(function (g) { g[0].style.rowGap = (g[1] + Math.min(k, 18)) + "px"; }); };
+          var lo = 0, hi = 40;
+          for (var it = 0; it < 8; it++) { var k = (lo + hi) / 2; apply(k); if (bd.scrollHeight <= bd.clientHeight + 1) lo = k; else hi = k; }
+          apply(lo);
           bd.style.justifyContent = "center";
         });
         var opt = { pixelRatio: 1, canvasWidth: 1080, canvasHeight: 1920, width: W, height: Math.round(W * 16 / 9), backgroundColor: getComputedStyle(document.body).backgroundColor || "#f8efe2", cacheBust: false };
