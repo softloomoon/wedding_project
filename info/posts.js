@@ -278,10 +278,26 @@ window.WPInfoGroups = function (el) {
     var tmp = window.WP_POSTS; window.WP_POSTS = g.posts; window.WPInfoList(list); window.WP_POSTS = tmp;
   });
 };
+/* 글 아래 '이어서 읽으면 좋은 글': 같은 준비 단계의 다른 글을 먼저, 모자라면 다음 단계 글로 채워 n개만 */
+window.WPMorePosts = function (current, n) {
+  n = n || 6;
+  var groups = window.WPStageGroups(), gi = -1, out = [];
+  groups.forEach(function (g, i) { if (g.posts.some(function (p) { return p.id === current; })) gi = i; });
+  if (gi < 0) gi = 0;
+  var same = groups[gi].posts, k = same.findIndex(function (p) { return p.id === current; });
+  /* 같은 단계: 목록에서 지금 글과 가까운 글부터 (바로 다음 글, 바로 앞 글, 그다음…) */
+  for (var d = 1; d < same.length && out.length < n; d++) {
+    if (k + d < same.length && out.length < n) out.push(same[k + d]);
+    if (k - d >= 0 && out.length < n) out.push(same[k - d]);
+  }
+  for (var g = 1; g < groups.length && out.length < n; g++) groups[(gi + g) % groups.length].posts.forEach(function (p) { if (out.length < n && p.id !== current) out.push(p); });
+  return out;
+};
 window.WPInfoList = function (el, opts) {
   opts = opts || {};
   el.innerHTML = "";
-  (window.WP_POSTS || []).slice(0, opts.limit || 99).forEach(function (p, i) {
+  var list = opts.current && !opts.all ? window.WPMorePosts(opts.current, opts.limit || 6) : (window.WP_POSTS || []).slice(0, opts.limit || 99);
+  list.forEach(function (p, i) {
     var a = document.createElement("a");
     a.className = "ip-item" + (p.id === opts.current ? " is-current" : "");
     a.href = p.path;
