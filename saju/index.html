@@ -163,14 +163,10 @@
   }
   $("go").addEventListener("click", run);
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
-  U.bindSave($("save"), $("msg"), $("pv"), function () {
-    return U.image({ kicker: t("내 사주로 보는 결혼운"), hero: { src: "/saju/img/" + R.D.img + ".webp", bg: T.ELEM[S.STEM_EL[R.r.p.day[0]]].bg }, title: t("{nick} 같은 {who}", { nick: R.D.nick, who: R.who }), chips: [R.D.type], pillars: [{ label: t("🔮 나의 사주 여덟 글자"), p: R.r.p }],
-      sections: [
-        { h: t("💍 나에게 맞는 배우자"), lines: [R.quote, t("성격: {need}", { need: R.D.need })] },
-        { h: t("🐾 잘 맞는 띠"), lines: [R.goodZ.join(t(" · "))] },
-        { h: R.W.icon + " " + t("나를 채워 줄 기운"), lines: [t("{W} 기운이 많은 사람 ({stems} 일간)", R.v)] }
-      ].concat(R.goodYears.length ? [{ h: t("📅 인연이 깊어지는 해"), lines: [R.goodYears.map(function (y) { return t("{y}년", { y: y }); }).join(t(" · "))] }] : []) });
-  }, t("결혼사주-결과.png"));
+  /* 사진으로 저장: 보고 있는 결과 화면을 휴대폰 화면 비율로 여러 장 나눠 저장해요 */
+  U.savePages($("save"), $("msg"), $("pv"), { kicker: t("결혼 사주"), fname: t("결혼사주"), blocks: function () {
+    return [].filter.call($("result").children, function (el) { return /(^| )(r-top|sec)( |$)/.test(el.className) && !el.hidden && el.offsetParent !== null; });
+  } });
   U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/"), t("결혼 사주로 보는 배우자") + " | " + t("웨딩 프로젝트"));
 })();
 </script>

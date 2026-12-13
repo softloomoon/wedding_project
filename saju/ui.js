@@ -246,6 +246,119 @@
       }).catch(function () { msg.textContent = t("사진을 만들지 못했어요. 다시 시도해 주세요."); });
     });
   }
+  /* 결과 화면을 그대로 찍어서 휴대폰 화면 비율(9:19.5)로 여러 장 나눠 저장해요.
+     - 화면의 결과 칸을 복사해 보이지 않는 곳에 '페이지'로 채우고, 넘치면 다음 장으로 넘겨요 (긴 칸은 '이어서'로 나눠요)
+     - 찍는 건 /saju/html-to-image.js (MIT) 가 해요. 누를 때만 불러와요 */
+  var CAP_WS = [420, 450, 480, 510], CAP_MAX = 4; /* 4장을 넘으면 폭을 넓혀 다시 나눠요 */
+  function loadLib() {
+    if (G.htmlToImage) return Promise.resolve(G.htmlToImage);
+    return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/saju/html-to-image.js"; s.onload = function () { ok(G.htmlToImage); }; s.onerror = no; document.head.appendChild(s); });
+  }
+  /* 손글씨 글꼴(Gaegu)만 화면에 쓰인 글자 범위로 골라 넣어요. 본문은 휴대폰 기본 한글 글꼴로 그려져요. */
+  var fontCSS = null;
+  function inRange(ranges, cps) {
+    return ranges.some(function (r) { var m = r.trim().replace(/^U\+/i, "").split("-"), a = parseInt(m[0].replace(/\?/g, "0"), 16), b = m[1] ? parseInt(m[1], 16) : parseInt(m[0].replace(/\?/g, "F"), 16); return cps.some(function (c) { return c >= a && c <= b; }); });
+  }
+  function handFontCSS(text) {
+    if (fontCSS !== null) return Promise.resolve(fontCSS);
+    var link = [].filter.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return /fonts\.googleapis\.com/.test(l.href); })[0];
+    if (!link || !G.fetch) return Promise.resolve(fontCSS = "");
+    var cps = []; for (var i = 0; i < text.length; i++) { var c = text.charCodeAt(i); if (cps.indexOf(c) < 0) cps.push(c); }
+    return fetch(link.href).then(function (r) { return r.text(); }).then(function (css) {
+      var faces = (css.match(/@font-face\s*{[^}]*}/g) || []).filter(function (f) {
+        if (!/font-family:\s*['"]?Gaegu/i.test(f)) return false;
+        var ur = /unicode-range:\s*([^;}]+)/.exec(f); return !ur || inRange(ur[1].split(","), cps);
+      });
+      return Promise.all(faces.map(function (f) {
+        var u = /url\(([^)]+)\)/.exec(f); if (!u) return "";
+        return fetch(u[1].replace(/['"]/g, "")).then(function (r) { return r.blob(); }).then(function (b) {
+          return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(f.replace(u[0], "url(" + fr.result + ")")); }; fr.onerror = function () { ok(""); }; fr.readAsDataURL(b); });
+        }).catch(function () { return ""; });
+      }));
+    }).then(function (list) { return (fontCSS = list.join("\n")); }).catch(function () { return (fontCSS = ""); });
+  }
+  var NOSPLIT = /^(P|H[1-6]|LI|TABLE|SVG|IMG|SPAN|B|A|BUTTON|CANVAS)$/;
+  function splittable(n) {
+    if (NOSPLIT.test(n.tagName) || n.children.length < 2) return false;
+    for (var i = 0; i < n.childNodes.length; i++) if (n.childNodes[i].nodeType === 3 && n.childNodes[i].textContent.trim()) return false;
+    return true;
+  }
+  function paginate(blocks, kicker, W) {
+    var stage = document.createElement("div");
+    stage.className = "cap-stage"; stage.setAttribute("aria-hidden", "true");
+    document.body.appendChild(stage);
+    var pages = [], body;
+    var fits = function () { return body.scrollHeight <= body.clientHeight + 1; };
+    function newPage() {
+      var pg = document.createElement("div"); pg.className = "cap-page"; pg.style.width = W + "px"; pg.style.height = Math.round(W * 19.5 / 9) + "px";
+      pg.innerHTML = '<div class="cap-h"><span>✦ WEDDING PROJECT · ' + esc(kicker) + ' ✦</span><b class="cap-n"></b></div><section class="box result cap-body"></section><div class="cap-f">wedding-project.com</div>';
+      stage.appendChild(pg); pages.push(pg); body = pg.querySelector(".cap-body");
+    }
+    function place(box, node) {
+      box.appendChild(node);
+      if (fits()) return null;
+      var tall = node.offsetHeight;
+      box.removeChild(node);
+      /* 작은 카드(260px 미만)는 자르지 않고 통째로 다음 장으로 */
+      if (!splittable(node) || tall < 260) return node;
+      var trial = node.cloneNode(true), shell = trial.cloneNode(false), kids = [].slice.call(trial.children), rem = null, i = 0;
+      box.appendChild(shell);
+      for (; i < kids.length; i++) { rem = place(shell, kids[i]); if (rem) break; }
+      if (!rem) return null;
+      var useful = [].filter.call(shell.children, function (c) { return !/^H[1-6]$/.test(c.tagName); }).length;
+      if (!useful) { box.removeChild(shell); return node; }
+      var rest = trial.cloneNode(false), head = shell.children[0];
+      if (head && /^H[1-6]$/.test(head.tagName) && kids[0] === head) { var h = head.cloneNode(true); h.insertAdjacentHTML("beforeend", ' <small class="cap-cont">' + esc(t("이어서")) + "</small>"); rest.appendChild(h); }
+      rest.appendChild(rem); for (var j = i + 1; j < kids.length; j++) rest.appendChild(kids[j]);
+      return rest;
+    }
+    newPage();
+    var queue = blocks.map(function (b) { var c = b.cloneNode(true); c.querySelectorAll("ins,.adsbygoogle,script,button").forEach(function (x) { x.remove(); }); return c; });
+    while (queue.length) {
+      var blk = queue.shift(), rem = place(body, blk);
+      if (!rem) continue;
+      if (!body.children.length) { body.appendChild(rem); var k = body.clientHeight / body.scrollHeight; if (k < 1) rem.style.zoom = k; continue; }
+      newPage(); queue.unshift(rem);
+    }
+    pages.forEach(function (pg, i) { pg.querySelector(".cap-n").textContent = (i + 1) + "/" + pages.length; });
+    return { stage: stage, pages: pages };
+  }
+  function savePages(btn, msg, wrap, o) {
+    var busy = false;
+    btn.addEventListener("click", function () {
+      if (busy) return; busy = true;
+      msg.textContent = t("사진을 만드는 중이에요."); wrap.innerHTML = "";
+      var blocks = o.blocks(), text = blocks.map(function (b) { return b.textContent; }).join("") + o.kicker + "WEDDINGPROJECT0123456789/ ·✦";
+      Promise.all([loadLib(), handFontCSS(text)]).then(function (got) {
+        var lib = got[0], css = got[1], P, W;
+        for (var wi = 0; wi < CAP_WS.length; wi++) { W = CAP_WS[wi]; P = paginate(blocks, o.kicker, W); if (P.pages.length <= CAP_MAX || wi === CAP_WS.length - 1) break; P.stage.remove(); }
+        var opt = { pixelRatio: 1080 / W, width: W, height: Math.round(W * 19.5 / 9), backgroundColor: getComputedStyle(document.body).backgroundColor || "#f8efe2", cacheBust: false };
+        if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true;
+        var safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+        var shots = [];
+        var chain = P.pages.reduce(function (p, pg) {
+          return p.then(function () { return (safari ? lib.toBlob(pg, opt) : Promise.resolve()).then(function () { return lib.toBlob(pg, opt); }); }).then(function (b) { shots.push(b); });
+        }, Promise.resolve());
+        return chain.then(function () { P.stage.remove(); return shots; }, function (e) { P.stage.remove(); throw e; });
+      }).then(function (shots) {
+        busy = false;
+        var files = shots.map(function (b, i) { return new File([b], o.fname + "-" + (i + 1) + ".png", { type: "image/png" }); });
+        var urls = shots.map(function (b) { return URL.createObjectURL(b); });
+        wrap.innerHTML = '<div class="cap-list">' + urls.map(function (u, i) { return '<img src="' + u + '" alt="' + esc(t("결과 사진 {n}", { n: i + 1 })) + '">'; }).join("") + "</div>";
+        var touch = "ontouchstart" in G || navigator.maxTouchPoints > 0;
+        if (touch && navigator.canShare && navigator.canShare({ files: files })) {
+          var sb = document.createElement("button"); sb.type = "button"; sb.className = "btn sm cap-share";
+          sb.textContent = t("📥 사진 {n}장 한 번에 저장", { n: files.length });
+          sb.addEventListener("click", function () { navigator.share({ files: files }).catch(function () {}); });
+          wrap.insertBefore(sb, wrap.firstChild);
+          msg.textContent = t("사진 {n}장을 만들었어요. 아래 버튼을 눌러 '이미지 저장'을 고르거나, 사진을 길게 눌러 저장해 주세요.", { n: files.length });
+          return;
+        }
+        urls.forEach(function (u, i) { setTimeout(function () { var a = document.createElement("a"); a.href = u; a.download = files[i].name; document.body.appendChild(a); a.click(); a.remove(); }, i * 350); });
+        msg.textContent = t("사진 {n}장을 저장했어요. 저장되지 않았다면 아래 사진을 길게 눌러(또는 오른쪽 클릭) 저장해 주세요.", { n: files.length });
+      }).catch(function () { busy = false; msg.textContent = t("사진을 만들지 못했어요. 다시 시도해 주세요."); });
+    });
+  }
   /* X·Threads·LINE 공유 (각 서비스의 공식 공유 주소) */
   var SNS = [
     ["x", "X", "https://x.com/intent/tweet?text={t}&url={u}"],
@@ -309,5 +422,5 @@
   var MEKEY = "wp-saju-me";
   function saveMe(F, key) { try { sessionStorage.setItem(key || MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
   function loadMe(key) { try { return JSON.parse(sessionStorage.getItem(key || MEKEY) || "null"); } catch (e) { return null; } }
-  G.WPSajuUI = { ttiNote: ttiNote, elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, bindShare: bindShare, esc: esc, sheep: sheep, sheepRow: sheepRow, fitLine: fitLine };
+  G.WPSajuUI = { ttiNote: ttiNote, elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, savePages: savePages, bindShare: bindShare, esc: esc, sheep: sheep, sheepRow: sheepRow, fitLine: fitLine };
 })(window);
