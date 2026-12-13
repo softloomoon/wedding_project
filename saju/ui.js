@@ -246,10 +246,10 @@
       }).catch(function () { msg.textContent = t("사진을 만들지 못했어요. 다시 시도해 주세요."); });
     });
   }
-  /* 결과 화면을 그대로 찍어서 휴대폰 화면 비율(9:19.5)로 여러 장 나눠 저장해요.
+  /* 결과 화면을 그대로 찍어서 스토리·사진 비율(9:16)로 여러 장 나눠 저장해요.
      - 화면의 결과 칸을 복사해 보이지 않는 곳에 '페이지'로 채우고, 넘치면 다음 장으로 넘겨요 (긴 칸은 '이어서'로 나눠요)
      - 찍는 건 /saju/html-to-image.js (MIT) 가 해요. 누를 때만 불러와요 */
-  var CAP_WS = [420, 450, 480, 510], CAP_MAX = 4; /* 4장을 넘으면 폭을 넓혀 다시 나눠요 */
+  var CAP_WS = [420, 450, 480, 510], CAP_MAX = 5; /* 5장을 넘으면 폭을 넓혀 다시 나눠요 */
   function loadLib() {
     if (G.htmlToImage) return Promise.resolve(G.htmlToImage);
     return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/saju/html-to-image.js"; s.onload = function () { ok(G.htmlToImage); }; s.onerror = no; document.head.appendChild(s); });
@@ -292,7 +292,7 @@
     /* fill: 한 장에 채울 높이 비율 (장마다 고르게 나누려고 1보다 작게 줄여 봐요) */
     var fits = function () { return body.scrollHeight <= body.clientHeight * (fill || 1) + 1; };
     function newPage() {
-      var pg = document.createElement("div"); pg.className = "cap-page"; pg.style.width = W + "px"; pg.style.height = Math.round(W * 19.5 / 9) + "px";
+      var pg = document.createElement("div"); pg.className = "cap-page"; pg.style.width = W + "px"; pg.style.height = Math.round(W * 16 / 9) + "px";
       pg.innerHTML = '<div class="cap-h"><span>✦ WEDDING PROJECT · ' + esc(kicker) + ' ✦</span><b class="cap-n"></b></div><section class="box result cap-body"></section><div class="cap-f">wedding-project.com</div>';
       stage.appendChild(pg); pages.push(pg); body = pg.querySelector(".cap-body");
     }
@@ -357,7 +357,7 @@
           if (r > 0 && n > 1) bd.style.gap = Math.min(r / (n + 1), 32) + "px";
           bd.style.justifyContent = "center";
         });
-        var opt = { pixelRatio: 1080 / W, width: W, height: Math.round(W * 19.5 / 9), backgroundColor: getComputedStyle(document.body).backgroundColor || "#f8efe2", cacheBust: false };
+        var opt = { pixelRatio: 1, canvasWidth: 1080, canvasHeight: 1920, width: W, height: Math.round(W * 16 / 9), backgroundColor: getComputedStyle(document.body).backgroundColor || "#f8efe2", cacheBust: false };
         if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true;
         var safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
         var shots = [];
