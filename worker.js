@@ -490,6 +490,8 @@ async function brevoAddContact(env, email, source) {
   } catch (e) {}
 }
 /* 상세 풀이 메일 색: 라벤더 그레이 (포인트는 핑크, 배경은 차분하게) */
+/* 메일 맨 아래 링크 모양: "cols" 좌·중·우 3칸, "rows" 가로로 긴 3줄 */
+const MAIL_CTA = "rows";
 const MAIL_COLORS = { ink: "#332a35", sub: "#7d7486", accent: "#a3265c", line: "#e5e0ec", paper: "#f6f5f9", soft: "#f5f2f9", pink: "#fbf7fb", empty: "#ddd7e6" };
 function fortuneMailHtml(X, v, origin) {
   const C = MAIL_COLORS;
@@ -525,6 +527,16 @@ function fortuneMailHtml(X, v, origin) {
   }).join("");
   const fields = X.fields.map((f) => box(`<p style="margin:0 0 6px;font-size:16px"><b>${f.name}</b> &nbsp;${stars(f.star)}</p><p style="margin:0 0 8px">${esc(f.text)}</p><p style="margin:0 0 8px">${esc(f.more)}</p><p style="margin:0;font-size:13px;color:${C.sub}">📅 이 분야가 가장 좋은 달: <b style="color:${C.accent}">${f.bestMonth}</b><br>👉 ${esc(f.tip)}</p>`, f.lvl === 2)).join("");
   const plan = X.plan.map((x) => `<tr><td style="padding:8px;border-top:1px solid ${C.line}">${esc(x[0])}</td><td style="padding:8px;border-top:1px solid ${C.line};white-space:nowrap"><b style="color:${C.accent}">${esc(x[1])}</b></td><td style="padding:8px;border-top:1px solid ${C.line};font-size:13px;color:${C.sub}">${esc(x[2])}</td></tr>`).join("");
+  /* 메일 맨 아래 웨딩 프로젝트로 돌아가는 링크 3개 */
+  const LINKS = [
+    ["💑", "커플 사주 궁합", "두 사람의 궁합 점수", utm("/saju/couple/", "couple")],
+    ["📅", "결혼하기 좋은 날", "손 없는 날·사주로 고르기", utm("/saju/wedding-day/", "weddingday")],
+    ["✅", "결혼 준비 체크리스트", "시기별로 할 일 확인", utm("/info/checklist/", "checklist")],
+  ];
+  const linkHead = `<p style="margin:30px 0 10px;font-size:15px;text-align:center;color:${C.ink}"><b>웨딩 프로젝트에서 더 알아보기</b></p>`;
+  const links = MAIL_CTA === "cols"
+    ? linkHead + `<table role="presentation" width="100%" style="border-collapse:separate;border-spacing:6px 0;table-layout:fixed"><tr>${LINKS.map(([ic, t, d, u]) => `<td width="33%" style="width:33%;vertical-align:top;padding:0"><a href="${u}" style="display:block;padding:14px 6px 12px;border:1.5px solid ${C.line};border-radius:14px;background:#fff;text-align:center;text-decoration:none;color:${C.ink}"><span style="font-size:24px;line-height:1">${ic}</span><br><b style="display:block;margin:6px 0 2px;font-size:13px;line-height:1.35;word-break:keep-all">${t}</b><span style="display:block;font-size:11px;line-height:1.4;color:${C.sub};word-break:keep-all">${d}</span><span style="display:block;margin-top:6px;font-size:12px;font-weight:700;color:${C.accent}">보러 가기 →</span></a></td>`).join("")}</tr></table>`
+    : linkHead + LINKS.map(([ic, t, d, u]) => `<a href="${u}" style="display:block;margin:0 0 8px;padding:12px 14px;border:1.5px solid ${C.line};border-radius:14px;background:#fff;text-decoration:none;color:${C.ink}"><table role="presentation" width="100%" style="border-collapse:collapse"><tr><td width="36" style="width:36px;font-size:22px;line-height:1;vertical-align:middle">${ic}</td><td style="vertical-align:middle"><b style="font-size:14px">${t}</b><br><span style="font-size:12px;color:${C.sub}">${d}</span></td><td width="20" style="width:20px;text-align:right;vertical-align:middle;font-size:18px;font-weight:700;color:${C.accent}">›</td></tr></table></a>`).join("");
   const L = X.luck;
   const body = `
 <div style="background:${C.paper};padding:24px 12px;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:${C.ink};font-size:15px;line-height:1.7">
@@ -565,13 +577,7 @@ function fortuneMailHtml(X, v, origin) {
   ${h2(8, "2027년을 위한 한마디")}
   <p style="margin:0 0 18px;padding:14px 16px;border-left:4px solid ${C.accent};background:${C.pink};border-radius:0 12px 12px 0">${esc(X.adv)}</p>
 
-  <div style="text-align:center;margin:28px 0 8px;padding:20px 12px;border-radius:16px;background:${C.soft}">
-    <p style="margin:0 0 10px"><b>만나는 사람이 있다면, 두 사람의 궁합도 볼까요?</b></p>
-    ${btn(utm("/saju/couple/", "couple"), "커플 사주 궁합 보기 →")}
-    <p style="margin:16px 0 10px"><b>결혼을 준비 중이라면</b></p>
-    ${btn(utm("/saju/wedding-day/", "weddingday"), "결혼하기 좋은 날 고르기 →")}<br>
-    ${btn(utm("/info/checklist/", "checklist"), "결혼 준비 체크리스트 →")}
-  </div>
+  ${links}
   <p style="margin:18px 0 0;font-size:13px;text-align:center"><a href="${utm("/saju/2027/", "again")}" style="color:${C.accent}">웨딩 프로젝트에서 2027 신년운세 다시 보기</a></p>
 </div>
 <p style="max-width:600px;margin:14px auto 0;font-size:12px;color:${C.sub};line-height:1.6;text-align:center">이 메일은 웨딩 프로젝트(wedding-project.com)에서 직접 요청하신 상세 풀이예요. 사주는 재미로 참고하는 전통 풀이이고, 중요한 결정은 두 분의 마음과 상황을 먼저 봐 주세요.<br>메일 주소와 생년월일은 이 메일을 보내는 데만 쓰고 웨딩 프로젝트에 저장하지 않아요. 문의: <a href="${origin}/contact/" style="color:${C.sub}">${origin.replace(/^https?:\/\//, "")}/contact</a></p>
