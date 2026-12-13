@@ -342,7 +342,6 @@
 .gm-out{margin:16px 0 0;padding:16px;border-radius:16px;background:var(--pink)}
 .gm-amount{margin:0;font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1.2;color:var(--accent)}
 .gm-amount span{display:block;font-family:var(--body);font-size:.84rem;color:var(--ink)}
-.gm-alone{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fdf6f8;border:1.5px solid #f0d3dc;font-size:.9rem;line-height:1.55}
 .post .gm-why{margin:8px 0 0;padding-left:1.2em;font-size:.92rem;line-height:1.6}
 .gm-note{margin:10px 0 0;font-size:.84rem;color:var(--ink-soft)}
 .gm-table{width:100%;border-collapse:collapse;margin:8px 0 14px;background:#fff;border-radius:14px;overflow:hidden;font-size:.94rem}
