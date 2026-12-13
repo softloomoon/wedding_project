@@ -11,6 +11,8 @@
     about:"20가지 신혼 선택으로 나의 신혼 스타일을 알고, 배우자와 일치율을 비교해요." },
   { id:"mbti", title:"MBTI 연애 궁합 순위", desc:"내 유형을 누르면 잘 맞는 연애 상대 순위가 1위부터 16위까지!", img:"mbti/card.svg", src:"mbti/", fh:[579,643], tone:"#fffaf2", fit:true, done:"#rank:not([hidden]), #detail:not([hidden])", intro:"#pick:not([hidden])",
     about:"내 MBTI를 고르면 잘 맞는 연애 상대 순위가 나오고, 상대 유형을 고르면 잘 맞는 점과 부딪히기 쉬운 점을 자세히 비교해요." },
+  { id:"dress", title:"나에게 어울리는 웨딩드레스", desc:"10가지 질문으로 내 골격 타입을 찾고, BEST 드레스 라인을 알려 드려요!", img:"dress/card.svg", src:"dress/", fh:[590,655], tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+    about:"손목, 쇄골, 상체 두께 같은 질문으로 골격 타입(스트레이트·웨이브·내추럴)을 찾고, 어울리는 드레스 라인과 넥라인, 소재, 피하면 좋은 스타일까지 알려 드려요." },
   { id:"saju", title:"결혼 사주로 보는 배우자", desc:"내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.", img:"saju/card.svg", src:"saju/", fh:[864,1156], tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"생년월일과 태어난 시간으로 결혼 성향, 잘 맞는 띠·안 맞는 띠, 부족한 기운을 채워 줄 배우자상을 알려 드려요." },
   { id:"saju-couple", title:"커플 사주 궁합", desc:"우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.", img:"saju/couple-card.svg", src:"saju/couple/", fh:[1255,1665], tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",

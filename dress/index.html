@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나에게 어울리는 웨딩드레스 테스트</title>
+<meta name="description" content="10가지 질문으로 내 골격 타입(스트레이트·웨이브·내추럴)을 찾고, 어울리는 웨딩드레스 라인과 넥라인, 소재, 피하면 좋은 스타일까지 알려 드려요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<style>
+.hero-dress{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:16px 0 6px}
+.hero-dress span{display:block;width:84px;height:140px}
+.hero-dress span:nth-child(2){width:100px;height:166px}
+.hero-dress svg,.sil svg{display:block;width:100%;height:100%}
+.types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 16px;padding:0;list-style:none}
+.types li{font-size:.84rem;font-weight:700;padding:2px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.qno{font-family:"Gaegu",cursive;font-weight:700;font-size:1.25rem;color:var(--accent)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.q{margin:0 0 4px;font-size:1.2rem;font-weight:900;line-height:1.45}
+.qsub{margin:0 0 14px;font-size:.86rem;color:var(--sub)}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;text-align:left;line-height:1.5;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.opt b{display:block;font-size:1rem}
+.opt small{display:block;font-size:.84rem;color:var(--sub)}
+.opt.on{border-color:var(--accent);background:#fdf6f8}
+.link{background:none;border:0;padding:6px 0;color:var(--accent);font:700 .95rem "Noto Sans KR",sans-serif;cursor:pointer}
+.link[disabled]{visibility:hidden}
+.r-art{width:120px;height:200px;margin:8px auto 0}
+.r-art svg{display:block;width:100%;height:100%}
+.kick{display:inline-block;font-family:"Gaegu",cursive;font-weight:700;font-size:1.1rem;color:var(--accent);background:#fdf3ea;border-radius:999px;padding:2px 14px}
+.mix{display:grid;gap:6px;max-width:340px;margin:14px auto 0;text-align:left}
+.mix div{display:grid;grid-template-columns:72px 1fr 38px;align-items:center;gap:8px;font-size:.86rem;font-weight:700}
+.mix .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.mix .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.mix .me{color:var(--accent)}
+.mix span:last-child{text-align:right;color:var(--sub)}
+.best{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 12px 14px;text-align:center}
+.dcard .sil{width:84px;height:140px;margin:0 auto 6px}
+.dcard h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.dcard p{margin:0;font-size:.86rem;line-height:1.55;text-align:left}
+.dcard.no{border-style:dashed;border-color:#e3a9bd;background:#fdf6f8}
+.dcard.no h4{color:#c23b5a}
+.dcard.no .sil{opacity:.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.tags li{font-size:.86rem;font-weight:700;padding:3px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
+.card h4 small{font-weight:500;color:var(--sub);font-size:.8rem}
+.avoid{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+.avoid ul,.tips{margin:0;padding-left:1.2em}
+.avoid li,.tips li{margin:4px 0}
+.style-t{width:100%;border-collapse:collapse;font-size:.92rem}
+.style-t td{padding:8px 4px;border-top:1px solid rgba(163,38,92,.15);vertical-align:top}
+.style-t td:first-child{white-space:nowrap;color:var(--sub);font-weight:700;width:88px}
+.style-t tr:first-child td{border-top:0}
+@media (max-width:420px){.best{gap:8px}.dcard{padding:10px 8px 12px}.avoid{grid-template-columns:84px 1fr}.q{font-size:1.1rem}}
+</style>
+<!--adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575656851182618" crossorigin="anonymous"></script><!--/adsense-->
+</head>
+<body>
+<div class="app">
+  <section class="box hero" id="intro">
+    <span class="kicker">웨딩드레스 테스트</span>
+    <h1>나에게 어울리는<br>웨딩드레스는?</h1>
+    <div class="hero-dress" id="hero-dress" aria-hidden="true"></div>
+    <p>10가지 질문으로 <b>내 골격 타입</b>을 찾고,<br>어울리는 드레스 라인과 넥라인, 소재까지 알려 드려요.</p>
+    <ul class="types"><li>스트레이트</li><li>웨이브</li><li>내추럴</li></ul>
+    <button type="button" class="btn wide" id="start">테스트 시작하기</button>
+    <p class="note">거울 앞에서 내 몸을 만져 보며 답하면 더 정확해요. 약 2분 걸려요.</p>
+  </section>
+
+  <section class="box" id="quiz" hidden>
+    <div class="qhead"><button type="button" class="link" id="back">← 이전</button><span class="qno" id="qno"></span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="q" id="q"></p>
+    <p class="qsub" id="qsub"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="box result" id="result" hidden aria-live="polite">
+    <div class="r-top">
+      <span class="kick">나에게 어울리는 웨딩드레스</span>
+      <div class="r-art" id="r-art" aria-hidden="true"></div>
+      <h2 class="grade" id="r-title"></h2>
+      <p id="r-sum" style="margin:0 auto;max-width:32em"></p>
+      <div class="mix" id="r-mix"></div>
+    </div>
+    <div class="sec"><h3><span class="n">1</span>BEST 드레스 라인</h3><div class="best" id="r-best"></div></div>
+    <div class="sec"><h3><span class="n">2</span>어울리는 넥라인과 소재</h3>
+      <div class="card"><h4>👗 넥라인</h4><ul class="tags" id="r-neck"></ul><p id="r-neckw" style="font-size:.88rem"></p></div>
+      <div class="card"><h4>🧵 소재·디테일</h4><ul class="tags" id="r-fab"></ul><p id="r-fabw" style="font-size:.88rem"></p></div>
+    </div>
+    <div class="sec"><h3><span class="n">3</span>이런 드레스는 피해요</h3><div class="card" style="border-color:#f0d3dc;background:#fdf6f8"><div class="avoid"><div class="dcard no" style="padding:8px;border:0;background:none"><div class="sil" id="r-nosil"></div><h4 id="r-noname" style="font-size:.86rem"></h4></div><ul id="r-avoid"></ul></div></div></div>
+    <div class="sec"><h3><span class="n">4</span><span id="r-mood-h">원하는 분위기 맞춤 스타일링</span></h3><div class="ideal"><p class="quote" id="r-pick"></p><table class="style-t" id="r-style"></table></div></div>
+    <div class="sec"><h3><span class="n">5</span>드레스 투어 꿀팁</h3><div class="card"><ul class="tips" id="r-tips"></ul></div></div>
+    <div class="actions">
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 게임 공유하기</button></div>
+      <p class="save-msg" id="msg" role="status"></p>
+      <div class="preview" id="pv"></div>
+      <button type="button" class="btn ghost sm" id="again">다시 해 보기</button>
+    </div>
+    <div class="next"><p>몸에 어울리는 드레스를 알았다면,<br><small style="font-weight:400;color:var(--sub)">사주로 보는 2027년 나의 웨딩 컬러·스타일도 볼까요?</small></p><a class="btn sm" href="/saju/2027/" target="_top">2027 신년운세 보기 →</a></div>
+    <div class="next"><p>드레스 투어 전에 용어와 추가금부터 알아 두세요</p><a class="btn sm" href="/info/sdm/" target="_top">스드메 용어·추가금 정리 →</a></div>
+    <p class="fine">스스로 체크하는 간단한 골격 테스트라 실제 체형 진단과 다를 수 있어요. 골격 타입은 좋고 나쁨이 아니라 어울리는 라인을 찾는 참고 기준이에요. 드레스 투어에서 직접 입어 보고 가장 마음에 드는 드레스를 고르세요.</p>
+  </section>
+</div>
+<script src="/saju/ui.js"></script>
+<script>
+/* 드레스 실루엣 (viewBox 0 0 120 200). 선은 진한 분홍, 안은 흰색 */
+var SIL = (function () {
+  var L = "#a3265c", F = "#ffffff", S = "#f6e3ea";
+  function wrap(body, extra) {
+    return '<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg" fill="' + F + '" stroke="' + L + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">' + body + (extra || "") + "</svg>";
+  }
+  var bodice = function (top, waistY, nk) {
+    /* 몸판: 가슴(36~84) → 허리(46~74) */
+    return '<path d="M38 ' + top + ' C36 ' + (top + 14) + ' 42 ' + (waistY - 16) + ' 46 ' + waistY + ' L74 ' + waistY + ' C78 ' + (waistY - 16) + ' 84 ' + (top + 14) + ' 82 ' + top + ' ' + nk + ' Z"/>';
+  };
+  var V = " L60 48 Z M38 34", sweet = " C76 32 66 32 60 40 C54 32 44 32 38 34";
+  var hem = function (y, x1, x2) { return '<path fill="none" stroke="' + L + '" stroke-width="1.4" opacity=".55" d="M' + x1 + " " + y + " Q60 " + (y + 6) + " " + x2 + " " + y + '"/>'; };
+  var lines = function (arr) { return arr.map(function (d) { return '<path fill="none" stroke-width="1.3" opacity=".45" d="' + d + '"/>'; }).join(""); };
+  return {
+    aline: wrap(
+      '<path d="M46 82 L74 82 L104 188 Q60 196 16 188 Z"/>' +
+      lines(["M56 86 L44 186", "M64 86 L76 186"]) +
+      '<path d="M40 30 L60 50 L80 30 C84 44 78 66 74 82 L46 82 C42 66 36 44 40 30 Z"/>' +
+      '<path fill="none" d="M40 30 L44 18 M80 30 L76 18"/>'),
+    mermaid: wrap(
+      '<path d="M46 82 L74 82 C78 104 76 128 72 146 C84 162 98 176 108 190 Q60 198 12 190 C22 176 36 162 48 146 C44 128 42 104 46 82 Z"/>' +
+      lines(["M48 146 Q60 152 72 146", "M52 150 L36 188", "M68 150 L84 188", "M60 152 L60 194"]) +
+      '<path d="M40 34 L80 34 C82 50 78 68 74 82 L46 82 C42 68 38 50 40 34 Z"/>' +
+      '<path fill="none" d="M40 34 L80 34"/>'),
+    ball: wrap(
+      '<path d="M46 80 L74 80 C88 96 112 140 114 186 Q60 198 6 186 C8 140 32 96 46 80 Z"/>' +
+      lines(["M52 86 C40 120 30 156 28 190", "M68 86 C80 120 90 156 92 190", "M60 86 L60 194"]) +
+      '<path d="M38 36 C44 30 54 30 60 38 C66 30 76 30 82 36 C84 52 78 68 74 80 L46 80 C42 68 36 52 38 36 Z"/>' +
+      '<path fill="none" stroke-width="1.6" d="M30 40 C34 44 36 46 38 46 M90 40 C86 44 84 46 82 46"/>'),
+    empire: wrap(
+      '<path d="M42 58 L78 58 C84 100 96 150 100 190 Q60 197 20 190 C24 150 36 100 42 58 Z"/>' +
+      lines(["M52 62 C48 110 42 150 38 190", "M68 62 C72 110 78 150 82 190"]) +
+      '<path d="M40 30 L60 46 L80 30 C82 40 80 50 78 58 L42 58 C40 50 38 40 40 30 Z"/>' +
+      '<path fill="none" d="M40 30 L46 16 M80 30 L74 16"/>' +
+      '<path fill="' + S + '" stroke-width="1.8" d="M41 56 L79 56 L79 62 L41 62 Z"/>'),
+    slip: wrap(
+      '<path d="M44 80 L76 80 C80 110 84 150 88 190 Q60 196 32 190 C36 150 40 110 44 80 Z"/>' +
+      lines(["M56 84 C54 120 50 160 48 190", "M66 84 C68 120 70 150 74 190"]) +
+      '<path d="M40 34 Q60 46 80 34 C82 50 78 66 76 80 L44 80 C42 66 38 50 40 34 Z"/>' +
+      '<path fill="none" stroke-width="1.6" d="M42 34 L48 14 M78 34 L72 14"/>'),
+    sheath: wrap(
+      '<path d="M46 82 L74 82 C78 116 78 152 76 190 Q60 194 44 190 C42 152 42 116 46 82 Z"/>' +
+      lines(["M60 86 L60 190"]) +
+      '<path d="M38 30 L82 30 C84 46 78 66 74 82 L46 82 C42 66 36 46 38 30 Z"/>' +
+      '<path fill="none" d="M38 30 Q60 24 82 30"/>')
+  };
+})();
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  /* 골격 질문: 답마다 S(스트레이트)·W(웨이브)·N(내추럴) 중 하나에 점수를 줘요. w: 가중치 */
+  var QS = [
+    { q: "엄지와 중지로 반대쪽 손목을 감싸 보면?", s: "손목뼈 바로 위를 가볍게 감싸 보세요.", w: 1.5, o: [
+      ["S", "손가락이 딱 닿거나 살짝 안 닿아요", "손목 단면이 동그랗고 두께감이 있어요"],
+      ["W", "손가락이 여유 있게 겹쳐요", "손목이 가늘고 납작한 편이에요"],
+      ["N", "손목뼈가 크고 단단하게 만져져요", "바깥쪽 손목뼈가 툭 튀어나와 있어요"]] },
+    { q: "거울로 쇄골을 보면?", s: "", w: 1.5, o: [
+      ["S", "잘 안 보이거나 살짝만 보여요", "쇄골 주변에 살이 있어 매끈해요"],
+      ["W", "가늘고 예쁘게 보여요", "얇고 섬세한 느낌이에요"],
+      ["N", "굵고 뚜렷하게 도드라져요", "어깨 끝까지 크게 이어져 보여요"]] },
+    { q: "옆에서 본 내 상체는?", s: "가슴 위쪽부터 등까지의 두께를 떠올려 보세요.", w: 1.5, o: [
+      ["S", "두께감이 있고 입체적이에요", "가슴 위쪽이 도톰하고 상체가 탄탄해요"],
+      ["W", "얇고 납작한 편이에요", "상체보다 하체에 볼륨이 있어요"],
+      ["N", "어깨와 등이 넓고 각이 있어요", "살보다 뼈대가 크게 느껴져요"]] },
+    { q: "살이 찌면 어디부터 찌나요?", s: "", w: 1, o: [
+      ["S", "배와 팔뚝 같은 상체부터", "옷이 위쪽부터 끼어요"],
+      ["W", "엉덩이와 허벅지 같은 하체부터", "하체 옷 사이즈가 먼저 바뀌어요"],
+      ["N", "전체적으로 고르게", "찌거나 빠져도 티가 잘 안 나요"]] },
+    { q: "팔이나 허벅지 살을 잡아 보면?", s: "", w: 1, o: [
+      ["S", "탄력 있고 단단해요", "근육이 잘 붙는 편이에요"],
+      ["W", "부드럽고 말랑해요", "살결이 얇고 폭신해요"],
+      ["N", "살이 적고 근육·힘줄이 느껴져요", "건조하고 단단한 느낌이에요"]] },
+    { q: "손을 펴서 보면?", s: "", w: 1, o: [
+      ["S", "손바닥이 도톰하고 손가락은 짧은 편", "손 전체가 탄력 있어요"],
+      ["W", "손이 작고 얇아요", "손가락이 가늘고 부드러워요"],
+      ["N", "손이 크고 마디가 도드라져요", "손가락뼈와 손등 힘줄이 잘 보여요"]] },
+    { q: "무릎을 보면?", s: "", w: 1, o: [
+      ["S", "무릎뼈가 작고 매끈해요", "무릎 위가 탄탄해요"],
+      ["W", "무릎 위에 살이 살짝 모여요", "무릎뼈 아래가 조금 튀어나와요"],
+      ["N", "무릎뼈가 크고 뚜렷해요", "뼈가 각져 보여요"]] },
+    { q: "입었을 때 '잘 어울린다'는 말을 들은 옷은?", s: "", w: 1, o: [
+      ["S", "깔끔한 셔츠, V넥, 정장 스타일", "몸에 맞는 심플한 옷"],
+      ["W", "니트, 프릴 블라우스, 하이웨이스트 스커트", "부드럽고 여성스러운 옷"],
+      ["N", "오버핏 셔츠, 린넨, 데님, 트렌치코트", "넉넉하고 자연스러운 옷"]] },
+    { q: "입으면 어색했던 옷은?", s: "", w: 1, o: [
+      ["S", "프릴·리본이 많은 옷", "상체가 부해 보였어요"],
+      ["W", "장식 없는 오버핏 옷", "옷에 묻혀 보였어요"],
+      ["N", "몸에 딱 붙는 얇은 옷", "뼈대가 더 도드라져 보였어요"]] },
+    { mood: true, q: "가장 끌리는 결혼식 분위기는?", s: "드레스 소재와 헤어, 부케 추천에 반영돼요.", o: [
+      ["classic", "우아한 호텔 · 클래식", "샹들리에, 긴 버진로드"],
+      ["romantic", "꽃이 가득한 · 로맨틱", "플라워 장식, 사랑스러운 분위기"],
+      ["modern", "미니멀 · 모던 시크", "화이트 홀, 깔끔한 스몰 웨딩"],
+      ["natural", "야외 · 가든 내추럴", "잔디, 햇살, 자연스러운 분위기"]] }
+  ];
+  var TYPES = {
+    S: { name: "스트레이트", nick: "또렷한 라인의 클래식 신부", sil: "mermaid",
+      sum: "상체에 입체감과 탄력이 있어서 <b>직선적이고 심플한 라인</b>이 가장 고급스러워 보여요. 장식을 덜어 낼수록 몸의 라인이 살아나요.",
+      best: [["mermaid", "머메이드 (트럼펫)", "탄탄한 라인을 그대로 살려 가장 우아해 보여요. 무릎 아래에서 퍼지는 트럼펫형이 걷기도 편해요."], ["aline", "심플 A라인", "허리에서 자연스럽게 퍼지는 장식 없는 A라인은 실패가 없어요. 단정하고 고급스러워요."]],
+      neck: ["V넥", "U넥", "스퀘어넥", "일자 오프숄더"], neckw: "목과 쇄골 주변을 시원하게 드러내면 상체가 가벼워 보여요. 목을 감싸는 하이넥보다 V나 U처럼 깊게 파인 넥라인이 좋아요.",
+      fab: ["미카도 실크", "새틴", "크레이프", "광택 있는 소재"], fabw: "두께감 있고 매끈한 소재가 탄탄한 몸에 잘 맞아요. 비즈나 레이스는 허리 아래쪽에 조금만 넣어도 충분해요.",
+      no: ["empire", "엠파이어 라인"], avoid: ["가슴 바로 아래에서 퍼지는 엠파이어 라인 (상체가 짧고 넓어 보여요)", "프릴·러플·큰 리본이 많은 드레스", "퍼프 소매나 목을 감싸는 하이넥", "하늘거리는 얇은 소재를 여러 겹 겹친 드레스"],
+      tips: ["허리선 위치를 정확히 맞추는 가봉이 가장 중요해요.", "투어 첫 벌은 장식 없는 미카도나 새틴 드레스로 입어 보세요. 기준이 잡혀요.", "액세서리는 큼직한 드롭 귀걸이 하나처럼 단순하게 해요."] },
+    W: { name: "웨이브", nick: "부드러운 곡선의 로맨틱 신부", sil: "ball",
+      sum: "상체가 얇고 부드러운 곡선이 있어서 <b>허리를 높게 잡고 풍성하게 퍼지는 라인</b>이 잘 어울려요. 레이스와 튤처럼 가벼운 디테일이 여리여리함을 살려 줘요.",
+      best: [["ball", "벨라인 (볼가운)", "허리를 잘록하게 잡고 풍성하게 퍼져서 상체는 여리여리하게, 하체 고민은 자연스럽게 가려 줘요."], ["empire", "엠파이어 · 하이웨이스트", "허리선을 높여 다리가 길어 보여요. 쉬폰이나 튤로 하늘거리면 더 사랑스러워요."]],
+      neck: ["스윗하트(하트)넥", "시스루 하이넥", "레이스 오프숄더", "캡 소매"], neckw: "상체에 디테일이 있으면 시선이 위로 모여 비율이 좋아 보여요. 레이스나 시스루로 상체를 채워 주는 넥라인이 잘 맞아요.",
+      fab: ["튤", "오간자", "쉬폰", "레이스", "비즈·플라워 장식"], fabw: "가볍고 하늘거리는 소재가 부드러운 곡선과 잘 어울려요. 상체에 비즈나 꽃 장식을 넣으면 화사해져요.",
+      no: ["mermaid", "머메이드 라인"], avoid: ["엉덩이와 허벅지에 딱 붙는 머메이드 라인", "장식 없는 두꺼운 일자 드레스 (옷에 묻혀 보여요)", "허리선이 골반까지 내려오는 드롭 웨이스트", "너무 깊은 V넥 (상체가 더 허전해 보여요)"],
+      tips: ["허리 위치를 실제보다 살짝 높게 잡아 달라고 해 보세요.", "상체 레이스·비즈가 있는 드레스부터 입어 보면 비교가 쉬워요.", "굽이 조금 있는 구두를 신고 투어하면 실제 비율을 보기 좋아요."] },
+    N: { name: "내추럴", nick: "자유로운 분위기의 내추럴 신부", sil: "slip",
+      sum: "뼈대가 크고 프레임이 뚜렷해서 <b>몸에 붙지 않고 자연스럽게 흐르는 라인</b>이 멋스러워요. 길이감 있는 디테일이 골격을 세련되게 보여 줘요.",
+      best: [["slip", "슬립 · 바이어스 드레스", "몸에 달라붙지 않고 떨어지는 실크가 골격을 멋스럽게 보여 줘요. 화보 같은 분위기가 나요."], ["aline", "플로우 A라인 (롱 트레인)", "길게 흐르는 스커트와 롱 트레인이 큰 프레임과 잘 어울려요. 케이프나 긴 소매를 더해도 예뻐요."]],
+      neck: ["보트넥", "넓은 오프숄더", "홀터넥", "딥 V넥"], neckw: "넓은 어깨와 쇄골을 감추기보다 시원하게 드러내면 오히려 멋있어요. 선이 넓고 큼직한 넥라인이 잘 맞아요.",
+      fab: ["크레이프", "실크", "쉬폰 드레이프", "큼직한 레이스"], fabw: "자연스럽게 흘러내리는 소재가 좋아요. 레이스는 잔잔한 무늬보다 큼직한 무늬가 잘 어울려요.",
+      no: ["sheath", "몸에 딱 붙는 일자 드레스"], avoid: ["몸에 딱 붙는 짧고 얇은 일자 드레스", "작고 잔잔한 프릴·리본 장식 (뼈대가 더 커 보여요)", "짧은 퍼프 소매", "허리를 꽉 조이는 딱딱한 코르셋 라인"],
+      tips: ["드레스 길이를 넉넉하게, 트레인이 있는 디자인도 꼭 입어 보세요.", "케이프, 긴 소매 레이스처럼 길이감 있는 디테일을 더해 보세요.", "헤어는 꽉 묶기보다 자연스럽게 흘러내리는 스타일이 잘 어울려요."] }
+  };
+  var MOODS = {
+    classic: { short: "클래식", name: "우아한 호텔 · 클래식", veil: "바닥까지 끌리는 롱 베일", hair: "단정한 로우 업스타일", bouquet: "화이트 장미 라운드 부케", acc: "진주 귀걸이와 티아라",
+      pick: { S: "미카도 실크 머메이드에 롱 베일을 더한 정통 클래식", W: "튤을 겹겹이 쌓은 풍성한 벨라인 볼가운", N: "롱 트레인이 흐르는 실크 A라인에 성당 베일" } },
+    romantic: { short: "로맨틱", name: "꽃이 가득한 · 로맨틱", veil: "꽃 아플리케가 있는 미디 베일", hair: "웨이브 반묶음에 작은 화관", bouquet: "작약과 라넌큘러스 핑크 부케", acc: "꽃 모양 헤어핀과 작은 진주",
+      pick: { S: "허리 아래에만 플라워 레이스를 넣은 심플 A라인", W: "플라워 아플리케가 흩뿌려진 하트넥 볼가운", N: "큼직한 꽃 레이스 소매가 달린 플로우 A라인" } },
+    modern: { short: "모던", name: "미니멀 · 모던 시크", veil: "장식 없는 짧은 블러셔 베일 또는 노 베일", hair: "깔끔한 슬릭 로우번", bouquet: "화이트 카라 원핸드 부케", acc: "실버 드롭 귀걸이 하나",
+      pick: { S: "장식 없는 새틴 머메이드, 깊은 V넥", W: "시스루 하이넥 엠파이어에 군더더기 없는 스커트", N: "등이 시원하게 파인 실크 슬립 드레스" } },
+    natural: { short: "가든", name: "야외 · 가든 내추럴", veil: "자연스럽게 흩날리는 짧은 튤 베일", hair: "느슨하게 땋은 브레이드와 잔머리", bouquet: "들꽃과 유칼립투스 내추럴 부케", acc: "작은 꽃 귀걸이, 맨발 같은 플랫 샌들",
+      pick: { S: "가볍게 퍼지는 크레이프 A라인, 스퀘어넥", W: "쉬폰이 하늘거리는 엠파이어 드레스", N: "보헤미안 레이스 슬립에 긴 케이프" } }
+  };
+  var NAMES = { aline: "A라인", mermaid: "머메이드", ball: "벨라인", empire: "엠파이어", slip: "슬립", sheath: "일자(시스)" };
+  var at = 0, ans = [], R = null;
+  var show = function (id) { ["intro", "quiz", "result"].forEach(function (k) { $(k).hidden = k !== id; }); try { (window.parent !== window ? window.parent : window).scrollTo(0, 0); } catch (e) { window.scrollTo(0, 0); } };
+  $("hero-dress").innerHTML = ["mermaid", "ball", "slip"].map(function (k) { return "<span>" + SIL[k] + "</span>"; }).join("");
+  function render() {
+    var Q = QS[at];
+    $("qno").textContent = (at + 1) + " / " + QS.length;
+    $("bar").style.width = (at / QS.length * 100) + "%";
+    $("q").textContent = Q.q; $("qsub").textContent = Q.s || ""; $("qsub").hidden = !Q.s;
+    $("back").disabled = at === 0;
+    $("opts").innerHTML = Q.o.map(function (o, i) { return '<button type="button" class="opt' + (ans[at] === o[0] ? " on" : "") + '" data-i="' + i + '"><b>' + esc(o[1]) + "</b><small>" + esc(o[2]) + "</small></button>"; }).join("");
+  }
+  function calc() {
+    var sc = { S: 0, W: 0, N: 0 }, tot = 0;
+    QS.forEach(function (Q, i) { if (!Q.mood && ans[i]) { sc[ans[i]] += Q.w; tot += Q.w; } });
+    var order = ["S", "W", "N"].sort(function (a, b) { return sc[b] - sc[a] || ["S", "W", "N"].indexOf(a) - ["S", "W", "N"].indexOf(b); });
+    var pct = {}; ["S", "W", "N"].forEach(function (k) { pct[k] = Math.round(sc[k] / tot * 100); });
+    return { type: order[0], second: order[1], pct: pct, mood: ans[QS.length - 1] || "classic" };
+  }
+  function card(k, title, txt, no) { return '<div class="dcard' + (no ? " no" : "") + '"><div class="sil" aria-hidden="true">' + SIL[k] + "</div><h4>" + esc(title) + "</h4>" + (txt ? "<p>" + esc(txt) + "</p>" : "") + "</div>"; }
+  function result() {
+    R = calc();
+    var T = TYPES[R.type], M = MOODS[R.mood], T2 = TYPES[R.second];
+    $("r-art").innerHTML = SIL[T.sil];
+    $("r-title").innerHTML = '<span class="t1"><b>' + T.name + "</b> 타입</span><span class=\"t2\">" + T.nick + "</span>";
+    var mixNote = R.pct[R.second] >= 34 ? " " + T2.name + " 느낌도 꽤 있어서, " + T2.name + " 타입 추천 라인도 함께 입어 보면 좋아요." : "";
+    $("r-sum").innerHTML = T.sum + mixNote;
+    $("r-mix").innerHTML = ["S", "W", "N"].map(function (k) { return '<div class="' + (k === R.type ? "me" : "") + '"><span>' + TYPES[k].name + '</span><span class="bar"><i style="width:' + R.pct[k] + '%"></i></span><span>' + R.pct[k] + "%</span></div>"; }).join("");
+    $("r-best").innerHTML = T.best.map(function (b) { return card(b[0], b[1], b[2]); }).join("");
+    $("r-neck").innerHTML = T.neck.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); $("r-neckw").textContent = T.neckw;
+    $("r-fab").innerHTML = T.fab.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); $("r-fabw").textContent = T.fabw;
+    $("r-nosil").innerHTML = SIL[T.no[0]]; $("r-noname").textContent = T.no[1];
+    $("r-avoid").innerHTML = T.avoid.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    $("r-mood-h").textContent = M.short + " 웨딩 맞춤 스타일링";
+    $("r-pick").innerHTML = "💍 추천 드레스: " + esc(M.pick[R.type]);
+    $("r-style").innerHTML = [["👰 베일", M.veil], ["💇‍♀️ 헤어", M.hair], ["💐 부케", M.bouquet], ["💎 액세서리", M.acc]].map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("");
+    $("r-tips").innerHTML = T.tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    $("msg").textContent = ""; $("pv").innerHTML = "";
+    show("result");
+  }
+  $("start").addEventListener("click", function () { at = 0; ans = []; render(); show("quiz"); });
+  $("back").addEventListener("click", function () { if (at > 0) { at--; render(); } });
+  $("opts").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    ans[at] = QS[at].o[+b.dataset.i][0];
+    b.classList.add("on");
+    setTimeout(function () { if (at < QS.length - 1) { at++; render(); } else result(); }, 160);
+  });
+  $("again").addEventListener("click", function () { at = 0; ans = []; show("intro"); });
+  var U = window.WPSajuUI;
+  if (U) {
+    U.savePages($("save"), $("msg"), $("pv"), { kicker: "웨딩드레스 테스트", fname: "웨딩드레스테스트", blocks: function () {
+      return [].filter.call($("result").children, function (el) { return /(^| )(r-top|sec)( |$)/.test(el.className) && !el.hidden && el.offsetParent !== null; });
+    } });
+    U.bindShare($("share"), $("msg"), location.origin + "/dress/", "나에게 어울리는 웨딩드레스 테스트 | 웨딩 프로젝트");
+  }
+})();
+</script>
+</body>
+</html>

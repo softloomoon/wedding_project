@@ -695,6 +695,12 @@ const PAGES = {
     desc: "내 MBTI를 고르면 잘 맞는 연애 상대 유형을 1위부터 16위까지 알려 드려요. 남자친구·여자친구 유형을 고르면 잘 맞는 점과 부딪히기 쉬운 점을 자세히 비교해요.",
     image: "/og/mbti.png",
   },
+  "/dress/": {
+    id: "dress",
+    title: "나에게 어울리는 웨딩드레스 테스트 · 골격별 드레스 추천 | 웨딩 프로젝트",
+    desc: "10가지 질문으로 내 골격 타입(스트레이트·웨이브·내추럴)을 찾고, 어울리는 웨딩드레스 라인과 넥라인, 소재, 피하면 좋은 스타일까지 알려 드려요.",
+    image: "/og/dress.png",
+  },
   "/balance/": {
     id: "balance",
     title: "신혼생활 밸런스 게임 | 웨딩 프로젝트",
@@ -719,6 +725,13 @@ const GUIDES = {
     steps: ["16개 유형 가운데 내 유형을 눌러요.", "잘 맞는 순서대로 1위부터 16위까지 순위와 한 줄 이유가 나와요.", "'다른 유형과 비교하기'에서 상대의 유형을 누르면 두 사람의 궁합을 자세히 볼 수 있어요."],
     learn: ["나와 가장 잘 맞는 연애 상대 유형 TOP 3와 가장 부딪히기 쉬운 유형", "두 사람의 연애 스타일과 사랑을 표현하는 방법", "잘 맞는 점, 부딪히기 쉬운 점, 다툴 때 이렇게 풀면 좋은 방법"],
     faq: [["궁합 점수는 어떻게 정하나요?", "에너지 방향(E/I), 정보를 받아들이는 방식(S/N), 판단 방식(T/F), 생활 방식(J/P) 네 가지가 서로 어떻게 어울리는지 웨딩 프로젝트가 직접 기준을 만들어 계산해요. 대화가 잘 통하는지를 가장 크게 봐요."], ["점수가 낮으면 안 맞는 사이인가요?", "아니에요. 성향이 다른 만큼 서로에게 없는 면을 채워 줄 수 있어요. 다른 점을 미리 알고 이야기하는 데 써 주세요."], ["내 유형을 모르면요?", "이미 알고 있는 유형을 고르는 방식이라, 유형을 모르면 먼저 다른 성격 검사로 알아본 뒤 이용해 주세요."]],
+  },
+  "/dress/": {
+    h1: "나에게 어울리는 웨딩드레스 테스트 (골격별 드레스 추천)",
+    lead: "손목 굵기, 쇄골, 상체 두께, 살이 찌는 곳 같은 9가지 질문으로 내 골격 타입이 스트레이트, 웨이브, 내추럴 가운데 무엇인지 찾고, 그 골격에 어울리는 웨딩드레스 라인과 넥라인, 소재, 피하면 좋은 드레스까지 알려 드려요. 원하는 결혼식 분위기를 고르면 베일, 헤어, 부케, 액세서리 스타일링도 함께 추천해요.",
+    steps: ["거울 앞에서 손목, 쇄골, 손, 무릎을 직접 만져 보며 9가지 골격 질문에 답해요.", "마지막으로 가장 끌리는 결혼식 분위기(클래식, 로맨틱, 모던, 가든)를 골라요.", "내 골격 타입과 BEST 드레스 라인 두 가지, 어울리는 넥라인과 소재, 피하면 좋은 드레스, 분위기 맞춤 스타일링이 나와요."],
+    learn: ["스트레이트 타입: 머메이드와 심플 A라인, V넥, 미카도 실크처럼 매끈한 소재", "웨이브 타입: 벨라인(볼가운)과 엠파이어 라인, 하트넥과 레이스, 튤처럼 가벼운 소재", "내추럴 타입: 슬립 드레스와 롱 트레인 A라인, 보트넥과 오프숄더, 자연스럽게 흐르는 소재", "드레스 투어에서 먼저 입어 보면 좋은 드레스와 가봉 때 확인할 점"],
+    faq: [["골격 타입이 두 가지 섞여 나와요.", "골격은 딱 한 가지로 나뉘기보다 섞여 있는 경우가 많아요. 결과에 두 번째로 높은 타입이 함께 나오면, 그 타입의 추천 드레스도 같이 입어 보세요."], ["결과에 없는 드레스는 입으면 안 되나요?", "아니에요. 골격 타입은 어울리는 라인을 찾는 참고 기준일 뿐이에요. 마음에 드는 드레스가 있다면 투어에서 직접 입어 보고 결정하세요."], ["입력한 답이 저장되나요?", "아니요. 답은 이 화면 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요."]],
   },
   "/balance/": {
     h1: "신혼생활 밸런스 게임",
@@ -991,7 +1004,7 @@ async function qnaPage(env, url, board) {
   } catch (e) {}
   return htmlRes(page);
 }
-const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/mbti/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-paper/", "/info/invitation-mobile/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/wedding-day-items/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/parents-gift/", "/info/thanks-message/", "/talk/",
+const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/mbti/", "/dress/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/gift-money/", "/info/invitation/", "/info/invitation-paper/", "/info/invitation-mobile/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/wedding-day-items/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/parents-gift/", "/info/thanks-message/", "/talk/",
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
 /* 질문방 글은 의견이 이만큼 모여야 검색에 내보내요 (짧은 글이 많으면 사이트 전체가 얇게 보여요) */
 const QNA_INDEX_MIN = 2;
