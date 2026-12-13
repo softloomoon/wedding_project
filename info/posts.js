@@ -176,6 +176,24 @@ window.WP_POSTS = [
     date: "2026.12.14", read: "약 5분",
   },
   {
+    id: "gift-absent", path: "/info/gift-absent/", tag: "불참 축의금", icon: "📮",
+    title: "불참 축의금 보내는 법: 얼마, 언제, 어떻게",
+    desc: "결혼식에 못 갈 때 관계별 축의금 기준, 계좌·간편송금·대신 전달 방법, 송금 메모 쓰는 법과 상황별 축하 메시지 예시를 정리했어요.",
+    date: "2026.12.14", read: "약 5분",
+  },
+  {
+    id: "meal-cost", path: "/info/meal-cost/", tag: "식대와 축의금", icon: "🍽️",
+    title: "결혼식 식대와 축의금: 요즘 식대는 얼마일까?",
+    desc: "1인 식대 중간값(전국 6만 원·서울 8만 원), 뷔페와 코스 요리 차이, 최소보증인원, 식대로 보는 축의금 기준과 식대 줄이는 법을 정리했어요.",
+    date: "2026.12.14", read: "약 6분",
+  },
+  {
+    id: "gift-thanks", path: "/info/gift-thanks/", tag: "축의금 답례", icon: "🎁",
+    title: "축의금 답례: 감사 인사와 답례품, 이렇게 해요",
+    desc: "받은 축의금 정리, 하객별 답례 방법, 답례품 종류와 가격대, 감사 인사 시기, 나중에 축의금을 돌려줄 때 기준까지 정리했어요.",
+    date: "2026.12.14", read: "약 5분",
+  },
+  {
     id: "invitation", path: "/info/invitation/", tag: "청첩장", icon: "💌",
     title: "청첩장, 언제 누구에게 어떻게 돌릴까",
     desc: "종이·모바일 청첩장 준비 시기, 누구에게 어떻게 전할지, 문구 쓰는 법과 놓치기 쉬운 예절을 정리했어요.",
@@ -220,7 +238,7 @@ window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["meeting", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-hall", "sdm", "snap"] },
-  { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope"] },
+  { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물과 폐백", ids: ["wedding-day-items", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "honsu", "honeymoon", "registration"] },
   { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사와 부모님 선물", ids: ["thanks-message", "parents-gift"] }
