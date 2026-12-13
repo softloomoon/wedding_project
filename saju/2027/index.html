@@ -14,7 +14,6 @@
 .stars{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:10px 0 0}
 .stars .sh{display:block;width:42px;height:39px}
 .stars .sh svg{display:block;width:100%;height:100%}
-.stars .sc{margin:0 0 4px 4px;font-size:.82rem;font-weight:700;color:var(--sub)}
 @media (max-width:380px){.stars .sh{width:36px;height:33px}}
 .months{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mo{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;line-height:1.45}
@@ -158,7 +157,7 @@
 
   var Y27 = WPSaju2027;
   /* 2027년은 양의 해라서 별 대신 양으로 점수를 보여 줘요 */
-  var starStr = function (n) { var h = ""; for (var i = 0; i < 5; i++) h += '<span class="sh' + (i < n ? " on" : "") + '">' + U.sheep(i < n) + "</span>"; return h + '<span class="sc">' + n + "/5</span>"; };
+  var starStr = function (n) { var h = ""; for (var i = 0; i < 5; i++) h += '<span class="sh' + (i < n ? " on" : "") + '">' + U.sheep(i < n) + "</span>"; return h; };
   /* 계산은 /saju/y2027.js 에 있어요 (상세 풀이 메일도 같은 계산을 써요). 여기서는 화면에 그리기만 해요. */
   function run() {
     var r = F.read(); if (!r) return;
