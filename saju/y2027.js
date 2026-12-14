@@ -169,6 +169,19 @@
       grow: ["알아챈 마음을 말로 확인하면 깊은 공감이 두 사람을 더 가깝게 해요.", "거리를 두기 전에 '지금 조금 서운해'라고 말하면 오해가 금방 풀려요.", "불안할 때 함께 산책하며 이야기하면 섬세함이 따뜻한 위로가 돼요."] }
   ];
   /* 기운이 너무 많을 때 연애·결혼에서 조심할 점 (목 화 토 금 수) */
+  /* 결과 화면 맛보기에 보이는 '유의할 점' 소제목 (CARE warn 과 같은 순서) */
+  var CARE_TAG = [
+    ["혼자 정하는 버릇", "먼저 사과하기", "일에 밀리는 연애"],
+    ["숨기는 마음", "쉽게 흔들리는 마음", "자꾸 미루는 결정"],
+    ["직설적인 말투", "마음의 온도 차", "연인의 소외감"],
+    ["몰라주는 마음", "혼자 참는 상처", "지쳐 가는 나"],
+    ["부족한 표현", "고집처럼 보일 때", "느린 큰 결정"],
+    ["혼자 하는 걱정", "혼자 떠안는 살림", "잔소리가 될 때"],
+    ["날카로운 말", "감정보다 해결", "물러서지 않는 자존심"],
+    ["높은 기준", "예민한 날", "늦어지는 시작"],
+    ["헷갈리는 마음", "뜸해지는 연락", "놓치는 작은 약속"],
+    ["혼자 하는 속앓이", "조용한 거리 두기", "앞서는 걱정"]
+  ];
   var MANY = [
     "나무 기운이 많아서 내 생각과 계획을 밀어붙이기 쉬워요. 상대의 속도를 한 번 더 확인해 주세요.",
     "불 기운이 많아서 감정이 빨리 달아올라요. 화가 날 땐 10분만 쉬었다가 이야기해 보세요.",
@@ -230,7 +243,7 @@
       Y: Y, p: p, me: me, meEl: meEl, D: T.DAY[me], yt: yt, pKey: pKey, pal: PAL[pKey], star: star, loveTxt: loveTxt,
       months: list, best: best, warn: warn, mlist: mlist, plan: plan, fields: fields, adv: adv,
       counts: c, strong: EL[strong], weak: EL[weak], luck: LUCK[weak], strongI: strong, weakI: weak,
-      care: CARE[me], many: c[strong] >= 3 ? MANY[strong] : "", lackTxt: c[weak] === 0 ? T.ELEM[weak].lack : "", fillTxt: T.ELEM[weak].fill,
+      care: CARE[me], careTag: CARE_TAG[me], many: c[strong] >= 3 ? MANY[strong] : "", lackTxt: c[weak] === 0 ? T.ELEM[weak].lack : "", fillTxt: T.ELEM[weak].fill,
       sal: sals(p), wstyle: WSTYLE[weak]
     };
   }

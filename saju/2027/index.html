@@ -66,14 +66,17 @@
 .mf-confirm .mf-cn{margin:0;font-size:.76rem;color:var(--sub)}
 .mf-confirm .mf-cb{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
 .mf-confirm .mf-cb .btn{margin:0}
-/* 결과 중간중간: 메일로만 보내는 항목을 흐리게 살짝 보여 줘요 */
-.lock{position:relative;margin:18px 0 0;padding:12px 14px;border-radius:16px;border:1.5px dashed #e7b9cb;background:#fdf6f8;overflow:hidden;cursor:pointer;text-align:left}
-.lock .lk-h{display:block;margin:0 0 6px;font-size:.92rem;font-weight:700;color:var(--ink)}
-.lock .lk-b{display:block;font-size:.88rem;line-height:1.55;color:var(--ink);filter:blur(4.5px);user-select:none;-webkit-user-select:none;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lock .lk-b .hz{font-family:serif;font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:4px}
-.lock .lk-b i{display:inline-block;width:16px;height:16px;margin-right:3px;border-radius:50%;vertical-align:-3px;border:1px solid var(--line)}
-.lock .lk-go{position:absolute;right:12px;bottom:10px;padding:5px 12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:.8rem;font-weight:700;box-shadow:0 2px 8px rgba(163,38,92,.25);cursor:pointer}
-.lock:hover{border-color:var(--accent)}
+/* 1번과 2번 사이: 메일로만 보내는 풀이를 소제목만 보이고 내용은 흐리게 */
+.locks{margin:22px 0 0;padding:16px 14px 14px;border-radius:20px;border:2px solid var(--accent);background:#fff;text-align:left}
+.locks .lk-badge{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.76rem;font-weight:700}
+.lock + .lock{margin-top:14px;padding-top:14px;border-top:1.5px dashed #f0d3dc}
+.lock .lk-h{display:block;margin:0 0 8px;font-size:1.02rem;font-weight:800;color:var(--ink)}
+.lock ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.lock li{min-width:0;overflow:hidden;padding:8px 11px;border-radius:12px;background:#fdf6f8;border:1.5px solid #f0d3dc}
+.lock li b{display:block;font-size:.88rem;color:var(--accent)}
+.lock .lk-b{display:block;margin-top:2px;font-size:.84rem;line-height:1.5;color:var(--ink);filter:blur(4px);user-select:none;-webkit-user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locks .lk-go{display:block;width:100%;margin:14px 0 0;padding:11px 12px;border:0;border-radius:14px;background:#fdf3ea;color:var(--accent);font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.locks .lk-go:hover{background:#f6e6ec}
 .plan{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .plan li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 .plan li b{flex:none;min-width:92px}
@@ -121,35 +124,27 @@
       <div class="card"><h4 id="r-pal-h"></h4><p id="r-pal-d"></p></div>
     </div>
 
-    <div class="lock" data-lock="hz" hidden></div>
+    <div class="locks" id="locks" hidden></div>
 
     <div class="sec"><h3><span class="n">2</span>2027 분야별 운세</h3>
       <div class="fd love" id="r-love"></div>
       <div class="fields" id="r-fields"></div>
     </div>
 
-    <div class="lock" data-lock="care" hidden></div>
-
     <div class="sec"><h3><span class="n">3</span>달마다 보는 결혼운</h3>
       <div class="months" id="r-months"></div>
       <p class="f-hint" style="margin-top:8px">사주의 달은 절기(입춘·경칩…)로 바뀌어서, 달마다 시작하는 날이 5일 무렵이에요.</p>
     </div>
-
-    <div class="lock" data-lock="luck" hidden></div>
 
     <div class="sec"><h3><span class="n">4</span>인연이 깊어지는 달 · 조심할 달</h3>
       <div class="card hl"><h4>💕 인연이 깊어지는 달</h4><p id="r-best"></p></div>
       <div class="card"><h4>⚡ 조심할 달</h4><p id="r-warn"></p></div>
     </div>
 
-    <div class="lock" data-lock="sal" hidden></div>
-
     <div class="sec"><h3><span class="n">5</span>2027 결혼 준비 달력</h3>
       <ul class="plan" id="r-plan"></ul>
       <p class="culture intl-only" data-i18n="note.sanggyeon"></p>
     </div>
-
-    <div class="lock" data-lock="style" hidden></div>
 
     <div class="sec"><h3><span class="n">6</span>2027년을 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
 
@@ -269,27 +264,21 @@
         '<div class="mf-t"><b class="h">📅 12달 결혼운 달력</b>결혼하기 좋은 <b>BEST 달 ' + X.best.length + "개</b>, 재물운이 가장 좋은 달은?</div>" +
         '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 기운을 채워 줄 행운의 색·숫자·장소는?</div>' +
         '<div class="mf-t"><b class="h">👰 오행으로 고른 웨딩 스타일</b>나에게 어울리는 웨딩 컬러·드레스·신혼여행지는?</div>';
-      /* 결과 중간중간에 넣는 흐린 맛보기 (진짜 내용을 흐리게만 보여 줘요) */
-      var P = X.p, hz = ["year", "month", "day", "hour"].filter(function (k) { return P[k]; }).map(function (k) { return S.STEM_H[P[k][0]] + S.BR_H[P[k][1]]; }).join(" ");
-      var W = X.wstyle, L = X.luck;
-      var L2 = {
-        hz: ["🀄 한자로 보는 내 사주팔자", '<span class="hz">' + hz + "</span> · 부족한 기운 " + esc(X.weak)],
-        care: ["⚠️ 연애·결혼, 이것만은 꼭 알아야 해요", esc(warn[0] || "")],
-        luck: ["🍀 2027 행운의 색·숫자·장소", esc(L.color) + " · " + esc(L.num) + " · " + esc(L.place)],
-        sal: ["✨ 내 사주에 숨은 살과 귀인" + (sal.length ? " " + sal.length + "개" : ""), sal.length ? sal.map(function (o) { return o.icon + " " + esc(o.n); }).join(" · ") : "🌟 천을귀인 · 📚 문창귀인"],
-        style: ["👰 오행으로 고른 나의 웨딩 스타일", W.sw.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + " " + esc(W.mood) + " · " + esc(W.dress)]
-      };
-      [].forEach.call(document.querySelectorAll(".lock"), function (el) {
-        var o = L2[el.getAttribute("data-lock")]; if (!o) return;
-        el.innerHTML = '<span class="lk-h">' + o[0] + '</span><span class="lk-b" aria-hidden="true">' + o[1] + '</span><button type="button" class="lk-go">🔒 메일로 보내 드려요</button>';
-      });
+      /* 1번과 2번 사이: 메일에만 있는 풀이를 소제목만 보이고 내용은 흐리게 (그 사람의 실제 풀이예요) */
+      var tag = X.careTag || [], li = function (h, b) { return "<li><b>" + h + '</b><span class="lk-b" aria-hidden="true">' + b + "</span></li>"; };
+      var careLi = X.care.warn.slice(0, 3).map(function (w, i) { return li("⚠️ " + esc(tag[i] || "유의할 점"), esc(w)); }).join("");
+      var salLi = sal.length ? sal.map(function (o) { return li(o.icon + " " + esc(o.short), esc(o.n + "(" + o.h + ") · " + o.txt)); }).join("")
+        : li("🔎 나를 지켜 주는 기운", "숨은 살과 귀인이 없는 사주는 어떤 기운으로 나를 지킬까요?");
+      $("locks").innerHTML = '<span class="lk-badge">📩 메일로만 보내는 상세 풀이</span>' +
+        '<div class="lock"><b class="lk-h">⚠️ 연애·결혼, 이것만은 꼭 알아야 해요</b><ol>' + careLi + "</ol></div>" +
+        '<div class="lock"><b class="lk-h">✨ 내 사주에 숨은 살과 귀인' + (sal.length ? " " + sal.length + "개" : "") + "</b><ol>" + salLi + "</ol></div>" +
+        '<button type="button" class="lk-go">🔒 숨겨진 항목은 메일로 보내 드려요</button>';
     }
     /* 흐린 항목을 누르면 아래 메일 받기로 내려가요 */
-    [].forEach.call(document.querySelectorAll(".lock"), function (el) {
-      el.addEventListener("click", function () {
-        box.scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(function () { try { $("mf-email").focus({ preventScroll: true }); } catch (e) {} }, 500);
-      });
+    $("locks").addEventListener("click", function (e) {
+      if (!e.target.closest(".lk-go, .lock")) return;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { try { $("mf-email").focus({ preventScroll: true }); } catch (e2) {} }, 500);
     });
     window.WPFortuneMail = { reset: function (X, nm) { say(""); btn.disabled = false; btn.hidden = false; $("mf-confirm").hidden = true; btn.textContent = "상세 풀이 메일로 받기"; if (X) teaser(X, nm); } };
     /* 자주 틀리는 메일 도메인 알려 주기 (naver.con → naver.com 등) */
@@ -328,7 +317,7 @@
     fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) {
       if (!c || !c.mail) return;
       box.hidden = false; $("mf-news-w").hidden = !c.mailNews;
-      [].forEach.call(document.querySelectorAll(".lock"), function (el) { el.hidden = false; });
+      $("locks").hidden = false;
     }).catch(function () {});
     /* 보내기 전에 주소를 크게 보여 주고 한 번 더 확인해요 (아이디 오타로 메일이 튕기는 걸 막아요) */
     btn.addEventListener("click", function () {
