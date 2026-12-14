@@ -66,6 +66,17 @@
 .mf-confirm .mf-cn{margin:0;font-size:.76rem;color:var(--sub)}
 .mf-confirm .mf-cb{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
 .mf-confirm .mf-cb .btn{margin:0}
+/* 1번과 2번 사이: 메일로만 보내는 풀이를 소제목만 보이고 내용은 흐리게 */
+.locks{margin:22px 0 0;padding:16px 14px 14px;border-radius:20px;border:2px solid var(--accent);background:#fff;text-align:left}
+.locks .lk-badge{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.76rem;font-weight:700}
+.lock + .lock{margin-top:14px;padding-top:14px;border-top:1.5px dashed #f0d3dc}
+.lock .lk-h{display:block;margin:0 0 8px;font-size:1.02rem;font-weight:800;color:var(--ink)}
+.lock ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.lock li{min-width:0;overflow:hidden;padding:8px 11px;border-radius:12px;background:#fdf6f8;border:1.5px solid #f0d3dc}
+.lock li b{display:block;font-size:.88rem;color:var(--accent)}
+.lock .lk-b{display:block;margin-top:2px;font-size:.84rem;line-height:1.5;color:var(--ink);filter:blur(4px);user-select:none;-webkit-user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locks .lk-go{display:block;width:100%;margin:14px 0 0;padding:11px 12px;border:0;border-radius:14px;background:#fdf3ea;color:var(--accent);font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.locks .lk-go:hover{background:#f6e6ec}
 .plan{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .plan li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 .plan li b{flex:none;min-width:92px}
@@ -112,6 +123,8 @@
       <div class="card hl"><h4 id="r-year-h"></h4><p id="r-year-d"></p></div>
       <div class="card"><h4 id="r-pal-h"></h4><p id="r-pal-d"></p></div>
     </div>
+
+    <div class="locks" id="locks" hidden></div>
 
     <div class="sec"><h3><span class="n">2</span>2027 분야별 운세</h3>
       <div class="fd love" id="r-love"></div>
@@ -251,7 +264,22 @@
         '<div class="mf-t"><b class="h">📅 12달 결혼운 달력</b>결혼하기 좋은 <b>BEST 달 ' + X.best.length + "개</b>, 재물운이 가장 좋은 달은?</div>" +
         '<div class="mf-t"><b class="h">🍀 2027 행운 키워드</b>부족한 기운을 채워 줄 행운의 색·숫자·장소는?</div>' +
         '<div class="mf-t"><b class="h">👰 오행으로 고른 웨딩 스타일</b>나에게 어울리는 웨딩 컬러·드레스·신혼여행지는?</div>';
+      /* 1번과 2번 사이: 메일에만 있는 풀이를 소제목만 보이고 내용은 흐리게 (그 사람의 실제 풀이예요) */
+      var tag = X.careTag || [], li = function (h, b) { return "<li><b>" + h + '</b><span class="lk-b" aria-hidden="true">' + b + "</span></li>"; };
+      var careLi = X.care.warn.slice(0, 3).map(function (w, i) { return li("⚠️ " + esc(tag[i] || "유의할 점"), esc(w)); }).join("");
+      var salLi = sal.length ? sal.map(function (o) { return li(o.icon + " " + esc(o.short), esc(o.n + "(" + o.h + ") · " + o.txt)); }).join("")
+        : li("🔎 나를 지켜 주는 기운", "숨은 살과 귀인이 없는 사주는 어떤 기운으로 나를 지킬까요?");
+      $("locks").innerHTML = '<span class="lk-badge">📩 메일로만 보내는 상세 풀이</span>' +
+        '<div class="lock"><b class="lk-h">⚠️ 연애·결혼, 이것만은 꼭 알아야 해요</b><ol>' + careLi + "</ol></div>" +
+        '<div class="lock"><b class="lk-h">✨ 내 사주에 숨은 살과 귀인' + (sal.length ? " " + sal.length + "개" : "") + "</b><ol>" + salLi + "</ol></div>" +
+        '<button type="button" class="lk-go">🔒 숨겨진 항목은 메일로 보내 드려요</button>';
     }
+    /* 흐린 항목을 누르면 아래 메일 받기로 내려가요 */
+    $("locks").addEventListener("click", function (e) {
+      if (!e.target.closest(".lk-go, .lock")) return;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { try { $("mf-email").focus({ preventScroll: true }); } catch (e2) {} }, 500);
+    });
     window.WPFortuneMail = { reset: function (X, nm) { say(""); btn.disabled = false; btn.hidden = false; $("mf-confirm").hidden = true; btn.textContent = "상세 풀이 메일로 받기"; if (X) teaser(X, nm); } };
     /* 자주 틀리는 메일 도메인 알려 주기 (naver.con → naver.com 등) */
     var DOMS = ["naver.com", "gmail.com", "daum.net", "hanmail.net", "kakao.com", "nate.com", "icloud.com", "me.com", "hotmail.com", "outlook.com", "yahoo.com", "yahoo.co.kr", "korea.kr"];
@@ -289,6 +317,7 @@
     fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) {
       if (!c || !c.mail) return;
       box.hidden = false; $("mf-news-w").hidden = !c.mailNews;
+      $("locks").hidden = false;
     }).catch(function () {});
     /* 보내기 전에 주소를 크게 보여 주고 한 번 더 확인해요 (아이디 오타로 메일이 튕기는 걸 막아요) */
     btn.addEventListener("click", function () {
