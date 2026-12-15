@@ -1,6 +1,6 @@
 /* 결혼 준비 정보: 목록(메인 2번 칸·게시판·글 아래)과 글 페이지 공통 스타일 */
 .ip-list{display:flex;flex-direction:column;gap:12px}
-.ip-item{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:var(--ink);background:var(--card-bg);border:2px dashed var(--line);border-radius:20px;transition:border-color .2s,transform .2s}
+.ip-item{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #ead8cf;border-radius:20px;box-shadow:0 3px 12px rgba(110,50,60,.06);transition:border-color .2s,transform .2s}
 .ip-item:hover{border-color:var(--accent);transform:translateY(-2px)}
 .ip-item.is-current{border-color:var(--accent);background:#fff}
 .ip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-sizing:border-box;font-size:1.7rem}
