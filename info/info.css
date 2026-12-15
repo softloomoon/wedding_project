@@ -3,7 +3,7 @@
 .ip-item{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #ead8cf;border-radius:20px;box-shadow:0 3px 12px rgba(110,50,60,.06);transition:border-color .2s,transform .2s}
 .ip-item:hover{border-color:var(--accent);transform:translateY(-2px)}
 .ip-item.is-current{border-color:var(--accent);background:#fff}
-.ip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-sizing:border-box;font-size:1.7rem}
+.ip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:none;border:0;box-sizing:border-box;font-size:2.3rem;line-height:1}
 .ip-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ip-tag{align-self:flex-start;font-size:.76rem;font-weight:700;padding:1px 10px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
 .ip-title{font-weight:700;font-size:1.05rem;line-height:1.4}
@@ -11,17 +11,17 @@
 .ip-meta{font-size:.78rem;color:var(--ink-soft)}
 .ip-go{flex:none;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--accent);white-space:nowrap}
 .ip-item.is-current .ip-go{font-family:var(--body);font-size:.8rem;font-weight:500;color:var(--ink-soft)}
-@media (max-width:560px){.ip-item{gap:12px;padding:14px}.ip-icon{width:46px;height:46px;font-size:1.4rem;border-radius:13px}.ip-go{display:none}}
+@media (max-width:560px){.ip-item{gap:12px;padding:14px}.ip-icon{width:46px;height:46px;font-size:2rem;border-radius:13px}.ip-go{display:none}}
 /* 결혼 준비 정보 글 카드: 작은 제목(태그)은 아이콘 위에, 제목·설명은 한 줄씩 (넘치면 …) */
 a.ip-item[href^="/info/"]{display:grid;grid-template-columns:78px minmax(0,1fr) auto;grid-template-areas:"tag title go" "icon desc go" "icon meta go";align-items:center;column-gap:14px;row-gap:3px;padding:12px 16px}
 a.ip-item[href^="/info/"] .ip-main{display:contents}
 a.ip-item[href^="/info/"] .ip-tag{grid-area:tag;justify-self:center;align-self:center;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 7px;font-size:.68rem}
-a.ip-item[href^="/info/"] .ip-icon{grid-area:icon;justify-self:center;align-self:start;width:48px;height:48px;font-size:1.45rem;border-radius:14px}
+a.ip-item[href^="/info/"] .ip-icon{grid-area:icon;justify-self:center;align-self:start;width:48px;height:48px;font-size:2.2rem;border-radius:14px}
 a.ip-item[href^="/info/"] .ip-title{grid-area:title;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 a.ip-item[href^="/info/"] .ip-desc{grid-area:desc;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 a.ip-item[href^="/info/"] .ip-meta{grid-area:meta}
 a.ip-item[href^="/info/"] .ip-go{grid-area:go}
-@media (max-width:560px){a.ip-item[href^="/info/"]{column-gap:12px;padding:11px 13px}a.ip-item[href^="/info/"] .ip-icon{width:44px;height:44px;font-size:1.3rem}a.ip-item[href^="/info/"] .ip-title{font-size:.98rem}a.ip-item[href^="/info/"] .ip-desc{font-size:.84rem}}
+@media (max-width:560px){a.ip-item[href^="/info/"]{column-gap:12px;padding:11px 13px}a.ip-item[href^="/info/"] .ip-icon{width:44px;height:44px;font-size:2rem}a.ip-item[href^="/info/"] .ip-title{font-size:.98rem}a.ip-item[href^="/info/"] .ip-desc{font-size:.84rem}}
 @media (prefers-reduced-motion:reduce){.ip-item{transition:none}.ip-item:hover{transform:none}}
 
 /* 글 페이지 */
@@ -258,7 +258,7 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .ip-nav a:hover,.ip-nav a.on{background:var(--accent);color:#fff}
 .ip-stage{margin:0 0 30px}
 .ip-stage-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 12px;padding:0 0 8px;border-bottom:3px dashed var(--line);font-size:1.25rem;line-height:1.3}
-.ip-stage-no{font-size:.86rem;font-weight:900;color:var(--accent);background:#fdf3ea;border-radius:999px;padding:2px 10px}
+.ip-stage-no{font-size:1em;line-height:1;align-self:center}
 .ip-stage-title small{flex-basis:100%;order:3;font-size:.84rem;font-weight:500;color:var(--ink-soft)}
 .ip-stage-top{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--ink-soft);text-decoration:none}
 .ip-stage-top:hover{color:var(--accent)}
