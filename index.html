@@ -93,7 +93,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-top:2px solid var(--line);flex:1}
 .card-title{font-family:var(--display);font-size:1.4rem;line-height:1.3;margin:0}
 .card-desc{margin:0;font-size:.92rem;color:var(--ink-soft);line-height:1.5}
-.pill{align-self:flex-start;margin-top:auto;font-family:var(--display);font-weight:700;font-size:.9rem;padding:3px 14px;border-radius:999px;background:var(--accent);color:#fff}
+.pill{display:flex;align-items:center;justify-content:center;align-self:stretch;margin-top:auto;min-height:46px;font-family:var(--display);font-weight:700;font-size:1rem;padding:8px 14px;border-radius:14px;background:var(--accent);color:#fff;transition:filter .2s}
+.card:hover .pill{filter:brightness(1.08)}
 .pill.soon{background:none;color:var(--ink-soft);border:2px dashed var(--ink-soft)}
 
 .game-list{display:flex;flex-wrap:wrap;gap:var(--gap)}
@@ -129,7 +130,7 @@ body.playing .test-frame{margin-top:6px;border:0;border-radius:0;background:tran
 .rec-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:14px 16px}
 .rec-title{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec-desc{margin:0;font-size:.88rem;line-height:1.5;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rec .pill{align-self:flex-end;margin-top:auto}
+.rec .pill{align-self:flex-end;margin-top:auto;min-height:0;padding:3px 14px;border-radius:999px;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){.rec{transition:none}.rec:hover{transform:none}}
 .rec-qna{display:inline-block;margin-top:24px;font-weight:700;color:var(--accent);text-decoration:none}
 .rec-qna:hover{text-decoration:underline}
@@ -227,7 +228,7 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
       </div>
       <div class="slider-wrap">
         <div class="slider" id="slider">
-          <div class="track" id="track"><!--pre:tests--><a class="card" href="/test3/" data-test="majinoseon" style="--tone:#ffffff"><div class="card-art fit"><img src="test3/card.svg" alt=""></div><div class="card-body"><h3 class="card-title">나의 결혼 우선순위 테스트</h3><p class="card-desc">안정, 자유, 가족, 성장 중 결혼에서 내가 가장 지키고 싶은 건?</p><span class="pill">테스트 하기</span></div></a><a class="card" href="/values/" data-test="values" style="--tone:#fffaf2"><div class="card-art"><img src="values/hero.jpg" alt=""></div><div class="card-body"><h3 class="card-title">결혼 가치관 맞춰보기</h3><p class="card-desc">우리, 결혼에 대해 같은 그림을 그리고 있을까?</p><span class="pill">테스트 하기</span></div></a><a class="card" href="/balance/" data-test="balance" style="--tone:#ffffff"><div class="card-art fit"><img src="balance/img/cover.png" alt=""></div><div class="card-body"><h3 class="card-title">신혼생활 밸런스 게임</h3><p class="card-desc">정답은 없어요. 다만 둘의 답이 다를 뿐! 20문항, 2분이면 끝.</p><span class="pill">게임 하기</span></div></a><a class="card" href="/mbti/" data-test="mbti" style="--tone:#fff"><div class="card-art fit"><img src="mbti/card.webp" alt=""></div><div class="card-body"><h3 class="card-title">MBTI 연애 궁합 순위</h3><p class="card-desc">내 유형을 누르면 잘 맞는 연애 상대 순위가 1위부터 16위까지!</p><span class="pill">테스트 하기</span></div></a><a class="card" href="/dress/" data-test="dress" style="--tone:#fff"><div class="card-art fit"><img src="dress/card.webp" alt=""></div><div class="card-body"><h3 class="card-title">나에게 어울리는 웨딩드레스</h3><p class="card-desc">10가지 질문으로 내 골격 타입을 찾고, BEST 드레스 라인을 알려 드려요!</p><span class="pill">테스트 하기</span></div></a><a class="card" href="/saju/" data-test="saju" style="--tone:#fff"><div class="card-art fit"><img src="saju/card.webp" alt=""></div><div class="card-body"><h3 class="card-title">결혼 사주로 보는 배우자</h3><p class="card-desc">내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.</p><span class="pill">테스트 하기</span></div></a><a class="card" href="/saju/couple/" data-test="saju-couple" style="--tone:#fff"><div class="card-art fit"><img src="saju/couple-card.webp" alt=""></div><div class="card-body"><h3 class="card-title">커플 사주 궁합</h3><p class="card-desc">우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.</p><span class="pill">테스트 하기</span></div></a><a class="card" href="/saju/2027/" data-test="saju-2027" style="--tone:#fff"><div class="card-art fit"><img src="saju/2027-card.webp" alt=""></div><div class="card-body"><h3 class="card-title">2027 신년운세 · 결혼운</h3><p class="card-desc">2027년 연애·결혼운부터 재물운, 직장운, 건강운까지! 인연이 깊어지는 달도 알려 드려요.</p><span class="pill">테스트 하기</span></div></a><a class="card" href="/saju/wedding-day/" data-test="saju-day" style="--tone:#fff"><div class="card-art fit"><img src="saju/wedding-day-card.webp" alt=""></div><div class="card-body"><h3 class="card-title">우리 결혼하기 좋은 날</h3><p class="card-desc">손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.</p><span class="pill">테스트 하기</span></div></a><!--/pre:tests--></div>
+          <div class="track" id="track"><!--pre:tests--><a class="card" href="/test3/" data-test="majinoseon" style="--tone:#ffffff"><div class="card-art fit"><img src="test3/card.svg" alt=""></div><div class="card-body"><h3 class="card-title">나의 결혼 우선순위 테스트</h3><p class="card-desc">안정, 자유, 가족, 성장 중 결혼에서 내가 가장 지키고 싶은 건?</p><span class="pill">테스트 시작하기 →</span></div></a><a class="card" href="/values/" data-test="values" style="--tone:#fffaf2"><div class="card-art"><img src="values/hero.jpg" alt=""></div><div class="card-body"><h3 class="card-title">결혼 가치관 맞춰보기</h3><p class="card-desc">우리, 결혼에 대해 같은 그림을 그리고 있을까?</p><span class="pill">테스트 시작하기 →</span></div></a><a class="card" href="/balance/" data-test="balance" style="--tone:#ffffff"><div class="card-art fit"><img src="balance/img/cover.png" alt=""></div><div class="card-body"><h3 class="card-title">신혼생활 밸런스 게임</h3><p class="card-desc">정답은 없어요. 다만 둘의 답이 다를 뿐! 20문항, 2분이면 끝.</p><span class="pill">게임 시작하기 →</span></div></a><a class="card" href="/mbti/" data-test="mbti" style="--tone:#fff"><div class="card-art fit"><img src="mbti/card.webp" alt=""></div><div class="card-body"><h3 class="card-title">MBTI 연애 궁합 순위</h3><p class="card-desc">내 유형을 누르면 잘 맞는 연애 상대 순위가 1위부터 16위까지!</p><span class="pill">테스트 시작하기 →</span></div></a><a class="card" href="/dress/" data-test="dress" style="--tone:#fff"><div class="card-art fit"><img src="dress/card.webp" alt=""></div><div class="card-body"><h3 class="card-title">나에게 어울리는 웨딩드레스</h3><p class="card-desc">10가지 질문으로 내 골격 타입을 찾고, BEST 드레스 라인을 알려 드려요!</p><span class="pill">테스트 시작하기 →</span></div></a><a class="card" href="/saju/" data-test="saju" style="--tone:#fff"><div class="card-art fit"><img src="saju/card.webp" alt=""></div><div class="card-body"><h3 class="card-title">결혼 사주로 보는 배우자</h3><p class="card-desc">내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.</p><span class="pill">테스트 시작하기 →</span></div></a><a class="card" href="/saju/couple/" data-test="saju-couple" style="--tone:#fff"><div class="card-art fit"><img src="saju/couple-card.webp" alt=""></div><div class="card-body"><h3 class="card-title">커플 사주 궁합</h3><p class="card-desc">우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.</p><span class="pill">테스트 시작하기 →</span></div></a><a class="card" href="/saju/2027/" data-test="saju-2027" style="--tone:#fff"><div class="card-art fit"><img src="saju/2027-card.webp" alt=""></div><div class="card-body"><h3 class="card-title">2027 신년운세 · 결혼운</h3><p class="card-desc">2027년 연애·결혼운부터 재물운, 직장운, 건강운까지! 인연이 깊어지는 달도 알려 드려요.</p><span class="pill">테스트 시작하기 →</span></div></a><a class="card" href="/saju/wedding-day/" data-test="saju-day" style="--tone:#fff"><div class="card-art fit"><img src="saju/wedding-day-card.webp" alt=""></div><div class="card-body"><h3 class="card-title">우리 결혼하기 좋은 날</h3><p class="card-desc">손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.</p><span class="pill">테스트 시작하기 →</span></div></a><!--/pre:tests--></div>
         </div>
       </div>
       <p class="more-row center"><a class="more-btn" href="/games/">게임 더 보러 가기 →</a></p>
@@ -304,6 +305,8 @@ const slider = document.getElementById("slider");
 const HAS_HOME = !!track;
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let settle = () => {};
+/* 카드 아래 꽉 찬 버튼 문구: 한국어는 '테스트 시작하기 →', 다른 언어는 번역 + → */
+function ctaLabel(game) { const k = game ? "게임 하기" : "테스트 하기", v = tt(k); return v === k ? (game ? "게임 시작하기 →" : "테스트 시작하기 →") : v + " →"; }
 function makeCard(t, clone){
   const a = document.createElement("a");
   a.className = "card";
@@ -312,7 +315,7 @@ function makeCard(t, clone){
   a.style.setProperty("--tone", t.tone);
   if (clone){ a.setAttribute("aria-hidden","true"); a.tabIndex = -1; }
   a.innerHTML = '<div class="card-art' + (t.fit ? ' fit' : '') + '">' + artSvg(t) + '</div><div class="card-body"><h3 class="card-title"></h3><p class="card-desc"></p><span class="pill"></span></div>';
-  a.querySelector(".pill").textContent = tt(t.game ? "게임 하기" : "테스트 하기");
+  a.querySelector(".pill").textContent = ctaLabel(t.game);
   a.querySelector(".card-title").textContent = tt(t.title);
   a.querySelector(".card-desc").textContent = tt(t.desc);
   return a;
