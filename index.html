@@ -152,6 +152,12 @@ body.playing .test-frame{margin-top:6px;border:0;border-radius:0;background:tran
 .g-home .gd{color:#7a5c64;font-size:.95rem}
 .g-home .gm{color:#9a7d83}
 .more-row.center{text-align:center}
+/* 컴퓨터 화면: '더 보기'는 제목 줄 오른쪽 끝에 작게, 아래 긴 버튼은 숨겨요 (휴대폰은 그대로 아래 긴 버튼) */
+.cat-head .head-more{display:none}
+@media (min-width:761px){
+  .cat-head .head-more{display:inline-flex;flex:none;min-height:44px;padding:6px 22px;font-size:1rem}
+  #cat-2 .more-row,#cat-3 .more-row,#cat-4 .qn-wide{display:none}
+}
 .more-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none;box-shadow:0 8px 18px -12px rgba(163,38,92,.8);transition:transform .15s}
 .more-btn:hover{transform:translateY(-2px)}
 .more-btn.wide{width:100%}
@@ -235,13 +241,13 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
 
     <!--ko-only-->
     <section class="cat" id="cat-2" aria-labelledby="cat-2-title">
-      <div class="cat-head"><div><h2 class="cat-title" id="cat-2-title"><span class="cat-no">2</span>결혼 준비 정보</h2><p class="cat-sub">결혼 준비에 꼭 필요한 정보를 정리했어요.</p></div></div>
+      <div class="cat-head"><div><h2 class="cat-title" id="cat-2-title"><span class="cat-no">2</span>결혼 준비 정보</h2><p class="cat-sub">결혼 준비에 꼭 필요한 정보를 정리했어요.</p></div><a class="more-btn head-more" href="/info/">결혼 준비 정보 더 보기 →</a></div>
       <div class="ip-list" id="info-list"><!--pre:info3--><a class="ip-item" href="/info/order/"><span class="ip-icon" aria-hidden="true">🗓️</span><span class="ip-main"><span class="ip-tag">준비 순서</span><span class="ip-title">결혼 준비 순서 한눈에 보기</span><span class="ip-desc">상견례부터 혼인신고까지, 예식 12개월 전부터 시기별로 무엇을 해야 하는지 정리했어요.</span><span class="ip-meta">2026.11.21 · 약 6분</span></span></a><a class="ip-item" href="/info/dday/"><span class="ip-icon" aria-hidden="true">⏳</span><span class="ip-main"><span class="ip-tag">D-day</span><span class="ip-title">결혼 D-day와 맞춤 준비 일정</span><span class="ip-desc">예식 날짜만 넣으면 남은 날과 지금 해야 할 준비를 실제 날짜로 보여 줘요. 체크리스트와 연결돼요.</span><span class="ip-meta">2026.12.1 · 바로 사용</span></span></a><a class="ip-item" href="/info/budget/"><span class="ip-icon" aria-hidden="true">💰</span><span class="ip-main"><span class="ip-tag">예산</span><span class="ip-title">결혼 예산 짜는 법 (예산표 포함)</span><span class="ip-desc">총 예산 정하기부터 항목별 배분, 예비비까지. 평균 결혼 비용과 엑셀로 받을 수 있는 예산표를 담았어요.</span><span class="ip-meta">2026.11.21 · 약 7분 · 예산표</span></span></a><!--/pre:info3--></div>
       <p class="more-row"><a class="more-btn wide" href="/info/">결혼 준비 정보 더 보기 →</a></p>
     </section>
 
     <section class="cat" id="cat-3" aria-labelledby="cat-3-title">
-      <div class="cat-head"><div><h2 class="cat-title" id="cat-3-title"><span class="cat-no">3</span>연인이 나누면 좋을 대화 질문</h2><p class="cat-sub">결혼 전에 서로 꼭 한 번 물어보면 좋은 질문들이에요.</p></div></div>
+      <div class="cat-head"><div><h2 class="cat-title" id="cat-3-title"><span class="cat-no">3</span>연인이 나누면 좋을 대화 질문</h2><p class="cat-sub">결혼 전에 서로 꼭 한 번 물어보면 좋은 질문들이에요.</p></div><a class="more-btn head-more" href="/talk/">대화 질문 더 보러 가기 →</a></div>
       <div class="tk-card" id="talk-card" aria-live="polite">
         <div class="tk-card-head"><span class="tk-chip">오늘의 대화 질문</span><!--pre:talkhead--><a class="tk-topic" href="/talk/01/">💌 01. 우리가 사랑을 표현하는 방식</a><!--/pre:talkhead--></div>
         <!--pre:talkq--><p class="tk-q">너는 언제 가장 사랑받는다고 느껴? (말, 스킨십, 선물, 함께하는 시간, 챙겨주는 행동 등)</p><!--/pre:talkq-->
@@ -254,7 +260,7 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
     </section>
 
     <section class="cat" id="cat-4" aria-labelledby="cat-4-title">
-      <div class="cat-head"><div><h2 class="cat-title" id="cat-4-title"><span class="cat-no">4</span>궁금한 점 질문하기</h2><p class="cat-sub">익명으로 묻고, 다른 사람들의 생각을 들어보세요.</p></div></div>
+      <div class="cat-head"><div><h2 class="cat-title" id="cat-4-title"><span class="cat-no">4</span>궁금한 점 질문하기</h2><p class="cat-sub">익명으로 묻고, 다른 사람들의 생각을 들어보세요.</p></div><a class="more-btn head-more" href="qna/">질문 더 보러 가기 →</a></div>
       <div class="qn-card">
         <div class="qn-head"><h3>💌 익명 질문방</h3><span class="qn-chip">커뮤니티</span></div>
         <p class="qn-desc">결혼을 준비하며 생긴 고민, 궁금증, 다른 사람들의 생각이 궁금한 이야기를 나눠보세요.</p>
