@@ -1101,7 +1101,16 @@ export default {
         if (path === "/qna/" || path === "/qna/index.html") return qnaPage(env, url, board);
       }
       const page = await testPage(request, env, url);
-      return page || env.ASSETS.fetch(request);
+      if (page) return page;
+      const res = await env.ASSETS.fetch(request);
+      /* 테스트 안쪽 화면(?embed=1)은 따로 검색 결과에 나오지 않게 해요 (내용이 얇아 Search Console 이 "Soft 404" 로 잡아요).
+         indexifembedded 라서 본 테스트 주소의 iframe 안에서는 그대로 읽혀요. */
+      if (url.searchParams.has("embed") && res.ok) {
+        const r = new Response(res.body, res);
+        r.headers.set("X-Robots-Tag", "noindex, indexifembedded");
+        return r;
+      }
+      return res;
     }
 
     const origin = url.origin;
