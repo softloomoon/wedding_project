@@ -247,6 +247,24 @@ window.WP_POSTS = [
     desc: "통장 관리 방식 3가지 비교, 공동 생활비 통장 만드는 순서, 꼭 같이 정할 것, 알아두면 좋은 증여세 공제까지 정리했어요.",
     date: "2026.12.17", read: "약 6분",
   },
+  {
+    id: "holiday", path: "/info/holiday/", tag: "첫 명절", icon: "🏮",
+    title: "결혼 후 첫 명절, 양가 방문 어떻게 나눌까",
+    desc: "결혼하고 처음 맞는 명절, 양가 방문 순서를 정하는 네 가지 방법과 부모님께 말씀드리는 법, 첫 명절에 챙길 것을 정리했어요.",
+    date: "2026.12.17", read: "약 5분",
+  },
+  {
+    id: "wedding-roles", path: "/info/wedding-roles/", tag: "역할 부탁", icon: "🎤",
+    title: "사회·축가·축의대, 누구에게 어떻게 부탁할까",
+    desc: "결혼식 사회, 축가, 축의대, 가방순이를 누구에게 언제 어떻게 부탁할지, 맡은 사람에게 미리 건넬 것과 사례하는 방법까지 정리했어요.",
+    date: "2026.12.17", read: "약 5분",
+  },
+  {
+    id: "first-visit", path: "/info/first-visit/", tag: "첫 인사", icon: "🙇",
+    title: "상견례 전, 예비 시댁·처가에 처음 인사드릴 때",
+    desc: "상견례 전에 상대 부모님께 처음 인사드리는 날, 가는 시기와 선물, 옷차림, 받을 만한 질문과 대답, 다녀와서 보낼 인사까지 정리했어요.",
+    date: "2026.12.17", read: "약 5분",
+  },
 ];
 
 /* 목록 그리기: current 를 주면 그 글은 '지금 보는 글'로 표시해요 */
@@ -254,12 +272,12 @@ window.WP_POSTS = [
    새 글을 쓰면 알맞은 단계의 ids 에 글 id 를 넣어 주세요. 어느 단계에도 없는 글은 맨 끝 '더 보기'에 모여요. */
 window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict", "burnout"] },
-  { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["meeting", "yemul-yedan"] },
+  { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-time", "wedding-hall", "sdm", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
-  { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물과 폐백", ids: ["wedding-day-items", "pyebaek"] },
+  { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["wedding-day-items", "wedding-roles", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "honsu", "honeymoon", "registration"] },
-  { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사와 부모님 선물", ids: ["thanks-message", "parents-gift"] }
+  { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사, 부모님 선물, 첫 명절", ids: ["thanks-message", "parents-gift", "holiday"] }
 ];
 window.WPStageGroups = function () {
   var posts = window.WP_POSTS || [], by = {}, used = {}, out = [];
