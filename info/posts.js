@@ -235,6 +235,18 @@ window.WP_POSTS = [
     desc: "결혼 준비가 버겁게 느껴질 때 결정할 일을 줄이는 법, 미뤄도 되는 준비와 미루면 곤란한 준비, 둘이 같이 쉬는 법을 정리했어요.",
     date: "2026.12.17", read: "약 5분",
   },
+  {
+    id: "wedding-time", path: "/info/wedding-time/", tag: "예식 날짜", icon: "🕰️",
+    title: "결혼식 요일과 시간, 어떻게 정할까? (토요일 낮 vs 일요일 오전)",
+    desc: "토요일·일요일, 오전·점심·저녁 예식의 차이와 비용, 하객 입장에서 볼 것, 정하기 전 체크리스트까지 정리했어요.",
+    date: "2026.12.17", read: "약 5분",
+  },
+  {
+    id: "money", path: "/info/money/", tag: "돈 관리", icon: "💳",
+    title: "신혼부부 돈 관리: 통장 합칠까, 따로 할까?",
+    desc: "통장 관리 방식 3가지 비교, 공동 생활비 통장 만드는 순서, 꼭 같이 정할 것, 알아두면 좋은 증여세 공제까지 정리했어요.",
+    date: "2026.12.17", read: "약 6분",
+  },
 ];
 
 /* 목록 그리기: current 를 주면 그 글은 '지금 보는 글'로 표시해요 */
@@ -243,10 +255,10 @@ window.WP_POSTS = [
 window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict", "burnout"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["meeting", "yemul-yedan"] },
-  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-hall", "sdm", "snap"] },
+  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-time", "wedding-hall", "sdm", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물과 폐백", ids: ["wedding-day-items", "pyebaek"] },
-  { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "honsu", "honeymoon", "registration"] },
+  { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "honsu", "honeymoon", "registration"] },
   { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사와 부모님 선물", ids: ["thanks-message", "parents-gift"] }
 ];
 window.WPStageGroups = function () {
