@@ -229,13 +229,19 @@ window.WP_POSTS = [
     desc: "결혼하며 양가 부모님께 감사 선물을 드리는 시기, 많이 하는 선물, 양가 균형 맞추는 법, 감사 편지 쓰는 법과 예시까지 정리했어요.",
     date: "2026.12.8", read: "약 6분",
   },
+  {
+    id: "burnout", path: "/info/burnout/", tag: "준비 번아웃", icon: "🍵",
+    title: "결혼 준비 번아웃, 잠깐 쉬어도 괜찮아요",
+    desc: "결혼 준비가 버겁게 느껴질 때 결정할 일을 줄이는 법, 미뤄도 되는 준비와 미루면 곤란한 준비, 둘이 같이 쉬는 법을 정리했어요.",
+    date: "2026.12.17", read: "약 5분",
+  },
 ];
 
 /* 목록 그리기: current 를 주면 그 글은 '지금 보는 글'로 표시해요 */
 /* 결혼 준비 정보 목록(/info/)을 준비 순서대로 묶는 단계예요. 메뉴 바와 묶음 제목이 이 순서대로 나와요.
    새 글을 쓰면 알맞은 단계의 ids 에 글 id 를 넣어 주세요. 어느 단계에도 없는 글은 맨 끝 '더 보기'에 모여요. */
 window.WP_STAGES = [
-  { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict"] },
+  { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict", "burnout"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["meeting", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-hall", "sdm", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
