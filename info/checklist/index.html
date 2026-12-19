@@ -52,8 +52,8 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
       <h1>결혼 준비 체크리스트: 1년 전부터 D-day까지 할 일 리스트</h1>
       <p class="post-meta">웨딩 프로젝트 · 2026.11.21 · 할 일 47개</p>
       <div class="share-row"><button type="button" class="btn ghost sm" data-share>🔗 공유하기</button><span class="share-msg" role="status" aria-live="polite"></span></div>
-      <p class="post-lead"><a href="/info/order/">결혼 준비 순서</a>에 맞춰 시기별로 할 일을 정리했어요. 끝낸 일을 체크하면 진행률이 올라가요. 체크한 내용은 <b>지금 쓰는 기기(브라우저)에만 저장</b>되고 다른 곳에 보내지 않아요.</p>
-      <p class="tip"><b>TIP</b> 준비 기간이 짧다면 <a href="/info/checklist-6months/">결혼 준비 6개월·3개월 체크리스트</a>를 써 보세요. 짧은 일정에 맞춰 순서를 다시 짰어요.</p>
+      <p class="post-lead"><a href="/info/order/">결혼 준비 순서</a>에 맞춰 시기별로 할 일을 정리했어요. 끝낸 일을 체크하면 진행률이 올라가요. 체크한 내용은 <b>지금 쓰는 기기(브라우저)에만 저장</b>되고 다른 곳에 보내지 않아요. 엑셀로 받거나 인쇄할 수도 있어요.</p>
+      <p class="tip no-print"><b>TIP</b> 준비 기간이 짧다면 <a href="/info/checklist-6months/">결혼 준비 6개월·3개월 체크리스트</a>를 써 보세요. 짧은 일정에 맞춰 순서를 다시 짰어요.</p>
       <p class="dday-note" id="dday-note"></p>
       <div class="progress" role="status" aria-live="polite"><div class="progress-row">준비 진행률 <span id="p-text">0 / 47</span></div><div class="bar"><i id="p-bar"></i></div></div>
       <div class="cl-grid">
@@ -96,6 +96,7 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
         <div class="extra-box memo"><h2>메모 · 비고</h2><div class="memo-space"></div></div>
       </section>
       <div class="cl-actions">
+        <button type="button" class="btn" id="xlsx">엑셀로 받기</button>
         <button type="button" class="btn ghost" id="print">인쇄하기</button>
         <button type="button" class="btn ghost" id="reset">체크 모두 지우기</button>
         <span id="reset-confirm" hidden><span class="confirm">정말 모두 지울까요? </span><button type="button" class="btn" id="reset-yes">지우기</button> <button type="button" class="btn ghost" id="reset-no">취소</button></span>
@@ -113,6 +114,8 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
   <footer><nav class="foot-links" aria-label="사이트 정보"><a href="/about/">소개</a><a href="/privacy/" class="strong">개인정보처리방침</a><a href="/terms/">이용 규칙</a><a href="/contact/">문의</a></nav>Wedding Project · 결혼 준비 정보는 일반적인 기준이에요. 커플마다 상황에 맞게 조정해 주세요.</footer>
 </div>
 <script src="/info/posts.js"></script>
+<script src="/info/xlsx.js"></script>
+<script src="/info/checklist-xlsx.js"></script>
 <script>
 WPInfoList(document.getElementById("more-list"), { current: "checklist" });
 (() => {
@@ -155,6 +158,7 @@ WPInfoList(document.getElementById("more-list"), { current: "checklist" });
     });
   })();
   document.getElementById("print").onclick = () => window.print();
+  document.getElementById("xlsx").onclick = () => WPChecklistXlsx(document, "결혼 준비 체크리스트 (1년)", "결혼준비_체크리스트_1년.xlsx");
   const rc = document.getElementById("reset-confirm"), rb = document.getElementById("reset");
   rb.onclick = () => { rc.hidden = false; rb.hidden = true; };
   document.getElementById("reset-no").onclick = () => { rc.hidden = true; rb.hidden = false; };
