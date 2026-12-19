@@ -24,7 +24,7 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   /* 스타일 번호: 0 기본, 1 굵게, 2 제목, 3 회색 작은 글씨, 4 표 머리, 5 분류 줄, 6 숫자, 7 굵은 숫자, 8 굵은 숫자(색), 9 테두리 글자 */
   /* 스타일 번호: 0 기본, 1 굵게, 2 제목, 3 회색 작은 글씨, 4 표 머리, 5 분류 줄, 6 숫자, 7 굵은 금액(만 원), 8 강조 금액(만 원), 9 테두리 글자, 10 금액(만 원),
-     11 묶음 칸(굵게·가운데), 12 구분선 아래 첫 줄, 13 구분선 아래 묶음 칸
+     11 묶음 칸(굵게·가운데), 12 구분선 아래 첫 줄, 13 구분선 아래 묶음 칸, 14 들여쓰기 글자, 15 구분선 아래 들여쓰기 글자, 16 들여쓰기 표 머리
      색은 무난한 회색 계열이에요. 금액 칸은 '5,000만 원'처럼 보이지만 실제 값은 숫자라 계산에 그대로 쓸 수 있어요. */
   const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -33,7 +33,7 @@
 <fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF5F5F5"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7E6E6"/><bgColor indexed="64"/></patternFill></fill></fills>
 <borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD9D9D9"/></left><right style="thin"><color rgb="FFD9D9D9"/></right><top style="thin"><color rgb="FFD9D9D9"/></top><bottom style="thin"><color rgb="FFD9D9D9"/></bottom><diagonal/></border><border><left style="thin"><color rgb="FFD9D9D9"/></left><right style="thin"><color rgb="FFD9D9D9"/></right><top style="medium"><color rgb="FF808080"/></top><bottom style="thin"><color rgb="FFD9D9D9"/></bottom><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="14">
+<cellXfs count="17">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"/>
 <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
@@ -48,6 +48,9 @@
 <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 <xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="0" fontId="1" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" indent="1"/></xf>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
@@ -146,9 +149,9 @@
     (d.summary || []).forEach((x) => { out += `<row r="${r}">${cell("A" + r, x[0], 9)}${cell("B" + r, fx(x[1]), 1, true)}</row>`; r++; });
     if ((d.summary || []).length) r++;
     const headRow = r;
-    out += `<row r="${r}">` + d.head.map((h, i) => cell(L(i) + r, h, 4)).join("") + `</row>`; r++;
+    out += `<row r="${r}">` + d.head.map((h, i) => cell(L(i) + r, h, (d.indentCols || []).includes(i) ? 16 : 4)).join("") + `</row>`; r++;
     /* mergeCols: 위아래로 같은 값이 이어지면 한 칸으로 합쳐요. groupCol: 이 열 값이 바뀌는 줄 위에 진한 구분선을 그어요. */
-    const mc = d.mergeCols || [], merges = [], gc = d.groupCol; /* rowHeight: 표 줄 높이(pt) */
+    const mc = d.mergeCols || [], merges = [], gc = d.groupCol; /* rowHeight: 표 줄 높이(pt), indentCols: 한 칸 들여 쓰는 열 (머리 칸 포함) */
     const startOf = (k, i) => k === 0 || d.rows[k - 1][i] !== d.rows[k][i] || (gc != null && d.rows[k - 1][gc] !== d.rows[k][gc]);
     d.rows.forEach((row, k) => {
       const brk = gc != null && k > 0 && d.rows[k - 1][gc] !== row[gc];
@@ -159,7 +162,8 @@
           if (first) { let e = k; while (e + 1 < d.rows.length && !startOf(e + 1, i)) e++; if (e > k) merges.push(L(i) + r + ":" + L(i) + (r + e - k)); }
           return cell(L(i) + r, first ? v : "", brk ? 13 : 11);
         }
-        return cell(L(i) + r, v, isNum ? 6 : brk ? 12 : 9, isNum);
+        const ind = (d.indentCols || []).includes(i);
+        return cell(L(i) + r, v, isNum ? 6 : ind ? (brk ? 15 : 14) : brk ? 12 : 9, isNum);
       }).join("") + `</row>`; r++;
     });
     const widths = (d.widths || []).map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("");

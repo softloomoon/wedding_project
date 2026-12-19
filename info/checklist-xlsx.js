@@ -19,7 +19,7 @@ window.WPChecklistXlsx = function (scope, title, file) {
   var d = new Date(), stamp = d.getFullYear() + "." + (d.getMonth() + 1) + "." + d.getDate();
   var blob = WPTableXlsx({
     sheetName: "체크리스트", title: title, subtitle: "웨딩 프로젝트 · " + stamp + " 기준 · 완료 칸에 ✓를 넣어 체크해요",
-    head: ["단계", "시기", "할 일", "설명", "완료"], widths: [24, 15, 44, 40, 8], mergeCols: [0, 1], groupCol: 0, rowHeight: 22,
+    head: ["단계", "시기", "할 일", "설명", "완료"], widths: [24, 15, 44, 40, 8], mergeCols: [0, 1], groupCol: 0, rowHeight: 22, indentCols: [2, 3],
     rows: rows,
     summary: [["할 일", rows.length], ["완료한 일", rows.length ? { f: 'COUNTIF(E{a}:E{b},"✓")', v: done } : 0]]
   });
