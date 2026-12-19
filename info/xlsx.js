@@ -43,11 +43,11 @@
 <xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>
 <xf numFmtId="164" fontId="1" fillId="2" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
 <xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
-<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>
-<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
-<xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1"/>
-<xf numFmtId="0" fontId="1" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
@@ -148,11 +148,11 @@
     const headRow = r;
     out += `<row r="${r}">` + d.head.map((h, i) => cell(L(i) + r, h, 4)).join("") + `</row>`; r++;
     /* mergeCols: 위아래로 같은 값이 이어지면 한 칸으로 합쳐요. groupCol: 이 열 값이 바뀌는 줄 위에 진한 구분선을 그어요. */
-    const mc = d.mergeCols || [], merges = [], gc = d.groupCol;
+    const mc = d.mergeCols || [], merges = [], gc = d.groupCol; /* rowHeight: 표 줄 높이(pt) */
     const startOf = (k, i) => k === 0 || d.rows[k - 1][i] !== d.rows[k][i] || (gc != null && d.rows[k - 1][gc] !== d.rows[k][gc]);
     d.rows.forEach((row, k) => {
       const brk = gc != null && k > 0 && d.rows[k - 1][gc] !== row[gc];
-      out += `<row r="${r}">` + row.map((v, i) => {
+      out += `<row r="${r}"${d.rowHeight ? ` ht="${d.rowHeight}" customHeight="1"` : ""}>` + row.map((v, i) => {
         const isNum = (d.numCols || []).includes(i);
         if (mc.includes(i)) {
           const first = startOf(k, i);

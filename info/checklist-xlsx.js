@@ -6,6 +6,8 @@ window.WPChecklistXlsx = function (scope, title, file) {
   var rows = [], done = 0;
   scope.querySelectorAll(".cl-group").forEach(function (g) {
     var when = (g.querySelector(".step-when") || {}).textContent || "";
+    /* "D-12~10개월"처럼 큰 숫자가 앞이면 "D-10~12개월"로, 작은 숫자부터 보이게 */
+    when = when.replace(/D-(\d+)~(\d+)/, function (m, x, y) { return +x > +y ? "D-" + y + "~" + x : m; });
     var stage = (g.querySelector(".cl-head h2") || {}).textContent || "";
     g.querySelectorAll(".cl li").forEach(function (li) {
       var t = li.querySelector(".t"), sm = t && t.querySelector("small"), box = li.querySelector("input");
@@ -17,7 +19,7 @@ window.WPChecklistXlsx = function (scope, title, file) {
   var d = new Date(), stamp = d.getFullYear() + "." + (d.getMonth() + 1) + "." + d.getDate();
   var blob = WPTableXlsx({
     sheetName: "체크리스트", title: title, subtitle: "웨딩 프로젝트 · " + stamp + " 기준 · 완료 칸에 ✓를 넣어 체크해요",
-    head: ["단계", "시기", "할 일", "설명", "완료"], widths: [24, 15, 44, 40, 8], mergeCols: [0, 1], groupCol: 0,
+    head: ["단계", "시기", "할 일", "설명", "완료"], widths: [24, 15, 44, 40, 8], mergeCols: [0, 1], groupCol: 0, rowHeight: 22,
     rows: rows,
     summary: [["할 일", rows.length], ["완료한 일", rows.length ? { f: 'COUNTIF(E{a}:E{b},"✓")', v: done } : 0]]
   });
