@@ -140,7 +140,7 @@
       return `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
     };
     /* 요약 칸 수식의 {a}~{b}는 표 데이터가 들어가는 첫 행~마지막 행으로 바꿔요 */
-    const ns = (d.summary || []).length, dA = 1 + (d.subtitle ? 1 : 0) + 1 + ns + (ns ? 1 : 0) + 1, dB = dA + Math.max(d.rows.length, 1) - 1;
+    const ns = (d.summary || []).length, dA = 1 + (d.subtitle ? 1 : 0) + 1 + ns + (ns ? 1 : 0) + 1 + 1, /* 제목·부제·빈 줄·요약·빈 줄·표 머리 다음 줄 */ dB = dA + Math.max(d.rows.length, 1) - 1;
     const fx = (v) => (v && typeof v === "object" && v.f ? { f: v.f.replace(/\{a\}/g, dA).replace(/\{b\}/g, dB), v: v.v } : v);
     let r = 1, out = "";
     out += `<row r="${r}">${cell("A" + r, d.title, 2)}</row>`; r++;
@@ -166,6 +166,8 @@
         return cell(L(i) + r, v, isNum ? 6 : ind ? (brk ? 15 : 14) : brk ? 12 : 9, isNum);
       }).join("") + `</row>`; r++;
     });
+    /* listCols: { 열 번호: ["✓"] } → 그 열 칸을 누르면 ▼ 목록에서 고를 수 있어요 (매크로 없이 엑셀·구글 시트 모두 돼요) */
+    const lists = Object.keys(d.listCols || {}).filter(() => d.rows.length).map((i) => `<dataValidation type="list" allowBlank="1" showInputMessage="1" promptTitle="${esc(d.head[i])}" prompt="${esc(d.listPrompt || "")}" sqref="${L(+i)}${headRow + 1}:${L(+i)}${headRow + d.rows.length}"><formula1>"${esc(d.listCols[i].join(","))}"</formula1></dataValidation>`);
     const widths = (d.widths || []).map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("");
     const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
@@ -174,6 +176,7 @@
 ${widths ? `<cols>${widths}</cols>` : ""}
 <sheetData>${out}</sheetData>
 ${merges.length ? `<mergeCells count="${merges.length}">${merges.map((m) => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : ""}
+${lists.length ? `<dataValidations count="${lists.length}">${lists.join("")}</dataValidations>` : ""}
 ${d.rows.length && !merges.length ? `<autoFilter ref="A${headRow}:${L(cols - 1)}${headRow + d.rows.length}"/>` : ""}
 <pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>
 <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
