@@ -42,6 +42,18 @@ window.WP_POSTS = [
     read: "체크하며 보기",
   },
   {
+    id: "checklist-6months", path: "/info/checklist-6months/", tag: "단기 준비", icon: "⚡",
+    title: "결혼 준비 6개월 체크리스트 (3개월 만에 끝내기)",
+    desc: "6개월·3개월 안에 결혼 준비를 끝내는 순서를 달마다 정리했어요. 예식장부터 청첩장까지 체크하면 진행률이 보여요.",
+    date: "2026.12.20", read: "체크하며 보기",
+  },
+  {
+    id: "2027-wedding-days", path: "/info/2027-wedding-days/", tag: "예식 날짜", icon: "📅",
+    title: "2027년 결혼하기 좋은 날: 손 없는 날 달력",
+    desc: "2027년 손 없는 날을 결혼 달력에 모두 표시하고, 토·일요일 손 없는 날과 피하면 좋은 연휴를 정리했어요.",
+    date: "2026.12.20", read: "약 5분",
+  },
+  {
     id: "guests",
     path: "/info/guests/",
     tag: "하객 명단",
@@ -271,9 +283,9 @@ window.WP_POSTS = [
 /* 결혼 준비 정보 목록(/info/)을 준비 순서대로 묶는 단계예요. 메뉴 바와 묶음 제목이 이 순서대로 나와요.
    새 글을 쓰면 알맞은 단계의 ids 에 글 id 를 넣어 주세요. 어느 단계에도 없는 글은 맨 끝 '더 보기'에 모여요. */
 window.WP_STAGES = [
-  { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "budget", "health-check", "conflict", "burnout"] },
+  { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "checklist-6months", "budget", "health-check", "conflict", "burnout"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "yemul-yedan"] },
-  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "wedding-time", "wedding-hall", "sdm", "snap"] },
+  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "sdm", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["wedding-day-items", "wedding-roles", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "honsu", "honeymoon", "registration"] },

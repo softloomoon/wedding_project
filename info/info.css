@@ -456,3 +456,32 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .rel-box ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .rel-box a{display:block;padding:10px 12px;border-radius:12px;background:#fff;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.45}
 .rel-box a:hover{color:var(--accent)}
+/* 단기 체크리스트 (6·3개월) */
+.sc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.sc-plan{margin:36px 0 0}
+.sc-plan .progress{margin-top:8px}
+.cl-lead{margin:6px 0 4px;font-size:.95rem;color:var(--ink-soft)}
+/* 2027 결혼하기 좋은 날 */
+.wd-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.wd-sum p{margin:0;padding:12px 8px;border-radius:16px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;text-align:center}
+.wd-sum b{font-family:var(--display);font-size:1.7rem;color:var(--accent);line-height:1.1}
+.wd-sum span{font-size:.82rem;color:var(--ink-soft)}
+.wd-tw{overflow-x:auto}
+.wd-t td:first-child,.wd-t td:nth-child(2){white-space:nowrap}
+.wd-all td:first-child{white-space:nowrap;width:3.5em}
+.wd-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.wd-m{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 10px 12px}
+.wd-m h3{margin:0 0 6px !important;font-size:1rem;color:var(--accent)}
+.wd-m h3 small{font-size:.74rem;font-weight:500;color:var(--ink-soft);margin-left:4px}
+.wd-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:.82rem}
+.wd-g .c,.wd-legend .c{display:inline-grid;place-items:center;aspect-ratio:1;border-radius:50%;line-height:1}
+.wd-g .h{font-size:.7rem;color:var(--ink-soft);aspect-ratio:auto;padding:2px 0}
+.wd-g .sun,.wd-g .hol{color:var(--red)}
+.wd-g .sat{color:#3a6ea5}
+.wd-g .h.sun{color:var(--red)}.wd-g .h.sat{color:#3a6ea5}
+.c.son{background:var(--pink);font-weight:700}
+.c.son.best{background:var(--accent);color:#fff !important}
+.c.hol{color:var(--red);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--red)}
+.wd-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.88rem}
+.wd-legend .c{width:1.8em;font-size:.8rem}
+@media (max-width:560px){.wd-cal{grid-template-columns:1fr 1fr;gap:8px}.wd-m{padding:8px 6px}.wd-g{font-size:.74rem}.wd-sum b{font-size:1.4rem}}

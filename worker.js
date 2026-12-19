@@ -555,7 +555,7 @@ function fortuneMailHtml(X, v, origin) {
   const LINKS = [
     ["💑", "커플 궁합", "두 사람 궁합", utm("/saju/couple/", "couple")],
     ["📅", "결혼 날짜", "좋은 날 고르기", utm("/saju/wedding-day/", "weddingday")],
-    ["✅", "체크리스트", "시기별 할 일", utm("/info/checklist/", "checklist")],
+    ["✅", "체크리스트", "시기별 할 일", utm("/info/checklist/", "/info/checklist-6months/", "/info/2027-wedding-days/", "checklist")],
   ];
   const linkHead = `<p style="margin:30px 0 10px;font-size:15px;text-align:center;color:${C.ink}"><b>웨딩 프로젝트에서 더 알아보기</b></p>`;
   const links = MAIL_CTA === "cols"
