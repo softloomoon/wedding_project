@@ -54,6 +54,18 @@ window.WP_POSTS = [
     date: "2026.12.20", read: "약 5분",
   },
   {
+    id: "ceremony", path: "/info/ceremony/", tag: "식순", icon: "🎤",
+    title: "결혼식 순서(식순) 총정리",
+    desc: "개식 선언부터 행진까지 기본 식순과 주례 없는 결혼식 식순, 순서마다 누가 무엇을 하는지, 당일 시간표 예시를 정리했어요.",
+    date: "2026.12.20", read: "약 6분",
+  },
+  {
+    id: "invitation-timing", path: "/info/invitation-timing/", tag: "청첩장 시기", icon: "📮",
+    title: "청첩장 돌리는 시기와 청모 예절",
+    desc: "종이 청첩장은 2~1개월 전, 모바일은 한 달~2주 전. 받는 사람별 시기와 청모(청첩장 모임), 늦게 전할 때까지 정리했어요.",
+    date: "2026.12.20", read: "약 5분",
+  },
+  {
     id: "guests",
     path: "/info/guests/",
     tag: "하객 명단",
@@ -286,8 +298,8 @@ window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "checklist-6months", "budget", "health-check", "conflict", "burnout"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "sdm", "snap"] },
-  { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
-  { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["wedding-day-items", "wedding-roles", "pyebaek"] },
+  { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-timing", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
+  { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["ceremony", "wedding-day-items", "wedding-roles", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "honsu", "honeymoon", "registration"] },
   { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사, 부모님 선물, 첫 명절", ids: ["thanks-message", "parents-gift", "holiday"] }
 ];

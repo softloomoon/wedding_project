@@ -485,3 +485,13 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .wd-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.88rem}
 .wd-legend .c{width:1.8em;font-size:.8rem}
 @media (max-width:560px){.wd-cal{grid-template-columns:1fr 1fr;gap:8px}.wd-m{padding:8px 6px}.wd-g{font-size:.74rem}.wd-sum b{font-size:1.4rem}}
+/* 단기 체크리스트 인쇄: 고른 기간(6개월/3개월) 하나만 A4 한 장에 */
+.sc-plan .cl-actions{margin-top:18px}
+@media print{
+  body.sc-print .toc,body.sc-print .sc-tabs,body.sc-print .sec,body.sc-print .sc-plan > p,body.sc-print .cl-lead{display:none !important}
+  body.pr-six #three,body.pr-three #six{display:none !important}
+  body.sc-print .sc-plan{margin:0}
+  body.sc-print .sc-plan .sec-title{font-size:11pt;margin:0 0 2mm !important;padding:0 0 1mm;border-bottom:0}
+  body.sc-print .cl .t small{display:inline;color:#666;font-size:8pt;margin-left:1.5mm}
+}
+@media print{.no-print,.dday-note{display:none !important}}
