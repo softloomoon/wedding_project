@@ -232,3 +232,13 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 .cap-list{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
 .cap-list img{flex:none;width:46%;max-width:220px;border-radius:12px;box-shadow:0 4px 14px rgba(58,36,48,.14);scroll-snap-align:start}
 .cap-share{margin:0 auto 10px;display:flex}
+
+/* 모든 테스트 결과 아래쪽 (사주·궁합·택일·MBTI·드레스): 점선 대신 깔끔하게 (공유 버튼 연한 실선, 다시 보기는 밑줄 글씨, 다음 테스트는 한 줄 목록 + 연분홍 버튼) */
+.actions .btn.ghost{border:1.5px solid rgba(163,38,92,.28)}
+.actions #again{border:0;min-height:36px;text-decoration:underline;text-underline-offset:4px;opacity:.85}
+.next{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:16px 4px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left}
+.actions + .next{margin-top:18px}
+.next p{margin:0;flex:1;font-size:.95rem;line-height:1.45}
+.next .btn{flex:none;min-height:0;padding:9px 16px;font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:.86rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;background:#F6E6EC;color:#8E2350}
+.next .btn:hover{background:#F1D9E2}
+.next p small{display:block;margin-top:2px;font-size:.82rem}
