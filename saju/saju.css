@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Noto San
 .hero p{margin:0 auto;max-width:30em;color:var(--sub)}
 .hero-art{display:block;width:100%;max-width:360px;height:auto;margin:14px auto 4px}
 .form{margin-top:22px;display:grid;gap:16px}
-.person{border:2px solid var(--line);border-radius:20px;padding:16px 16px 18px;background:#fff}
+.person{border:2px solid var(--line);border-radius:20px;padding:16px 16px 18px;background:#fffaf2}
 .person h2{margin:0 0 10px;font-family:"Gaegu",cursive;font-size:1.45rem;color:var(--accent)}
 .f-row{display:grid;gap:6px;margin-top:12px}
 .f-row:first-of-type{margin-top:0}
@@ -49,11 +49,11 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .sec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:"Gaegu",cursive;font-size:1.55rem;line-height:1.2}
 .sec h3 .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.05rem;flex:none}
 .sec p{margin:0 0 8px}
-.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.card{background:#fffaf2;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
 .card + .card{margin-top:10px}
 .card h4{margin:0 0 4px;font-size:1.02rem}
 .card p:last-child{margin-bottom:0}
-.hl{border-color:var(--accent);background:#fff}
+.hl{border-color:var(--accent);background:#fffaf2}
 /* 사주표 */
 .pt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .pt .col{display:grid;gap:6px}
@@ -82,14 +82,14 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 .tr2 .none{display:flex;align-items:center;height:100%;padding:0 12px;color:var(--sub);font-size:.82rem;font-weight:700;font-style:normal}
 /* 띠 */
 .zgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.z{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.z{background:#fffaf2;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
 .z .zn{font-family:"Gaegu",cursive;font-weight:700;font-size:1.35rem;line-height:1.2}
 .z .zy{display:block;font-size:.86rem;font-weight:700;color:var(--accent);margin-top:2px}
 .z .zd{display:block;font-size:.84rem;color:var(--sub);margin-top:4px;line-height:1.5}
 .z.good{border-color:#cfe5d4;background:#f5fbf6}.z.good .zy{color:var(--green)}
 .z.bad{border-color:#f0d3dc;background:#fdf6f8}
 .years{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
-.years li{flex:1;min-width:96px;text-align:center;border-radius:14px;padding:8px 6px;background:#fff;border:2px solid var(--line);font-size:.84rem;line-height:1.35}
+.years li{flex:1;min-width:96px;text-align:center;border-radius:14px;padding:8px 6px;background:#fffaf2;border:2px solid var(--line);font-size:.84rem;line-height:1.35}
 .years li b{display:block;font-size:1.05rem}
 .years li.on{border-color:var(--accent);background:#fdf3ea}
 .years li.on b{color:var(--accent)}

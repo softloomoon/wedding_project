@@ -30,7 +30,7 @@
 .qn-public b{color:var(--accent)}
 
 /* 작성 폼 */
-.qn-form{margin:18px 0 0;padding:clamp(18px,4vw,26px);border:2px dashed var(--accent);border-radius:20px;background:#fff}
+.qn-form{margin:18px 0 0;padding:clamp(18px,4vw,26px);border:2px dashed var(--accent);border-radius:20px;background:#fffaf2}
 .qn-form-title{font-family:var(--display);font-weight:700;font-size:1.6rem;margin:0 0 4px}
 .qn-lead{margin:0 0 16px;color:var(--ink-soft);font-size:.95rem}
 .qn-form fieldset{border:0;margin:0 0 14px;padding:0}
@@ -73,12 +73,12 @@
 .qn-c-body{margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
 .qn-link{color:var(--accent,#a3265c);font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
 .qn-c-actions{display:flex;gap:8px}
-.qn-mini{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-soft);font:inherit;font-size:.84rem;cursor:pointer}
+.qn-mini{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fffaf2;color:var(--ink-soft);font:inherit;font-size:.84rem;cursor:pointer}
 .qn-mini:hover{border-color:var(--accent);color:var(--accent)}
 .qn-mini.on{border-color:var(--accent);background:var(--pink);color:var(--accent);font-weight:700}
 .qn-mini:disabled{cursor:default}
 .qn-report-box{margin:8px 0 0;padding:12px;border-radius:12px;background:#fdf3ea;font-size:.88rem}
 .qn-report-box select{font:inherit;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);margin:6px 6px 6px 0}
-.qn-cform{margin:20px 0 0;padding:18px;border:2px dashed var(--line);border-radius:18px;background:#fff}
+.qn-cform{margin:20px 0 0;padding:18px;border:2px dashed var(--line);border-radius:18px;background:#fffaf2}
 .qn-cform textarea{min-height:96px;resize:vertical}
 .qn-cform h3{margin:0 0 10px;font-family:var(--display);font-size:1.4rem}
