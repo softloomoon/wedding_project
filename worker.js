@@ -555,7 +555,7 @@ function fortuneMailHtml(X, v, origin) {
   const LINKS = [
     ["💑", "커플 궁합", "두 사람 궁합", utm("/saju/couple/", "couple")],
     ["📅", "결혼 날짜", "좋은 날 고르기", utm("/saju/wedding-day/", "weddingday")],
-    ["✅", "체크리스트", "시기별 할 일", utm("/info/checklist/", "/info/checklist-6months/", "/info/2027-wedding-days/", "/info/ceremony/", "/info/invitation-timing/", "checklist")],
+    ["✅", "체크리스트", "시기별 할 일", utm("/info/checklist/", "checklist")],
   ];
   const linkHead = `<p style="margin:30px 0 10px;font-size:15px;text-align:center;color:${C.ink}"><b>웨딩 프로젝트에서 더 알아보기</b></p>`;
   const links = MAIL_CTA === "cols"
@@ -1062,7 +1062,7 @@ async function qnaPage(env, url, board) {
   } catch (e) {}
   return htmlRes(page);
 }
-const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/mbti/", "/dress/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/first-visit/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/money/", "/info/gift-money/", "/info/gift-envelope/", "/info/gift-absent/", "/info/meal-cost/", "/info/gift-thanks/", "/info/invitation/", "/info/invitation-paper/", "/info/invitation-mobile/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-time/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/wedding-day-items/", "/info/wedding-roles/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/burnout/", "/info/parents-gift/", "/info/holiday/", "/info/thanks-message/", "/talk/",
+const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/mbti/", "/dress/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/checklist-6months/", "/info/2027-wedding-days/", "/info/ceremony/", "/info/invitation-timing/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/first-visit/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/money/", "/info/gift-money/", "/info/gift-envelope/", "/info/gift-absent/", "/info/meal-cost/", "/info/gift-thanks/", "/info/invitation/", "/info/invitation-paper/", "/info/invitation-mobile/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-time/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/wedding-day-items/", "/info/wedding-roles/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/burnout/", "/info/parents-gift/", "/info/holiday/", "/info/thanks-message/", "/talk/",
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
 /* 질문방 글은 의견이 이만큼 모여야 검색에 내보내요 (짧은 글이 많으면 사이트 전체가 얇게 보여요) */
 const QNA_INDEX_MIN = 2;
@@ -1133,8 +1133,9 @@ export default {
       if (page) return page;
       const res = await env.ASSETS.fetch(request);
       /* 테스트 안쪽 화면(?embed=1)은 따로 검색 결과에 나오지 않게 해요 (내용이 얇아 Search Console 이 "Soft 404" 로 잡아요).
-         indexifembedded 라서 본 테스트 주소의 iframe 안에서는 그대로 읽혀요. */
-      if (url.searchParams.has("embed") && res.ok) {
+         indexifembedded 라서 본 테스트 주소의 iframe 안에서는 그대로 읽혀요.
+         구글이 바뀐 게 없는지 물어볼 때(304)에도 같이 붙여요. 테스트 안쪽 화면 파일에도 같은 robots 메타 태그가 있어요. */
+      if (url.searchParams.has("embed") && res.status < 400) {
         const r = new Response(res.body, res);
         r.headers.set("X-Robots-Tag", "noindex, indexifembedded");
         return r;
