@@ -15,7 +15,10 @@
   function form(root, o) {
     o = o || {};
     var id = o.id || "p", yOpts = "", mOpts = "", dOpts = "";
-    for (var y = NOW_Y - 18; y >= 1930; y--) yOpts += '<option value="' + y + '"' + (y === (o.defYear || 1995) ? " selected" : "") + ">" + t("{y}년", { y: y }) + "</option>";
+    /* 생년월일은 빈 칸에서 직접 고르게 해요 (미리 채워 두면 내 생일인 줄 알고 그대로 누르기 쉬워요) */
+    var ph = function (ko, k) { return '<option value="" selected>' + (AMPM ? t(k) : ko) + "</option>"; };
+    yOpts = ph("년", "태어난 해"); mOpts = ph("월", "태어난 달"); dOpts = ph("일", "태어난 날");
+    for (var y = NOW_Y - 18; y >= 1930; y--) yOpts += '<option value="' + y + '">' + t("{y}년", { y: y }) + "</option>";
     for (var m = 1; m <= 12; m++) mOpts += '<option value="' + m + '">' + t("{m}월", { m: m, mn: "JanFebMarAprMayJunJulAugSepOctNovDec".substr(m * 3 - 3, 3) }) + "</option>";
     for (var d = 1; d <= 31; d++) dOpts += '<option value="' + d + '">' + t("{d}일", { d: d }) + "</option>";
     root.innerHTML =
@@ -25,7 +28,7 @@
       '<div class="f-row"><span class="f-label">' + t("생년월일") + '</span><div class="seg" data-k="cal" role="group" aria-label="' + t("양력 음력") + '"><button type="button" data-v="s" class="on">' + t("양력") + '</button><button type="button" data-v="l">' + t("음력") + "</button></div>" +
       '<div class="dates"><select id="' + id + '-y" aria-label="' + t("태어난 해") + '">' + yOpts + '</select><select id="' + id + '-m" aria-label="' + t("태어난 달") + '">' + mOpts + '</select><select id="' + id + '-d" aria-label="' + t("태어난 날") + '">' + dOpts + "</select></div>" +
       '<label class="chk" id="' + id + '-leapw" hidden><input type="checkbox" id="' + id + '-leap"> ' + t("윤달이에요") + "</label></div>" +
-      '<div class="f-row"><label class="f-label" for="' + id + (AMPM ? "-ap" : "-t") + '">' + t("태어난 시각") + '</label><div class="time-row">' + (AMPM ? '<input type="hidden" id="' + id + '-t" value="12:00"><span class="ampm"><select id="' + id + '-ap" aria-label="AM/PM"><option>AM</option><option selected>PM</option></select><select id="' + id + '-hh" aria-label="Hour">' + HH + '</select><select id="' + id + '-mm" aria-label="Minute">' + MM + "</select></span>" : '<input type="time" id="' + id + '-t" value="12:00">') + '<label class="chk"><input type="checkbox" id="' + id + '-nt"> ' + t("시간을 몰라요") + "</label></div>" +
+      '<div class="f-row"><label class="f-label" for="' + id + (AMPM ? "-ap" : "-t") + '">' + t("태어난 시각") + '</label><div class="time-row">' + (AMPM ? '<input type="hidden" id="' + id + '-t" value="12:00"><span class="ampm"><select id="' + id + '-ap" aria-label="AM/PM"><option>AM</option><option selected>PM</option></select><select id="' + id + '-hh" aria-label="Hour">' + HH + '</select><select id="' + id + '-mm" aria-label="Minute">' + MM + "</select></span>" : '<input type="time" id="' + id + '-t" value="12:00" disabled>') + '<label class="chk"><input type="checkbox" id="' + id + '-nt" checked> ' + t("시간을 몰라요") + "</label></div>" +
       '<p class="f-hint">' + t("시간을 모르면 시주(태어난 시의 기둥)를 빼고 봐요.") + "</p></div>" +
       '<p class="f-err" id="' + id + '-err" role="alert" hidden></p>';
     var $ = function (s) { return root.querySelector("#" + id + "-" + s); };
@@ -44,9 +47,20 @@
     function apDis(on) { if (AMPM) ["ap", "hh", "mm"].forEach(function (k) { $(k).disabled = on; }); }
     if (AMPM) ["ap", "hh", "mm"].forEach(function (k) { $(k).addEventListener("change", apSync); });
     $("nt").addEventListener("change", function () { $("t").disabled = this.checked; apDis(this.checked); });
+    apDis(true);
+    /* 생년월일을 다 골랐는지 (버튼 안내에 써요) */
+    function ready() { return !!($("y").value && $("m").value && $("d").value); }
+    function changed() { root.dispatchEvent(new Event("wp-form-change")); }
+    ["y", "m", "d"].forEach(function (k) { $(k).addEventListener("change", function () { if (ready()) $("err").hidden = true; changed(); }); });
     function read() {
       var y = +$("y").value, m = +$("m").value, d = +$("d").value, err = $("err"), solar;
       err.hidden = true;
+      if (!ready()) {
+        err.textContent = t("생년월일을 골라 주세요."); err.hidden = false;
+        var miss = ["y", "m", "d"].filter(function (k) { return !$(k).value; })[0];
+        try { $(miss).focus({ preventScroll: true }); err.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+        return null;
+      }
       if (st.cal === "l") {
         var leap = $("leap").checked;
         if (leap && S.leapMonthOf(y) !== m) { err.textContent = t("{y}년 음력에는 윤{m}월이 없어요.", { y: y, m: m }) + (S.leapMonthOf(y) ? " " + t("(이 해의 윤달은 {l}월이에요)", { l: S.leapMonthOf(y) }) : ""); err.hidden = false; return null; }
@@ -73,9 +87,10 @@
         seg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === v); });
       });
       $("leapw").hidden = st.cal !== "l";
+      changed();
       return true;
     }
-    return { read: read, raw: raw, fill: fill };
+    return { read: read, raw: raw, fill: fill, ready: ready, root: root };
   }
 
   function glyph(stemOrBr, isStem) {
@@ -458,7 +473,40 @@
     if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = "";
   }
   var MEKEY = "wp-saju-me";
+  /* 생년월일을 다 고르기 전에는 버튼을 흐리게 하고 무엇이 빠졌는지 버튼에 적어요. 눌러도 빈 칸을 알려 줘요 */
+  function gate(btn, forms) {
+    var label = t(btn.textContent.replace(/\s+/g, " ").trim());
+    function upd() {
+      var ok = forms.every(function (F) { return F.ready(); });
+      btn.classList.toggle("wait", !ok); btn.setAttribute("aria-disabled", ok ? "false" : "true");
+      if (!btn.disabled) btn.textContent = ok ? label : t("생년월일을 골라 주세요");
+    }
+    forms.forEach(function (F) { F.root.addEventListener("wp-form-change", upd); });
+    upd();
+    return upd;
+  }
+  /* 결과 맨 위(점수 바로 아래)에도 저장·공유 버튼을 둬요. 휴대폰에서 긴 결과를 끝까지 내리지 않아도 되게요.
+     누르면 아래쪽 원래 버튼을 대신 눌러 주고, 안내 문구도 위에 같이 보여 줘요 */
+  function quick(after, saveBtn, shareBtn, msg) {
+    if (!after) return;
+    var box = document.createElement("div"); box.className = "actions quick";
+    box.innerHTML = '<div class="row"></div><p class="save-msg" role="status"></p>';
+    var row = box.firstChild, note = box.lastChild;
+    [saveBtn, shareBtn].forEach(function (src, i) {
+      if (!src) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = src.className; b.textContent = src.textContent;
+      b.addEventListener("click", function () {
+        src.click();
+        /* 사진은 아래쪽에 만들어지니 그쪽으로 내려가요 */
+        if (i === 0) setTimeout(function () { try { msg.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }, 60);
+      });
+      row.appendChild(b);
+    });
+    if (row.children.length === 1) row.style.gridTemplateColumns = "1fr";
+    if (msg && window.MutationObserver) new MutationObserver(function () { note.textContent = msg.textContent; }).observe(msg, { childList: true, characterData: true, subtree: true });
+    after.parentNode.insertBefore(box, after.nextSibling);
+  }
   function saveMe(F, key) { try { sessionStorage.setItem(key || MEKEY, JSON.stringify(F.raw())); } catch (e) {} }
   function loadMe(key) { try { return JSON.parse(sessionStorage.getItem(key || MEKEY) || "null"); } catch (e) { return null; } }
-  G.WPSajuUI = { ttiNote: ttiNote, elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, savePages: savePages, bindShare: bindShare, esc: esc, sheep: sheep, sheepRow: sheepRow, fitLine: fitLine };
+  G.WPSajuUI = { gate: gate, quick: quick, ttiNote: ttiNote, elImg: elImg, zdImg: zdImg, dayCard: dayCard, saveMe: saveMe, loadMe: loadMe, YOUKEY: "wp-saju-you", form: form, table: table, bars: bars, bars2: bars2, strongWeak: strongWeak, yearsOf: yearsOf, image: image, bindSave: bindSave, savePages: savePages, bindShare: bindShare, esc: esc, sheep: sheep, sheepRow: sheepRow, fitLine: fitLine };
 })(window);

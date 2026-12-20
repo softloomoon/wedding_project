@@ -495,3 +495,19 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
   body.sc-print .cl .t small{display:inline;color:#666;font-size:8pt;margin-left:1.5mm}
 }
 @media print{.no-print,.dday-note{display:none !important}}
+/* 휴대폰: 세 칸 이상인 표는 한 줄씩 카드로 쌓아요 (칸 이름은 data-label 에서 가져와요). PC 화면은 그대로예요 */
+@media (max-width:600px){
+.gm-table.stack,.gm-table.stack tbody,.gm-table.stack tr,.gm-table.stack td{display:block;width:auto}
+.gm-table.stack{background:none;border-radius:0;overflow:visible;font-size:.92rem}
+.gm-table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gm-table.stack tr{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.gm-table.stack td,.gm-table.stack.w4 td{border:0;padding:4px 0;white-space:normal !important;min-width:0 !important;font-weight:400}
+.gm-table.stack td:first-child{font-weight:700;font-size:1rem;padding:0 0 6px;margin-bottom:4px;border-bottom:1px dashed var(--line)}
+.gm-table.stack:not(.wrap) td:not(:first-child){font-weight:700}
+.gm-table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;color:var(--ink-soft);margin-bottom:1px}
+}
+/* 휴대폰: 16px보다 작은 입력칸은 아이폰이 누를 때 화면을 확대해 버려서 16px로 맞춰요 */
+@media screen and (max-width:600px){
+.budget input[type=number],.budget .b-custom,.budget .b-meal input{font-size:16px !important}
+.budget .b-meal input{width:72px !important}
+}

@@ -116,7 +116,7 @@
     </div>
 
     <div class="actions">
-      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 게임 공유하기</button></div>
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 링크 공유하기</button></div>
       <p class="save-msg" id="msg" role="status"></p>
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">조건 바꿔서 다시 보기</button>
@@ -139,6 +139,7 @@
   var FA = U.form($("pa"), { id: "a", title: "첫 번째 사람", defYear: 1995, defG: "f", namePh: "예: 지은" });
   var FB = U.form($("pb"), { id: "b", title: "두 번째 사람", defYear: 1994, defG: "m", namePh: "예: 민준" });
   var la = FA.fill(U.loadMe()), lb = FB.fill(U.loadMe(U.YOUKEY));
+  U.gate($("go"), [FA, FB]);
   if (la && lb) $("loaded").hidden = false;
   var now = new Date(), y0 = now.getFullYear() + (now.getMonth() >= 9 ? 1 : 0), yo = "", mo = "";
   for (var y = now.getFullYear(); y <= now.getFullYear() + 3; y++) yo += '<option value="' + y + '"' + (y === y0 ? " selected" : "") + ">" + t("{y}년", { y: y }) + "</option>";
@@ -166,7 +167,8 @@
     err.hidden = true;
     if (m2 < m1) { err.textContent = t("끝 달이 시작 달보다 앞서요. 기간을 다시 골라 주세요."); err.hidden = false; return; }
     if (!sat && !sun && !hol && !wk) { err.textContent = t("요일을 하나 이상 골라 주세요."); err.hidden = false; return; }
-    var na = A.name || t("첫 번째 사람"), nb = B.name || t("두 번째 사람");
+    /* 이름을 안 쓰면 한국어판은 "나 × 상대"로 불러요 (첫 번째 사람·두 번째 사람은 딱딱해 보여요) */
+    var na = A.name || (INTL ? t("첫 번째 사람") : "나"), nb = B.name || (INTL ? t("두 번째 사람") : "상대");
     var watch = [[A.p.day[1], na, "배우자 자리"], [B.p.day[1], nb, "배우자 자리"], [A.p.year[1], na, "띠"], [B.p.year[1], nb, "띠"]];
     var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     var cand = [], skip = { chung: 0, feast: 0, past: 0 }, total = 0;
@@ -241,6 +243,7 @@
       sections: [{ h: t("💒 추천 날짜"), lines: R.top.slice(0, 5).map(function (c, i) { return (i + 1) + ". " + R.dateTxt(c.x) + " · " + R.lunTxt(c.x) + (c.son ? " · " + t("손 없는 날") : ""); }) }] });
   }, t("결혼택일-결과.png"));
   U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/wedding-day/"), t("우리 결혼하기 좋은 날 (택일)") + " | " + t("웨딩 프로젝트"));
+  U.quick($("result").querySelector(".r-top"), $("save"), $("share"), $("msg"));
 })();
 </script>
 </body>

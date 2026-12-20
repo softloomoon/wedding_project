@@ -71,7 +71,7 @@
     <div class="sec"><h3><span class="n">8</span>우리를 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
 
     <div class="actions">
-      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 게임 공유하기</button></div>
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 링크 공유하기</button></div>
       <p class="save-msg" id="msg" role="status"></p>
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">다시 보기</button>
@@ -93,13 +93,15 @@
   var FA = U.form($("pa"), { id: "a", title: "첫 번째 사람", defYear: 1995, defG: "f", namePh: "예: 지은" });
   var FB = U.form($("pb"), { id: "b", title: "두 번째 사람", defYear: 1994, defG: "m", namePh: "예: 민준" });
   FA.fill(U.loadMe()); FB.fill(U.loadMe(U.YOUKEY));
+  U.gate($("go"), [FA, FB]);
   var R = null;
   /* 한국어 조사(이/가, 은/는). 다른 언어는 이름 그대로 */
-  var josa = function (w, a, b) { if (INTL) return w; var c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c <= 11171 && c % 28 ? a : b); };
+  var josa = function (w, a, b) { if (INTL) return w; if (w === "나" && a === "이") return "내가"; var c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c <= 11171 && c % 28 ? a : b); };
   var plain = function (s) { return s.replace(/<[^>]+>/g, ""); };
   var dot = t("·");
   function analyze(A, B) {
-    var na = A.name || t("첫 번째 사람"), nb = B.name || t("두 번째 사람");
+    /* 이름을 안 쓰면 한국어판은 "나 × 상대"로 불러요 (첫 번째 사람·두 번째 사람은 딱딱해 보여요) */
+    var na = A.name || (INTL ? t("첫 번째 사람") : "나"), nb = B.name || (INTL ? t("두 번째 사람") : "상대");
     var ea = S.STEM_EL[A.p.day[0]], eb = S.STEM_EL[B.p.day[0]], E = T.ELEM;
     var score = 50, pros = [], cons = [], tips = [], type, dir = null;
     /* 안 맞는 점: 본문 + 마지막 한 줄(이렇게 해 보세요). 마지막 줄은 '우리를 위한 한마디'에 다시 써요 */
@@ -192,6 +194,7 @@
       sections: [{ h: t("💕 잘 맞는 점"), lines: R.pros.slice(0, 2).map(plain) }, { h: t("⚡ 안 맞는 점"), lines: R.cons.slice(0, 2).map(plain) }] });
   }, t("커플궁합-결과.png"));
   U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/couple/"), t("커플 사주 궁합") + " | " + t("웨딩 프로젝트"));
+  U.quick($("result").querySelector(".r-top"), $("save"), $("share"), $("msg"));
 })();
 </script>
 </body>

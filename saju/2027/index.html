@@ -164,7 +164,7 @@
     </div>
 
     <div class="actions">
-      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 게임 공유하기</button></div>
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 링크 공유하기</button></div>
       <p class="save-msg" id="msg" role="status"></p>
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">다른 생일로 다시 보기</button>
@@ -186,6 +186,7 @@
   var Y = 2027, DAY = 86400000;
   var F = U.form($("me"), { id: "me", title: "나의 정보", defYear: 1995 }), R = null;
   if (F.fill(U.loadMe())) $("loaded").hidden = false;
+  U.gate($("go"), [F]);
 
   var Y27 = WPSaju2027;
   /* 2027년은 양의 해라서 별 대신 양으로 점수를 보여 줘요 */
@@ -343,6 +344,7 @@
     });
   })();
   U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/2027/"), t("2027 신년운세 · 결혼운") + " | " + t("웨딩 프로젝트"));
+  U.quick($("result").querySelector(".r-top"), $("save"), $("share"), $("msg"));
 })();
 </script>
 </body>

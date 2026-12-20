@@ -56,12 +56,12 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
       <p class="post-lead">청첩장을 받으면 가장 먼저 드는 고민, 축의금이에요. 식대가 오르면서 기준도 달라졌어요. 최근 조사로 본 <b>관계별 금액</b>과 <b>참석·동반 인원</b>에 따른 기준을 정리하고, 바로 계산해 볼 수 있게 만들었어요.</p>
       <div class="gm-quick" aria-labelledby="gm-quick-t">
         <p class="gm-quick-h" id="gm-quick-t">📌 한눈에 보는 축의금 기준 <small>(2026년 조사 기준)</small></p>
-        <table class="gm-table"><thead><tr><th>관계</th><th>참석할 때</th><th>못 갈 때</th></tr></thead><tbody>
-<tr><td>얼굴만 아는 사이, 다른 팀 동료</td><td>5만~10만 원</td><td>5만 원</td></tr>
-<tr><td>같은 팀 동료, 가끔 보는 친구</td><td>10만 원</td><td>5만 원</td></tr>
-<tr><td>친한 친구, 가까운 동료</td><td>10만~20만 원</td><td>10만 원</td></tr>
-<tr><td>가장 친한 친구</td><td>20만~30만 원</td><td>10만~20만 원</td></tr>
-<tr><td>사촌·친척</td><td>10만~30만 원</td><td>10만 원 이상</td></tr>
+        <table class="gm-table stack"><thead><tr><th>관계</th><th>참석할 때</th><th>못 갈 때</th></tr></thead><tbody>
+<tr><td>얼굴만 아는 사이, 다른 팀 동료</td><td data-label="참석할 때">5만~10만 원</td><td data-label="못 갈 때">5만 원</td></tr>
+<tr><td>같은 팀 동료, 가끔 보는 친구</td><td data-label="참석할 때">10만 원</td><td data-label="못 갈 때">5만 원</td></tr>
+<tr><td>친한 친구, 가까운 동료</td><td data-label="참석할 때">10만~20만 원</td><td data-label="못 갈 때">10만 원</td></tr>
+<tr><td>가장 친한 친구</td><td data-label="참석할 때">20만~30만 원</td><td data-label="못 갈 때">10만~20만 원</td></tr>
+<tr><td>사촌·친척</td><td data-label="참석할 때">10만~30만 원</td><td data-label="못 갈 때">10만 원 이상</td></tr>
 </tbody></table>
         <p class="gm-quick-f">요즘은 <b>"가서 식사하면 10만 원, 못 가면 5만 원"</b>이 가장 흔한 기준이에요. 둘이 함께 가서 식사하면 15만~20만 원(서울은 20만 원 안팎)을 많이 내요. 아래 계산기로 내 상황에 맞춰 바로 계산해 보세요.</p>
       </div>
@@ -96,12 +96,12 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
       </section>
       <section class="sec" id="gm2" aria-labelledby="gm2-t">
         <h2 class="sec-title" id="gm2-t"><span class="sec-no" aria-hidden="true">2</span><span>관계별로 보는 기준</span></h2>
-        <table class="gm-table"><thead><tr><th>관계</th><th>참석할 때</th><th>못 갈 때</th></tr></thead><tbody>
-<tr><td>얼굴만 아는 사이<br><small>다른 팀 동료, 오래 연락 없던 지인</small></td><td>5만~10만 원</td><td>5만 원</td></tr>
-<tr><td>같은 팀 동료, 가끔 보는 친구</td><td>10만 원</td><td>5만 원</td></tr>
-<tr><td>친한 친구, 가까운 동료</td><td>10만~20만 원</td><td>10만 원</td></tr>
-<tr><td>가장 친한 친구</td><td>20만~30만 원 이상</td><td>10만~20만 원</td></tr>
-<tr><td>사촌·친척</td><td>10만~30만 원<br><small>집안에서 정한 기준이 있으면 그대로</small></td><td>10만 원 이상</td></tr>
+        <table class="gm-table stack"><thead><tr><th>관계</th><th>참석할 때</th><th>못 갈 때</th></tr></thead><tbody>
+<tr><td>얼굴만 아는 사이<br><small>다른 팀 동료, 오래 연락 없던 지인</small></td><td data-label="참석할 때">5만~10만 원</td><td data-label="못 갈 때">5만 원</td></tr>
+<tr><td>같은 팀 동료, 가끔 보는 친구</td><td data-label="참석할 때">10만 원</td><td data-label="못 갈 때">5만 원</td></tr>
+<tr><td>친한 친구, 가까운 동료</td><td data-label="참석할 때">10만~20만 원</td><td data-label="못 갈 때">10만 원</td></tr>
+<tr><td>가장 친한 친구</td><td data-label="참석할 때">20만~30만 원 이상</td><td data-label="못 갈 때">10만~20만 원</td></tr>
+<tr><td>사촌·친척</td><td data-label="참석할 때">10만~30만 원<br><small>집안에서 정한 기준이 있으면 그대로</small></td><td data-label="못 갈 때">10만 원 이상</td></tr>
 </tbody></table>
 <p class="tip"><b>TIP</b> 내 결혼식에 그 사람이 축의금을 냈다면, <b>받은 금액 이상</b>으로 돌려주는 게 가장 무난해요. 몇 년이 지났다면 오른 식대를 생각해 조금 더 얹기도 해요.</p>
         <h3>친구 축의금, 얼마가 좋을까?</h3>
