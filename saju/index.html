@@ -78,7 +78,7 @@
     </div>
 
     <div class="actions">
-      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 게임 공유하기</button></div>
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 링크 공유하기</button></div>
       <p class="save-msg" id="msg" role="status"></p>
       <div class="preview" id="pv"></div>
       <button type="button" class="btn ghost sm" id="again">다른 생일로 다시 보기</button>
@@ -100,6 +100,7 @@
   var list = function (arr) { return arr.join(t(", ")); };
   var F = U.form($("me"), { id: "me", title: "나의 정보", defYear: 1995 }), R = null;
   F.fill(U.loadMe());
+  U.gate($("go"), [F]);
   function zodiacCard(br, cls, label, desc, by) {
     var ys = U.yearsOf(br, by - 9, by + 9).filter(function (y) { return y !== by; });
     return '<div class="z ' + cls + '">' + U.zdImg(br) + '<div class="zt"><span class="zn">' + esc(tti(br)) + '</span><span class="zy">' + t("{label} · {years}", { label: t(label), years: list(ys.map(function (y) { return t("{yy}년생", { yy: String(y).slice(2), y: y }); })) }) + '</span><span class="zd">' + t(desc) + "</span></div></div>";
@@ -170,6 +171,7 @@
     return [].filter.call($("result").children, function (el) { return /(^| )(r-top|sec)( |$)/.test(el.className) && !el.hidden && el.offsetParent !== null; });
   } });
   U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/"), t("결혼 사주로 보는 배우자") + " | " + t("웨딩 프로젝트"));
+  U.quick($("result").querySelector(".r-top"), $("save"), $("share"), $("msg"));
 })();
 </script>
 </body>

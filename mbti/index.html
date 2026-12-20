@@ -74,7 +74,7 @@
     </div>
     <div class="meb" id="rk-me"></div>
 
-    <div class="sec"><h3><span class="n">1</span>찰떡궁합 TOP 3</h3><div class="podium" id="rk-pod"></div></div>
+    <div class="sec"><h3><span class="n">1</span>찰떡궁합 TOP 3</h3><div class="podium" id="rk-pod"></div><div class="actions quick"><button type="button" class="btn ghost sm" id="share0">🔗 내 순위 공유하기</button><p class="save-msg" id="msg0" role="status"></p></div></div>
     <div class="sec"><h3><span class="n">2</span>전체 순위</h3><p style="font-size:.85rem;color:var(--sub)">유형을 누르면 자세한 궁합을 볼 수 있어요.</p><ol class="rank" id="rk-list"></ol></div>
 
     <div class="sec" id="cmp"><h3><span class="n">3</span>다른 유형과 비교하기</h3>
@@ -207,7 +207,7 @@
       return '<li class="g-' + GRP[r.t] + (i === R.length - 1 ? " worst" : "") + '"><button type="button" data-t="' + r.t + '"><span class="no">' + (i === R.length - 1 ? "💥" : i + 1) + '</span><span class="code">' + r.t + '</span><span class="why">' + (i === R.length - 1 ? "<b>가장 부딪히기 쉬운 유형</b> · " : "") + why(me, r.t) + '</span><span class="pts">' + r.n + '점</span><span class="bar"><i style="width:' + r.n + '%"></i></span></button></li>';
     }).join("");
     grid($("g2"));
-    $("msg1").textContent = "";
+    $("msg1").textContent = ""; $("msg0").textContent = "";
     show("rank"); setUrl();
   }
 
@@ -243,6 +243,7 @@
     });
   }
   share($("share1"), $("msg1"), function () { return url(ME); }, function () { return ME + "와 가장 잘 맞는 연애 상대는 " + ranking(ME)[0].t + "! 내 MBTI 연애 궁합 순위를 확인해 보세요."; });
+  share($("share0"), $("msg0"), function () { return url(ME); }, function () { return ME + "와 가장 잘 맞는 연애 상대는 " + ranking(ME)[0].t + "! 내 MBTI 연애 궁합 순위를 확인해 보세요."; });
   share($("share2"), $("msg2"), function () { return url(ME, YOU); }, function () { return ME + " × " + YOU + " 연애 궁합 " + score(ME, YOU) + "점! 우리 궁합도 확인해 보세요."; });
 
   grid($("g1"));
