@@ -9,7 +9,7 @@
 .ip-title{font-weight:700;font-size:1.05rem;line-height:1.4}
 .ip-desc{font-size:.88rem;color:var(--ink-soft);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ip-meta{font-size:.78rem;color:var(--ink-soft)}
-.ip-go{flex:none;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--accent);white-space:nowrap}
+.ip-go{flex:none;font-family:var(--body);font-weight:700;font-size:1rem;color:var(--accent);white-space:nowrap}
 .ip-item.is-current .ip-go{font-family:var(--body);font-size:.8rem;font-weight:500;color:var(--ink-soft)}
 @media (max-width:560px){.ip-item{gap:12px;padding:14px}.ip-icon{width:46px;height:46px;font-size:2rem;border-radius:13px}.ip-go{display:none}}
 /* 결혼 준비 정보 글 카드: 작은 제목(태그)은 아이콘 위에, 제목·설명은 한 줄씩 (넘치면 …) */
@@ -52,7 +52,7 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .toc a:hover{text-decoration:underline}
 .step{position:relative;margin:30px 0 0;padding:0 0 0 22px;border-left:3px dashed var(--line)}
 .step h2{margin-top:0}
-.step-when{display:inline-block;margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:1.05rem;padding:2px 14px;border-radius:999px;background:var(--accent);color:#fff}
+.step-when{display:inline-block;margin:0 0 4px;font-family:var(--body);font-weight:700;font-size:.98rem;padding:2px 14px;border-radius:999px;background:var(--accent);color:#fff}
 .tip{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--pink);font-size:.94rem;line-height:1.7}
 .tip b{color:var(--accent)}
 .note{margin:28px 0 0;padding:14px 18px;border-radius:14px;background:#fdf3ea;font-size:.9rem;color:var(--ink-soft);line-height:1.7}
@@ -62,7 +62,7 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .post-cta p b{display:block;margin:0 0 2px;color:var(--ink);font-size:1.02rem}
 /* 버튼은 글자 길이만큼만 */
 .post-cta .btn{width:auto;min-height:40px;padding:4px 18px;font-size:1rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff !important;font-family:var(--display);font-weight:700;font-size:1.1rem;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff !important;font-family:var(--body);font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer}
 .btn.ghost{background:none;color:var(--accent) !important;border:2px dashed var(--accent)}
 .more-posts{margin:36px 0 0}
 .more-posts h2{font-family:var(--display);font-weight:700;font-size:1.6rem;margin:0 0 4px}
@@ -329,7 +329,7 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .dd-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .dd-step{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff}
 .dd-step-when{flex:none;width:150px;display:flex;flex-direction:column;line-height:1.35}
-.dd-step-when b{font-family:var(--display);font-size:1.08rem;color:var(--accent)}
+.dd-step-when b{font-family:var(--body);font-size:1rem;color:var(--accent)}
 .dd-step-when span{font-size:.8rem;color:var(--ink-soft)}
 .dd-step-body{display:flex;flex-direction:column;line-height:1.45;min-width:0}
 .dd-step-title{font-weight:700}

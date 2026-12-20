@@ -19,7 +19,7 @@
 .qn-badge.qn-admin{background:#e4e8f5;color:#3f5490}
 .qn-meta{margin:0;font-size:.82rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:4px 12px}
 .qn-empty{margin:0 0 18px;padding:22px 12px;text-align:center;color:var(--ink-soft);border:2px dashed var(--line);border-radius:16px}
-.qn-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:700;font-size:1.2rem;text-decoration:none;cursor:pointer}
+.qn-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--body);font-weight:700;font-size:1.02rem;text-decoration:none;cursor:pointer}
 .qn-btn:disabled{opacity:.45;cursor:not-allowed}
 .qn-btn.qn-wide{width:100%}
 .qn-ghost{background:none;color:var(--accent);border:2px dashed var(--accent)}
