@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-:root{--bg:#f8efe2;--f:#c23b5a;--fbg:#fbe0e6;--m:#5b6fa0;--mbg:#e4e8f5;--o:#8a7a73;--obg:#efe6e0;--card:#fffaf2;--ink:#3a2430;--mute:#9a7d83;--line:#ecd9ce;--acc:#a3265c;--acc-ink:#FFFFFF;--ok:#4a8a5a;--ok-bg:#e3f0e4;--no:#b5651d;--no-bg:#FBEAD8;
+:root{--bg:#f8efe2;--f:#c23b5a;--fbg:#fbe0e6;--m:#5b6fa0;--mbg:#e4e8f5;--o:#8a7a73;--obg:#efe6e0;--card:#fffaf2;--ink:#3a2430;--mute:#6e5660;--line:#ecd9ce;--acc:#a3265c;--acc-ink:#FFFFFF;--ok:#4a8a5a;--ok-bg:#e3f0e4;--no:#b5651d;--no-bg:#FBEAD8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -266,7 +266,7 @@ function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.a
 function mkImg(){
  var ld=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 30px "Noto Sans KR"'),document.fonts.load('700 40px "Noto Sans KR"'),document.fonts.load('400 40px "Gaegu"'),document.fonts.load('700 40px "Gaegu"')]).catch(function(){}).then(function(){return document.fonts.ready}).catch(function(){}):Promise.resolve();
  var R=LR,tImg=TIER_IMG[tierIdx(R.pct)];
- var BG="#f8efe2",CARD="#fffaf2",INK="#3a2430",MUTE="#9a7d83",LINE="#ecd9ce",ACC="#a3265c",OK="#4a8a5a",NO="#b5651d";
+ var BG="#f8efe2",CARD="#fffaf2",INK="#3a2430",MUTE="#6e5660",LINE="#ecd9ce",ACC="#a3265c",OK="#4a8a5a",NO="#b5651d";
  var col={f:"#c23b5a",m:"#5b6fa0",o:"#8a7a73"},GF='"Gaegu",cursive';
  return Promise.all([ld,loadImg(tImg)]).then(function(res){return new Promise(function(done){
   var img=res[1],W=1080,H=1670,cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d");

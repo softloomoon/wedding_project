@@ -15,7 +15,7 @@
     --bg:#f8efe2;
     --card:#fffaf2;
     --ink:#3a2430;
-    --sub:#9a7d83;
+    --sub:#6e5660;
     --line:#ecd9ce;
     --pastel:#f3d6e2;
     --accent:#a3265c;
@@ -643,7 +643,7 @@ function loadImg(src){return new Promise(function(res,rej){var im=new Image();im
 function mkImg(){
  var ld=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 40px "Gaegu"'),document.fonts.load('400 30px "Noto Sans KR"')]).catch(function(){}).then(function(){return document.fonts.ready}).catch(function(){}):Promise.resolve();
  var R=LR,imgs=R.topTypes.map(function(t){return TYPE_CARD_IMG[t]});
- var BG="#f8efe2",CARD="#fffaf2",INK="#3a2430",MUTE="#9a7d83",LINE="#ecd9ce",ACC="#a3265c",GF='"Gaegu",cursive';
+ var BG="#f8efe2",CARD="#fffaf2",INK="#3a2430",MUTE="#6e5660",LINE="#ecd9ce",ACC="#a3265c",GF='"Gaegu",cursive';
  return Promise.all([ld,Promise.all(imgs.map(loadImg))]).then(function(res){return new Promise(function(done){
   var loaded=res[1],W=1080,cx=56,cy0=56,cw=W-cx*2;
   /* 카드 수(1~4장)에 따라 카드 크기가 달라지므로, 내용 높이를 먼저 계산해 이미지 높이를 맞춰요 (아래 빈 공간이 생기지 않게) */

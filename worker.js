@@ -456,7 +456,7 @@ async function sendMail(env, to, subject, body) {
   }
 }
 const mailWrap = (inner) =>
-  `<div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.7;color:#3a2430;max-width:560px">${inner}<p style="color:#9a7d83;font-size:13px;margin-top:24px">Wedding Project 익명 질문방</p></div>`;
+  `<div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.7;color:#3a2430;max-width:560px">${inner}<p style="color:#6e5660;font-size:13px;margin-top:24px">Wedding Project 익명 질문방</p></div>`;
 const quote = (t) => `<blockquote style="margin:12px 0;padding:12px 16px;background:#f8efe2;border-radius:12px;white-space:pre-wrap">${esc(t)}</blockquote>`;
 
 /* ---------- 2027 신년운세 상세 풀이 메일 ---------- */
@@ -829,7 +829,7 @@ function guideHtml(path) {
   const paras = (a) => [].concat(a).map((t) => `<p>${esc(t)}</p>`).join("");
   const types = g.types ? `<h2>${esc(g.typesTitle || "나올 수 있는 결과")}</h2><dl class="tg-types">${g.types.map(([n, d]) => `<dt>${esc(n)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>` : "";
   const faq = g.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("");
-  return `<section class="test-guide" data-for="${path}"><style>.test-guide{max-width:760px;margin:8px auto 0;padding:14px var(--gutter,20px) 6px;border-top:3px dashed var(--line);line-height:1.75}.test-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:12px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--card-bg,#fffaf2);font-weight:700;color:var(--ink,#3a2430)}.test-guide summary::-webkit-details-marker{display:none}.test-guide summary::after{content:"펼치기 ▾";font-size:.85rem;font-weight:400;color:var(--ink-soft,#9a7d83)}.test-guide details[open] summary::after{content:"접기 ▴"}.test-guide .tg-body{padding:14px 2px 0}.test-guide h1{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.3;margin:6px 0 10px}.test-guide h2{font-size:1.15rem;margin:26px 0 8px}.test-guide h3{font-size:1rem;margin:16px 0 4px}.test-guide p,.test-guide li,.test-guide dd{color:var(--ink,#4a3a3e)}.test-guide ol,.test-guide ul{padding-left:1.3em;margin:0}.test-guide li+li{margin-top:4px}.test-guide dl{margin:0}.test-guide dt{font-weight:700;margin-top:12px}.test-guide dd{margin:2px 0 0}.test-guide .tg-note{font-size:.9rem;color:var(--ink-soft,#9a7d83);margin-top:22px}</style><details><summary>이 테스트는요</summary><div class="tg-body"><h1>${esc(g.h1)}</h1>${paras(g.lead)}<h2>이렇게 해요</h2><ol>${li(g.steps)}</ol><h2>결과는 이렇게 정해져요</h2><ul>${li(g.how)}</ul>${types}${g.use ? `<h2>결과를 이렇게 써 보세요</h2><ul>${li(g.use)}</ul>` : ""}<h2>자주 묻는 질문</h2>${faq}${g.note ? `<p class="tg-note">${esc(g.note)}</p>` : ""}</div></details></section>`;
+  return `<section class="test-guide" data-for="${path}"><style>.test-guide{max-width:760px;margin:8px auto 0;padding:14px var(--gutter,20px) 6px;border-top:3px dashed var(--line);line-height:1.75}.test-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:12px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--card-bg,#fffaf2);font-weight:700;color:var(--ink,#3a2430)}.test-guide summary::-webkit-details-marker{display:none}.test-guide summary::after{content:"펼치기 ▾";font-size:.85rem;font-weight:400;color:var(--ink-soft,#6e5660)}.test-guide details[open] summary::after{content:"접기 ▴"}.test-guide .tg-body{padding:14px 2px 0}.test-guide h1{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.3;margin:6px 0 10px}.test-guide h2{font-size:1.15rem;margin:26px 0 8px}.test-guide h3{font-size:1rem;margin:16px 0 4px}.test-guide p,.test-guide li,.test-guide dd{color:var(--ink,#4a3a3e)}.test-guide ol,.test-guide ul{padding-left:1.3em;margin:0}.test-guide li+li{margin-top:4px}.test-guide dl{margin:0}.test-guide dt{font-weight:700;margin-top:12px}.test-guide dd{margin:2px 0 0}.test-guide .tg-note{font-size:.9rem;color:var(--ink-soft,#6e5660);margin-top:22px}</style><details><summary>이 테스트는요</summary><div class="tg-body"><h1>${esc(g.h1)}</h1>${paras(g.lead)}<h2>이렇게 해요</h2><ol>${li(g.steps)}</ol><h2>결과는 이렇게 정해져요</h2><ul>${li(g.how)}</ul>${types}${g.use ? `<h2>결과를 이렇게 써 보세요</h2><ul>${li(g.use)}</ul>` : ""}<h2>자주 묻는 질문</h2>${faq}${g.note ? `<p class="tg-note">${esc(g.note)}</p>` : ""}</div></details></section>`;
 }
 function ogBlock(origin, path, pg) {
   return `<!--og-->
@@ -1169,7 +1169,7 @@ export default {
       if (!r.ok) return json(r, 429);
       if (env.ADMIN_EMAIL) {
         ctx.waitUntil(sendMail(env, env.ADMIN_EMAIL, `[웨딩 프로젝트] 외국어판 알림 #${r.id} (${lang}) ${f.page}`,
-          mailWrap(`<p><b>외국어판(${esc(lang)})에서 어색한 글을 알려 줬어요.</b></p><p>페이지: <a href="${origin}${esc(f.page)}">${esc(f.page)}</a>${f.section ? "<br>위치: " + esc(f.section) : ""}<br>캡처: ${shot ? "있음 (관리자 페이지에서 보기)" : "없음"}</p>${f.quote ? '<p style="color:#9a7d83">고른 글</p>' + quote(f.quote) : ""}${message ? '<p style="color:#9a7d83">남긴 말</p>' + quote(message) : ""}<p><a href="${origin}/qna/admin.html">관리자 페이지 → 외국어판 알림</a></p>`)));
+          mailWrap(`<p><b>외국어판(${esc(lang)})에서 어색한 글을 알려 줬어요.</b></p><p>페이지: <a href="${origin}${esc(f.page)}">${esc(f.page)}</a>${f.section ? "<br>위치: " + esc(f.section) : ""}<br>캡처: ${shot ? "있음 (관리자 페이지에서 보기)" : "없음"}</p>${f.quote ? '<p style="color:#6e5660">고른 글</p>' + quote(f.quote) : ""}${message ? '<p style="color:#6e5660">남긴 말</p>' + quote(message) : ""}<p><a href="${origin}/qna/admin.html">관리자 페이지 → 외국어판 알림</a></p>`)));
       }
       return json({ ok: true });
     }
@@ -1261,7 +1261,7 @@ export default {
       const manageUrl = `${origin}/qna/?manage=${res.id}-${token}`;
       if (email) {
         ctx.waitUntil(sendMail(env, email, "[웨딩 프로젝트] 질문이 접수됐어요 (관리 링크)",
-          mailWrap(`<p><b>익명 질문방에 질문이 접수됐어요.</b> ${publish ? "지금 바로 공개됐어요." : "운영 정책에 맞게 확인한 뒤 공개돼요."}</p><p><b>${esc(title)}</b></p>${quote(clip(body, 200))}<p>새 의견이 달리면 이 메일로 알려 드려요.</p><p><a href="${manageUrl}" style="font-weight:700">내 질문 관리하기</a><br><span style="font-size:13px;color:#9a7d83">이 링크로 알림을 끄거나 질문을 삭제할 수 있어요. 다른 사람에게 공유하지 마세요.</span></p>`)));
+          mailWrap(`<p><b>익명 질문방에 질문이 접수됐어요.</b> ${publish ? "지금 바로 공개됐어요." : "운영 정책에 맞게 확인한 뒤 공개돼요."}</p><p><b>${esc(title)}</b></p>${quote(clip(body, 200))}<p>새 의견이 달리면 이 메일로 알려 드려요.</p><p><a href="${manageUrl}" style="font-weight:700">내 질문 관리하기</a><br><span style="font-size:13px;color:#6e5660">이 링크로 알림을 끄거나 질문을 삭제할 수 있어요. 다른 사람에게 공유하지 마세요.</span></p>`)));
       }
       if (env.ADMIN_EMAIL) {
         ctx.waitUntil((async () => {
@@ -1311,7 +1311,7 @@ export default {
         if (res.question.email) {
           const unsub = env.ADMIN_KEY ? `${origin}/api/unsub?id=${qid}&t=${await sign(env, `unsub|${qid}`)}` : "";
           await sendMail(env, res.question.email, admin ? "[웨딩 프로젝트] 내 질문에 운영자 답변이 달렸어요" : "[웨딩 프로젝트] 내 질문에 새로운 의견이 달렸어요",
-            mailWrap(`<p><b>남겨주신 질문에 ${admin ? "운영자 답변이" : "새로운 의견이"} 달렸어요.</b></p><p style="color:#9a7d83">내 질문</p>${quote(res.question.title)}<p style="color:#9a7d83">새 의견</p>${quote(body)}<p><a href="${link}" style="font-weight:700">질문방에서 보기</a></p>${unsub ? `<p style="font-size:13px"><a href="${unsub}" style="color:#9a7d83">이 질문의 알림 그만 받기</a></p>` : ""}`));
+            mailWrap(`<p><b>남겨주신 질문에 ${admin ? "운영자 답변이" : "새로운 의견이"} 달렸어요.</b></p><p style="color:#6e5660">내 질문</p>${quote(res.question.title)}<p style="color:#6e5660">새 의견</p>${quote(body)}<p><a href="${link}" style="font-weight:700">질문방에서 보기</a></p>${unsub ? `<p style="font-size:13px"><a href="${unsub}" style="color:#6e5660">이 질문의 알림 그만 받기</a></p>` : ""}`));
         }
         if (env.ADMIN_EMAIL && !admin) {
           const hide = env.ADMIN_KEY ? `<p><a href="${await modLink(env, origin, "c", res.comment.id, "hide")}">이 의견 숨기기</a></p>` : "";
@@ -1379,7 +1379,7 @@ export default {
         if (!r.ok) return html("없음", `<h1>${what}을(를) 찾지 못했어요</h1>`, 404);
         if (k === "q" && status === "public" && r.before === "pending" && r.question.email) {
           ctx.waitUntil(sendMail(env, r.question.email, "[웨딩 프로젝트] 남겨주신 질문이 공개됐어요",
-            mailWrap(`<p><b>남겨주신 질문이 익명 질문방에 공개됐어요.</b></p>${quote(r.question.title)}<p><a href="${origin}/qna/?id=${id}" style="font-weight:700">질문방에서 보기</a></p><p style="font-size:13px;color:#9a7d83">새 의견이 달리면 이 메일로 알려 드려요.</p>`)));
+            mailWrap(`<p><b>남겨주신 질문이 익명 질문방에 공개됐어요.</b></p>${quote(r.question.title)}<p><a href="${origin}/qna/?id=${id}" style="font-weight:700">질문방에서 보기</a></p><p style="font-size:13px;color:#6e5660">새 의견이 달리면 이 메일로 알려 드려요.</p>`)));
         }
         const view = k === "q" ? `${origin}/qna/?id=${id}` : `${origin}/qna/admin.html`;
         return html("완료", `<h1>${what}: ${label} 완료</h1><p><a href="${view}">확인하러 가기</a></p>`);

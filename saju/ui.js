@@ -195,7 +195,7 @@
             y += 10;
             if (x.label) { c.textAlign = "left"; c.fillStyle = "#a3265c"; c.font = "700 36px " + GF; c.fillText(x.label, x0, y + 30); y += 50; }
             var cols = [[t("시주"), x.p.hour], [t("일주"), x.p.day, 1], [t("월주"), x.p.month], [t("연주"), x.p.year]];
-            c.textAlign = "center"; c.fillStyle = "#9a7d83"; c.font = "700 24px " + FN;
+            c.textAlign = "center"; c.fillStyle = "#6e5660"; c.font = "700 24px " + FN;
             cols.forEach(function (col, i) { c.fillText(col[0], x0 + i * (cw + 14) + cw / 2, y + 26); });
             y += 44;
             [0, 1].forEach(function (row) {
@@ -203,7 +203,7 @@
                 var cx0 = x0 + i * (cw + 14), cy0 = y + row * (ch + 14);
                 if (!col[1]) {
                   rr(c, cx0, cy0, cw, ch, 22); c.fillStyle = "#f4ece4"; c.fill();
-                  c.fillStyle = "#9a7d83"; c.font = "400 24px " + FN; c.fillText(row ? "—" : t("시간 모름"), cx0 + cw / 2, cy0 + ch / 2 + 8); return;
+                  c.fillStyle = "#6e5660"; c.font = "400 24px " + FN; c.fillText(row ? "—" : t("시간 모름"), cx0 + cw / 2, cy0 + ch / 2 + 8); return;
                 }
                 var isStem = row === 0, v = col[1][row], el = isStem ? S.STEM_EL[v] : S.BR_EL[v], E = T.ELEM[el];
                 rr(c, cx0, cy0, cw, ch, 22); c.fillStyle = E.bg; c.fill();
@@ -229,7 +229,7 @@
           b.ls.forEach(function (l) { c.fillText(l, x0 + 4, y + 30); y += 46; });
           y += 24;
         });
-        c.textAlign = "center"; c.fillStyle = "#9a7d83"; c.font = "400 24px " + FN; c.fillText(t("재미로 보는 사주예요") + " · wedding-project.com", cx, H - pad - 64);
+        c.textAlign = "center"; c.fillStyle = "#6e5660"; c.font = "400 24px " + FN; c.fillText(t("재미로 보는 사주예요") + " · wedding-project.com", cx, H - pad - 64);
         c.fillStyle = "#a3265c"; c.font = "700 32px " + GF; c.fillText("Wedding Project", cx, H - pad - 26);
         cv.toBlob(function (bl) { done(bl); }, "image/png");
       });

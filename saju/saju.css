@@ -1,5 +1,5 @@
 /* 결혼 사주 · 커플 궁합 공통 스타일 */
-:root{--bg:#f8efe2;--card:#fffaf2;--ink:#3a2430;--sub:#9a7d83;--line:#ecd9ce;--pastel:#f3d6e2;--accent:#a3265c;--green:#4a8a5a;color-scheme:light}
+:root{--bg:#f8efe2;--card:#fffaf2;--ink:#3a2430;--sub:#6e5660;--line:#ecd9ce;--pastel:#f3d6e2;--accent:#a3265c;--green:#4a8a5a;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;display:flex;justify-content:center;padding:28px 20px 64px}
 .app{width:100%;max-width:640px}
@@ -29,7 +29,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .time-row input{max-width:160px}
 .f-hint{margin:0;font-size:.8rem;color:var(--sub)}
 .f-err{margin:0;color:var(--accent);font-weight:700;font-size:.9rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:8px 24px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-family:"Gaegu",cursive;font-weight:700;font-size:1.3rem;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:8px 24px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;font-size:1.08rem;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;color:var(--accent);border:2px dashed var(--accent)}
 .btn.sm{min-height:42px;font-size:1.1rem;padding:4px 18px}
 .btn.wide{width:100%}

@@ -43,7 +43,7 @@
     "#wpfb-box textarea{width:100%;box-sizing:border-box;min-height:64px;padding:8px 10px;border:2px solid #e7d3c4;border-radius:12px;font:inherit;background:#fff}" +
     "#wpfb-box .chk{display:flex;gap:8px;align-items:center;font-weight:400}#wpfb-box img{display:block;max-width:100%;max-height:180px;margin:6px 0;border:2px solid #e7d3c4;border-radius:10px}" +
     "#wpfb-box .row{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px}#wpfb-box .row .go{margin-top:0}#wpfb-box .x{min-height:44px;padding:6px 16px;border:2px solid #e7d3c4;border-radius:999px;background:#fff;font:inherit;cursor:pointer}" +
-    "#wpfb-box .msg{min-height:1.4em;color:#a3265c;font-weight:700;margin:8px 0 0}#wpfb-box .fine{font-size:.82rem;color:#9a7d83}#wpfb-box .hp{position:absolute;left:-9999px}";
+    "#wpfb-box .msg{min-height:1.4em;color:#a3265c;font-weight:700;margin:8px 0 0}#wpfb-box .fine{font-size:.82rem;color:#6e5660}#wpfb-box .hp{position:absolute;left:-9999px}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   /* iframe 안에서는 부모 화면에서 보이는 부분의 위치를 계산해 그 자리에 띄워요 */
