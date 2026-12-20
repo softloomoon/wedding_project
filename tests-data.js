@@ -22,3 +22,10 @@
   { id:"saju-day", title:"우리 결혼하기 좋은 날", desc:"손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.", img:"saju/wedding-day-card.webp", src:"saju/wedding-day/", fh:[1577,1936], tone:"#fff", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"두 사람의 생년월일과 원하는 기간으로 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따져 결혼식 날짜를 추천해 드려요." }
 ];
+
+/* 게임 모아보기(/games/)에서 묶어 보여 주는 순서예요. 새 테스트를 ids 에 넣지 않으면 '그 밖의 테스트'에 나와요. */
+(typeof window !== "undefined" ? window : globalThis).WP_TEST_GROUPS = [
+  { id:"pair", title:"둘이 함께 해요", desc:"각자 답하고 결과를 나란히 비교해요.", ids:["values", "balance"] },
+  { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "dress"] },
+  { id:"saju", title:"사주·운세", desc:"생년월일로 보는 궁합과 운세예요. 재미로 가볍게 봐 주세요.", ids:["saju", "saju-couple", "saju-2027", "saju-day"] },
+];

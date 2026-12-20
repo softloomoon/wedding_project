@@ -15,7 +15,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const TESTS = win.WP_TESTS, POSTS = win.WP_POSTS, TALK = win.WP_TALK;
 
 const mainCard = (t) => `<a class="card" href="/${t.src}" data-test="${t.id}" style="--tone:${t.tone}"><div class="card-art${t.fit ? " fit" : ""}"><img src="${t.img}" alt=""></div><div class="card-body"><h3 class="card-title">${esc(t.title)}</h3><p class="card-desc">${esc(t.desc)}</p><span class="pill">${t.game ? "게임 시작하기 →" : "테스트 시작하기 →"}</span></div></a>`;
-const gameCard = (t) => `<a class="card" href="/${t.src}" style="--tone:${t.tone}"><div class="card-art${t.fit ? " fit" : ""}"><img src="/${t.img}" alt=""></div><div class="card-body"><h2 class="card-title">${esc(t.title)}</h2><p class="card-desc">${esc(t.desc)}</p><p class="card-about">${esc(t.about || "")}</p><span class="pill">${t.game ? "게임 시작하기 →" : "테스트 시작하기 →"}</span></div></a>`;
+const gameCard = (t) => `<a class="card" href="/${t.src}" style="--tone:${t.tone}"><div class="card-art${t.fit ? " fit" : ""}"><img src="/${t.img}" alt=""></div><div class="card-body"><h3 class="card-title">${esc(t.title)}</h3><p class="card-desc">${esc(t.desc)}</p><p class="card-about">${esc(t.about || "")}</p><span class="pill">${t.game ? "게임 시작하기 →" : "테스트 시작하기 →"}</span></div></a>`;
 const infoItem = (p, cur) => `<a class="ip-item${p.id === cur ? " is-current" : ""}" href="${p.path}"${p.id === cur ? ' aria-current="page"' : ""}><span class="ip-icon" aria-hidden="true">${p.icon}</span><span class="ip-main"><span class="ip-tag">${esc(p.tag)}</span><span class="ip-title">${esc(p.title)}</span><span class="ip-desc">${esc(p.desc)}</span><span class="ip-meta">${esc(p.date + " · " + p.read)}</span></span>${p.id === cur ? '<span class="ip-go" aria-hidden="true">지금 보는 글</span>' : ""}</a>`;
 const t0 = TALK[0];
 /* 메인 '오늘의 대화 질문'을 서버(Worker)가 무작위로 골라 넣을 수 있게 질문 목록을 따로 저장해요 (순서는 talk/topics.js 와 같아요) */
@@ -40,7 +40,15 @@ fill("index.html", {
   talkhead: `<a class="tk-topic" href="/talk/${t0.no}/">${t0.icon} ${t0.no}. ${esc(t0.title)}</a>`,
   talkq: `<p class="tk-q">${esc(t0.qs[0])}</p>`,
 });
-fill("games/index.html", { games: TESTS.map(gameCard).join("") });
+/* /games/: WP_TEST_GROUPS 순서대로 묶어서 (어느 묶음에도 없는 테스트는 '그 밖의 테스트') */
+function gameGroups() {
+  const GR = (win.WP_TEST_GROUPS || []).map((g) => ({ ...g, items: g.ids.map((id) => TESTS.find((t) => t.id === id)).filter(Boolean) }));
+  const used = new Set(GR.flatMap((g) => g.items.map((t) => t.id)));
+  const rest = TESTS.filter((t) => !used.has(t.id));
+  if (rest.length) GR.push({ id: "etc", title: "그 밖의 테스트", desc: "", items: rest });
+  return GR.filter((g) => g.items.length).map((g) => `<section class="g-sec" id="g-${g.id}" aria-labelledby="g-${g.id}-t"><h2 class="g-sec-title" id="g-${g.id}-t">${esc(g.title)}</h2>${g.desc ? `<p class="g-sec-sub">${esc(g.desc)}</p>` : ""}<div class="grid">${g.items.map(gameCard).join("")}</div></section>`).join("");
+}
+fill("games/index.html", { games: gameGroups() });
 /* /info/ 목록: 준비 단계 메뉴 바와 단계별 묶음 (info/posts.js 의 WP_STAGES 순서) */
 const GROUPS = win.WPStageGroups();
 const stageNo = (g) => g.stage.icon;
