@@ -33,6 +33,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .btn.ghost{background:none;color:var(--accent);border:2px dashed var(--accent)}
 .btn.sm{min-height:42px;font-size:1.1rem;padding:4px 18px}
 .btn.wide{width:100%}
+input[type=time]:disabled,.ampm select:disabled{opacity:.4;cursor:not-allowed}
 .btn.wait{background:#e6d3da;color:var(--ink);box-shadow:none}
 .note{margin:14px 0 0;font-size:.82rem;color:var(--sub);text-align:center}
 /* 결과 */
