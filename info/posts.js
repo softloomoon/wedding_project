@@ -353,10 +353,18 @@ window.WPMorePosts = function (current, n) {
   for (var g = 1; g < groups.length && out.length < n; g++) groups[(gi + g) % groups.length].posts.forEach(function (p) { if (out.length < n && p.id !== current) out.push(p); });
   return out;
 };
+/* 홈 화면: 기본 글 3개(준비 순서·D-day·예산) 다음에 최근 글 3개를 붙여 모두 6개 */
+window.WPHomePosts = function () {
+  var all = window.WP_POSTS || [], base = all.slice(0, 3);
+  var num = function (d) { var a = String(d || "").split("."); return (+a[0] || 0) * 10000 + (+a[1] || 0) * 100 + (+a[2] || 0); };
+  var rest = all.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return base.indexOf(x.p) < 0; });
+  rest.sort(function (a, b) { return num(b.p.date) - num(a.p.date) || a.i - b.i; });
+  return base.concat(rest.slice(0, 3).map(function (x) { return x.p; }));
+};
 window.WPInfoList = function (el, opts) {
   opts = opts || {};
   el.innerHTML = "";
-  var list = opts.current && !opts.all ? window.WPMorePosts(opts.current, opts.limit || 6) : (window.WP_POSTS || []).slice(0, opts.limit || 99);
+  var list = opts.home ? window.WPHomePosts() : opts.current && !opts.all ? window.WPMorePosts(opts.current, opts.limit || 6) : (window.WP_POSTS || []).slice(0, opts.limit || 99);
   list.forEach(function (p, i) {
     var a = document.createElement("a");
     a.className = "ip-item" + (p.id === opts.current ? " is-current" : "");
