@@ -60,6 +60,12 @@ window.WP_POSTS = [
     date: "2026.12.20", read: "약 6분",
   },
   {
+    id: "speech", path: "/info/speech/", tag: "축사·멘트", icon: "🎙️",
+    title: "축사·사회 멘트·부모님 편지, 바로 고쳐 쓰는 템플릿 모음",
+    desc: "사회자 멘트, 친구·선배·부모님 축사, 부모님께 드리는 편지, 혼인서약서까지 결혼식에서 읽을 글을 상황별로 모았어요.",
+    date: "2026.12.21", read: "약 7분",
+  },
+  {
     id: "invitation-timing", path: "/info/invitation-timing/", tag: "청첩장 시기", icon: "📮",
     title: "청첩장 돌리는 시기와 청모 예절",
     desc: "종이 청첩장은 2~1개월 전, 모바일은 한 달~2주 전. 받는 사람별 시기와 청모(청첩장 모임), 늦게 전할 때까지 정리했어요.",
@@ -299,7 +305,7 @@ window.WP_STAGES = [
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "sdm", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-timing", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
-  { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["ceremony", "wedding-day-items", "wedding-roles", "pyebaek"] },
+  { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["ceremony", "speech", "wedding-day-items", "wedding-roles", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "honsu", "honeymoon", "registration"] },
   { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사, 부모님 선물, 첫 명절", ids: ["thanks-message", "parents-gift", "holiday"] }
 ];
