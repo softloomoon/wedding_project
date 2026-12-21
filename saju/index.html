@@ -51,6 +51,7 @@
     <div class="sec"><h3><span class="n">3</span>내 배우자 자리와 인연</h3>
       <div class="card hl"><h4 id="r-pal-h"></h4><p id="r-pal-d"></p></div>
       <div class="card"><h4 id="r-star-h"></h4><p id="r-star-d"></p></div>
+      <div class="card ko-only"><h4>🤝 만나기 좋은 계기</h4><p id="r-meet"></p></div>
     </div>
 
     <div class="sec"><h3><span class="n">4</span>나에게 부족한 기운, 채워 줄 사람</h3>
@@ -129,6 +130,17 @@
     $("r-pal-d").textContent = pal.d;
     $("r-star-h").textContent = "✨ " + star.t;
     $("r-star-d").textContent = t(r.g === "m" ? "{d} (남성은 재물의 기운을 배우자 별로 봐요. 내 사주에서 {E} 기운이 {n}개예요.)" : "{d} (여성은 관의 기운을 배우자 별로 봐요. 내 사주에서 {E} 기운이 {n}개예요.)", { d: star.d, E: T.ELEM[spEl].name, n: stars });
+    /* 만나기 좋은 계기: 배우자 별의 오행 + 배우자 자리 글자의 성질(역마·도화·화개) (한국어판만) */
+    var MEET = [
+      ["배우는 자리", "공부하거나 무언가를 배우는 자리에서 만나기 좋아요. 강의·스터디·동호회처럼 꾸준히 얼굴을 보는 모임이 잘 맞아요."],
+      ["사람이 모이는 자리", "사람이 모이는 밝은 자리에서 만나기 좋아요. 소개팅·친구 모임·공연이나 축제처럼 분위기가 뜨는 곳에서 인연이 잘 생겨요."],
+      ["가까운 사람의 소개", "가까운 사람의 소개로 만나기 좋아요. 가족이나 오랜 친구가 이어 주거나, 동네·오래 다닌 곳에서 알던 사람이 인연이 되기 쉬워요."],
+      ["일하는 자리", "일하는 자리에서 만나기 좋아요. 직장이나 일로 알게 된 사람, 운동처럼 규칙을 정해 꾸준히 하는 모임에서 인연이 생기기 쉬워요."],
+      ["여행·대화", "움직이고 대화하는 자리에서 만나기 좋아요. 여행이나 출장 길, 온라인 모임, 오래 이야기를 나누는 자리에서 인연이 깊어져요."]];
+    var PG = db % 3 === 2 ? "배우자 자리에 움직이는 기운(역마)이 있어서, 멀리 사는 사람이나 여행·이사 뒤에 만나는 인연도 잘 맞아요."
+      : db % 3 === 0 ? "배우자 자리에 사람을 끄는 기운(도화)이 있어서, 첫눈에 끌리는 만남이 많은 편이에요. 천천히 알아 가는 시간을 꼭 두세요."
+      : "배우자 자리에 깊이 파고드는 기운(화개)이 있어서, 같은 관심사로 오래 알던 사람이 인연이 되기 쉬워요.";
+    $("r-meet").textContent = MEET[spEl][1] + " " + PG;
     $("r-bars").innerHTML = U.bars(r.c);
     var v = { W: W.name, people: W.people, fill: W.fill, stems: W.stems, S: T.ELEM[strong].name };
     var lackTxt = t(sw.min === 0 ? "내 사주에는 <b>{W} 기운이 없어요</b>." : "내 사주에서는 <b>{W} 기운이 가장 약해요</b>.", v);
@@ -157,6 +169,7 @@
       "<li><b>" + t("채워 줄 기운") + "</b> · " + U.elImg(weak, "elin") + t("{W} 기운이 많은 사람 ({stems} 일간)", v) + "</li>" +
       "<li><b>" + t("잘 맞는 띠") + "</b> · " + esc(list(goodZ)) + "</li>" +
       "<li><b>" + t("맞춰 가야 할 띠") + "</b> · " + esc(list(badZ)) + "</li>" +
+      (INTL ? "" : "<li><b>만나기 좋은 계기</b> · " + esc(MEET[spEl][0]) + "</li>") +
       (goodYears.length ? "<li><b>" + t("인연이 깊어지는 해") + "</b> · " + yearList + "</li>" : "") + "</ul>";
     R = { r: r, D: D, pal: pal, W: W, v: v, goodZ: goodZ, quote: quote, yearList: yearList, goodYears: goodYears, who: who };
     $("pv").innerHTML = ""; $("msg").textContent = "";
