@@ -815,6 +815,12 @@ const PAGES = {
     desc: "10가지 질문으로 내 골격 타입(스트레이트·웨이브·내추럴)을 찾고, 어울리는 웨딩드레스 라인과 넥라인, 소재, 피하면 좋은 스타일까지 알려 드려요.",
     image: "/og/dress.png",
   },
+  "/honeymoon/": {
+    id: "honeymoon",
+    title: "우리에게 어울리는 신혼여행지 테스트 · 휴양 vs 관광 | 웨딩 프로젝트",
+    desc: "10가지 질문으로 휴양·관광·액티비티 취향과 비행시간, 휴가 일수, 예산, 떠나는 시기를 따져 몰디브, 발리, 하와이, 다낭, 괌, 유럽, 스위스, 제주 가운데 어울리는 신혼여행지를 골라 드려요.",
+    image: "/og/honeymoon.png",
+  },
   "/balance/": {
     id: "balance",
     title: "신혼생활 밸런스 게임 | 웨딩 프로젝트",
@@ -876,6 +882,16 @@ const GUIDES = {
     typesTitle: "골격 타입 3가지",
     types: [["스트레이트 · 또렷한 라인의 클래식 신부", "상체에 입체감과 탄력이 있는 타입이에요. 머메이드(트럼펫)와 장식 없는 A라인, V넥처럼 깊게 파인 넥라인, 미카도 실크처럼 매끈하고 두께감 있는 소재가 잘 어울려요."], ["웨이브 · 부드러운 곡선의 로맨틱 신부", "상체가 얇고 부드러운 곡선이 있는 타입이에요. 허리를 잡아 주는 벨라인(볼가운)과 엠파이어 라인, 하트넥, 레이스와 튤처럼 가벼운 소재가 잘 어울려요."], ["내추럴 · 자유로운 분위기의 내추럴 신부", "뼈대가 또렷하고 프레임이 큰 타입이에요. 슬립 드레스나 롱 트레인 A라인, 보트넥과 오프숄더, 자연스럽게 흐르는 소재가 잘 어울려요."]],
     faq: [["골격 타입이 두 가지 섞여 나와요.", "골격은 딱 한 가지로 나뉘기보다 섞여 있는 경우가 많아요. 두 번째로 높은 타입이 함께 나오면 그 타입의 추천 라인도 투어 목록에 넣어 보세요."], ["결과에 없는 드레스는 입으면 안 되나요?", "아니에요. 골격 타입은 먼저 입어 볼 라인을 고르는 참고일 뿐이에요. 마음에 드는 드레스가 있다면 직접 입어 보고 정하세요."], ["입력한 답이 저장되나요?", "아니요. 답은 이 화면 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요."]],
+  },
+  "/honeymoon/": {
+    h1: "우리에게 어울리는 신혼여행지 테스트 (휴양 vs 관광)",
+    lead: ["신혼여행지를 고를 때 가장 많이 부딪히는 건 '어디가 좋은가'보다 '둘이 원하는 여행이 같은가'예요. 한 사람은 리조트에서 쉬고 싶고, 다른 사람은 하나라도 더 보고 싶을 수 있어요.", "이 테스트는 여행 취향을 묻는 질문과 함께 비행시간, 결혼 휴가 일수, 예산, 떠나는 시기처럼 현실적인 조건을 같이 묻고, 몰디브, 발리, 하와이, 다낭·나트랑, 괌·사이판, 유럽 도시, 스위스, 제주 가운데 두 사람에게 어울리는 곳을 골라 드려요. 결과에는 좋은 시기와 피하면 좋은 시기, 대략적인 비행시간, 입국 준비, 일정 예시가 함께 나와요."],
+    steps: ["첫날 아침에 하고 싶은 일, 숙소의 중요도, 끌리는 풍경, 기대되는 식사, 여행 속도, 꼭 해 보고 싶은 것을 골라요.", "견딜 수 있는 비행시간, 결혼 휴가 일수, 마음 편한 예산, 떠날 시기를 골라요. 날짜가 정해지지 않았다면 '아직 몰라요'를 고르면 돼요.", "가장 잘 맞는 여행지와 함께 휴양·관광·액티비티 비율, 여행 정보, 일정 예시, 함께 고민해 볼 여행지 두 곳이 나와요. 두 사람이 각자 해 보고 결과를 비교해 보세요."],
+    how: ["보기마다 잘 어울리는 여행지에 점수를 더해요. 예를 들어 '늦잠 자고 수영장에서 뒹굴기'는 몰디브와 괌·사이판에, '일찍 나가 유명한 곳부터 둘러보기'는 유럽 도시와 다낭에 점수를 줘요.", "비행시간은 고른 시간보다 오래 걸리는 곳을 결과에서 빼요. 5시간 안쪽을 고르면 제주, 괌·사이판, 다낭·나트랑 가운데서 골라 드려요. 휴가 일수와 예산 질문은 맞지 않는 곳의 점수를 빼요.", "떠나는 시기를 고르면 그때 날씨가 좋은 곳에 점수를 더하고, 우기나 태풍 철인 곳은 점수를 빼요. 결과 화면에도 그 시기의 날씨 한 줄이 따로 나와요.", "휴양·관광·액티비티 비율은 취향 질문 6개에서 각 쪽을 몇 번 골랐는지로 계산해요."],
+    typesTitle: "나올 수 있는 여행지 8곳",
+    types: [["몰디브", "아무것도 안 해도 좋은 완벽한 휴양. 리조트 하나에서 쉬고 먹고 스노클링까지 해요."], ["발리", "정글과 바다를 오가는 감성 휴양. 풀빌라와 계단식 논, 해변 카페를 함께 즐겨요."], ["하와이", "바다에서 놀고 드라이브하는 액티브 여행. 1년 내내 날씨가 고른 편이에요."], ["다낭 · 나트랑", "가깝고 알찬 가성비 여행. 짧은 휴가로도 휴양과 구경을 함께 해요."], ["괌 · 사이판", "4시간 남짓 거리의 가까운 바다. 비행과 시차 부담이 가장 적은 해외예요."], ["유럽 도시", "파리·로마·바르셀로나처럼 걷고 보고 먹는 관광 여행. 휴가가 길 때 잘 맞아요."], ["스위스 알프스", "산악 열차와 하이킹으로 대자연을 즐기는 여행이에요."], ["제주", "비행 1시간, 여권도 시차도 없는 실속 여행. 아낀 예산을 신혼집에 쓸 수 있어요."]],
+    use: ["둘의 결과가 다르면 '함께 고민해 볼 여행지'에서 겹치는 곳을 찾아보세요. 앞쪽은 관광, 뒤쪽은 휴양처럼 나눠도 둘 다 만족하기 쉬워요.", "여행지를 골랐다면 예약 시기와 준비물은 신혼여행지 고르는 법 글에서, 비용은 결혼 예산표에서 이어서 확인해 보세요."],
+    faq: [["결과에 나온 정보는 언제 기준인가요?", "비행시간은 인천 출발 기준 대략적인 시간이고, 입국 준비는 2026년 12월에 확인한 내용이에요. 입국 조건과 항공편은 바뀔 수 있으니 예약 전에 외교부 해외안전여행과 항공사 안내를 꼭 확인해 주세요."], ["여기 없는 여행지는 안 맞는다는 뜻인가요?", "아니에요. 많이 찾는 신혼여행지 8곳으로 취향을 비교해 보는 테스트예요. 결과의 휴양·관광·액티비티 비율을 보고 비슷한 다른 여행지를 찾아봐도 좋아요."], ["답이 저장되나요?", "아니요. 답은 이 화면 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요."]],
   },
   "/saju/": {
     h1: "결혼 사주로 보는 배우자",
@@ -1158,7 +1174,7 @@ async function qnaPage(env, url, board) {
   } catch (e) {}
   return htmlRes(page);
 }
-const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/mbti/", "/dress/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/checklist-6months/", "/info/2027-wedding-days/", "/info/ceremony/", "/info/invitation-timing/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/first-visit/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/money/", "/info/gift-money/", "/info/gift-envelope/", "/info/gift-absent/", "/info/meal-cost/", "/info/gift-thanks/", "/info/invitation/", "/info/invitation-paper/", "/info/invitation-mobile/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-time/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/wedding-day-items/", "/info/wedding-roles/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/burnout/", "/info/parents-gift/", "/info/holiday/", "/info/thanks-message/", "/talk/",
+const SITE_PAGES = ["/", "/games/", "/values/", "/test3/", "/balance/", "/mbti/", "/dress/", "/honeymoon/", "/saju/", "/saju/2027/", "/saju/couple/", "/saju/wedding-day/", "/info/", "/info/order/", "/info/dday/", "/info/budget/", "/info/checklist/", "/info/checklist-6months/", "/info/2027-wedding-days/", "/info/ceremony/", "/info/invitation-timing/", "/info/guests/", "/info/sdm/", "/info/fair/", "/info/first-visit/", "/info/meeting/", "/info/health-check/", "/info/home/", "/info/money/", "/info/gift-money/", "/info/gift-envelope/", "/info/gift-absent/", "/info/meal-cost/", "/info/gift-thanks/", "/info/invitation/", "/info/invitation-paper/", "/info/invitation-mobile/", "/info/invitation-message/", "/info/honeymoon/", "/info/registration/", "/info/wedding-time/", "/info/wedding-hall/", "/info/snap/", "/info/yemul-yedan/", "/info/wedding-day-items/", "/info/wedding-roles/", "/info/pyebaek/", "/info/honsu/", "/info/conflict/", "/info/burnout/", "/info/parents-gift/", "/info/holiday/", "/info/thanks-message/", "/talk/",
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
 /* 질문방 글은 의견이 이만큼 모여야 검색에 내보내요 (짧은 글이 많으면 사이트 전체가 얇게 보여요) */
 const QNA_INDEX_MIN = 2;

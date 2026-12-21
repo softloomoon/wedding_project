@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 이 파일은 테스트 주소의 iframe 안쪽 화면(?embed=1)이라 따로 검색에 나오지 않게 해요 -->
+<meta name="robots" content="noindex, indexifembedded">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리에게 어울리는 신혼여행지 테스트</title>
+<meta name="description" content="10가지 질문으로 휴양·관광·액티비티 취향과 비행시간, 휴가 일수, 출발 시기를 따져 두 사람에게 어울리는 신혼여행지를 골라 드려요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<style>
+.hero-trip{display:flex;justify-content:center;gap:10px;margin:16px 0 6px;font-size:3rem;line-height:1}
+.hero-trip span:nth-child(2){font-size:3.8rem}
+.types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 16px;padding:0;list-style:none}
+.types li{font-size:.84rem;font-weight:700;padding:2px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.qno{font-family:"Gaegu",cursive;font-weight:700;font-size:1.25rem;color:var(--accent)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.q{margin:0 0 4px;font-size:1.2rem;font-weight:900;line-height:1.45}
+.qsub{margin:0 0 14px;font-size:.86rem;color:var(--sub)}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;text-align:left;line-height:1.5;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.opt b{display:block;font-size:1rem}
+.opt small{display:block;font-size:.84rem;color:var(--sub)}
+.opt.on{border-color:var(--accent);background:#fdf6f8}
+.link{background:none;border:0;padding:6px 0;color:var(--accent);font:700 .95rem "Noto Sans KR",sans-serif;cursor:pointer}
+.link[disabled]{visibility:hidden}
+.r-art{font-size:4.2rem;line-height:1;margin:12px auto 4px}
+.kick{display:inline-block;font-family:"Gaegu",cursive;font-weight:700;font-size:1.1rem;color:var(--accent);background:#fdf3ea;border-radius:999px;padding:2px 14px}
+.mix{display:grid;gap:6px;max-width:340px;margin:14px auto 0;text-align:left}
+.mix div{display:grid;grid-template-columns:72px 1fr 38px;align-items:center;gap:8px;font-size:.86rem;font-weight:700}
+.mix .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.mix .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.mix .me{color:var(--accent)}
+.mix span:last-child{text-align:right;color:var(--sub)}
+.why{margin:0;padding-left:1.2em}
+.why li{margin:4px 0}
+.info-t{width:100%;border-collapse:collapse;font-size:.92rem}
+.info-t td{padding:8px 4px;border-top:1px solid rgba(163,38,92,.15);vertical-align:top}
+.info-t td:first-child{white-space:nowrap;color:var(--sub);font-weight:700;width:92px}
+.info-t tr:first-child td{border-top:0}
+.season{margin:10px 0 0;padding:10px 12px;border-radius:14px;font-size:.9rem;line-height:1.6}
+.season.ok{background:#eef6ef}
+.season.warn{background:#fdf0f3;color:#8e2350}
+.plan{margin:0;padding:0;list-style:none}
+.plan li{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:6px 0;border-top:1px dashed rgba(163,38,92,.2);font-size:.92rem}
+.plan li:first-child{border-top:0}
+.plan b{color:var(--accent)}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acard{background:#fffaf2;border:2px solid var(--line);border-radius:18px;padding:12px 12px 14px;text-align:center}
+.acard .em{font-size:2.2rem;line-height:1.2}
+.acard h4{margin:4px 0 4px;font-size:1rem;color:var(--accent)}
+.acard p{margin:0;font-size:.86rem;line-height:1.55;text-align:left}
+.tips{margin:0;padding-left:1.2em}
+.tips li{margin:4px 0}
+.checked{margin:8px 0 0;font-size:.8rem;color:var(--sub)}
+@media (max-width:420px){.alt{gap:8px}.acard{padding:10px 8px 12px}.q{font-size:1.1rem}.info-t td:first-child{width:76px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="box hero" id="intro">
+    <span class="kicker">신혼여행지 테스트</span>
+    <h1>우리에게 어울리는<br>신혼여행지는?</h1>
+    <div class="hero-trip" aria-hidden="true"><span>🏝️</span><span>✈️</span><span>🏰</span></div>
+    <p>10가지 질문으로 <b>휴양·관광·액티비티 취향</b>과<br>비행시간, 휴가, 떠나는 시기까지 따져 골라 드려요.</p>
+    <ul class="types"><li>휴양</li><li>관광</li><li>액티비티</li></ul>
+    <button type="button" class="btn wide" id="start">테스트 시작하기</button>
+    <p class="note">두 사람이 각자 해 보고 결과를 비교해 보세요. 약 2분 걸려요.</p>
+  </section>
+
+  <section class="box" id="quiz" hidden>
+    <div class="qhead"><button type="button" class="link" id="back">← 이전</button><span class="qno" id="qno"></span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="q" id="q"></p>
+    <p class="qsub" id="qsub"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="box result" id="result" hidden aria-live="polite">
+    <div class="r-top">
+      <span class="kick">우리에게 어울리는 신혼여행지</span>
+      <div class="r-art" id="r-art" aria-hidden="true"></div>
+      <h2 class="grade" id="r-title"></h2>
+      <p id="r-sum" style="margin:0 auto;max-width:32em"></p>
+      <div class="mix" id="r-mix"></div>
+    </div>
+    <div class="sec"><h3><span class="n">1</span>이런 점이 잘 맞아요</h3><div class="card"><ul class="why" id="r-why"></ul></div></div>
+    <div class="sec"><h3><span class="n">2</span>여행 정보 한눈에</h3><div class="card"><table class="info-t" id="r-info"></table><p class="season" id="r-season" hidden></p><p class="checked">비행시간은 인천 출발 기준 대략적인 시간이고, 입국 준비는 2026년 12월에 확인한 내용이에요.</p></div></div>
+    <div class="sec"><h3><span class="n">3</span><span id="r-plan-h">이렇게 다녀와 보세요</span></h3><div class="ideal"><p class="quote" id="r-pick"></p><ul class="plan" id="r-plan"></ul></div></div>
+    <div class="sec"><h3><span class="n">4</span>함께 고민해 볼 여행지</h3><div class="alt" id="r-alt"></div></div>
+    <div class="sec"><h3><span class="n">5</span>예약 전에 챙겨요</h3><div class="card"><ul class="tips" id="r-tips"></ul></div></div>
+    <div class="actions">
+      <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 링크 공유하기</button></div>
+      <p class="save-msg" id="msg" role="status"></p>
+      <div class="preview" id="pv"></div>
+      <button type="button" class="btn ghost sm" id="again">다시 해 보기</button>
+    </div>
+    <div class="next"><p>여행지를 정했다면, 예약 시기와 준비물부터 확인해요<small style="font-weight:400;color:var(--sub)">언제 예약할지, 날씨와 비행시간, 패키지와 자유여행 비교까지 정리했어요.</small></p><a class="btn sm" href="/info/honeymoon/" target="_top" aria-label="신혼여행지 고르는 법, 시기와 기준">보러 가기</a></div>
+    <div class="next"><p>신혼여행 비용을 넣어 전체 결혼 예산을 맞춰 보세요</p><a class="btn sm" href="/info/budget/" target="_top" aria-label="결혼 예산 짜는 법과 예산표">보러 가기</a></div>
+    <p class="fine">취향으로 고른 추천이라 정답은 아니에요. 비행시간, 날씨, 입국 조건은 항공편과 시기, 나라의 정책에 따라 바뀔 수 있어요. 예약 전에 외교부 해외안전여행과 항공사 안내를 꼭 확인해 주세요.</p>
+  </section>
+</div>
+<script src="/saju/ui.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  /* 여행지 8곳. ss: 떠나는 시기별 날씨 점수 [12~2월, 3~5월, 6~8월, 9~11월] (2 좋음, 1 괜찮음, 0 보통, -1 피하면 좋음) */
+  var D = {
+    maldives: { fl: 3, name: "몰디브", short: "몰디브", em: "🏝️", nick: "아무것도 안 해도 좋은 완벽한 휴양 커플",
+      sum: "섬 하나에 리조트 하나, 눈앞에는 투명한 바다뿐이에요. 일정 걱정 없이 <b>둘만의 시간에 푹 쉬고 싶은 커플</b>에게 가장 잘 어울려요.",
+      why: ["리조트 안에서 먹고, 쉬고, 스노클링까지 다 할 수 있어요.", "물 위 방갈로(워터 빌라)처럼 신혼여행다운 숙소가 많아요.", "관광지를 돌 일이 거의 없어서 결혼 준비로 지친 몸을 쉬게 하기 좋아요."],
+      fly: "직항이 없어 싱가포르, 방콕, 중동 등을 한 번 거쳐요. 보통 12~15시간 걸려요.",
+      good: "12~4월 (비가 적은 건기)", bad: "5~11월은 비가 잦은 우기예요. 대신 숙소 값이 내려가는 편이에요.",
+      days: "6~8일", money: "넉넉하게 (숙소가 비용의 대부분이에요)",
+      entry: "관광 목적이면 도착할 때 30일 무료 관광 비자를 받아요. 도착 전 96시간 안에 IMUGA(온라인 입국 신고서)를 내고, 떠날 때도 출국 신고서를 따로 내요.",
+      ss: [2, 1, -1, -1],
+      plan: [["1일", "경유해서 말레 도착, 수상비행기나 스피드보트로 리조트 이동"], ["2~3일", "하우스 리프 스노클링, 선셋 크루즈"], ["4~5일", "스파와 프라이빗 디너, 아무것도 안 하는 날"], ["6일", "리조트 체크아웃 후 경유해서 귀국"]],
+      tips: ["리조트까지 수상비행기로 가는 곳은 해가 진 뒤에는 뜨지 않아요. 도착 시간을 꼭 맞춰 보세요.", "리조트 안 식사 비용이 커요. 식사 포함(하프보드·올 인클루시브) 조건을 비교해 보세요.", "두 곳의 리조트를 나눠 묵으면 다른 분위기를 즐길 수 있어요."] },
+    bali: { fl: 2, name: "발리", short: "발리", em: "🌴", nick: "정글과 바다를 오가는 감성 휴양 커플",
+      sum: "풀빌라에서 쉬다가 계단식 논과 사원, 해변 카페를 오가요. <b>쉬는 것도, 구경하는 것도 놓치기 싫은 커플</b>에게 잘 맞아요.",
+      why: ["풀빌라가 많고, 같은 예산이면 숙소를 넉넉하게 고를 수 있어요.", "우붓의 정글과 논, 남부의 바다처럼 하루마다 다른 풍경을 볼 수 있어요.", "서핑, 래프팅, 요가처럼 해 볼 거리도 많아요."],
+      fly: "직항으로 약 7시간이에요.",
+      good: "4~10월 (비가 적은 건기)", bad: "11~3월은 우기라 오후에 소나기가 자주 와요.",
+      days: "5~7일", money: "적당히 (숙소 고르기 나름이에요)",
+      entry: "도착 비자(유료, 30일)를 받아요. 출발 전 e-VOA로 미리 낼 수도 있어요. 도착 전 All Indonesia로 입국 신고를 하고, 발리 관광세(유료)를 따로 내요.",
+      ss: [-1, 1, 2, 1],
+      plan: [["1~2일", "우붓 풀빌라, 계단식 논과 정글 그네"], ["3일", "사원과 전통 마을, 발리 마사지"], ["4~5일", "남부 해변 리조트로 옮겨 서핑과 선셋 비치클럽"], ["6일", "쇼핑하고 밤 비행기로 귀국"]],
+      tips: ["우붓과 남부 해변은 차로 1시간 넘게 걸려요. 숙소를 두 곳으로 나누면 이동이 편해요.", "길이 자주 막혀서 하루에 한두 곳만 넣어도 충분해요.", "비자와 관광세는 공식 사이트에서만 내세요. 비슷한 대행 사이트가 많아요."] },
+    hawaii: { fl: 2, name: "하와이", short: "하와이", em: "🌺", nick: "바다에서 놀고 드라이브하는 액티브 커플",
+      sum: "아침엔 서핑과 스노클링, 오후엔 드라이브와 쇼핑, 저녁엔 노을이에요. <b>쉬기만 하면 심심한, 함께 노는 게 좋은 커플</b>에게 딱이에요.",
+      why: ["바다 액티비티, 하이킹, 드라이브, 쇼핑까지 하루가 꽉 차요.", "1년 내내 날씨가 고른 편이라 시기를 덜 타요.", "오아후와 마우이처럼 섬을 나눠 다니면 휴양과 관광을 함께 할 수 있어요."],
+      fly: "호놀룰루까지 직항으로 약 8~9시간, 돌아올 때는 더 걸려요.",
+      good: "1년 내내 괜찮고, 4~10월이 비가 더 적어요", bad: "11~3월은 비가 조금 잦고, 북쪽 해안에 파도가 높아져요.",
+      days: "6~8일", money: "넉넉하게 (숙소와 식비가 비싼 편이에요)",
+      entry: "미국 전자여행허가 ESTA(유료) 승인을 받아야 해요. 출발 72시간 전에는 미리 신청해 두세요.",
+      ss: [1, 1, 2, 1],
+      plan: [["1~2일", "와이키키 해변, 다이아몬드 헤드 일출 하이킹"], ["3일", "렌터카로 섬 한 바퀴, 북쪽 해안 새우 트럭"], ["4~5일", "이웃 섬(마우이 등)으로 옮겨 스노클링과 노을 드라이브"], ["6일", "쇼핑하고 귀국"]],
+      tips: ["렌터카가 있으면 훨씬 자유로워요. 국제운전면허증을 미리 챙기세요.", "이웃 섬으로 가는 국내선은 짐 요금이 따로 붙기도 해요.", "ESTA는 공식 사이트에서 신청하세요. 대행 사이트는 수수료를 더 받아요."] },
+    danang: { fl: 1, name: "다낭 · 나트랑", short: "다낭·나트랑", em: "🏮", nick: "가볍고 알차게 즐기는 가성비 커플",
+      sum: "가까운 비행, 넉넉한 리조트, 맛있고 저렴한 음식까지 있어요. <b>짧은 휴가로도 휴양과 구경을 다 하고 싶은 커플</b>에게 잘 맞아요.",
+      why: ["비행시간이 짧아서 예식 다음 날 떠나도 부담이 적어요.", "같은 예산으로 좋은 리조트와 풀빌라에 묵기 쉬워요.", "호이안 야경, 바나힐 같은 볼거리와 현지 맛집이 가까이 있어요."],
+      fly: "직항으로 약 4시간 30분~5시간이에요.",
+      good: "2~8월 (6~8월은 덥지만 맑은 날이 많아요)", bad: "9~12월은 비가 많이 오고 태풍이 올 수 있어요.",
+      days: "4~6일", money: "가볍게 (아낀 돈을 신혼집에 쓰기 좋아요)",
+      entry: "한국 여권은 비자 없이 45일까지 머물 수 있어요. 여권 남은 기간은 6개월 이상이 안전해요.",
+      ss: [0, 2, 1, -1],
+      plan: [["1일", "도착해서 해변 리조트 체크인, 미케 비치 산책"], ["2일", "바나힐 골든 브릿지, 저녁엔 현지 해산물"], ["3일", "호이안 올드타운과 등불 야경, 바구니배"], ["4일", "리조트에서 쉬고 마사지, 밤 비행기로 귀국"]],
+      tips: ["밤에 떠나 새벽에 도착하는 편이 많아요. 첫날 숙소는 일찍 들어갈 수 있는지 확인해 보세요.", "다낭과 나트랑은 다른 도시예요. 한 번에 둘 다 가기보다 한 곳을 골라 보세요.", "우기에 간다면 날씨 때문에 일정이 바뀔 수 있으니 취소 조건을 꼭 보세요."] },
+    guam: { fl: 1, name: "괌 · 사이판", short: "괌·사이판", em: "🐠", nick: "가까운 바다에서 편하게 쉬는 커플",
+      sum: "4시간 남짓 날아가면 바로 맑은 바다예요. <b>멀리 가는 건 부담되지만 해외 바다에서 쉬고 싶은 커플</b>에게 잘 어울려요.",
+      why: ["비행이 짧고 시차도 1시간뿐이라 몸이 편해요.", "리조트 앞 바다에서 스노클링과 물놀이를 바로 할 수 있어요.", "쇼핑과 휴양을 함께 즐기기 좋아요."],
+      fly: "직항으로 약 4시간 20분이에요.",
+      good: "12~6월 (비가 적은 건기)", bad: "7~11월은 우기이고 태풍이 올 수 있어요.",
+      days: "4~5일", money: "가볍게~적당히",
+      entry: "괌·사이판만 간다면 G-CNMI ETA(전자여행허가, 45일)나 ESTA(90일) 가운데 하나를 미리 받아야 해요. 승인이 없으면 비행기를 탈 수 없어요.",
+      ss: [2, 2, -1, -1],
+      plan: [["1일", "도착해서 리조트 체크인, 해변 노을"], ["2일", "투몬 비치 스노클링, 돌고래 투어"], ["3일", "사랑의 절벽 전망대, 아울렛 쇼핑"], ["4일", "리조트에서 쉬다가 귀국"]],
+      tips: ["사이판은 마나가하 섬, 괌은 쇼핑이 좋아요. 무엇을 더 하고 싶은지로 골라 보세요.", "렌터카가 있으면 섬 남쪽 드라이브까지 편하게 다닐 수 있어요.", "괌이나 사이판에서 미국 본토나 하와이로 이어 간다면 ESTA를 받아야 해요."] },
+    europe: { fl: 3, name: "유럽 도시 (파리·로마·바르셀로나)", short: "유럽", em: "🏰", nick: "걷고 보고 먹으며 추억을 쌓는 관광 커플",
+      sum: "오래된 골목, 미술관, 야경, 와인 한 잔이 있는 여행이에요. <b>쉬는 것보다 보고 느끼는 게 좋은 커플</b>에게 가장 잘 어울려요.",
+      why: ["도시마다 볼거리가 많아서 하루하루가 새로워요.", "한 나라 안에서도 기차로 다른 도시를 이어 다니기 좋아요.", "사진 찍기 좋은 거리가 많아서 커플 사진을 남기기 좋아요."],
+      fly: "직항으로 약 13~14시간이에요.",
+      good: "4~6월, 9~10월 (걷기 좋은 날씨)", bad: "7~8월은 덥고 사람이 많아요. 12~2월은 해가 짧고 쌀쌀해요.",
+      days: "8~10일", money: "넉넉하게 (항공과 숙소, 이동비가 들어요)",
+      entry: "한국 여권은 쉥겐 지역에서 180일 가운데 90일까지 비자 없이 머물러요. 2026년 4월부터는 처음 들어갈 때 지문과 얼굴 사진을 등록해요(EES). 사전 여행허가(ETIAS)는 아직 시작 전이에요.",
+      ss: [-1, 2, 0, 2],
+      plan: [["1~3일", "첫 도시: 대표 명소와 미술관, 야경 투어"], ["4일", "기차로 다음 도시로 이동"], ["5~7일", "둘째 도시: 골목 산책, 쿠킹 클래스나 와이너리"], ["8일", "마지막 쇼핑, 귀국"]],
+      tips: ["도시는 2~3곳이면 충분해요. 너무 많이 넣으면 이동만 하다 끝나요.", "인기 미술관과 성당은 시간 지정 예약이 필요한 곳이 많아요.", "관광객이 많은 곳에서는 소매치기를 조심하세요."] },
+    swiss: { fl: 3, name: "스위스 알프스", short: "스위스", em: "🏔️", nick: "대자연 속을 함께 걷는 모험 커플",
+      sum: "설산이 보이는 호수, 산악 열차, 초록 들판을 걷는 여행이에요. <b>바다보다 산과 호수가 좋고, 함께 걷는 게 즐거운 커플</b>에게 잘 맞아요.",
+      why: ["산악 열차와 케이블카로 높은 전망대까지 쉽게 올라가요.", "하이킹, 패러글라이딩, 겨울엔 스키까지 할 수 있어요.", "기차가 잘 되어 있어 운전하지 않아도 다니기 편해요."],
+      fly: "취리히까지 직항으로 약 13~14시간이에요.",
+      good: "6~9월 (하이킹 철), 12~3월 (스키 철)", bad: "4~5월과 11월은 산 위 시설이 쉬거나 날씨가 애매한 때가 있어요.",
+      days: "8~10일", money: "넉넉하게 (물가가 높은 편이에요)",
+      entry: "스위스도 쉥겐 지역이라 90일까지 비자 없이 머물러요. 2026년 4월부터 처음 들어갈 때 지문과 얼굴 사진을 등록해요(EES). ETIAS는 아직 시작 전이에요.",
+      ss: [1, 0, 2, 1],
+      plan: [["1~2일", "취리히나 루체른 호수 산책"], ["3~4일", "인터라켄: 융프라우 전망대, 패러글라이딩"], ["5~6일", "체르마트: 마테호른 보며 하이킹"], ["7일", "파노라마 열차 타고 이동, 귀국 준비"]],
+      tips: ["기차 패스는 일정과 거리를 보고 사는 게 이득인지 따져 보세요.", "산 위는 한여름에도 쌀쌀해요. 얇은 겉옷을 꼭 챙기세요.", "이웃한 이탈리아·프랑스와 묶으면 관광도 함께 할 수 있어요."] },
+    jeju: { fl: 0, name: "제주", short: "제주", em: "🍊", nick: "가깝고 여유롭게 즐기는 실속 커플",
+      sum: "비행 1시간이면 바다, 오름, 숲길이 모두 있어요. <b>이동은 줄이고 아낀 예산을 신혼집에 쓰고 싶은 커플</b>에게 잘 어울려요.",
+      why: ["여권도, 시차도, 긴 비행도 없어요.", "독채 숙소나 풀빌라를 골라 둘만의 시간을 보내기 좋아요.", "결혼 휴가가 짧아도 넉넉하게 다녀올 수 있어요."],
+      fly: "김포·김해 등에서 약 1시간이에요.",
+      good: "4~5월, 9~11월 (꽃과 억새, 걷기 좋은 날씨)", bad: "7~9월은 덥고 습하며 태풍이 올 수 있어요.",
+      days: "3~5일", money: "가볍게",
+      entry: "신분증만 챙기면 돼요.",
+      ss: [0, 2, 0, 2],
+      plan: [["1일", "도착해서 렌터카로 해안도로 드라이브"], ["2일", "오름 오르기, 숲길 산책, 카페"], ["3일", "독채 숙소에서 쉬고 바비큐"], ["4일", "시장 구경하고 귀가"]],
+      tips: ["렌터카는 일찍 예약할수록 고르기 쉬워요.", "동쪽과 서쪽은 분위기가 달라요. 숙소를 나눠 묵어도 좋아요.", "해외 대신 고른 만큼, 숙소 한 곳은 아끼지 말고 좋은 곳으로 골라 보세요."] }
+  };
+  var KEYS = Object.keys(D);
+  /* fl: 비행 거리 (0 국내, 1 5시간 안쪽, 2 9시간 안쪽, 3 그보다 멀리)
+     질문: 보기마다 [보기, 설명, 취향 축(R 휴양, T 관광, A 액티비티), 여행지 점수, 비행 한도] 를 줘요. season: 떠나는 시기 질문 */
+  var QS = [
+    { q: "신혼여행 첫날 아침, 눈을 뜨면 하고 싶은 건?", s: "", o: [
+      ["늦잠 자고 수영장에서 뒹굴기", "오늘은 아무 데도 안 가도 돼요", "R", { maldives: 3, guam: 2, bali: 1, jeju: 1 }],
+      ["일찍 나가 유명한 곳부터 둘러보기", "아까운 시간, 하나라도 더 보고 싶어요", "T", { europe: 3, danang: 2, swiss: 1 }],
+      ["바다나 산으로 나가 몸으로 즐기기", "스노클링, 서핑, 하이킹 같은 것", "A", { hawaii: 3, swiss: 2, bali: 2, guam: 1 }]] },
+    { q: "여행에서 숙소는 얼마나 중요해요?", s: "", o: [
+      ["숙소가 곧 여행이에요", "오래 머물고 싶은 예쁜 곳이면 좋겠어요", "R", { maldives: 3, bali: 2, guam: 1, jeju: 1 }],
+      ["잠만 잘 자면 돼요", "밖에 있는 시간이 훨씬 길 거예요", "T", { europe: 2, swiss: 2, danang: 1 }],
+      ["위치 좋고 깔끔하면 충분해요", "놀러 나가기 편한 곳이 좋아요", "A", { hawaii: 2, danang: 1, jeju: 1, guam: 1 }]] },
+    { q: "사진 속 배경으로 가장 끌리는 풍경은?", s: "", o: [
+      ["투명한 바다와 노을", "", "R", { maldives: 3, guam: 2, hawaii: 1, danang: 1 }],
+      ["오래된 골목과 성당", "", "T", { europe: 3, danang: 1 }],
+      ["설산과 호수, 초록 들판", "", "A", { swiss: 3, jeju: 1, hawaii: 1 }],
+      ["정글과 계단식 논", "", "R", { bali: 3, hawaii: 1 }]] },
+    { q: "비행기는 몇 시간까지 괜찮아요?", s: "예식 바로 다음 날 떠난다면 조금 짧게 잡아 보세요.", o: [
+      ["짧을수록 좋아요, 국내도 좋아요", "2시간 안쪽이면 제일 편해요", "", { jeju: 4, guam: 1, danang: 1, bali: -3, hawaii: -4, maldives: -5, europe: -5, swiss: -5 }, 1],
+      ["5시간 안쪽이면 좋아요", "", "", { guam: 3, danang: 3, jeju: 1, bali: -2, hawaii: -3, maldives: -4, europe: -4, swiss: -4 }, 1],
+      ["9시간 정도는 괜찮아요", "", "", { bali: 2, hawaii: 2, guam: 1, danang: 1, maldives: -2, europe: -2, swiss: -2 }, 2],
+      ["경유해도, 14시간도 괜찮아요", "멀리 갈 수 있을 때 가야죠", "", { maldives: 2, europe: 2, swiss: 2, hawaii: 1 }, 3]] },
+    { q: "결혼 휴가로 쓸 수 있는 날은? (주말 포함)", s: "회사의 결혼 휴가 일수를 떠올려 보세요.", o: [
+      ["4~5일", "", "", { guam: 2, danang: 2, jeju: 2, bali: 1, hawaii: -1, maldives: -2, europe: -3, swiss: -3 }],
+      ["6~8일", "", "", { bali: 2, hawaii: 2, maldives: 2, danang: 1, guam: 1 }],
+      ["9일 이상", "", "", { europe: 3, swiss: 3, maldives: 1, hawaii: 1 }]] },
+    { q: "신혼여행 예산은 어느 쪽이 마음 편해요?", s: "", o: [
+      ["가볍게 다녀오고 아낀 돈은 신혼집에", "", "", { jeju: 3, danang: 2, guam: 1, hawaii: -2, maldives: -2, europe: -2, swiss: -2 }],
+      ["적당히, 꼭 쓰고 싶은 데만 쓰기", "", "", { bali: 2, danang: 1, guam: 1, hawaii: 1, europe: 1 }],
+      ["평생 한 번이니 넉넉하게", "", "", { maldives: 3, hawaii: 2, europe: 1, swiss: 2 }]] },
+    { q: "언제 떠날 예정이에요?", s: "날씨가 좋은 시기는 여행지마다 달라요.", season: true, o: [
+      ["12~2월", "겨울", "", null, 0],
+      ["3~5월", "봄", "", null, 1],
+      ["6~8월", "여름", "", null, 2],
+      ["9~11월", "가을", "", null, 3],
+      ["아직 몰라요", "날짜가 정해지지 않았어요", "", null, -1]] },
+    { q: "여행지에서 가장 기대되는 식사는?", s: "", o: [
+      ["리조트 조식과 바다 앞 저녁", "숙소 안에서 편하게", "R", { maldives: 2, guam: 1, bali: 1 }],
+      ["줄 서는 현지 맛집과 시장", "먹으러 가는 여행이에요", "T", { danang: 2, europe: 2, jeju: 1 }],
+      ["놀다가 들른 푸드트럭 한 끼", "배고플 때 먹는 게 제일 맛있어요", "A", { hawaii: 2, swiss: 1, bali: 1, jeju: 1 }]] },
+    { q: "둘의 여행 속도는 어느 쪽이에요?", s: "두 사람이 다르면 느린 쪽에 맞춰 보세요.", o: [
+      ["하루 한 곳, 나머지는 쉬기", "", "R", { maldives: 2, guam: 1, jeju: 1, bali: 1 }],
+      ["아침부터 밤까지 꽉 채우기", "", "T", { europe: 2, danang: 1, swiss: 1 }],
+      ["하루는 놀고, 하루는 쉬기", "", "A", { hawaii: 2, bali: 2, swiss: 1 }]] },
+    { q: "신혼여행에서 꼭 해 보고 싶은 것 하나는?", s: "", o: [
+      ["물 위 방갈로에서 하룻밤", "", "R", { maldives: 3, bali: 1 }],
+      ["스노클링이나 서핑", "", "A", { hawaii: 2, guam: 2, bali: 1, maldives: 1 }],
+      ["미술관과 야경 투어", "", "T", { europe: 3 }],
+      ["산악 열차 타고 전망대", "", "A", { swiss: 3 }],
+      ["맛집 지도 들고 도장 깨기", "", "T", { danang: 2, jeju: 2 }]] }
+  ];
+  /* 받침에 따라 조사 고르기 (예: 발리는, 괌·사이판은) */
+  var josa = function (w, a, b) { var c = w.charCodeAt(w.length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b); };
+  var AX = { R: "휴양", T: "관광", A: "액티비티" };
+  var SEASON = ["12~2월", "3~5월", "6~8월", "9~11월"];
+  var at = 0, ans = [], R = null;
+  var show = function (id) { ["intro", "quiz", "result"].forEach(function (k) { $(k).hidden = k !== id; }); try { (window.parent !== window ? window.parent : window).scrollTo(0, 0); } catch (e) { window.scrollTo(0, 0); } };
+  function render() {
+    var Q = QS[at];
+    $("qno").textContent = (at + 1) + " / " + QS.length;
+    $("bar").style.width = (at / QS.length * 100) + "%";
+    $("q").textContent = Q.q; $("qsub").textContent = Q.s || ""; $("qsub").hidden = !Q.s;
+    $("back").disabled = at === 0;
+    $("opts").innerHTML = Q.o.map(function (o, i) { return '<button type="button" class="opt' + (ans[at] === i ? " on" : "") + '" data-i="' + i + '"><b>' + esc(o[0]) + "</b>" + (o[1] ? "<small>" + esc(o[1]) + "</small>" : "") + "</button>"; }).join("");
+  }
+  function calc() {
+    var sc = {}, ax = { R: 0, T: 0, A: 0 }, axn = 0, season = -1;
+    KEYS.forEach(function (k) { sc[k] = 0; });
+    QS.forEach(function (Q, i) {
+      var o = Q.o[ans[i]]; if (!o) return;
+      if (Q.season) { season = o[4]; return; }
+      if (o[2]) { ax[o[2]]++; axn++; }
+      for (var k in o[3]) sc[k] += o[3][k];
+      /* 비행시간 한도를 넘는 곳은 결과에서 빼요 */
+      if (o[4] != null) KEYS.forEach(function (k) { if (D[k].fl > o[4]) sc[k] -= 100; });
+    });
+    /* 떠나는 시기: 날씨가 좋은 곳에 더하고, 피하면 좋은 시기면 빼요 */
+    if (season > -1) KEYS.forEach(function (k) { sc[k] += D[k].ss[season]; });
+    var order = KEYS.slice().sort(function (a, b) { return sc[b] - sc[a] || KEYS.indexOf(a) - KEYS.indexOf(b); });
+    var pct = {}; ["R", "T", "A"].forEach(function (k) { pct[k] = axn ? Math.round(ax[k] / axn * 100) : 0; });
+    var top = ["R", "T", "A"].sort(function (a, b) { return ax[b] - ax[a]; })[0];
+    return { order: order, pct: pct, top: top, season: season };
+  }
+  function result() {
+    R = calc();
+    var k = R.order[0], T = D[k];
+    $("r-art").textContent = T.em;
+    $("r-title").innerHTML = '<span class="t1"><b>' + esc(T.name) + '</b></span><span class="t2">' + esc(T.nick) + "</span>";
+    $("r-sum").innerHTML = T.sum;
+    $("r-mix").innerHTML = ["R", "T", "A"].map(function (a) { return '<div class="' + (a === R.top ? "me" : "") + '"><span>' + AX[a] + '</span><span class="bar"><i style="width:' + R.pct[a] + '%"></i></span><span>' + R.pct[a] + "%</span></div>"; }).join("");
+    $("r-why").innerHTML = T.why.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    $("r-info").innerHTML = [["✈️ 비행시간", T.fly], ["☀️ 좋은 시기", T.good], ["🌧️ 피할 시기", T.bad], ["🗓️ 추천 일정", T.days], ["💰 예산", T.money], ["🛂 입국 준비", T.entry]].map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("");
+    var se = $("r-season");
+    if (R.season > -1) {
+      var v = T.ss[R.season], when = SEASON[R.season] + "에 떠난다면";
+      se.className = "season " + (v < 0 ? "warn" : "ok");
+      se.textContent = v >= 2 ? "👍 " + when + " " + T.short + " 날씨가 좋은 때예요." : v >= 1 ? "🙂 " + when + " 다녀오기 괜찮은 때예요. 출발하는 달의 현지 날씨를 한 번 더 확인해 보세요." : v >= 0 ? "🙂 " + when + " 장단점이 있는 때예요. 위의 피할 시기와 겹치는지 확인해 보세요." : "⚠️ " + when + " " + josa(T.short, "은", "는") + " 날씨를 조심할 때예요. " + T.bad;
+      se.hidden = false;
+    } else se.hidden = true;
+    $("r-plan-h").textContent = T.short + " 일정 예시";
+    $("r-pick").textContent = "🗓️ 추천 일정은 " + T.days + "이에요. 하루하루는 이렇게 채워 보세요.";
+    $("r-plan").innerHTML = T.plan.map(function (p) { return "<li><b>" + esc(p[0]) + "</b><span>" + esc(p[1]) + "</span></li>"; }).join("");
+    $("r-alt").innerHTML = R.order.slice(1, 3).map(function (x) { var A = D[x]; return '<div class="acard"><div class="em" aria-hidden="true">' + A.em + "</div><h4>" + esc(A.name) + "</h4><p>" + esc(A.nick) + ". " + esc(A.fly) + "</p></div>"; }).join("");
+    $("r-tips").innerHTML = T.tips.concat(["여권은 남은 기간이 6개월 이상인지 확인하고, 항공권 영문 이름을 여권과 똑같이 적어요.", "예식 날짜가 바뀔 수 있으니 항공과 숙소의 변경·환불 조건을 꼭 확인해요."].slice(k === "jeju" ? 1 : 0)).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    $("msg").textContent = ""; $("pv").innerHTML = "";
+    show("result");
+  }
+  $("start").addEventListener("click", function () { at = 0; ans = []; render(); show("quiz"); });
+  $("back").addEventListener("click", function () { if (at > 0) { at--; render(); } });
+  $("opts").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    ans[at] = +b.dataset.i;
+    b.classList.add("on");
+    setTimeout(function () { if (at < QS.length - 1) { at++; render(); } else result(); }, 160);
+  });
+  $("again").addEventListener("click", function () { at = 0; ans = []; show("intro"); });
+  var U = window.WPSajuUI;
+  if (U) {
+    U.savePages($("save"), $("msg"), $("pv"), { kicker: "신혼여행지 테스트", fname: "신혼여행지테스트", blocks: function () {
+      return [].filter.call($("result").children, function (el) { return /(^| )(r-top|sec)( |$)/.test(el.className) && !el.hidden && el.offsetParent !== null; });
+    } });
+    U.bindShare($("share"), $("msg"), location.origin + "/honeymoon/", "우리에게 어울리는 신혼여행지 테스트 | 웨딩 프로젝트");
+  }
+})();
+</script>
+</body>
+</html>
