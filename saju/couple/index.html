@@ -67,7 +67,12 @@
       <div class="card" style="margin-top:12px"><p id="r-elem"></p></div>
     </div>
 
-    <div class="sec"><h3><span class="n">8</span>우리를 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
+    <div class="sec ko-only" id="s-money"><h3><span class="n">8</span>둘의 돈 쓰는 기질</h3>
+      <div class="card"><ul class="pros" id="r-money"></ul><p id="r-money-tip" style="margin:10px 0 0"></p></div>
+      <p class="f-hint" style="margin-top:8px">사주로 본 타고난 기질이에요. 실제로 돈 관리를 어떻게 하고 싶은지는 <a href="/values/" target="_top">결혼 가치관 맞춰보기</a>에서 서로 답해 보고 맞춰 보세요.</p>
+    </div>
+
+    <div class="sec"><h3><span class="n" id="n-adv">9</span>우리를 위한 한마디</h3><div class="ideal" id="r-advice"></div></div>
 
     <div class="actions">
       <div class="row"><button type="button" class="btn sm" id="save">📷 사진으로 저장</button><button type="button" class="btn ghost sm" id="share">🔗 링크 공유하기</button></div>
@@ -180,6 +185,20 @@
     $("r-zod-h").innerHTML = '<span class="zpair">' + U.zdImg(A.p.year[1]) + "<span>×</span>" + U.zdImg(B.p.year[1]) + "</span>" + esc(tti(A.p.year[1]) + " × " + tti(B.p.year[1])); $("r-zod-d").textContent = T.ZODIAC_REL[X.zKey] || T.ZODIAC_REL.none;
     $("r-bars").innerHTML = U.bars2(A.c, B.c, X.na, X.nb);
     $("r-elem").innerHTML = X.fill.length ? X.fill.join(t(". ")) + t(".") : X.both0.length ? t("두 사람이 함께 부족한 기운({els})이 있어요. 이런 커플은 그 기운이 많은 친구·가족의 조언이나, 함께하는 취미로 빈자리를 채우면 좋아요.", { els: X.both0.map(function (i) { return E[i].name; }).join(dot) }) : t("서로의 부족한 기운을 크게 채워 주지는 않지만, 크게 겹치지도 않는 무난한 조합이에요.");
+    /* 돈 쓰는 기질: 두 사람 일간의 오행으로 봐요 (한국어판만) */
+    var MONEY = [
+      "배우고 키우는 데 돈을 쓰는 편이에요. 책·강의·취미처럼 나중에 쓸모가 생기는 곳에는 아끼지 않고, 계획을 세워 조금씩 모아 가요.",
+      "기분과 경험에 돈을 쓰는 편이에요. 여행·선물·맛집처럼 함께 즐기는 데는 시원하게 쓰지만, 계획에 없던 지출이 생기기 쉬워요.",
+      "모으고 지키는 편이에요. 큰돈은 오래 고민하고 쓰고, 집이나 저축처럼 오래 남는 곳에 마음을 둬요.",
+      "따져 보고 쓰는 편이에요. 값과 품질을 꼼꼼히 비교하고, 한번 정한 예산은 잘 지켜요.",
+      "흐름을 보며 쓰는 편이에요. 정보를 모아 두었다가 좋은 기회가 오면 과감하게 쓰고, 돈 이야기는 혼자 정리해 두는 걸 편해해요."];
+    if (INTL) $("n-adv").textContent = "8";
+    var md = (X.eb - X.ea + 5) % 5;
+    $("r-money").innerHTML = [[X.na, X.ea], [X.nb, X.eb]].map(function (x) { return "<li><b>" + esc(x[0]) + "</b> · " + E[x[1]].icon + " " + MONEY[x[1]] + "</li>"; }).join("");
+    $("r-money-tip").innerHTML = "<b>" + (md === 0 ? "비슷한 두 사람" : md === 1 || md === 4 ? "서로 채워 주는 사이" : "기준이 다른 사이") + "</b> · " +
+      (md === 0 ? "쓰는 곳이 비슷해서 돈 때문에 다툴 일은 적어요. 대신 둘 다 같은 쪽으로 기울기 쉬우니, 덜 챙기게 되는 쪽(저축이든 둘만의 즐거움이든)에 쓸 돈을 미리 정해 두세요."
+        : md === 1 || md === 4 ? "한 사람이 아끼고 모은 것을 다른 사람이 잘 살려 쓰는 흐름이에요. 큰 다툼은 적은 편이니, 생활비·저축·큰 지출을 누가 맡을지만 정해 두면 돼요."
+        : "한 사람에게는 아까운 돈이 다른 사람에게는 꼭 필요한 돈일 수 있어요. 한 달 공동 생활비와 각자 쓰는 돈을 나누고, 얼마 이상은 같이 정하기로 약속해 두면 부딪힐 일이 줄어요.");
     var adv = t(X.score >= 70 ? "지금처럼 서로를 아껴 주면 돼요. 잘 맞는 사이일수록 '고마워'라는 말을 아끼지 마세요." : X.score >= 55 ? "다른 점이 보일 때 고치려 하기보다 '우리는 이게 다르구나' 하고 먼저 인정해 보세요. 그게 맞춰 가는 첫걸음이에요." : "사주로 보면 쉽지 않은 궁합이에요. 그래도 궁합은 타고난 기질일 뿐, 두 사람이 어떻게 맞춰 가느냐가 훨씬 중요해요. 부딪히는 부분을 미리 알고 규칙을 정해 두면 큰 다툼을 막을 수 있어요.");
     $("r-advice").innerHTML = '<p class="quote">' + adv + "</p><ul>" + X.tips.slice(0, 2).map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul>";
     R = X; $("pv").innerHTML = ""; $("msg").textContent = "";

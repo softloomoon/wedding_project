@@ -30,6 +30,7 @@
 .dy .dt{font-family:"Gaegu",cursive;font-weight:700;font-size:1.45rem;line-height:1.1}
 .dy .dt small{display:block;margin-top:2px;font-family:"Noto Sans KR",sans-serif;font-size:.8rem;font-weight:500;color:var(--sub)}
 .dy .tags{display:flex;flex-wrap:wrap;gap:4px}
+.dy .tm{margin:0;font-size:.86rem;color:var(--ink)}
 .dy .tags span{font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 9px;background:#f4ece4;color:var(--sub)}
 .dy .tags .g{background:#e2f1e2;color:#3f8a4e}
 .dy .tags .p{background:#fbe0e6;color:var(--accent)}
@@ -109,9 +110,10 @@
     </div>
 
     <div class="sec"><h3><span class="n">4</span>택일, 이렇게 봤어요</h3>
+      <div class="card ko-only"><h4>⏰ 예식 시간</h4><p>하루를 두 시간씩 나눈 시(時) 가운데 두 사람의 배우자 자리와 합이 들고, 띠·배우자 자리와 부딪히지 않는 때를 골랐어요. 점수가 같으면 하객 식사가 편한 점심 무렵을 먼저 골랐어요. 사람에 따라 정해지는 부분이 커서 날짜마다 같은 시간이 나올 수 있어요. 예식장마다 시간이 정해져 있으니 가장 가까운 시간을 고르면 돼요.</p></div>
       <div class="card"><h4>🏠 손 없는 날</h4><p>'손'은 날짜에 따라 방향을 옮겨 다니며 사람의 일을 방해한다고 믿었던 귀신이에요. 음력으로 끝자리가 9와 0인 날(9·10·19·20·29·30일)에는 손이 하늘로 올라가 없다고 해서, 예부터 이사와 혼례 날로 많이 골랐어요.</p></div>
       <div class="card"><h4>🐾 두 사람 사주와 맞는 날</h4><p>그날의 기운(일진)이 두 사람의 배우자 자리(일지)와 합을 이루면 좋은 날로, 두 사람의 띠나 배우자 자리와 정면으로 부딪히는(충) 날은 피했어요.</p></div>
-      <div class="card"><h4>📅 그 밖에</h4><p>음력 5·14·23일(월기일)은 큰일을 피하는 날로 여겨 점수를 낮췄고, 설·추석 연휴는 하객이 오기 어려워 뺐어요. 대체공휴일은 따로 확인해 주세요. 2027년 손 없는 날과 연휴는 <a href="/info/2027-wedding-days/">2027 결혼 달력</a>에 모두 정리했어요.</p></div>
+      <div class="card"><h4>📅 그 밖에</h4><p>음력 5·14·23일(월기일)은 큰일을 피하는 날로 여겨 점수를 낮췄고, 설·추석 연휴는 하객이 오기 어려워 뺐어요. 연휴 바로 앞뒤 날은 길이 막혀서 점수를 조금 낮췄어요. 대체공휴일은 법에 정한 규칙으로 계산해 공휴일에 넣었고, 사흘 넘게 쉬는 연휴에 든 날에는 '연휴' 표시를 붙였어요. 연휴에는 멀리 사는 하객이 오기 편한 대신, 여행을 가는 하객도 있어요. 정부가 따로 정하는 임시공휴일은 들어 있지 않아요. 2027년 손 없는 날과 연휴는 <a href="/info/2027-wedding-days/">2027 결혼 달력</a>에 모두 정리했어요.</p></div>
     </div>
 
     <div class="actions">
@@ -151,12 +153,59 @@
     var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), wd = dt.getUTCDay();
     var L = S.solarToLunar(y, m, d), Ln = S.solarToLunar(new Date(+dt + DAY).getUTCFullYear(), new Date(+dt + DAY).getUTCMonth() + 1, new Date(+dt + DAY).getUTCDate());
     var hol = FIXED[m + "-" + d] || "", feast = "";
-    if (!L.leap && L.m === 4 && L.d === 8) hol = "부처님오신날";
+    var dbl = false;
+    if (!L.leap && L.m === 4 && L.d === 8) { dbl = !!hol; hol = "부처님오신날"; }
     if (!L.leap && L.m === 1 && L.d <= 2) feast = "설 연휴";
     if (Ln && !Ln.leap && Ln.m === 1 && Ln.d === 1) feast = "설 연휴";
     if (!L.leap && L.m === 8 && L.d >= 14 && L.d <= 16) feast = "추석 연휴";
     var di = ((Math.floor(+dt / DAY) + 2440588 + 49) % 60 + 60) % 60;
-    return { y: y, m: m, d: d, wd: wd, L: L, hol: t(hol || feast), feast: feast, stem: di % 10, br: di % 12 };
+    return { y: y, m: m, d: d, wd: wd, L: L, hol: t(hol || feast), base: hol, dbl: dbl, feast: feast, stem: di % 10, br: di % 12 };
+  }
+  /* 대체공휴일 규칙 (2023년~): 설·추석 연휴가 일요일이나 다른 공휴일과 겹치면 연휴 다음 첫 평일,
+     어린이날·삼일절·광복절·개천절·한글날·부처님오신날·성탄절이 토·일요일이나 다른 공휴일과 겹치면 다음 첫 평일. 신정·현충일은 없어요. */
+  var SUBOK = { "삼일절": 1, "어린이날": 1, "광복절": 1, "개천절": 1, "한글날": 1, "부처님오신날": 1, "성탄절": 1 };
+  function holMap(Y) {
+    var from = Date.UTC(Y, 0, 1) - 40 * DAY, to = Date.UTC(Y + 1, 0, 1) + 40 * DAY, H = {}, list = [];
+    for (var tm = from; tm < to; tm += DAY) {
+      var x = dayInfo(new Date(tm)), base = x.feast || x.base;
+      if (base) { H[tm] = { name: base, feast: !!x.feast, both: !!(x.feast && x.base), dbl: x.dbl }; list.push(tm); }
+    }
+    var isOff = function (tm) { return !!H[tm] || new Date(tm).getUTCDay() === 0; };
+    var nextFree = function (tm, noSat) { while (H[tm] || new Date(tm).getUTCDay() === 0 || (noSat && new Date(tm).getUTCDay() === 6)) tm += DAY; return tm; };
+    list.forEach(function (tm) {
+      var h = H[tm]; if (!h || h.sub) return;
+      var wd = new Date(tm).getUTCDay();
+      if (h.feast) {
+        /* 연휴 마지막 날에서 한 번만 따져요 */
+        if (H[tm + DAY] && H[tm + DAY].feast && H[tm + DAY].name === h.name) return;
+        var s0 = tm; while (H[s0 - DAY] && H[s0 - DAY].feast && H[s0 - DAY].name === h.name) s0 -= DAY;
+        var need = false; for (var d = s0; d <= tm; d += DAY) if (new Date(d).getUTCDay() === 0 || H[d].both) need = true;
+        if (need) { var n = nextFree(tm + DAY, false); H[n] = { name: "대체공휴일", sub: true }; }
+      } else if (SUBOK[h.name] && (wd === 0 || wd === 6 || h.dbl)) {
+        var n2 = nextFree(tm + DAY, true); H[n2] = { name: "대체공휴일", sub: true };
+      }
+    });
+    H.isOff = isOff;
+    return H;
+  }
+  /* 예식 시간대: 두 시간씩 나눈 시(時) 가운데 두 사람의 배우자 자리와 어울리는 때 (한국 표준시라 30분씩 늦어요) */
+  var SLOTS = [[5, "오전 9시 반~11시 반", "사시"], [6, "오전 11시 반~오후 1시 반", "오시"], [7, "오후 1시 반~3시 반", "미시"], [8, "오후 3시 반~5시 반", "신시"]];
+  function bestSlot(A, B, dbr) {
+    var best = null;
+    SLOTS.forEach(function (sl, i) {
+      var sc = 0, good = 0;
+      [A, B].forEach(function (P) {
+        var r = S.brRel(P.p.day[1], sl[0]);
+        if (r === "yuk") { sc += 3; good++; } else if (r === "sam") { sc += 2; good++; } else if (r === "chung") sc -= 6;
+        if ((P.p.year[1] + 6) % 12 === sl[0]) sc -= 4;
+        if (T.WONJIN[P.p.day[1]] === sl[0]) sc -= 2;
+      });
+      var rd = S.brRel(dbr, sl[0]); if (rd === "chung") sc -= 5; else if (rd === "yuk" || rd === "sam") sc += 1;
+      /* 점수가 같으면 하객 식사가 편한 점심 무렵(오시·미시)을 먼저 */
+      sc += i === 1 || i === 2 ? 0.5 : 0;
+      if (!best || sc > best.sc) best = { sc: sc, good: good, sl: sl };
+    });
+    return best;
   }
   function run() {
     var A = FA.read(), B = FB.read(); if (!A || !B) return;
@@ -170,9 +219,11 @@
     var na = A.name || (INTL ? t("첫 번째 사람") : "나"), nb = B.name || (INTL ? t("두 번째 사람") : "상대");
     var watch = [[A.p.day[1], na, "배우자 자리"], [B.p.day[1], nb, "배우자 자리"], [A.p.year[1], na, "띠"], [B.p.year[1], nb, "띠"]];
     var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    var cand = [], skip = { chung: 0, feast: 0, past: 0 }, total = 0;
+    var cand = [], skip = { chung: 0, feast: 0, past: 0 }, total = 0, HM = holMap(Y);
+    var isFeast = function (tm) { return HM[tm] && HM[tm].feast; };
     for (var tm = Date.UTC(Y, m1 - 1, 1); tm < Date.UTC(Y, m2, 1); tm += DAY) {
       var x = dayInfo(new Date(tm));
+      if (!x.hol && HM[tm] && HM[tm].sub) x.hol = t("대체공휴일");
       var okDay = (sat && x.wd === 6) || (sun && x.wd === 0) || (hol && x.hol && !x.feast) || (wk && x.wd >= 1 && x.wd <= 5);
       if (!okDay) continue;
       total++;
@@ -194,8 +245,17 @@
       });
       if (x.L.d === 5 || x.L.d === 14 || x.L.d === 23) { score -= 15; tags.push(["", t("월기일")]); }
       if (x.hol) tags.push(["", x.hol]);
+      /* 명절 연휴 바로 앞뒤 날: 길이 막히고 고향에 가는 하객이 많아요 */
+      var nearFeast = isFeast(tm - DAY) || isFeast(tm + DAY);
+      if (nearFeast) { score -= 6; warn.push(t("명절 연휴 바로 앞뒤라 길이 막히고 오기 어려운 하객이 있을 수 있어요")); }
+      else {
+        /* 쉬는 날이 사흘 넘게 이어지는 연휴에 든 날 */
+        var a0 = tm, a1 = tm; while (HM.isOff(a0 - DAY) || new Date(a0 - DAY).getUTCDay() === 6) a0 -= DAY; while (HM.isOff(a1 + DAY) || new Date(a1 + DAY).getUTCDay() === 6) a1 += DAY;
+        if (!(x.wd >= 1 && x.wd <= 5 && !x.hol) && (a1 - a0) / DAY + 1 >= 3) tags.push(["", t("{n}일 연휴", { n: (a1 - a0) / DAY + 1 })]);
+      }
+      var slot = bestSlot(A, B, x.br);
       if (why.length) tags.push(["g", t("사주와 잘 맞아요")]);
-      cand.push({ x: x, t: tm, score: score, why: why, warn: warn, tags: tags, son: son });
+      cand.push({ x: x, t: tm, score: score, why: why, warn: warn, tags: tags, son: son, slot: slot });
     }
     var dateTxt = function (x) { return x.y + "." + x.m + "." + x.d + " (" + W[x.wd] + ")"; };
     var lunTxt = function (x) { return t(x.L.leap ? "음력 윤{d}" : "음력 {d}", { d: x.L.m + "." + x.L.d }); };
@@ -212,6 +272,7 @@
       return '<li class="dy' + (i < 3 ? " top" : "") + '"><span class="rk">' + (i + 1) + '</span><span class="dt">' + dateTxt(c.x) + "<small>" + lunTxt(c.x) + " · " + t("{gz}일", { gz: S.STEM[c.x.stem] + S.BR[c.x.br], h: S.STEM_H[c.x.stem] + S.BR_H[c.x.br] }) + "</small></span>" +
         '<span class="tags">' + c.tags.map(function (g) { return '<span class="' + g[0] + '">' + sw(g[1]) + "</span>"; }).join("") + "</span>" +
         "<p>" + stars + " " + (c.why.length ? sw(c.why.join(cm)) + t(".") : c.son ? t("두 사람 사주와 부딪히지 않는 손 없는 날이에요.") : t("두 사람 사주와 부딪히지 않는 무난한 날이에요.")) + "</p>" +
+        (INTL ? "" : '<p class="tm">⏰ 어울리는 예식 시간: <b>' + sw(c.slot.sl[1]) + "</b> (" + c.slot.sl[2] + ")" + "</p>") +
         (c.warn.length ? '<p class="wn">' + t("조금 아쉬운 점: {w}", { w: sw(c.warn.join(cm)) }) + "</p>" : "") +
         (INTL ? "" : '<span class="act"><button type="button" data-dday="' + c.x.y + "-" + String(c.x.m).padStart(2, "0") + "-" + String(c.x.d).padStart(2, "0") + '">이 날로 D-day 보기 →</button></span>') + "</li>";
     }).join("") : '<li class="dy"><p>' + t("기간이나 요일을 넓혀서 다시 찾아보세요.") + "</p></li>";
@@ -239,7 +300,7 @@
   $("again").addEventListener("click", function () { $("result").hidden = true; $("intro").hidden = false; window.scrollTo(0, 0); });
   U.bindSave($("save"), $("msg"), $("pv"), function () {
     return U.image({ kicker: t("우리 결혼하기 좋은 날"), title: R.na + " × " + R.nb, chips: [R.period, t("손 없는 날 {n}일", { n: R.sonN })],
-      sections: [{ h: t("💒 추천 날짜"), lines: R.top.slice(0, 5).map(function (c, i) { return (i + 1) + ". " + R.dateTxt(c.x) + " · " + R.lunTxt(c.x) + (c.son ? " · " + t("손 없는 날") : ""); }) }] });
+      sections: [{ h: t("💒 추천 날짜"), lines: R.top.slice(0, 5).map(function (c, i) { return (i + 1) + ". " + R.dateTxt(c.x) + " · " + R.lunTxt(c.x) + (c.son ? " · " + t("손 없는 날") : "") + (INTL ? "" : " · " + c.slot.sl[2]); }) }] });
   }, t("결혼택일-결과.png"));
   U.bindShare($("share"), $("msg"), location.origin + I.href("/saju/wedding-day/"), t("우리 결혼하기 좋은 날 (택일)") + " | " + t("웨딩 프로젝트"));
   U.quick($("result").querySelector(".r-top"), $("save"), $("share"), $("msg"));
