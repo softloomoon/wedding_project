@@ -61,7 +61,7 @@ input[type=time]:disabled,.ampm select:disabled{opacity:.4;cursor:not-allowed}
 .pt .col{display:grid;gap:6px}
 .pt .h{font-size:.78rem;color:var(--sub);font-weight:700}
 .pt .g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:92px;border-radius:14px;padding:6px 2px;line-height:1}
-.pt .g b{display:block;font-size:1.75rem;font-weight:900;font-family:"Noto Serif KR","Noto Sans KR",serif;line-height:1}
+.pt .g b{display:block;font-size:1.75rem;font-weight:700;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1}
 .pt .g span{display:block;width:72%;padding-top:7px;border-top:1.5px solid currentColor;font-size:.76rem;font-weight:700;line-height:1;opacity:.9;white-space:nowrap}
 html.lang-en .pt .g span{white-space:normal;line-height:1.15;font-size:.7rem;width:86%}
 .pt .me .g:first-of-type{outline:3px solid var(--accent);outline-offset:-3px}
