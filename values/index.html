@@ -34,6 +34,7 @@ label{display:block}
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 20px}
 .bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
 .row{display:flex;gap:10px}.row>*{flex:1}
+.act-row{justify-content:center}.act-row>button{flex:0 1 210px;min-height:42px;padding:8px 14px;font-size:.95rem}
 .code{font:700 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;text-align:center;padding:16px;border:2px dashed var(--acc);border-radius:16px;margin:12px 0;word-break:break-all;background:var(--acc-soft, #f3d6e2)}
 .score{font-family:"Gaegu",cursive;font-size:4.5rem;line-height:1;font-weight:700;color:var(--acc);margin:4px 0 18px}
 .note-fin{display:inline-block;font-size:.8rem;color:var(--mute);background:var(--obg);padding:5px 12px;border-radius:99px;margin:2px 0 14px}
@@ -319,7 +320,7 @@ function mkImg(){
 }
 function resultUrl(){if(!S.code)return "";return location.origin+location.pathname+"?code="+S.code}
 function sumTxt(){var t="결혼 가치관 맞춰보기 결과: "+LR.pn+" & "+LR.mn+" 일치율 "+LR.pct+"% ("+LR.t[0]+")",u=resultUrl();return u?t+"\n결과 보기: "+u:t}
-function act(n){return '<div class="row" style="margin:12px 0"><button id="sv'+n+'">📸 사진으로 저장</button><button id="sh'+n+'">공유하기</button></div><div class="mute" id="pvm'+n+'" role="status"></div><div id="pv'+n+'"></div>'}
+function act(n){return '<div class="row act-row" style="margin:12px 0"><button id="sv'+n+'">📸 사진으로 저장</button><button id="sh'+n+'">공유하기</button></div><div class="mute" id="pvm'+n+'" role="status"></div><div id="pv'+n+'"></div>'}
 function result(){
  var a=S.other.a,b=S.mine,xa=S.other.x,xb=S.x,m=0,tot=0;
  Q.forEach(function(q,i){if(i===17)return;tot++;if(i===16&&a[16]===3&&b[16]===3){if(a[17]===b[17])m++}else if(a[i]===b[i])m++});

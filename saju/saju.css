@@ -149,7 +149,10 @@ html.lang-en .cmp{grid-template-columns:84px 1fr 1fr}html.lang-en .cmp.one{grid-
 }
 /* 성별·양력/음력 버튼이 같은 크기로 세로 한 줄에 서도록 제목 칸 폭을 언어별로 맞춰요 */
 @media (max-width:560px){html.lang-en .f-row:has(> .seg){grid-template-columns:6.4rem 1fr}}
-.actions .btn.sm{white-space:nowrap;font-size:1.1rem;padding:4px 12px}
+/* 결과 저장·공유 버튼: 넓어도 한 개 210px까지만, 글씨·높이는 작게 (좁은 PC 창에서 너무 커 보였어요) */
+.actions .row{grid-template-columns:repeat(2,minmax(0,210px));justify-content:center}
+.actions .btn.sm{min-height:40px;white-space:nowrap;font-size:.95rem;padding:4px 12px}
+.actions.quick > .btn{justify-self:center;width:min(100%,260px)}
 
 /* 일간 기질 카드 */
 .dm-card{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:12px 18px 12px 10px;border-radius:24px;text-align:left}
