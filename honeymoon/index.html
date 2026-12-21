@@ -24,7 +24,9 @@
 .qsub{margin:0 0 14px;font-size:.86rem;color:var(--sub)}
 .opts{display:grid;gap:10px}
 .opt{display:block;width:100%;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;text-align:left;line-height:1.5;cursor:pointer}
-.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.opt:focus-visible{border-color:var(--accent);outline:none}
+/* 누른 자리에 hover 가 남아 다음 질문 답이 골라진 것처럼 보여서, 마우스가 있고 새 질문에서 마우스를 움직인 뒤에만 테두리를 칠해요 */
+@media (hover:hover){.opts:not(.fresh) .opt:hover{border-color:var(--accent)}}
 .opt b{display:block;font-size:1rem}
 .opt small{display:block;font-size:.84rem;color:var(--sub)}
 .opt.on{border-color:var(--accent);background:#fdf6f8}
@@ -71,7 +73,7 @@
     <p>10가지 질문으로 <b>휴양·관광·액티비티 취향</b>과<br>비행시간, 휴가, 떠나는 시기까지 따져 골라 드려요.</p>
     <ul class="types"><li>휴양</li><li>관광</li><li>액티비티</li></ul>
     <button type="button" class="btn wide" id="start">테스트 시작하기</button>
-    <p class="note">두 사람이 각자 해 보고 결과를 비교해 보세요. 약 2분 걸려요.</p>
+    <p class="note">혼자 해도 되고, 둘이 각자 해 본 뒤 결과를 나란히 보면 더 재밌어요. 약 2분 걸려요.</p>
   </section>
 
   <section class="box" id="quiz" hidden>
@@ -258,6 +260,7 @@
     $("q").textContent = Q.q; $("qsub").textContent = Q.s || ""; $("qsub").hidden = !Q.s;
     $("back").disabled = at === 0;
     $("opts").innerHTML = Q.o.map(function (o, i) { return '<button type="button" class="opt' + (ans[at] === i ? " on" : "") + '" data-i="' + i + '"><b>' + esc(o[0]) + "</b>" + (o[1] ? "<small>" + esc(o[1]) + "</small>" : "") + "</button>"; }).join("");
+    $("opts").classList.add("fresh");
   }
   function calc() {
     var sc = {}, ax = { R: 0, T: 0, A: 0 }, axn = 0, season = -1;
@@ -303,6 +306,7 @@
   }
   $("start").addEventListener("click", function () { at = 0; ans = []; render(); show("quiz"); });
   $("back").addEventListener("click", function () { if (at > 0) { at--; render(); } });
+  $("opts").addEventListener("mousemove", function () { this.classList.remove("fresh"); });
   $("opts").addEventListener("click", function (e) {
     var b = e.target.closest(".opt"); if (!b) return;
     ans[at] = +b.dataset.i;
