@@ -166,9 +166,10 @@
     cursor:pointer;
     transition:all .12s ease;
   }
-  .option:hover{
+  /* 휴대폰은 누른 자리에 hover 가 남아서, 마우스가 있을 때만 테두리를 칠해요 */
+  @media (hover:hover){html:not(.nohover) .option:hover{
     border-color:var(--accent);
-  }
+  }}
   .option.selected{
     background:var(--pastel);
     border-color:var(--accent);
@@ -708,5 +709,6 @@ function sumTxt(){return "나의 결혼 우선순위 테스트 결과: " + LR.to
 });
 
 </script>
+<script>/* 누른 자리에 hover 모양이 남아 다음 질문 답이 골라진 것처럼 보이지 않게, 누른 뒤 마우스를 다시 움직이기 전까지 hover 를 꺼 둬요 */(function(){var r=document.documentElement,at=0;document.addEventListener("click",function(){r.classList.add("nohover");at=Date.now()},true);document.addEventListener("mousemove",function(){if(at&&Date.now()-at>250){r.classList.remove("nohover");at=0}})})();</script>
 </body>
 </html>
