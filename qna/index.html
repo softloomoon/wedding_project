@@ -241,7 +241,8 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
       const asAdmin = !!(document.getElementById("casadmin") && document.getElementById("casadmin").checked);
       const res = await Q.api("/questions/" + id + "/comments", { method: "POST", headers: asAdmin ? { "X-Admin-Key": Q.adminKey() } : undefined, body: {
         body: text, website: cf.website.value, elapsed: guard ? Date.now() - guard.openedAt : 0, turnstile: guard ? guard.token() : "" } });
-      if (!res.ok && res.reason === "unauthorized"){ busy = false; cs.textContent = "의견 등록하기"; say("관리자 비밀번호가 바뀌었어요. 관리자 페이지에서 다시 로그인해 주세요.", "err"); upd(); return; }
+      if (!res.ok && res.reason === "unauthorized"){ try { localStorage.removeItem("wp-admin-key"); } catch (e) {} busy = false; cs.textContent = "의견 등록하기"; say("관리자 비밀번호가 바뀌었어요. 관리자 페이지에서 다시 로그인해 주세요.", "err"); upd(); return; }
+      if (!res.ok && res.reason === "too_many_attempts"){ busy = false; cs.textContent = "의견 등록하기"; say("관리자 비밀번호 확인이 잠시 막혔어요. 잠시 후 다시 시도하거나, 운영자 체크를 끄고 일반 의견으로 남겨 주세요.", "err"); upd(); return; }
       busy = false; cs.textContent = "의견 등록하기";
       if (guard) guard.reset();
       if (!res.ok){ say(Q.msgFor(res.reason), "err"); upd(); return; }

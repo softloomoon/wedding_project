@@ -46,7 +46,7 @@ button.ok{background:var(--green)}
   <form class="card" id="login">
     <label for="key">관리자 비밀번호 (Cloudflare 의 ADMIN_KEY)</label>
     <div class="row" style="margin-top:6px"><input type="password" id="key" autocomplete="current-password"><button type="submit">들어가기</button></div>
-    <p class="mute" style="margin:6px 0 0">이 기기에서 로그인 상태가 유지되고, 질문방에서 <b>운영자로 의견</b>을 남길 수 있어요. 공용 컴퓨터에서는 다 쓰고 '나가기'를 눌러 주세요.</p>
+    <p class="mute" style="margin:6px 0 0">이 기기에서 12시간 동안 로그인 상태가 유지되고, 질문방에서 <b>운영자로 의견</b>을 남길 수 있어요. 공용 컴퓨터에서는 다 쓰고 '나가기'를 눌러 주세요.</p>
     <p class="msg warn" id="lmsg"></p>
   </form>
 
@@ -66,8 +66,20 @@ button.ok{background:var(--green)}
 </div>
 <script>
 (() => {
-  let KEY = "";
-  try { KEY = localStorage.getItem("wp-admin-key") || ""; } catch (e) {}
+  /* 관리자 비밀번호는 만료 시각과 함께 저장해요 (12시간). 예전 형식(평문)이나 만료된 값은 버려요. */
+  const ADMIN_TTL_MS = 12 * 60 * 60 * 1000;
+  function loadAdminKey(){
+    try {
+      const raw = localStorage.getItem("wp-admin-key");
+      if (!raw) return "";
+      const v = JSON.parse(raw);
+      if (!v || typeof v.k !== "string" || !(v.exp > Date.now())){ localStorage.removeItem("wp-admin-key"); return ""; }
+      return v.k;
+    } catch (e) { try { localStorage.removeItem("wp-admin-key"); } catch (_) {} return ""; }
+  }
+  function saveAdminKey(k){ try { localStorage.setItem("wp-admin-key", JSON.stringify({ k, exp: Date.now() + ADMIN_TTL_MS })); } catch (e) {} }
+  function clearAdminKey(){ try { localStorage.removeItem("wp-admin-key"); } catch (e) {} }
+  let KEY = loadAdminKey();
   const view = document.getElementById("view"), panel = document.getElementById("panel"), login = document.getElementById("login");
   const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const date = ts => new Date(ts).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
@@ -80,14 +92,15 @@ button.ok{background:var(--green)}
   let tab = "pending";
   async function enter(){
     const r = await api("questions?status=pending&limit=1");
-    if (r.status === 401){ document.getElementById("lmsg").textContent = "비밀번호가 맞지 않아요."; return false; }
+    if (r.status === 401){ clearAdminKey(); KEY = ""; document.getElementById("lmsg").textContent = "비밀번호가 맞지 않아요."; return false; }
+    if (r.status === 429){ const min = Math.max(1, Math.ceil((r.retryAfter || 900) / 60)); document.getElementById("lmsg").textContent = "비밀번호를 여러 번 틀려서 잠시 막혔어요. 약 " + min + "분 뒤에 다시 시도해 주세요."; return false; }
     if (r.status === 503){ document.getElementById("lmsg").textContent = "Cloudflare 에 ADMIN_KEY 시크릿이 아직 없어요. README 의 설정 방법을 확인해 주세요."; return false; }
     if (!r.items){ document.getElementById("lmsg").textContent = "서버에 연결하지 못했어요."; return false; }
-    try { localStorage.setItem("wp-admin-key", KEY); } catch (e) {}
+    saveAdminKey(KEY);
     login.hidden = true; panel.hidden = false; show(); return true;
   }
   login.addEventListener("submit", e => { e.preventDefault(); KEY = document.getElementById("key").value; enter(); });
-  document.getElementById("logout").onclick = () => { try { localStorage.removeItem("wp-admin-key"); } catch (e) {} KEY = ""; panel.hidden = true; login.hidden = false; };
+  document.getElementById("logout").onclick = () => { clearAdminKey(); KEY = ""; panel.hidden = true; login.hidden = false; };
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b)); show(); });
 
   async function show(){
@@ -134,7 +147,10 @@ button.ok{background:var(--green)}
           (f.message ? '<p class="mute" style="margin:0">남긴 말</p><p class="body m"></p>' : '') +
           (f.shot ? '<a class="shot" target="_blank"><img alt="캡처" style="max-width:240px;border:2px solid var(--line);border-radius:10px;display:block;margin:6px 0"></a>' : '') +
           '<div class="acts"></div>';
-        const a = d.querySelector(".meta a"); a.href = f.page; a.textContent = f.page;
+        const a = d.querySelector(".meta a");
+        /* 이미 저장된 옛 값 방어: 우리 사이트 안의 상대경로만 링크로 걸어요 */
+        a.href = (typeof f.page === "string" && f.page.startsWith("/") && !f.page.startsWith("//")) ? f.page : "/";
+        a.textContent = f.page; a.rel = "noopener";
         if (f.section) d.querySelector(".sec").textContent = f.section;
         if (f.quote) d.querySelector(".q").textContent = f.quote;
         if (f.message) d.querySelector(".m").textContent = f.message;
