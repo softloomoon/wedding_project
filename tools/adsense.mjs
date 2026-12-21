@@ -12,6 +12,9 @@ if (!remove && !/^pub-\d{10,20}$/.test(arg)) { console.error("게시자 ID를 pu
 const re = /\n?<!--adsense-->[\s\S]*?<!--\/adsense-->/;
 const tag = remove ? "" : `\n<!--adsense--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${arg}" crossorigin="anonymous"></script><!--/adsense-->`;
 const skip = new Set(["node_modules", ".git", "tools", "apps-script", ".wrangler"]);
+/* 광고를 넣지 않는 페이지: 글이 거의 없는 검색 화면과 404 화면, 그리고 테스트 안쪽 화면(?embed=1 로 테스트 주소의 iframe 안에 들어가요).
+   테스트 주소 바깥 화면에 이미 광고 코드가 있어서, 안쪽 화면에도 넣으면 같은 화면에 두 번 들어가요. */
+const NO_ADS = new Set(["search", "values", "test3", "balance", "mbti", "dress", "saju", "saju/2027", "saju/couple", "saju/wedding-day"].map((d) => path.join(ROOT, d, "index.html")).concat(path.join(ROOT, "404.html")));
 let n = 0;
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -22,7 +25,7 @@ let n = 0;
       let s = fs.readFileSync(f, "utf8");
       if (!s.includes("</head>")) continue;
       const t = s.replace(re, "");
-      const out = remove ? t : t.replace("</head>", `${tag.trimStart()}\n</head>`);
+      const out = remove || NO_ADS.has(f) ? t : t.replace("</head>", `${tag.trimStart()}\n</head>`);
       if (out !== s) { fs.writeFileSync(f, out); n++; }
     }
   }
