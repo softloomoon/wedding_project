@@ -86,7 +86,16 @@
     add(k, v) { try { const a = store.get(k); if (!a.includes(v)) { a.push(v); localStorage.setItem(k, JSON.stringify(a.slice(-500))); } } catch (e) {} },
   };
   /* 관리자 페이지에 로그인한 기기에서만 저장돼 있어요 (운영자 의견용) */
-  const adminKey = () => { try { return localStorage.getItem("wp-admin-key") || ""; } catch (e) { return ""; } };
+  /* 관리자 페이지에 로그인한 기기에서만, 만료(12시간) 전까지만 저장돼 있어요 (운영자 의견용) */
+  const adminKey = () => {
+    try {
+      const raw = localStorage.getItem("wp-admin-key");
+      if (!raw) return "";
+      const v = JSON.parse(raw);
+      if (!v || typeof v.k !== "string" || !(v.exp > Date.now())){ localStorage.removeItem("wp-admin-key"); return ""; }
+      return v.k;
+    } catch (e) { return ""; }
+  };
   const qnaBase = () => (location.pathname.indexOf("/qna/") > -1 ? "./" : "qna/");
 
   /* 질문 목록 한 줄 */

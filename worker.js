@@ -117,6 +117,29 @@ export class QuestionBoard extends DurableObject {
   }
   hit(key, kind) { this.sql.exec("INSERT INTO qna_rate (key, kind, at) VALUES (?, ?, ?)", key, kind, Date.now()); }
 
+  /* 관리자 비밀번호 실패 제한: 같은 접속자가 15분 안에 10번 틀리면 그 뒤로는 429로 막아요.
+     기존 qna_rate 표를 그대로 써서 스키마 변경이 없어요. */
+  adminFailState(key) {
+    const now = Date.now(), WINDOW = 15 * 60 * 1000, MAX = 10;
+    this.sql.exec("DELETE FROM qna_rate WHERE kind = 'admin-fail' AND at < ?", now - WINDOW);
+    const rows = this.rows("SELECT at FROM qna_rate WHERE key = ? AND kind = 'admin-fail' ORDER BY at ASC", key);
+    if (rows.length < MAX) return { locked: false, fails: rows.length };
+    return { locked: true, fails: rows.length, retryAfter: Math.max(1, Math.ceil((rows[0].at + WINDOW - now) / 1000)) };
+  }
+  adminFailHit(key) { this.hit(key, "admin-fail"); }
+  adminFailClear(key) { this.sql.exec("DELETE FROM qna_rate WHERE key = ? AND kind = 'admin-fail'", key); }
+
+  /* 초대 코드 조회 실패 제한: 같은 접속자가 1시간 안에 30번 틀리면 그 뒤 실패 응답을 429로 바꿔요.
+     맞는 코드를 넣은 조회는 막지 않아요 (코드를 아는 것 자체가 열쇠라서요). */
+  pairMissState(key) {
+    const now = Date.now(), WINDOW = 60 * 60 * 1000, MAX = 30;
+    this.sql.exec("DELETE FROM qna_rate WHERE kind = 'pair-miss' AND at < ?", now - WINDOW);
+    const rows = this.rows("SELECT at FROM qna_rate WHERE key = ? AND kind = 'pair-miss' ORDER BY at ASC", key);
+    if (rows.length < MAX) return { limited: false };
+    return { limited: true, retryAfter: Math.max(1, Math.ceil((rows[0].at + WINDOW - now) / 1000)) };
+  }
+  pairMissHit(key) { this.hit(key, "pair-miss"); }
+
   listQuestions(sort, limit, offset) {
     const order = sort === "popular"
       ? "(last_activity > ?) DESC, comment_count DESC, views DESC, id DESC"
@@ -189,8 +212,14 @@ export class QuestionBoard extends DurableObject {
     return { ok: false, reason: "busy" };
   }
   pairGet(code) {
-    const r = this.first("SELECT code, a, b FROM values_pairs WHERE code = ?", code);
-    return r ? { code: r.code, a: JSON.parse(r.a), b: r.b ? JSON.parse(r.b) : null } : null;
+    const r = this.first("SELECT code, a, b, created_at FROM values_pairs WHERE code = ?", code);
+    if (!r) return null;
+    /* 조회할 때도 6개월 만료를 확인해요 (정리 전이라도 지난 코드는 읽히지 않게) */
+    if (r.created_at < Date.now() - 183 * DAY) {
+      this.sql.exec("DELETE FROM values_pairs WHERE code = ?", code);
+      return null;
+    }
+    return { code: r.code, a: JSON.parse(r.a), b: r.b ? JSON.parse(r.b) : null };
   }
   pairSetB(code, b) {
     const r = this.first("SELECT b FROM values_pairs WHERE code = ?", code);
@@ -394,10 +423,45 @@ export class QuestionBoard extends DurableObject {
 }
 
 /* ───────── 도우미 ───────── */
-const json = (data, status = 200) =>
+/* 보안 헤더. CSP는 인라인 스크립트가 많아 처음에는 Report-Only로 관찰하고,
+   위반이 정리되면 "content-security-policy"로 바꿔 강제 적용해요. (_headers와 함께 바꿔 주세요)
+   홈이 테스트를 같은 출처 iframe으로 띄우므로 frame-ancestors는 'self'예요. */
+const CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://challenges.cloudflare.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com https://cloudflareinsights.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com",
+  "worker-src 'self' blob:",
+  "media-src 'self' data: blob:",
+  "manifest-src 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+const CSP_HEADER = "content-security-policy-report-only";
+const SEC_HTML = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  "x-frame-options": "SAMEORIGIN",
+  "cross-origin-opener-policy": "same-origin-allow-popups",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  [CSP_HEADER]: CSP,
+};
+const SEC_API = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "content-security-policy": "default-src 'none'; sandbox",
+};
+const json = (data, status = 200, extraHeaders) =>
   new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...SEC_API, ...(extraHeaders || {}) },
   });
 
 const html = (title, bodyHtml, status = 200) =>
@@ -408,7 +472,8 @@ main{max-width:520px;margin:48px auto;padding:28px;background:#fffaf2;border:2px
 h1{font-size:1.4rem;margin:0 0 12px}p{margin:0 0 14px}blockquote{margin:0 0 18px;padding:12px 16px;background:#f8efe2;border-radius:12px;white-space:pre-wrap}
 button,a.btn{display:inline-block;border:0;border-radius:999px;background:#a3265c;color:#fff;font:inherit;font-weight:700;padding:10px 22px;cursor:pointer;text-decoration:none}
 a{color:#a3265c}</style></head><body><main>${bodyHtml}</main></body></html>`,
-    { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
+    /* 승인·숨기기 링크 토큰이 Referer로 새지 않게 no-referrer로 덮어요 */
+    { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SEC_HTML, "referrer-policy": "no-referrer" } }
   );
 
 function esc(t) {
@@ -440,6 +505,36 @@ function same(a, b) {
   return r === 0;
 }
 const reviewOn = (env) => String(env.REVIEW_QUESTIONS || "").toLowerCase() === "true" && !!env.ADMIN_KEY;
+
+/* 관리자 비밀번호 검사 + 실패 제한.
+   잠긴 동안에는 맞는 비밀번호도 429예요 (잠금 상태가 비밀번호 정오를 알려주지 않게). */
+async function checkAdmin(request, env, board) {
+  if (!env.ADMIN_KEY) return { ok: false, status: 503, reason: "admin_key_not_set" };
+  const key = await visitorKey(request, env);
+  const st = await board.adminFailState(key);
+  if (st.locked) return { ok: false, status: 429, reason: "too_many_attempts", retryAfter: st.retryAfter };
+  if (!same(request.headers.get("x-admin-key") || "", env.ADMIN_KEY)) {
+    await board.adminFailHit(key);
+    return { ok: false, status: 401, reason: "unauthorized" };
+  }
+  await board.adminFailClear(key); /* 성공하면 실패 기록 초기화 */
+  return { ok: true };
+}
+const adminFailResponse = (r) =>
+  json({ ok: false, reason: r.reason, ...(r.retryAfter ? { retryAfter: r.retryAfter } : {}) },
+       r.status, r.retryAfter ? { "retry-after": String(r.retryAfter) } : undefined);
+
+/* 피드백 page 값은 우리 사이트 안의 상대경로만 허용해요.
+   '@evil.com' 같은 값을 운영자 메일 링크에 붙이면 외부 사이트로 가는 링크가 되기 때문이에요. */
+function safePagePath(v, origin) {
+  const s = String(v == null ? "" : v).trim().slice(0, 200);
+  if (!s.startsWith("/") || s.startsWith("//")) return "/";
+  if (/[\s\\<>"'`\u0000-\u001f\u007f]/.test(s)) return "/";
+  let u;
+  try { u = new URL(s, origin); } catch (e) { return "/"; }
+  if (u.origin !== origin) return "/";
+  return (u.pathname + u.search + u.hash).slice(0, 200);
+}
 
 async function sendMail(env, to, subject, body) {
   if (!env.MAIL_WEBHOOK_URL || !env.MAIL_SECRET || !to) return false;
@@ -984,7 +1079,7 @@ function ssrItem(q) {
   return `<li class="qn-item${q.is_notice ? " is-notice" : ""}"><a href="/qna/?id=${q.id}"><p class="qn-q">${q.is_notice ? '<span class="qn-badge">공지</span> ' : '<span class="qn-mark">Q.</span> '}${q.is_admin ? '<span class="qn-badge qn-admin">운영자 질문</span> ' : ""}<span class="qn-text">${esc(q.title || q.body)}</span></p>${ex}<p class="qn-meta">${q.is_notice || q.is_admin ? "운영자" : "익명 질문자"}<span>의견 ${q.comment_count || 0}개</span><span>조회 ${q.views || 0}</span><span>${ymd(q.created_at)}</span></p></a></li>`;
 }
 const between = (page, name, html) => page.replace(new RegExp(`<!--ssr:${name}-->[\\s\\S]*?<!--/ssr:${name}-->`), `<!--ssr:${name}-->${html}<!--/ssr:${name}-->`);
-const htmlRes = (page) => new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+const htmlRes = (page, extraHeaders) => new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", ...SEC_HTML, ...(extraHeaders || {}) } });
 function setMeta(page, title, desc, url) {
   return page
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
@@ -1036,14 +1131,15 @@ async function qnaPage(env, url, board) {
   let page = await res.text();
   const id = Number(url.searchParams.get("id"));
   const noindex = (p) => p.replace("</head>", '<meta name="robots" content="noindex">\n</head>');
-  if (url.searchParams.get("manage")) return htmlRes(noindex(page));
+  /* 관리 링크 토큰이 주소에 있어 Referer로 새지 않게 해요 */
+  if (url.searchParams.get("manage")) return htmlRes(noindex(page), { "referrer-policy": "no-referrer" });
   try {
     if (id) {
       const d = await board.getQuestion(id);
       /* 없거나 지워진 질문은 진짜 404로 보내요 (빈 페이지를 200으로 보내면 Search Console 이 "Soft 404" 로 잡아요) */
       if (!d) {
         page = page.replace('<main id="main" aria-live="polite"></main>', '<main id="main" aria-live="polite"><a class="back" href="./">← 질문 목록</a><article class="qn-card"><h1 class="qn-title">질문을 찾을 수 없어요</h1><p>삭제되었거나 주소가 잘못된 질문이에요.</p></article></main>');
-        return new Response(noindex(page), { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+        return new Response(noindex(page), { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", ...SEC_HTML } });
       }
       const q = d.question;
       const comments = d.comments.map((c) => `<li class="qn-comment"><p class="qn-meta">${c.is_admin ? '<span class="qn-badge qn-admin">운영자</span>' : "익명"}<span>${ymd(c.created_at)}</span></p><p>${c.is_admin ? paraLinks(c.body) : para(c.body)}</p></li>`).join("");
@@ -1080,14 +1176,14 @@ async function sitemap(url, board) {
   const salts = (p) => [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${p}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${p}"/>`)).join("");
   if (false) for (const sl in LANG_SLUGS) for (const p of INTL_STATIC) intl.push(u(`/${sl}${p}`, 0, salts(p)));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0)).join("\n")}\n${intl.join("\n")}\n${qs.filter((q) => (q.comment_count || 0) >= QNA_INDEX_MIN).map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
-  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" } });
 }
-const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8", "x-content-type-options": "nosniff" } });
 /* 애드센스 승인 후: Cloudflare 변수 ADSENSE_PUB_ID 에 "pub-1234567890123456" 형식으로 넣으면 /ads.txt 가 자동으로 생겨요 */
 const adsTxt = (env) => {
   const id = String(env.ADSENSE_PUB_ID || "").trim().replace(/^ca-/, "");
-  if (!/^pub-\d{10,20}$/.test(id)) return new Response("ads.txt not configured\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
-  return new Response(`google.com, ${id}, DIRECT, f08c47fec0942fa0\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+  if (!/^pub-\d{10,20}$/.test(id)) return new Response("ads.txt not configured\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "x-content-type-options": "nosniff" } });
+  return new Response(`google.com, ${id}, DIRECT, f08c47fec0942fa0\n`, { headers: { "content-type": "text/plain; charset=utf-8", "x-content-type-options": "nosniff" } });
 };
 
 /* ───────── 대표 주소 ─────────
@@ -1132,15 +1228,16 @@ export default {
       const page = await testPage(request, env, url);
       if (page) return page;
       const res = await env.ASSETS.fetch(request);
+      /* 정적 자산 응답에도 보안 헤더를 붙여요 (_headers와 같은 값, 이미 있으면 그대로 둬요) */
+      const withSec = new Response(res.body, res);
+      for (const [k, v] of Object.entries(SEC_HTML)) if (!withSec.headers.has(k)) withSec.headers.set(k, v);
       /* 테스트 안쪽 화면(?embed=1)은 따로 검색 결과에 나오지 않게 해요 (내용이 얇아 Search Console 이 "Soft 404" 로 잡아요).
          indexifembedded 라서 본 테스트 주소의 iframe 안에서는 그대로 읽혀요.
          구글이 바뀐 게 없는지 물어볼 때(304)에도 같이 붙여요. 테스트 안쪽 화면 파일에도 같은 robots 메타 태그가 있어요. */
       if (url.searchParams.has("embed") && res.status < 400) {
-        const r = new Response(res.body, res);
-        r.headers.set("X-Robots-Tag", "noindex, indexifembedded");
-        return r;
+        withSec.headers.set("X-Robots-Tag", "noindex, indexifembedded");
       }
-      return res;
+      return withSec;
     }
 
     const origin = url.origin;
@@ -1164,11 +1261,11 @@ export default {
       const shot = d && typeof d.shot === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.shot) && d.shot.length <= LIMITS.feedback.shot ? d.shot : null;
       if (!lang || !(message || quoteTxt || shot)) return json({ ok: false, reason: "bad_request" }, 400);
       if (str(d.hp, 10)) return json({ ok: true }); /* 자동 등록 함정 칸 */
-      const f = { lang, page: str(d.page, 200) || "/", section: str(d.section, 120), quote: quoteTxt, message, shot };
+      const f = { lang, page: safePagePath(d.page, origin), section: str(d.section, 120), quote: quoteTxt, message, shot };
       const r = await board.addFeedback(await visitorKey(request, env), f);
       if (!r.ok) return json(r, 429);
       if (env.ADMIN_EMAIL) {
-        ctx.waitUntil(sendMail(env, env.ADMIN_EMAIL, `[웨딩 프로젝트] 외국어판 알림 #${r.id} (${lang}) ${f.page}`,
+        ctx.waitUntil(sendMail(env, env.ADMIN_EMAIL, `[웨딩 프로젝트] 외국어판 알림 #${r.id} (${lang}) ${f.page.replace(/[\r\n]+/g, " ").slice(0, 80)}`,
           mailWrap(`<p><b>외국어판(${esc(lang)})에서 어색한 글을 알려 줬어요.</b></p><p>페이지: <a href="${origin}${esc(f.page)}">${esc(f.page)}</a>${f.section ? "<br>위치: " + esc(f.section) : ""}<br>캡처: ${shot ? "있음 (관리자 페이지에서 보기)" : "없음"}</p>${f.quote ? '<p style="color:#6e5660">고른 글</p>' + quote(f.quote) : ""}${message ? '<p style="color:#6e5660">남긴 말</p>' + quote(message) : ""}<p><a href="${origin}/qna/admin.html">관리자 페이지 → 외국어판 알림</a></p>`)));
       }
       return json({ ok: true });
@@ -1214,9 +1311,16 @@ export default {
       const code = m0[1].toUpperCase();
       if (!PAIR_CODE.test(code)) return json({ ok: false, reason: "not_found" }, 404);
       const data = await board.pairGet(code);
-      if (method === "GET" && !m0[2]) return data ? json({ ok: true, data }) : json({ ok: false, reason: "not_found" }, 404);
+      if (!data) {
+        /* 없는 코드 조회만 세요. 맞는 코드 조회는 막지 않아요. */
+        const key = await visitorKey(request, env);
+        const st = await board.pairMissState(key);
+        if (st.limited) return json({ ok: false, reason: "too_many_attempts", retryAfter: st.retryAfter }, 429, { "retry-after": String(st.retryAfter) });
+        await board.pairMissHit(key);
+        return json({ ok: false, reason: "not_found" }, 404);
+      }
+      if (method === "GET" && !m0[2]) return json({ ok: true, data });
       if (method === "POST" && m0[2]) {
-        if (!data) return json({ ok: false, reason: "not_found" }, 404);
         const b = pairBody(await readJson(request), "b");
         if (!b) return json({ ok: false, reason: "bad_request" }, 400);
         const r = await board.pairSetB(code, b);
@@ -1296,8 +1400,13 @@ export default {
       const body = clean(d.body);
       /* 운영자 의견: 관리자 비밀번호(X-Admin-Key)가 맞으면 '운영자'로 표시되고 스팸 검사·연속 등록 제한을 건너뜁니다 */
       const adminHdr = request.headers.get("x-admin-key");
-      const admin = !!(adminHdr && env.ADMIN_KEY && same(adminHdr, env.ADMIN_KEY));
-      if (adminHdr && !admin) return json({ ok: false, reason: "unauthorized" }, 401);
+      let admin = false;
+      if (adminHdr) {
+        /* 여기도 비밀번호 대입 경로라 관리자 API와 같은 실패 제한을 걸어요 */
+        const auth = await checkAdmin(request, env, board);
+        if (!auth.ok) return adminFailResponse(auth);
+        admin = true;
+      }
       if (body.length < LIMITS.comment.min || body.length > (admin ? 2000 : LIMITS.comment.max)) return json({ ok: false, reason: "length" }, 400);
       if (!admin) {
         const spam = await spamCheck(env, request, d, body);
@@ -1397,8 +1506,8 @@ export default {
 
     /* 관리자 API: X-Admin-Key 헤더가 ADMIN_KEY 와 같아야 합니다 */
     if (path.startsWith("/api/admin/")) {
-      if (!env.ADMIN_KEY) return json({ ok: false, reason: "admin_key_not_set" }, 503);
-      if (!same(request.headers.get("x-admin-key") || "", env.ADMIN_KEY)) return json({ ok: false, reason: "unauthorized" }, 401);
+      const auth = await checkAdmin(request, env, board);
+      if (!auth.ok) return adminFailResponse(auth);
       const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get("limit"), 10) || 50));
       const offset = Math.max(0, parseInt(url.searchParams.get("offset"), 10) || 0);
       if (path === "/api/admin/questions" && method === "GET") {
