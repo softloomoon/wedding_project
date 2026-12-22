@@ -98,6 +98,12 @@ window.WP_POSTS = [
     date: "2026.12.5", read: "약 7분",
   },
   {
+    id: "contract-cancel", path: "/info/contract-cancel/", tag: "계약 해지·환불", icon: "🧾",
+    title: "웨딩홀·스드메 계약 해지·환불, 위약금 기준 총정리",
+    desc: "웨딩홀 취소 위약금(예식 150일 전부터 당일까지), 스드메 계약 해지 환불 기준, 환불 요청 문구와 1372 상담까지 소비자분쟁해결기준으로 정리했어요.",
+    date: "2026.12.22", read: "약 7분",
+  },
+  {
     id: "snap", path: "/info/snap/", tag: "본식 스냅", icon: "📸",
     title: "본식 스냅·영상, 어떻게 고를까?",
     desc: "원판과 스냅의 차이, 본식 촬영 종류, 작가 고를 때 볼 것, 외부 업체 반입 확인, 당일 촬영 준비까지 정리했어요.",
@@ -309,7 +315,7 @@ window.WP_POSTS = [
 window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "checklist-6months", "budget", "health-check", "conflict", "burnout"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "yemul-yedan"] },
-  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "sdm", "snap"] },
+  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "sdm", "contract-cancel", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-timing", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["ceremony", "speech", "wedding-day-items", "wedding-roles", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "newlywed-support", "honsu", "honeymoon", "registration"] },
