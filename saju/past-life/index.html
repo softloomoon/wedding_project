@@ -24,8 +24,6 @@
 .types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 16px;padding:0;list-style:none}
 .types li{font-size:.84rem;font-weight:700;padding:2px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
 .actions{display:grid;gap:10px;margin-top:24px}
-.next{margin-top:18px;padding:16px;border:2px dashed var(--line);border-radius:18px;background:#fffaf2;text-align:center}
-.next p{margin:0 0 10px;font-weight:700}
 .fine{margin-top:18px;font-size:.82rem;color:var(--sub);text-align:center}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
 .tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
@@ -66,8 +64,9 @@ document.getElementById("start").onclick=function(){
  +'<div class="sec"><h3><span class="n">2</span>지금 삶에 남은 흔적</h3><div class="card"><p>'+r.g+'</p></div></div>'
  +'<div class="sec"><h3><span class="n">3</span>연애와 결혼에서는</h3><div class="card"><p>전생 이야기의 핵심은 직업 자체보다 사람을 대하는 방식이에요. 위 해설에서 반복되는 태도—생각하는 방식, 챙기는 방식, 결정하는 방식—가 지금 연애에서도 그대로 드러나기 쉬워요. 배우자와 다툴 때 이 습관이 장점으로 작동하는지, 반대로 고집으로 굳어지는지 살펴보면 관계를 이해하는 단서가 됩니다.</p></div></div>'
  +'<div class="sec"><h3><span class="n">4</span>이번 생의 조언</h3><div class="card"><p>'+r.c+'</p></div></div>'
- +'<div class="next"><p>내 사주에 맞는 배우자도 궁금하다면</p><a class="btn sm" href="/saju/" target="_top">결혼 사주 보러 가기</a></div>'
- +'<div class="actions"><button type="button" class="btn ghost wide" onclick="location.reload()">다시 해 보기</button></div>'
+ +'<div class="actions"><button type="button" class="btn ghost" id="again" onclick="location.reload()">다시 해 보기</button></div>'
+ +'<div class="next"><p>내 사주에 맞는 배우자도 궁금하다면?</p><a class="btn sm" href="/saju/" target="_top" aria-label="결혼 사주 보러 가기">보러 가기</a></div>'
+ +'<div class="next"><p>카드 세 장으로 보는 우리 연애·결혼 흐름은?</p><a class="btn sm" href="/tarot/" target="_top" aria-label="타로 테스트 보러 가기">보러 가기</a></div>'
  +'<p class="fine">이 테스트는 재미로 보는 이야기예요. 실제 전생이나 사주 감정을 뜻하지 않으며, 입력한 날짜는 저장하지 않아요.</p>';
  el.hidden=false;window.scrollTo(0,0);
 };
