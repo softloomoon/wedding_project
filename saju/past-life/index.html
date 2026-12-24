@@ -31,7 +31,7 @@
 .tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
 .tcard.on{background:#fffaf2;color:var(--ink);font-size:.8rem;font-weight:700;padding:6px;text-align:center}
 input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
-.heroimg{width:100%;border-radius:18px;margin:14px 0;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
+.heroimg{width:100%;max-width:360px;height:auto;border-radius:18px;margin:14px auto 4px;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
 </head>
 <body>
 <div class="app">
@@ -40,7 +40,6 @@ input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;bo
     <h1>전생의 나는<br>누구였을까?</h1>
     <img class="heroimg" src="/saju/past-life/hero.svg" alt="수정구슬 안에 비친 전생의 모습 일러스트">
     <p>생년월일을 넣으면 전생의 모습과 지금 삶에 남은 흔적을 재미로 풀어 드려요.</p><div class="card basis"><p><b>어떻게 정해지나요?</b> 실제 사주 명식이나 전생 기록을 조회하는 테스트는 아니에요. 입력한 생년월일 숫자를 일정한 방식으로 계산해 열두 가지 전생 이야기 중 하나와 연결하는 재미용 방식이에요. 같은 날짜를 넣으면 항상 같은 결과가 나오도록 만들었어요.</p><p>그래서 결과를 운명처럼 믿기보다, 지금 내 성향과 닮은 부분을 찾아보는 이야기로 읽어 주세요.</p></div>
-    <ul class="types"><li>선비</li><li>상인</li><li>약초꾼</li><li>화원</li><li>장수</li><li>주막 주인</li><li>시인</li><li>뱃사람</li><li>농부</li><li>대장장이</li><li>궁녀</li><li>스님</li></ul>
     <div class="form"><input type="date" id="birth" aria-label="생년월일"><button type="button" class="btn wide" id="start">전생 보러 가기</button><p class="note">생년월일은 이 화면 안에서만 계산해요.</p></div>
   </section>
   <section class="box" id="quiz" hidden>
