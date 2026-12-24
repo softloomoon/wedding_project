@@ -43,7 +43,7 @@
 .resultcards img{width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:12px;border:2px solid #c9a45c;display:block}
 .resultcards figcaption{margin-top:6px;font-size:.85rem;font-weight:700}
 input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
-.heroimg{width:100%;border-radius:18px;margin:14px 0;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
+.heroimg{width:100%;max-width:360px;height:auto;border-radius:18px;margin:14px auto 4px;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
 </head>
 <body>
 <div class="app">
@@ -52,7 +52,6 @@ input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;bo
     <h1>카드 세 장으로<br>보는 오늘의 흐름</h1>
     <img class="heroimg" src="/tarot/hero.svg" alt="태양 달 연인 타로 카드 일러스트">
     <p>마음이 끌리는 카드 세 장을 골라 보세요. 지금의 마음과 다가오는 흐름, 조언을 읽어 드려요.</p><div class="card basis"><p><b>왜 세 장인가요?</b> 한 장만 뽑으면 좋고 나쁨으로만 읽히기 쉬워요. 그래서 첫 장은 지금의 마음, 둘째 장은 다가오는 흐름, 셋째 장은 조언으로 나눠 읽어요. 같은 카드라도 어느 자리에 놓였는지에 따라 읽는 방향이 달라져요.</p><p>카드는 정해진 운명을 알려 주는 도구가 아니라, 지금 마음을 비춰 보는 거울로 읽어 주세요.</p></div>
-    <ul class="types"><li>태양</li><li>달</li><li>별</li><li>연인</li><li>운명의 수레바퀴</li></ul>
     <div class="actions"><button type="button" class="btn wide" id="startbtn">타로 시작하기</button></div>
     <div id="pickarea" hidden>
       <div class="guide"><p style="margin:0 0 6px"><b>먼저, 마음속으로 한 가지를 떠올려 주세요.</b></p><p style="margin:0">지금 가장 궁금한 연애나 결혼에 대한 질문을 생각하면서, 신중히 카드 세 장을 골라 주세요. 첫 장은 지금의 마음, 둘째 장은 다가오는 흐름, 셋째 장은 조언이에요. 고른 카드는 그 자리에서 뒤집혀 보여요.</p></div>
