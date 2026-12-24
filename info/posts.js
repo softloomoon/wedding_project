@@ -325,6 +325,18 @@ window.WP_POSTS = [
     desc: "상견례 전에 상대 부모님께 처음 인사드리는 날, 가는 시기와 선물, 옷차림, 받을 만한 질문과 대답, 다녀와서 보낼 인사까지 정리했어요.",
     date: "2026.12.17", read: "약 5분",
   },
+  {
+    id: "meeting-gift", path: "/info/meeting-gift/", tag: "상견례 선물", icon: "🧺",
+    title: "상견례 선물, 무엇을 어떻게 준비할까?",
+    desc: "상견례 선물을 꼭 해야 하는지, 양가가 먼저 맞출 것, 많이 고르는 선물과 고를 때 확인할 것, 건네는 때와 인사말까지 정리했어요.",
+    date: "2026.12.24", read: "약 5분",
+  },
+  {
+    id: "parents-allowance", path: "/info/parents-allowance/", tag: "부모님 용돈", icon: "💵",
+    title: "결혼 후 부모님 용돈, 얼마를 언제 드릴까?",
+    desc: "결혼 후 부모님 용돈을 매달 드릴지 날만 챙길지, 요즘 명절 용돈 평균, 양가 기준 맞추는 법, 1년 예산 세우기와 드리는 방법까지 정리했어요.",
+    date: "2026.12.24", read: "약 5분",
+  },
 ];
 
 /* 목록 그리기: current 를 주면 그 글은 '지금 보는 글'로 표시해요 */
@@ -332,12 +344,12 @@ window.WP_POSTS = [
    새 글을 쓰면 알맞은 단계의 ids 에 글 id 를 넣어 주세요. 어느 단계에도 없는 글은 맨 끝 '더 보기'에 모여요. */
 window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "checklist-6months", "budget", "health-check", "conflict", "burnout"] },
-  { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "yemul-yedan"] },
+  { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "meeting-gift", "yemul-yedan"] },
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "hall-tour-questions", "small-wedding", "sdm", "contract-cancel", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-timing", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["ceremony", "speech", "wedding-day-items", "wedding-roles", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "newlywed-support", "year-end-tax", "honsu", "honeymoon", "registration"] },
-  { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사, 부모님 선물, 첫 명절", ids: ["thanks-message", "parents-gift", "holiday"] }
+  { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사, 부모님 선물·용돈, 첫 명절", ids: ["thanks-message", "parents-gift", "holiday", "parents-allowance"] }
 ];
 window.WPStageGroups = function () {
   var posts = window.WP_POSTS || [], by = {}, used = {}, out = [];
