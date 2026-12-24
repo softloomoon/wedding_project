@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>크리스마스 선물 밸런스 게임 | 웨딩 프로젝트</title>
-<meta name="description" content="크리스마스 선물 밸런스 게임 12문항으로 알아보는 나의 선물 스타일. 실속 선물형, 로맨틱 선물형, 추억 선물형 가운데 나는 어디에 가까운지 알려 드려요.">
+<meta name="description" content="크리스마스 선물 밸런스 게임 16문항으로 알아보는 나의 선물 스타일. 실속 선물형, 로맨틱 선물형, 추억 선물형 가운데 나는 어디에 가까운지 알려 드려요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/saju/saju.css">
@@ -31,16 +31,16 @@
 .tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
 .tcard.on{background:#fffaf2;color:var(--ink);font-size:.8rem;font-weight:700;padding:6px;text-align:center}
 input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
-</style>
+.heroimg{width:100%;border-radius:18px;margin:14px 0;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
 </head>
 <body>
 <div class="app">
   <section class="box hero" id="intro">
     <span class="kicker">크리스마스 선물 밸런스 게임</span>
     <h1>크리스마스 선물,<br>당신의 선택은?</h1>
-    <div class="big" aria-hidden="true">🎄</div>
-    <p>12가지 선택으로 나의 선물 스타일을 알아봐요. 연인과 각자 해 보고 비교해 보세요.</p>
-    <ul class="types"><li>실속 선물형</li><li>로맨틱 선물형</li><li>추억 선물형</li></ul>
+    <img class="heroimg" src="/gift-balance/hero.svg" alt="크리스마스 선물을 고르는 커플 일러스트"><div class="big" aria-hidden="true">🎄</div>
+    <p>16가지 선택으로 나의 선물 스타일을 알아봐요. 연인과 각자 해 보고 비교해 보세요.</p>
+    <ul class="types"><li>실속 선물형</li><li>로맨틱 선물형</li><li>추억 선물형</li></ul><div class="card basis"><p><b>이 게임은 왜 만들었을까요?</b> 선물은 가격보다 “상대가 무엇을 소중히 여기는지”를 보여 주는 선택이에요. 그래서 물건의 종류만 묻지 않고 포장, 예산, 교환, 카드, 함께 쓰는 선물까지 나눠 물어요. 각 질문은 실속·로맨틱·추억 가운데 어느 가치를 먼저 두는지 확인하는 장치예요.</p><p>연인과 각자 해 보면, 서로 기대하는 선물이 왜 달랐는지 대화하기 좋아요.</p></div>
     <button type="button" class="btn wide" id="start">게임 시작하기</button><p class="note">약 2분 걸려요. 답은 저장하지 않아요.</p>
   </section>
   <section class="box" id="quiz" hidden>
@@ -54,7 +54,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;bo
 <script>
 
 function quiz(Q,R,extra){
- let i=0,score={};
+ let i=0,score={},chosen=[];
  const $=id=>document.getElementById(id);
  function show(){
    if(i>=Q.length){finish();return;}
@@ -65,7 +65,7 @@ function quiz(Q,R,extra){
    $("opts").innerHTML="";
    Q[i][1].forEach(o=>{
      const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o[0];
-     b.onclick=()=>{score[o[1]]=(score[o[1]]||0)+1;i++;show();};
+     b.onclick=()=>{score[o[1]]=(score[o[1]]||0)+1;chosen[i]={q:Q[i][0],a:o[0],k:o[1]};i++;show();};
      $("opts").appendChild(b);
    });
  }
@@ -74,20 +74,24 @@ function quiz(Q,R,extra){
    $("quiz").hidden=true;
    const key=Object.keys(R).sort((a,b)=>(score[b]||0)-(score[a]||0))[0];
    const r=R[key];
+   const mine=chosen.filter(c=>c&&c.k===key);
+   const total=Q.length;
+   const bars=Object.keys(R).map(k=>'<span>'+R[k].t+' '+(score[k]||0)+'점</span>').join('');
+   const basis='<div class="sec"><h3><span class="n">0</span>왜 이 결과가 나왔을까요?</h3><div class="card basis"><p>선물 선택에서 반복해서 드러난 가치가 결과를 정해요. 전체 '+total+'문항 중 이 유형에 해당하는 답을 '+mine.length+'개 골랐고, 다른 유형보다 많았어요. 아래 답들이 결과를 만든 근거예요.</p><div class="scorebar">'+bars+'</div><ul>'+mine.map(c=>'<li><b>'+c.q+'</b><br>→ '+c.a+'</li>').join('')+'</ul><p>점수가 비슷하게 나온 유형이 있다면, 그 모습도 함께 가지고 있다는 뜻이에요. 사람은 한 가지 유형으로만 설명되지 않으니까요.</p></div></div>';
    $("result").innerHTML='<div class="r-top"><span class="kick">결과</span><div class="big">'+r.e+'</div><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
-     +'<div class="sec"><h3><span class="n">1</span>자세히 보기</h3><div class="card"><p>'+r.d+'</p></div></div>'
+     +basis+'<div class="sec"><h3><span class="n">1</span>자세히 보기</h3><div class="card"><p>'+r.d+'</p></div></div>'
      +'<div class="sec"><h3><span class="n">2</span>이런 점이 강해요</h3><div class="card"><p>'+r.g+'</p></div></div>'
      +'<div class="sec"><h3><span class="n">3</span>조심하면 좋아요</h3><div class="card"><p>'+r.c+'</p></div></div>'
      +(extra||"")
      +'<div class="actions"><button type="button" class="btn ghost wide" onclick="location.reload()">다시 해 보기</button></div>'
-     +'<p class="fine">재미로 보는 테스트예요. 결과는 이 화면 안에서만 계산하고 저장하지 않아요.</p>';
+     +'<p class="fine">이 테스트는 재미와 자기 이해를 돕기 위한 것으로, 심리검사나 운세 감정을 대신하지 않아요. 결과는 고른 답의 경향을 보여 줄 뿐이며, 답은 이 화면 안에서만 계산하고 저장하지 않아요.</p>';
    $("result").hidden=false;
    window.scrollTo(0,0);
  }
  document.getElementById("start").onclick=show;
 }
 
-quiz([["크리스마스 선물, 둘 중 하나만 고른다면?", [["🎁 갖고 싶던 물건 딱 하나", "practical"], ["✈️ 둘만의 여행 티켓", "experience"]]], ["선물 포장은?", [["🎀 예쁘게 포장해서 서프라이즈", "romantic"], ["🛍️ 같이 가서 직접 고르기", "practical"]]], ["예산이 남으면?", [["🍽️ 맛있는 저녁 한 끼 더", "experience"], ["💌 손편지와 작은 꽃", "romantic"]]], ["상대가 준 선물이 취향과 다르면?", [["😊 마음이 중요하지, 잘 쓸게", "romantic"], ["🔄 솔직히 말하고 교환하기", "practical"]]], ["크리스마스 당일 계획은?", [["🏠 집에서 영화와 케이크", "romantic"], ["🎄 크리스마스 마켓 구경", "experience"]]], ["선물 고를 때 더 중요한 건?", [["💰 가격 대비 실용성", "practical"], ["💭 상대가 떠올릴 추억", "experience"]]], ["양말 같은 실용 선물, 받으면?", [["🧦 좋아, 필요했어", "practical"], ["🥲 조금 더 특별했으면", "romantic"]]], ["선물 이벤트는?", [["🎉 깜짝 등장 이벤트", "romantic"], ["📅 미리 약속하고 차분히", "practical"]]], ["둘이 함께 쓰는 선물이라면?", [["🛋️ 신혼집 가전·가구", "practical"], ["🎫 공연·전시 티켓", "experience"]]], ["선물에 카드가 없다면?", [["💌 아쉬워, 한마디가 중요해", "romantic"], ["🎁 선물만으로 충분해", "practical"]]], ["크리스마스 선물 예산은?", [["💸 정해 둔 예산 안에서", "practical"], ["✨ 특별한 날이니 조금 더", "experience"]]], ["가장 기억에 남는 선물은?", [["📸 함께한 시간과 사진", "experience"], ["💍 오래 간직하는 물건", "romantic"]]]],{"practical": {"e": "🧦", "t": "실속 선물형", "s": "필요한 것을 정확히 챙기는 실속파예요.", "d": "선물은 결국 매일 쓰는 물건이 최고라고 생각해요. 상대가 평소 무엇을 필요로 하는지 관찰해 두었다가 딱 맞는 걸 고르는 타입이에요. 결혼 준비에서도 예산과 실용성을 먼저 따져서, 돈이 새는 일을 잘 막아 줘요.", "g": "관찰력과 계획성이 강해요. 신혼집 살림을 꾸릴 때 빛나는 재능이에요.", "c": "가끔은 실용성보다 설렘이 필요할 때가 있어요. 작은 카드 한 장을 곁들여 보세요."}, "romantic": {"e": "🎀", "t": "로맨틱 선물형", "s": "마음을 전하는 순간을 가장 중요하게 여겨요.", "d": "포장지 색깔부터 건네는 타이밍까지, 선물은 하나의 장면이라고 생각해요. 손편지와 작은 꽃처럼 마음을 보여 주는 디테일을 잘 챙겨요. 연애에서는 기념일을 그냥 지나치지 않는 사람이에요.", "g": "표현력과 섬세함이 강해요. 상대가 사랑받고 있다고 느끼게 만드는 재능이에요.", "c": "이벤트에 힘을 쏟다 예산이 흔들릴 수 있어요. 미리 정한 범위 안에서 준비해 보세요."}, "experience": {"e": "✈️", "t": "추억 선물형", "s": "물건보다 함께한 시간을 선물해요.", "d": "선물은 사라져도 추억은 남는다고 믿어요. 여행, 공연, 맛있는 저녁처럼 둘이 함께 웃는 시간을 만드는 데 돈을 아끼지 않아요. 사진과 기록을 남기는 것도 좋아해서, 시간이 지나도 그날을 다시 꺼내 봐요.", "g": "함께하는 시간을 만드는 힘이 강해요. 결혼 후에도 데이트를 이어 가는 원동력이 돼요.", "c": "경험 선물은 일정 조율이 필요해요. 상대의 체력과 취향도 함께 살펴보세요."}},"<div class=\"next\"><p>신혼생활 선택도 비교해 볼까요?</p><a class=\"btn sm\" href=\"/balance/\" target=\"_top\">밸런스 게임 보러 가기</a> <a class=\"btn sm\" href=\"/info/checklist/\" target=\"_top\">결혼 준비 체크리스트</a> <a class=\"btn sm\" href=\"/saju/couple/\" target=\"_top\">커플 사주 궁합</a></div>");
+quiz([["크리스마스 선물, 둘 중 하나만 고른다면?", [["🎁 갖고 싶던 물건 딱 하나", "practical"], ["✈️ 둘만의 여행 티켓", "experience"], ["💌 손편지와 작은 선물", "romantic"], ["🎟️ 공연·전시 티켓", "experience"]]], ["선물 포장은?", [["🎀 예쁘게 포장해서 서프라이즈", "romantic"], ["🛍️ 같이 가서 직접 고르기", "practical"], ["📸 포장 대신 추억 사진 인화", "experience"]]], ["예산이 남으면?", [["🍽️ 맛있는 저녁 한 끼 더", "experience"], ["💌 손편지와 작은 꽃", "romantic"], ["🧦 필요한 생활용품 하나 더", "practical"]]], ["상대가 준 선물이 취향과 다르면?", [["😊 마음이 중요하지, 잘 쓸게", "romantic"], ["🔄 솔직히 말하고 교환하기", "practical"], ["📷 사진 찍어 추억으로 남기기", "experience"]]], ["크리스마스 당일 계획은?", [["🏠 집에서 영화와 케이크", "romantic"], ["🎄 크리스마스 마켓 구경", "experience"], ["🛒 필요한 것 사러 같이 가기", "practical"]]], ["선물 고를 때 더 중요한 건?", [["💰 가격 대비 실용성", "practical"], ["💭 상대가 떠올릴 추억", "experience"], ["💌 마음을 전하는 정성", "romantic"]]], ["양말 같은 실용 선물, 받으면?", [["🧦 좋아, 필요했어", "practical"], ["🥲 조금 더 특별했으면", "romantic"], ["🎡 양말 신고 나들이 가기", "experience"]]], ["선물 이벤트는?", [["🎉 깜짝 등장 이벤트", "romantic"], ["📅 미리 약속하고 차분히", "practical"], ["✈️ 여행지에서 깜짝 선물", "experience"]]], ["둘이 함께 쓰는 선물이라면?", [["🛋️ 신혼집 가전·가구", "practical"], ["🎫 공연·전시 티켓", "experience"], ["🕯️ 분위기 있는 조명·캔들", "romantic"]]], ["선물에 카드가 없다면?", [["💌 아쉬워, 한마디가 중요해", "romantic"], ["🎁 선물만으로 충분해", "practical"], ["📸 카드 대신 사진 한 장", "experience"]]], ["크리스마스 선물 예산은?", [["💸 정해 둔 예산 안에서", "practical"], ["✨ 특별한 날이니 조금 더", "experience"], ["🌹 꽃과 카드에 조금 더", "romantic"]]], ["가장 기억에 남는 선물은?", [["📸 함께한 시간과 사진", "experience"], ["💍 오래 간직하는 물건", "romantic"], ["🧰 매일 쓰는 실용품", "practical"]]], ["선물을 준비하는 시간은?", [["🗓️ 미리 목록 만들어 계획적으로", "practical"], ["🎀 포장까지 공들여 준비", "romantic"], ["🎫 예약 가능한 체험부터 잡기", "experience"], ["💡 상대 말 한마디를 기억해 두기", "romantic"]]], ["상대가 가장 기뻐할 순간은?", [["🎁 필요한 걸 받았을 때", "practical"], ["💌 진심이 느껴졌을 때", "romantic"], ["📸 함께 웃은 시간이 남았을 때", "experience"], ["✨ 예상 못 한 서프라이즈였을 때", "romantic"]]], ["선물 예산을 정할 때 나는?", [["💰 상한을 정하고 지킨다", "practical"], ["💭 추억이 남으면 조금 넘겨도 된다", "experience"], ["🌹 분위기가 살면 아깝지 않다", "romantic"]]], ["내년 크리스마스에는?", [["🏠 신혼집에서 차분히", "practical"], ["✈️ 여행지에서 보내기", "experience"], ["🕯️ 둘만의 로맨틱한 저녁", "romantic"], ["🎄 마켓과 공연 즐기기", "experience"]]]],{"practical": {"e": "🧦", "t": "실속 선물형", "s": "필요한 것을 정확히 챙기는 실속파예요.", "d": "선물은 결국 매일 쓰는 물건이 최고라고 생각해요. 상대가 평소 무엇을 필요로 하는지 관찰해 두었다가 딱 맞는 걸 고르는 타입이에요. 결혼 준비에서도 예산과 실용성을 먼저 따져서, 돈이 새는 일을 잘 막아 줘요. 다만 실속은 아끼는 것과 달라요. 상대가 매일 쓰며 떠올릴 수 있는 물건을 고르는 관찰이 핵심이라, 무심해 보여도 사실은 상대의 생활을 가장 자세히 보고 있는 타입이에요. 결혼 준비에서는 가전·가구처럼 오래 쓰는 항목에서 특히 강합니다.", "g": "관찰력과 계획성이 강해요. 신혼집 살림을 꾸릴 때 빛나는 재능이에요.", "c": "가끔은 실용성보다 설렘이 필요할 때가 있어요. 작은 카드 한 장을 곁들여 보세요."}, "romantic": {"e": "🎀", "t": "로맨틱 선물형", "s": "마음을 전하는 순간을 가장 중요하게 여겨요.", "d": "포장지 색깔부터 건네는 타이밍까지, 선물은 하나의 장면이라고 생각해요. 손편지와 작은 꽃처럼 마음을 보여 주는 디테일을 잘 챙겨요. 연애에서는 기념일을 그냥 지나치지 않는 사람이에요. 상대 입장에서는 선물 자체보다 “나를 생각하며 준비했구나”라는 증거가 중요해요. 그래서 가격보다 타이밍과 한마디가 결과를 좌우하고, 결혼 후에도 작은 기념일을 챙기는 습관이 관계를 따뜻하게 유지해 줍니다.", "g": "표현력과 섬세함이 강해요. 상대가 사랑받고 있다고 느끼게 만드는 재능이에요.", "c": "이벤트에 힘을 쏟다 예산이 흔들릴 수 있어요. 미리 정한 범위 안에서 준비해 보세요."}, "experience": {"e": "✈️", "t": "추억 선물형", "s": "물건보다 함께한 시간을 선물해요.", "d": "선물은 사라져도 추억은 남는다고 믿어요. 여행, 공연, 맛있는 저녁처럼 둘이 함께 웃는 시간을 만드는 데 돈을 아끼지 않아요. 사진과 기록을 남기는 것도 좋아해서, 시간이 지나도 그날을 다시 꺼내 봐요. 경험 선물은 준비 과정에서 일정·예약·체력까지 함께 설계해야 해서, 상대의 취향을 얼마나 아는지가 드러나요. 결혼 후에도 둘만의 시간을 의도적으로 만드는 사람이라, 바쁜 일상 속에서도 관계의 온도를 지키는 데 강합니다.", "g": "함께하는 시간을 만드는 힘이 강해요. 결혼 후에도 데이트를 이어 가는 원동력이 돼요.", "c": "경험 선물은 일정 조율이 필요해요. 상대의 체력과 취향도 함께 살펴보세요."}},"<div class=\"next\"><p>신혼생활 선택도 비교해 볼까요?</p><a class=\"btn sm\" href=\"/balance/\" target=\"_top\">밸런스 게임 보러 가기</a> <a class=\"btn sm\" href=\"/info/checklist/\" target=\"_top\">결혼 준비 체크리스트</a> <a class=\"btn sm\" href=\"/saju/couple/\" target=\"_top\">커플 사주 궁합</a></div>");
 </script>
 </body>
 </html>

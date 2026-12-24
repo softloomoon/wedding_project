@@ -31,16 +31,16 @@
 .tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
 .tcard.on{background:#fffaf2;color:var(--ink);font-size:.8rem;font-weight:700;padding:6px;text-align:center}
 input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
-</style>
+.heroimg{width:100%;border-radius:18px;margin:14px 0;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
 </head>
 <body>
 <div class="app">
   <section class="box hero" id="intro">
     <span class="kicker">배우상 테스트</span>
     <h1>나는 어떤<br>주인공상일까?</h1>
-    <div class="big" aria-hidden="true">🎬</div>
+    <img class="heroimg" src="/actor/hero.svg" alt="네 가지 주인공상을 표현한 일러스트"><div class="big" aria-hidden="true">🎬</div>
     <p>8가지 질문으로 내 분위기와 가장 가까운 배우상을 찾아봐요.</p>
-    <ul class="types"><li>청춘물</li><li>멜로</li><li>코미디</li><li>카리스마</li></ul>
+    <ul class="types"><li>청춘물</li><li>멜로</li><li>코미디</li><li>카리스마</li></ul><div class="card basis"><p><b>이 테스트는 왜 만들었을까요?</b> 배우상은 얼굴만으로 정해지지 않아요. 평소 역할, 카메라 앞 반응, 연애 방식, 위기 대처, 말투처럼 사람이 풍기는 분위기가 모여 인상을 만들어요. 그래서 외모를 묻지 않고 행동과 분위기를 묻는 질문으로 구성했어요.</p><p>결과는 실제 배우와 닮았다는 뜻이 아니라, 네 가지 주인공 분위기 중 어디에 가까운지 보여 주는 재미용 분류예요.</p></div>
     <button type="button" class="btn wide" id="start">테스트 시작하기</button><p class="note">약 2분 걸려요. 답은 저장하지 않아요.</p>
   </section>
   <section class="box" id="quiz" hidden>
@@ -54,7 +54,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;bo
 <script>
 
 function quiz(Q,R,extra){
- let i=0,score={};
+ let i=0,score={},chosen=[];
  const $=id=>document.getElementById(id);
  function show(){
    if(i>=Q.length){finish();return;}
@@ -65,7 +65,7 @@ function quiz(Q,R,extra){
    $("opts").innerHTML="";
    Q[i][1].forEach(o=>{
      const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o[0];
-     b.onclick=()=>{score[o[1]]=(score[o[1]]||0)+1;i++;show();};
+     b.onclick=()=>{score[o[1]]=(score[o[1]]||0)+1;chosen[i]={q:Q[i][0],a:o[0],k:o[1]};i++;show();};
      $("opts").appendChild(b);
    });
  }
@@ -74,20 +74,24 @@ function quiz(Q,R,extra){
    $("quiz").hidden=true;
    const key=Object.keys(R).sort((a,b)=>(score[b]||0)-(score[a]||0))[0];
    const r=R[key];
+   const mine=chosen.filter(c=>c&&c.k===key);
+   const total=Q.length;
+   const bars=Object.keys(R).map(k=>'<span>'+R[k].t+' '+(score[k]||0)+'점</span>').join('');
+   const basis='<div class="sec"><h3><span class="n">0</span>왜 이 결과가 나왔을까요?</h3><div class="card basis"><p>일상에서 반복되는 분위기와 반응 방식이 결과를 정해요. 전체 '+total+'문항 중 이 유형에 해당하는 답을 '+mine.length+'개 골랐고, 다른 유형보다 많았어요. 아래 답들이 결과를 만든 근거예요.</p><div class="scorebar">'+bars+'</div><ul>'+mine.map(c=>'<li><b>'+c.q+'</b><br>→ '+c.a+'</li>').join('')+'</ul><p>점수가 비슷하게 나온 유형이 있다면, 그 모습도 함께 가지고 있다는 뜻이에요. 사람은 한 가지 유형으로만 설명되지 않으니까요.</p></div></div>';
    $("result").innerHTML='<div class="r-top"><span class="kick">결과</span><div class="big">'+r.e+'</div><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
-     +'<div class="sec"><h3><span class="n">1</span>자세히 보기</h3><div class="card"><p>'+r.d+'</p></div></div>'
+     +basis+'<div class="sec"><h3><span class="n">1</span>자세히 보기</h3><div class="card"><p>'+r.d+'</p></div></div>'
      +'<div class="sec"><h3><span class="n">2</span>이런 점이 강해요</h3><div class="card"><p>'+r.g+'</p></div></div>'
      +'<div class="sec"><h3><span class="n">3</span>조심하면 좋아요</h3><div class="card"><p>'+r.c+'</p></div></div>'
      +(extra||"")
      +'<div class="actions"><button type="button" class="btn ghost wide" onclick="location.reload()">다시 해 보기</button></div>'
-     +'<p class="fine">재미로 보는 테스트예요. 결과는 이 화면 안에서만 계산하고 저장하지 않아요.</p>';
+     +'<p class="fine">이 테스트는 재미와 자기 이해를 돕기 위한 것으로, 심리검사나 운세 감정을 대신하지 않아요. 결과는 고른 답의 경향을 보여 줄 뿐이며, 답은 이 화면 안에서만 계산하고 저장하지 않아요.</p>';
    $("result").hidden=false;
    window.scrollTo(0,0);
  }
  document.getElementById("start").onclick=show;
 }
 
-quiz([["친구들 사이에서 내 역할은?", [["🌞 분위기를 밝히는 사람", "youth"], ["🎭 고민을 들어 주는 사람", "melo"], ["😂 웃음을 담당하는 사람", "comedy"], ["🧭 결정을 이끄는 사람", "charisma"]]], ["카메라 앞에 서면?", [["😊 자연스럽게 웃음이 나와요", "youth"], ["🥺 감정이 얼굴에 드러나요", "melo"], ["🤪 장난스러운 표정이 먼저예요", "comedy"], ["😎 표정 관리가 돼요", "charisma"]]], ["좋아하는 드라마 장르는?", [["🏫 청춘·성장물", "youth"], ["💧 멜로·휴먼", "melo"], ["🍿 코미디·시트콤", "comedy"], ["🕵️ 스릴러·법정물", "charisma"]]], ["연애할 때 나는?", [["💛 밝고 다정하게 표현해요", "youth"], ["🌙 깊고 진지하게 사랑해요", "melo"], ["🎈 장난으로 마음을 전해요", "comedy"], ["🛡️ 든든하게 지켜 줘요", "charisma"]]], ["힘든 일이 생기면?", [["🌈 금방 털고 일어나요", "youth"], ["📖 혼자 생각을 정리해요", "melo"], ["😆 웃으며 넘기려 해요", "comedy"], ["🎯 해결 방법부터 찾아요", "charisma"]]], ["패션 스타일은?", [["👕 편안하고 산뜻한 캐주얼", "youth"], ["🧣 부드러운 니트와 코트", "melo"], ["🎨 색감이 있는 개성 있는 옷", "comedy"], ["🖤 깔끔한 모노톤", "charisma"]]], ["모임에서 주목받는 순간은?", [["✨ 웃는 얼굴이 예쁠 때", "youth"], ["🎤 진지한 이야기를 할 때", "melo"], ["🗣️ 재치 있는 한마디를 할 때", "comedy"], ["👔 리더십을 보일 때", "charisma"]]], ["내 목소리·말투는?", [["🔆 밝고 경쾌해요", "youth"], ["🎻 차분하고 부드러워요", "melo"], ["🎪 억양이 풍부해요", "comedy"], ["🎙️ 낮고 단단해요", "charisma"]]]],{"youth": {"e": "🌞", "t": "청춘물 주인공상", "s": "밝은 에너지로 화면을 환하게 만드는 주인공 타입이에요.", "d": "웃는 얼굴과 산뜻한 분위기가 가장 큰 매력이에요. 처음 만난 사람도 금방 편하게 만드는 힘이 있어서, 연애에서는 함께 있으면 기분이 좋아지는 사람으로 기억돼요. 결혼식에서는 하객들과 인사하는 순간마다 분위기가 밝아져요.", "g": "친화력과 회복력이 강해요. 힘든 결혼 준비 과정에서도 분위기를 살리는 사람이에요.", "c": "밝은 모습 뒤의 힘듦을 숨기기 쉬워요. 가까운 사람에게는 솔직해져도 괜찮아요."}, "melo": {"e": "🎻", "t": "멜로 주인공상", "s": "깊은 눈빛과 섬세한 감정 표현이 매력인 타입이에요.", "d": "말보다 눈빛으로 마음을 전하는 사람이에요. 상대의 작은 변화도 잘 알아차리고, 진지한 대화에서 빛나요. 연애에서는 한 사람에게 깊이 집중하는 스타일이라, 오래 만날수록 매력이 커져요.", "g": "공감과 몰입이 강해요. 배우자의 마음을 깊이 이해하는 사람이에요.", "c": "감정이 깊어지면 혼자 앓을 수 있어요. 마음을 말로 꺼내는 연습이 도움이 돼요."}, "comedy": {"e": "🎪", "t": "코미디 감초상", "s": "어디서든 웃음을 만드는 장면 도둑 타입이에요.", "d": "재치 있는 한마디와 풍부한 표정으로 모임의 분위기를 살려요. 연애에서는 장난으로 마음을 전하고, 싸운 뒤에도 웃으며 풀어 가는 힘이 있어요. 결혼 생활에 웃음이 끊이지 않게 만드는 사람이에요.", "g": "유머와 순발력이 강해요. 어색한 양가 모임에서도 분위기를 부드럽게 만들어요.", "c": "진지해야 할 순간에도 농담이 먼저 나올 수 있어요. 상대의 표정을 한 번 더 살펴보세요."}, "charisma": {"e": "🖤", "t": "카리스마 주인공상", "s": "단단한 존재감으로 시선을 끄는 타입이에요.", "d": "차분한 말투와 또렷한 판단으로 신뢰를 주는 사람이에요. 연애에서는 든든하게 지켜 주는 모습이 매력이고, 결혼 준비의 큰 결정 앞에서 흔들리지 않아요. 조용히 있어도 존재감이 느껴지는 스타일이에요.", "g": "결단력과 신뢰감이 강해요. 위기 상황에서 배우자가 가장 먼저 찾는 사람이에요.", "c": "강한 모습 때문에 상대가 다가가기 어려워할 수 있어요. 가끔은 약한 모습도 보여 주세요."}},"<div class=\"next\"><p>내 결혼 우선순위도 알아볼까요?</p><a class=\"btn sm\" href=\"/test3/\" target=\"_top\">테스트 보러 가기</a></div>");
+quiz([["친구들 사이에서 내 역할은?", [["🌞 분위기를 밝히는 사람", "youth"], ["🎭 고민을 들어 주는 사람", "melo"], ["😂 웃음을 담당하는 사람", "comedy"], ["🧭 결정을 이끄는 사람", "charisma"]]], ["카메라 앞에 서면?", [["😊 자연스럽게 웃음이 나와요", "youth"], ["🥺 감정이 얼굴에 드러나요", "melo"], ["🤪 장난스러운 표정이 먼저예요", "comedy"], ["😎 표정 관리가 돼요", "charisma"]]], ["좋아하는 드라마 장르는?", [["🏫 청춘·성장물", "youth"], ["💧 멜로·휴먼", "melo"], ["🍿 코미디·시트콤", "comedy"], ["🕵️ 스릴러·법정물", "charisma"]]], ["연애할 때 나는?", [["💛 밝고 다정하게 표현해요", "youth"], ["🌙 깊고 진지하게 사랑해요", "melo"], ["🎈 장난으로 마음을 전해요", "comedy"], ["🛡️ 든든하게 지켜 줘요", "charisma"]]], ["힘든 일이 생기면?", [["🌈 금방 털고 일어나요", "youth"], ["📖 혼자 생각을 정리해요", "melo"], ["😆 웃으며 넘기려 해요", "comedy"], ["🎯 해결 방법부터 찾아요", "charisma"]]], ["패션 스타일은?", [["👕 편안하고 산뜻한 캐주얼", "youth"], ["🧣 부드러운 니트와 코트", "melo"], ["🎨 색감이 있는 개성 있는 옷", "comedy"], ["🖤 깔끔한 모노톤", "charisma"]]], ["모임에서 주목받는 순간은?", [["✨ 웃는 얼굴이 예쁠 때", "youth"], ["🎤 진지한 이야기를 할 때", "melo"], ["🗣️ 재치 있는 한마디를 할 때", "comedy"], ["👔 리더십을 보일 때", "charisma"]]], ["내 목소리·말투는?", [["🔆 밝고 경쾌해요", "youth"], ["🎻 차분하고 부드러워요", "melo"], ["🎪 억양이 풍부해요", "comedy"], ["🎙️ 낮고 단단해요", "charisma"]]]],{"youth": {"e": "🌞", "t": "청춘물 주인공상", "s": "밝은 에너지로 화면을 환하게 만드는 주인공 타입이에요.", "d": "웃는 얼굴과 산뜻한 분위기가 가장 큰 매력이에요. 처음 만난 사람도 금방 편하게 만드는 힘이 있어서, 연애에서는 함께 있으면 기분이 좋아지는 사람으로 기억돼요. 결혼식에서는 하객들과 인사하는 순간마다 분위기가 밝아져요. 청춘물 주인공상의 핵심은 어려움이 없어서가 아니라, 넘어져도 다시 일어나는 회복력이에요. 그래서 주변 사람은 당신과 있으면 일이 가벼워진다고 느끼고, 결혼 준비처럼 길고 지치는 과정에서도 분위기를 환기하는 역할을 맡기 쉬워요.", "g": "친화력과 회복력이 강해요. 힘든 결혼 준비 과정에서도 분위기를 살리는 사람이에요.", "c": "밝은 모습 뒤의 힘듦을 숨기기 쉬워요. 가까운 사람에게는 솔직해져도 괜찮아요."}, "melo": {"e": "🎻", "t": "멜로 주인공상", "s": "깊은 눈빛과 섬세한 감정 표현이 매력인 타입이에요.", "d": "말보다 눈빛으로 마음을 전하는 사람이에요. 상대의 작은 변화도 잘 알아차리고, 진지한 대화에서 빛나요. 연애에서는 한 사람에게 깊이 집중하는 스타일이라, 오래 만날수록 매력이 커져요. 멜로 주인공상은 감정을 크게 드러내기보다 오래 곱씹는 쪽이라, 처음에는 조용해 보여도 진심이 확인되는 순간 신뢰가 깊어져요. 결혼에서는 배우자의 말 뒤에 숨은 마음까지 읽어 주는 힘이 됩니다.", "g": "공감과 몰입이 강해요. 배우자의 마음을 깊이 이해하는 사람이에요.", "c": "감정이 깊어지면 혼자 앓을 수 있어요. 마음을 말로 꺼내는 연습이 도움이 돼요."}, "comedy": {"e": "🎪", "t": "코미디 감초상", "s": "어디서든 웃음을 만드는 장면 도둑 타입이에요.", "d": "재치 있는 한마디와 풍부한 표정으로 모임의 분위기를 살려요. 연애에서는 장난으로 마음을 전하고, 싸운 뒤에도 웃으며 풀어 가는 힘이 있어요. 결혼 생활에 웃음이 끊이지 않게 만드는 사람이에요. 코미디 감초상의 유머는 단순한 장난이 아니라 긴장을 풀어 주는 기술이에요. 다만 웃음으로 넘긴 뒤에는 진지한 대화로 돌아오는 균형이 있을 때, 그 매력이 결혼 생활에서도 오래 갑니다.", "g": "유머와 순발력이 강해요. 어색한 양가 모임에서도 분위기를 부드럽게 만들어요.", "c": "진지해야 할 순간에도 농담이 먼저 나올 수 있어요. 상대의 표정을 한 번 더 살펴보세요."}, "charisma": {"e": "🖤", "t": "카리스마 주인공상", "s": "단단한 존재감으로 시선을 끄는 타입이에요.", "d": "차분한 말투와 또렷한 판단으로 신뢰를 주는 사람이에요. 연애에서는 든든하게 지켜 주는 모습이 매력이고, 결혼 준비의 큰 결정 앞에서 흔들리지 않아요. 조용히 있어도 존재감이 느껴지는 스타일이에요. 카리스마 주인공상은 목소리를 높이지 않아도 기준이 분명해서 사람들이 결정을 맡기고 싶어 해요. 결혼에서는 큰돈과 일정이 걸린 선택에서 흔들리지 않는 닻 역할을 하지만, 배우자의 의견이 들어갈 자리를 열어 둘 때 더 단단해집니다.", "g": "결단력과 신뢰감이 강해요. 위기 상황에서 배우자가 가장 먼저 찾는 사람이에요.", "c": "강한 모습 때문에 상대가 다가가기 어려워할 수 있어요. 가끔은 약한 모습도 보여 주세요."}},"<div class=\"next\"><p>내 결혼 우선순위도 알아볼까요?</p><a class=\"btn sm\" href=\"/test3/\" target=\"_top\">테스트 보러 가기</a></div>");
 </script>
 </body>
 </html>
