@@ -262,8 +262,8 @@ window.WP_POSTS = [
   {
     id: "year-end-tax", path: "/info/year-end-tax/", tag: "신혼부부 연말정산", icon: "🧾",
     title: "신혼부부 첫 연말정산, 맞벌이라면 이렇게 챙겨요",
-    desc: "혼인세액공제 받는 법, 배우자 공제 요건, 맞벌이 카드·의료비 몰아주기, 월세 세액공제와 경정청구까지 정리했어요.",
-    date: "2026.12.22", read: "약 7분",
+    desc: "혼인세액공제 받는 법, 배우자 공제 요건, 맞벌이 카드·의료비 몰아주기, 출산·자녀 세액공제, 월세 세액공제와 경정청구까지 정리했어요.",
+    date: "2026.12.22", read: "약 8분",
   },
   {
     id: "registration", path: "/info/registration/", tag: "혼인신고", icon: "📝",
