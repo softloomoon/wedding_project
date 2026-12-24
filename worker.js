@@ -1341,7 +1341,7 @@ async function qnaPage(env, url, board) {
       const body = `<a class="back" href="./">← 질문 목록</a><article class="qn-card q-detail"><p class="qn-meta">${esc(q.topic)}<span>${ymd(q.created_at)}</span><span>조회 ${q.views || 0}</span></p><h1 class="qn-title">${q.is_admin ? '<span class="qn-badge qn-admin">운영자 질문</span> ' : ""}${esc(q.title)}</h1><p>${q.is_admin || q.is_notice ? paraLinks(q.body) : para(q.body)}</p></article><section class="qn-card"><h2>의견 ${d.comments.length}개</h2>${comments ? `<ul class="qn-comments">${comments}</ul>` : "<p>아직 의견이 없어요. 첫 의견을 남겨 보세요.</p>"}</section><p><a href="/terms/">이용 규칙</a></p>`;
       page = page.replace('<main id="main" aria-live="polite"></main>', `<main id="main" aria-live="polite">${body}</main>`);
       page = setMeta(page, `${q.title} - 익명 질문방 | 웨딩 프로젝트`, clip(q.body.replace(/\s+/g, " "), 140), `${url.origin}/qna/?id=${q.id}`);
-      if (d.comments.length < QNA_INDEX_MIN) page = noindex(page);
+      if (!qnaIndexable(d)) page = noindex(page);
     } else {
       const data = await board.listQuestions("latest", 20, 0);
       const list = [...(data.notices || []), ...data.items].map(ssrItem).join("");
@@ -1357,9 +1357,18 @@ const SITE_PAGES = ["/", "/games/", "/info/", "/info/order/", "/info/dday/", "/i
   "/talk/01/", "/talk/02/", "/talk/03/", "/talk/04/", "/talk/05/", "/talk/06/", "/talk/07/", "/talk/08/", "/talk/09/", "/talk/10/", "/talk/q/secrets/", "/talk/q/my-space/", "/talk/q/non-negotiable/", "/saju/", "/saju/couple/", "/saju/2027/", "/qna/", "/about/", "/privacy/", "/terms/", "/contact/"];
 /* 질문방 글은 의견이 이만큼 모여야 검색에 내보내요 (짧은 글이 많으면 사이트 전체가 얇게 보여요) */
 const QNA_INDEX_MIN = 2;
+/* 의견 수와 함께, 질문과 의견을 합친 글자 수(공백 빼고)도 이만큼 넘어야 검색에 내보내요.
+   질문 한두 줄에 짧은 의견 두 개면 400자 안팎이라 얇은 페이지로 보여요. 이야기가 충분히 쌓이면 저절로 다시 들어가요. */
+const QNA_INDEX_CHARS = 1500;
+const qnaChars = (d) => [d.question.title, d.question.body].concat(d.comments.map((c) => c.body)).join("").replace(/\s+/g, "").length;
+const qnaIndexable = (d) => d.comments.length >= QNA_INDEX_MIN && qnaChars(d) >= QNA_INDEX_CHARS;
 async function sitemap(url, board) {
   let qs = [];
   try { qs = (await board.listQuestions("latest", 500, 0)).items; } catch (e) {}
+  /* 의견 수로 먼저 거르고, 남은 글만 열어 글자 수까지 확인해요 (질문 페이지의 noindex 기준과 같아요) */
+  const cand = qs.filter((q) => (q.comment_count || 0) >= QNA_INDEX_MIN).slice(0, 100);
+  const keep = new Set();
+  await Promise.all(cand.map(async (q) => { try { const d = await board.getQuestion(q.id); if (d && qnaIndexable(d)) keep.add(q.id); } catch (e) {} }));
   /* 언어판이 있는 주소는 서로를 대체 언어로 알려 줘요 (구글이 나라·언어에 맞는 주소를 보여 줘요) */
   const alts = (path) => I18N_PATHS.indexOf(path) < 0 ? "" : [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${path}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${path}"/>`), [`<xhtml:link rel="alternate" hreflang="x-default" href="${url.origin}${path}"/>`]).join("");
   const u = (loc, last, alt) => `<url><loc>${url.origin}${loc}</loc>${last ? `<lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod>` : ""}${alt || ""}</url>`;
@@ -1370,7 +1379,7 @@ async function sitemap(url, board) {
   if (false) for (const sl in LANG_SLUGS) for (const g of INTL_GUIDES) intl.push(u(`/${sl}/guide/${g}/`, 0, galts(g)));
   const salts = (p) => [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${p}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${p}"/>`)).join("");
   if (false) for (const sl in LANG_SLUGS) for (const p of INTL_STATIC) intl.push(u(`/${sl}${p}`, 0, salts(p)));
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0)).join("\n")}\n${intl.join("\n")}\n${qs.filter((q) => (q.comment_count || 0) >= QNA_INDEX_MIN).map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0)).join("\n")}\n${intl.join("\n")}\n${qs.filter((q) => keep.has(q.id)).map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" } });
 }
 const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8", "x-content-type-options": "nosniff" } });
