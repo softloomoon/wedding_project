@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, indexifembedded">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사주 전생 테스트 · 전생의 나는 누구였을까 | 웨딩 프로젝트</title>
+<meta name="description" content="생년월일로 보는 전생 테스트. 조선의 선비, 장터의 상인, 궁중 화원 가운데 전생의 나는 누구였는지, 지금 삶에 남은 흔적까지 알려 드려요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.qno{font-family:"Gaegu",cursive;font-weight:700;font-size:1.25rem;color:var(--accent)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.q{margin:0 0 14px;font-size:1.2rem;font-weight:900;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;text-align:left;line-height:1.5;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.link{background:none;border:0;padding:6px 0;color:var(--accent);font:700 .95rem "Noto Sans KR",sans-serif;cursor:pointer}
+.big{font-size:4.5rem;text-align:center;margin:10px 0}
+.types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 16px;padding:0;list-style:none}
+.types li{font-size:.84rem;font-weight:700;padding:2px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
+.actions{display:grid;gap:10px;margin-top:24px}
+.next{margin-top:18px;padding:16px;border:2px dashed var(--line);border-radius:18px;background:#fffaf2;text-align:center}
+.next p{margin:0 0 10px;font-weight:700}
+.fine{margin-top:18px;font-size:.82rem;color:var(--sub);text-align:center}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.tcard.on{background:#fffaf2;color:var(--ink);font-size:.8rem;font-weight:700;padding:6px;text-align:center}
+input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="box hero" id="intro">
+    <span class="kicker">사주 전생 테스트</span>
+    <h1>전생의 나는<br>누구였을까?</h1>
+    <div class="big" aria-hidden="true">🔮</div>
+    <p>생년월일을 넣으면 전생의 모습과 지금 삶에 남은 흔적을 재미로 풀어 드려요.</p>
+    <ul class="types"><li>선비</li><li>상인</li><li>약초꾼</li><li>화원</li><li>장수</li><li>주막 주인</li><li>시인</li><li>뱃사람</li></ul>
+    <div class="form"><input type="date" id="birth" aria-label="생년월일"><button type="button" class="btn wide" id="start">전생 보러 가기</button><p class="note">생년월일은 이 화면 안에서만 계산해요.</p></div>
+  </section>
+  <section class="box" id="quiz" hidden>
+    <div class="qhead"><button type="button" class="link" id="back">← 이전</button><span class="qno" id="qno"></span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="q" id="q"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+  <section class="box result" id="result" hidden aria-live="polite"></section>
+</div>
+<script>
+
+const R={"scholar": {"e": "📜", "t": "조선의 선비", "s": "전생의 당신은 책과 붓을 가까이하던 선비였어요.", "d": "조용한 서재에서 글을 읽고, 마을 사람들의 고민을 들어 주던 사람이에요. 지금도 혼자 생각을 정리하는 시간이 필요하고, 말보다 글로 마음을 전할 때 더 솔직해지는 편이에요. 약속과 예의를 중요하게 여겨서, 가볍게 던진 말도 오래 기억해요.", "g": "깊이 생각하고 끝까지 파고드는 힘이 강해요. 연애에서는 서두르지 않고 상대의 말을 끝까지 들어 주는 모습이 큰 매력으로 보여요.", "c": "생각이 길어지면 기회를 놓칠 수 있어요. 마음이 정해졌다면 한 번은 먼저 말로 꺼내 보세요."}, "merchant": {"e": "🧮", "t": "장터의 큰 상인", "s": "전생의 당신은 사람과 물건이 모이는 장터의 상인이었어요.", "d": "눈치가 빠르고 계산이 정확해서, 어떤 자리에서도 분위기를 읽고 필요한 말을 건넸어요. 지금도 사람 만나는 일을 좋아하고, 새로운 기회를 보면 몸이 먼저 움직이는 편이에요. 돈 이야기에 솔직한 것도 전생의 습관이에요.", "g": "협상과 친화력이 강해요. 결혼 준비에서도 견적을 비교하고 조건을 챙기는 데 재능이 있어요.", "c": "바쁘게 움직이다 가까운 사람에게 소홀해질 수 있어요. 일정 사이에 쉬는 날을 꼭 넣어 두세요."}, "healer": {"e": "🌿", "t": "마을의 약초꾼", "s": "전생의 당신은 아픈 사람을 돌보던 약초꾼이었어요.", "d": "산과 들을 다니며 약초를 캐고, 아픈 이웃의 집을 찾아다녔어요. 지금도 누군가 힘들어 보이면 그냥 지나치지 못하고, 말보다 행동으로 챙기는 편이에요. 자연 속에 있을 때 마음이 가장 편안해져요.", "g": "공감하고 돌보는 힘이 강해요. 배우자에게는 든든한 버팀목이 되는 사람이에요.", "c": "남을 챙기다 정작 내 몸을 놓치기 쉬워요. 쉬는 것도 일처럼 챙겨 보세요."}, "artist": {"e": "🎨", "t": "궁중 화원", "s": "전생의 당신은 그림으로 세상을 기록하던 화원이었어요.", "d": "꽃과 사람, 계절의 빛을 오래 바라보며 그림에 담았어요. 지금도 색감과 분위기에 민감하고, 예쁜 것을 보면 그냥 지나치지 못해요. 감정 표현이 풍부해서 연애에서도 로맨틱한 순간을 잘 만들어요.", "g": "감각과 표현력이 강해요. 결혼식 콘셉트나 신혼집 꾸미기에서 빛나는 재능이에요.", "c": "기분에 따라 계획이 흔들릴 수 있어요. 큰 결정은 하루 자고 나서 정해 보세요."}, "general": {"e": "⚔️", "t": "국경을 지키던 장수", "s": "전생의 당신은 앞장서서 사람들을 지키던 장수였어요.", "d": "위기일수록 침착해지고, 결정을 내리면 뒤돌아보지 않았어요. 지금도 책임감이 강하고, 가까운 사람을 지키는 일에는 누구보다 단호해요. 리더 역할을 맡으면 오히려 마음이 편해지는 편이에요.", "g": "결단력과 책임감이 강해요. 결혼 준비의 큰 결정을 빠르게 정리하는 데 도움이 돼요.", "c": "혼자 다 짊어지려 하면 지칠 수 있어요. 배우자에게 맡기는 연습도 필요해요."}, "innkeeper": {"e": "🏮", "t": "주막의 주인장", "s": "전생의 당신은 길손을 맞이하던 주막 주인이었어요.", "d": "뜨거운 국밥 한 그릇과 따뜻한 말 한마디로 지친 사람을 쉬게 했어요. 지금도 집에 사람을 초대하는 걸 좋아하고, 맛있는 음식을 나눌 때 행복해져요. 처음 만난 사람과도 금방 편해지는 편이에요.", "g": "환대와 유머가 강해요. 양가 가족 모임에서 분위기를 부드럽게 만드는 사람이에요.", "c": "베푸는 만큼 돌아오길 기대하면 서운해질 수 있어요. 기대는 조금 내려놓아 보세요."}, "poet": {"e": "🌙", "t": "달빛 아래 시인", "s": "전생의 당신은 달을 보며 시를 짓던 시인이었어요.", "d": "밤하늘과 계절의 변화를 보며 마음을 글로 남겼어요. 지금도 감수성이 풍부하고, 작은 일에도 의미를 찾는 편이에요. 연애에서는 상대의 말 한마디를 오래 곱씹으며 마음을 키워요.", "g": "섬세함과 상상력이 강해요. 기념일이나 편지처럼 마음을 전하는 일에 재능이 있어요.", "c": "혼자 상상하다 오해가 커질 수 있어요. 궁금한 건 직접 물어보는 게 빨라요."}, "sailor": {"e": "⛵", "t": "바다를 건너던 뱃사람", "s": "전생의 당신은 먼 바다를 오가던 뱃사람이었어요.", "d": "낯선 항구와 새로운 사람을 두려워하지 않았어요. 지금도 여행과 새로운 경험을 좋아하고, 한곳에 오래 머무르면 답답해져요. 변화를 기회로 보는 눈이 있어요.", "g": "적응력과 용기가 강해요. 신혼여행이나 이사처럼 새로운 시작 앞에서 든든한 사람이에요.", "c": "떠나고 싶은 마음이 커지면 가까운 일상이 지루하게 느껴질 수 있어요. 작은 새로움을 일상에도 넣어 보세요."}};
+document.getElementById("start").onclick=function(){
+ const v=document.getElementById("birth").value;
+ if(!v){alert("생년월일을 넣어 주세요.");return;}
+ let h=0;for(const c of v)h=(h*31+c.charCodeAt(0))%9973;
+ const keys=Object.keys(R);const r=R[keys[h%keys.length]];
+ document.getElementById("intro").hidden=true;
+ const el=document.getElementById("result");
+ el.innerHTML='<div class="r-top"><span class="kick">전생 테스트 결과</span><div class="big">'+r.e+'</div><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
+ +'<div class="sec"><h3><span class="n">1</span>전생 이야기</h3><div class="card"><p>'+r.d+'</p></div></div>'
+ +'<div class="sec"><h3><span class="n">2</span>지금 삶에 남은 흔적</h3><div class="card"><p>'+r.g+'</p></div></div>'
+ +'<div class="sec"><h3><span class="n">3</span>이번 생의 조언</h3><div class="card"><p>'+r.c+'</p></div></div>'
+ +'<div class="next"><p>내 사주에 맞는 배우자도 궁금하다면</p><a class="btn sm" href="/saju/" target="_top">결혼 사주 보러 가기</a></div>'
+ +'<div class="actions"><button type="button" class="btn ghost wide" onclick="location.reload()">다시 해 보기</button></div>'
+ +'<p class="fine">생년월일로 재미로 풀어 보는 전생 테스트예요. 입력한 날짜는 저장하지 않아요.</p>';
+ el.hidden=false;window.scrollTo(0,0);
+};
+
+</script>
+</body>
+</html>
