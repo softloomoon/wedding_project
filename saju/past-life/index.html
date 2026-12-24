@@ -58,7 +58,7 @@ document.getElementById("start").onclick=function(){
  const keys=Object.keys(R);const key=keys[h%keys.length];const r=R[key];
  document.getElementById("intro").hidden=true;
  const el=document.getElementById("result");
- el.innerHTML='<div class="r-top"><span class="kick">전생 테스트 결과</span><img class="heroimg" src="/saju/past-life/'+key+'.webp" alt="'+r.t+' 일러스트"><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
+ el.innerHTML='<div class="r-top"><span class="kick">전생 테스트 결과</span><img class="heroimg" src="/saju/past-life/'+key+'.svg" alt="'+r.t+' 일러스트"><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
  +'<div class="sec"><h3><span class="n">0</span>왜 이 전생이 나왔을까요?</h3><div class="card basis"><p>입력한 생년월일 '+v+'의 숫자를 계산해 열두 가지 이야기 중 하나와 연결했어요. 실제 사주풀이가 아니라, 같은 날짜에는 같은 이야기가 나오도록 정한 재미용 규칙이에요. 아래 해설에서 지금의 나와 닮은 부분이 있는지 살펴보는 것이 이 테스트의 즐거움이에요.</p></div></div>'
  +'<div class="sec"><h3><span class="n">1</span>전생 이야기</h3><div class="card"><p>'+r.d+'</p></div></div>'
  +'<div class="sec"><h3><span class="n">2</span>지금 삶에 남은 흔적</h3><div class="card"><p>'+r.g+'</p></div></div>'
