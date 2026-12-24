@@ -35,7 +35,7 @@ function fill(file, blocks) {
 }
 
 fill("index.html", {
-  tests: TESTS.map(mainCard).join(""),
+  tests: (win.WP_HOME_TESTS ? TESTS.filter((t) => win.WP_HOME_TESTS.includes(t.id)) : TESTS).map(mainCard).join(""),
   info3: win.WPHomePosts().map((p) => infoItem(p)).join(""),
   talkhead: `<a class="tk-topic" href="/talk/${t0.no}/">${t0.icon} ${t0.no}. ${esc(t0.title)}</a>`,
   talkq: `<p class="tk-q">${esc(t0.qs[0])}</p>`,
