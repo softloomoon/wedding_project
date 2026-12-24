@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, indexifembedded">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>크리스마스 선물 밸런스 게임 | 웨딩 프로젝트</title>
+<meta name="description" content="크리스마스 선물 밸런스 게임 12문항으로 알아보는 나의 선물 스타일. 실속 선물형, 로맨틱 선물형, 추억 선물형 가운데 나는 어디에 가까운지 알려 드려요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.qno{font-family:"Gaegu",cursive;font-weight:700;font-size:1.25rem;color:var(--accent)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.q{margin:0 0 14px;font-size:1.2rem;font-weight:900;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;text-align:left;line-height:1.5;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.link{background:none;border:0;padding:6px 0;color:var(--accent);font:700 .95rem "Noto Sans KR",sans-serif;cursor:pointer}
+.big{font-size:4.5rem;text-align:center;margin:10px 0}
+.types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 16px;padding:0;list-style:none}
+.types li{font-size:.84rem;font-weight:700;padding:2px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
+.actions{display:grid;gap:10px;margin-top:24px}
+.next{margin-top:18px;padding:16px;border:2px dashed var(--line);border-radius:18px;background:#fffaf2;text-align:center}
+.next p{margin:0 0 10px;font-weight:700}
+.fine{margin-top:18px;font-size:.82rem;color:var(--sub);text-align:center}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.tcard.on{background:#fffaf2;color:var(--ink);font-size:.8rem;font-weight:700;padding:6px;text-align:center}
+input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="box hero" id="intro">
+    <span class="kicker">크리스마스 선물 밸런스 게임</span>
+    <h1>크리스마스 선물,<br>당신의 선택은?</h1>
+    <div class="big" aria-hidden="true">🎄</div>
+    <p>12가지 선택으로 나의 선물 스타일을 알아봐요. 연인과 각자 해 보고 비교해 보세요.</p>
+    <ul class="types"><li>실속 선물형</li><li>로맨틱 선물형</li><li>추억 선물형</li></ul>
+    <button type="button" class="btn wide" id="start">게임 시작하기</button><p class="note">약 2분 걸려요. 답은 저장하지 않아요.</p>
+  </section>
+  <section class="box" id="quiz" hidden>
+    <div class="qhead"><button type="button" class="link" id="back">← 이전</button><span class="qno" id="qno"></span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="q" id="q"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+  <section class="box result" id="result" hidden aria-live="polite"></section>
+</div>
+<script>
+
+function quiz(Q,R,extra){
+ let i=0,score={};
+ const $=id=>document.getElementById(id);
+ function show(){
+   if(i>=Q.length){finish();return;}
+   $("intro").hidden=true;$("result").hidden=true;$("quiz").hidden=false;
+   $("qno").textContent=(i+1)+" / "+Q.length;
+   $("bar").style.width=(i/Q.length*100)+"%";
+   $("q").textContent=Q[i][0];
+   $("opts").innerHTML="";
+   Q[i][1].forEach(o=>{
+     const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o[0];
+     b.onclick=()=>{score[o[1]]=(score[o[1]]||0)+1;i++;show();};
+     $("opts").appendChild(b);
+   });
+ }
+ $("back").onclick=()=>{if(i>0){i--;show();}};
+ function finish(){
+   $("quiz").hidden=true;
+   const key=Object.keys(R).sort((a,b)=>(score[b]||0)-(score[a]||0))[0];
+   const r=R[key];
+   $("result").innerHTML='<div class="r-top"><span class="kick">결과</span><div class="big">'+r.e+'</div><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
+     +'<div class="sec"><h3><span class="n">1</span>자세히 보기</h3><div class="card"><p>'+r.d+'</p></div></div>'
+     +'<div class="sec"><h3><span class="n">2</span>이런 점이 강해요</h3><div class="card"><p>'+r.g+'</p></div></div>'
+     +'<div class="sec"><h3><span class="n">3</span>조심하면 좋아요</h3><div class="card"><p>'+r.c+'</p></div></div>'
+     +(extra||"")
+     +'<div class="actions"><button type="button" class="btn ghost wide" onclick="location.reload()">다시 해 보기</button></div>'
+     +'<p class="fine">재미로 보는 테스트예요. 결과는 이 화면 안에서만 계산하고 저장하지 않아요.</p>';
+   $("result").hidden=false;
+   window.scrollTo(0,0);
+ }
+ document.getElementById("start").onclick=show;
+}
+
+quiz([["크리스마스 선물, 둘 중 하나만 고른다면?", [["🎁 갖고 싶던 물건 딱 하나", "practical"], ["✈️ 둘만의 여행 티켓", "experience"]]], ["선물 포장은?", [["🎀 예쁘게 포장해서 서프라이즈", "romantic"], ["🛍️ 같이 가서 직접 고르기", "practical"]]], ["예산이 남으면?", [["🍽️ 맛있는 저녁 한 끼 더", "experience"], ["💌 손편지와 작은 꽃", "romantic"]]], ["상대가 준 선물이 취향과 다르면?", [["😊 마음이 중요하지, 잘 쓸게", "romantic"], ["🔄 솔직히 말하고 교환하기", "practical"]]], ["크리스마스 당일 계획은?", [["🏠 집에서 영화와 케이크", "romantic"], ["🎄 크리스마스 마켓 구경", "experience"]]], ["선물 고를 때 더 중요한 건?", [["💰 가격 대비 실용성", "practical"], ["💭 상대가 떠올릴 추억", "experience"]]], ["양말 같은 실용 선물, 받으면?", [["🧦 좋아, 필요했어", "practical"], ["🥲 조금 더 특별했으면", "romantic"]]], ["선물 이벤트는?", [["🎉 깜짝 등장 이벤트", "romantic"], ["📅 미리 약속하고 차분히", "practical"]]], ["둘이 함께 쓰는 선물이라면?", [["🛋️ 신혼집 가전·가구", "practical"], ["🎫 공연·전시 티켓", "experience"]]], ["선물에 카드가 없다면?", [["💌 아쉬워, 한마디가 중요해", "romantic"], ["🎁 선물만으로 충분해", "practical"]]], ["크리스마스 선물 예산은?", [["💸 정해 둔 예산 안에서", "practical"], ["✨ 특별한 날이니 조금 더", "experience"]]], ["가장 기억에 남는 선물은?", [["📸 함께한 시간과 사진", "experience"], ["💍 오래 간직하는 물건", "romantic"]]]],{"practical": {"e": "🧦", "t": "실속 선물형", "s": "필요한 것을 정확히 챙기는 실속파예요.", "d": "선물은 결국 매일 쓰는 물건이 최고라고 생각해요. 상대가 평소 무엇을 필요로 하는지 관찰해 두었다가 딱 맞는 걸 고르는 타입이에요. 결혼 준비에서도 예산과 실용성을 먼저 따져서, 돈이 새는 일을 잘 막아 줘요.", "g": "관찰력과 계획성이 강해요. 신혼집 살림을 꾸릴 때 빛나는 재능이에요.", "c": "가끔은 실용성보다 설렘이 필요할 때가 있어요. 작은 카드 한 장을 곁들여 보세요."}, "romantic": {"e": "🎀", "t": "로맨틱 선물형", "s": "마음을 전하는 순간을 가장 중요하게 여겨요.", "d": "포장지 색깔부터 건네는 타이밍까지, 선물은 하나의 장면이라고 생각해요. 손편지와 작은 꽃처럼 마음을 보여 주는 디테일을 잘 챙겨요. 연애에서는 기념일을 그냥 지나치지 않는 사람이에요.", "g": "표현력과 섬세함이 강해요. 상대가 사랑받고 있다고 느끼게 만드는 재능이에요.", "c": "이벤트에 힘을 쏟다 예산이 흔들릴 수 있어요. 미리 정한 범위 안에서 준비해 보세요."}, "experience": {"e": "✈️", "t": "추억 선물형", "s": "물건보다 함께한 시간을 선물해요.", "d": "선물은 사라져도 추억은 남는다고 믿어요. 여행, 공연, 맛있는 저녁처럼 둘이 함께 웃는 시간을 만드는 데 돈을 아끼지 않아요. 사진과 기록을 남기는 것도 좋아해서, 시간이 지나도 그날을 다시 꺼내 봐요.", "g": "함께하는 시간을 만드는 힘이 강해요. 결혼 후에도 데이트를 이어 가는 원동력이 돼요.", "c": "경험 선물은 일정 조율이 필요해요. 상대의 체력과 취향도 함께 살펴보세요."}},"<div class=\"next\"><p>신혼생활 선택도 비교해 볼까요?</p><a class=\"btn sm\" href=\"/balance/\" target=\"_top\">밸런스 게임 보러 가기</a></div>");
+</script>
+</body>
+</html>

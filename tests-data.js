@@ -21,13 +21,23 @@
     about:"두 사람의 일간·배우자 자리·띠·오행으로 궁합 점수와 잘 맞는 점, 안 맞는 점을 알려 드려요." },
   { id:"saju-2027", title:"2027 신년운세 · 결혼운", desc:"2027년 연애·결혼운부터 재물운, 직장운, 건강운까지! 인연이 깊어지는 달도 알려 드려요.", img:"saju/2027-card.webp", src:"saju/2027/", fh:[920,1228], tone:"#fff", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"생년월일로 2027년(정미년) 한 해의 결혼운과 달마다 인연이 깊어지는 달, 조심할 달, 결혼 준비하기 좋은 달을 알려 드려요." },
+  { id:"saju-past-life", title:"사주 전생 테스트", desc:"전생의 나는 누구였을까? 생년월일로 보는 전생 이야기.", img:"saju/past-life-card.svg", src:"saju/past-life/", fh:[760,900], tone:"#f3d6e2", fit:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+    about:"생년월일로 조선의 선비, 장터의 상인, 궁중 화원 가운데 전생의 모습과 지금 삶에 남은 흔적을 재미로 풀어 드려요." },
+  { id:"gift-balance", title:"크리스마스 선물 밸런스 게임", desc:"실속 선물 vs 로맨틱 선물 vs 추억 선물, 당신의 선택은?", img:"gift-balance/card.svg", src:"gift-balance/", fh:[760,900], tone:"#dcead9", fit:true, game:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+    about:"12가지 선물 선택으로 나의 선물 스타일을 알고, 연인과 각자 해 보고 비교해요." },
+  { id:"actor", title:"배우상 테스트", desc:"나는 청춘물 주인공상일까, 멜로 주인공상일까?", img:"actor/card.svg", src:"actor/", fh:[760,900], tone:"#f3d6e2", fit:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+    about:"8가지 질문으로 청춘물·멜로·코미디·카리스마 가운데 내 분위기와 가장 가까운 배우상을 찾아 드려요." },
+  { id:"pet", title:"애견 테스트", desc:"나와 잘 맞는 강아지는 말티즈일까, 리트리버일까?", img:"pet/card.svg", src:"pet/", fh:[760,900], tone:"#fdeeda", fit:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+    about:"생활 방식으로 말티즈, 푸들, 시바견, 리트리버 가운데 잘 맞는 반려견과 돌봄 포인트를 알려 드려요." },
+  { id:"tarot", title:"타로 테스트", desc:"카드 세 장으로 보는 지금의 마음과 다가오는 흐름.", img:"tarot/card.svg", src:"tarot/", fh:[820,960], tone:"#e6ddf2", fit:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+    about:"마음이 끌리는 타로 카드 세 장을 골라 지금의 마음, 다가오는 흐름, 조언을 읽어 드려요." },
   { id:"saju-day", title:"우리 결혼하기 좋은 날", desc:"손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.", img:"saju/wedding-day-card.webp", src:"saju/wedding-day/", fh:[1577,1936], tone:"#fff", fit:true, done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"두 사람의 생년월일과 원하는 기간으로 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따져 결혼식 날짜를 추천해 드려요." }
 ];
 
 /* 게임 모아보기(/games/)에서 묶어 보여 주는 순서예요. 새 테스트를 ids 에 넣지 않으면 '그 밖의 테스트'에 나와요. */
 (typeof window !== "undefined" ? window : globalThis).WP_TEST_GROUPS = [
-  { id:"pair", title:"둘이 함께 해요", desc:"각자 답하고 결과를 나란히 비교해요.", ids:["values", "balance"] },
-  { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "dress", "honeymoon"] },
-  { id:"saju", title:"사주·운세", desc:"생년월일로 보는 궁합과 운세예요. 재미로 가볍게 봐 주세요.", ids:["saju", "saju-couple", "saju-2027", "saju-day"] },
+  { id:"pair", title:"둘이 함께 해요", desc:"각자 답하고 결과를 나란히 비교해요.", ids:["values", "balance", "gift-balance"] },
+  { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "dress", "honeymoon", "actor", "pet"] },
+  { id:"saju", title:"사주·운세", desc:"생년월일로 보는 궁합과 운세예요. 재미로 가볍게 봐 주세요.", ids:["saju", "saju-couple", "saju-2027", "saju-day", "saju-past-life", "tarot"] },
 ];

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, indexifembedded">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>타로 테스트 · 카드 세 장으로 보는 오늘의 흐름 | 웨딩 프로젝트</title>
+<meta name="description" content="타로 카드 세 장을 골라 지금의 마음, 다가오는 흐름, 조언을 읽어 보는 타로 테스트예요. 태양, 달, 별, 연인 카드의 뜻을 자세히 알려 드려요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.qno{font-family:"Gaegu",cursive;font-weight:700;font-size:1.25rem;color:var(--accent)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.q{margin:0 0 14px;font-size:1.2rem;font-weight:900;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;text-align:left;line-height:1.5;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.link{background:none;border:0;padding:6px 0;color:var(--accent);font:700 .95rem "Noto Sans KR",sans-serif;cursor:pointer}
+.big{font-size:4.5rem;text-align:center;margin:10px 0}
+.types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 16px;padding:0;list-style:none}
+.types li{font-size:.84rem;font-weight:700;padding:2px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
+.actions{display:grid;gap:10px;margin-top:24px}
+.next{margin-top:18px;padding:16px;border:2px dashed var(--line);border-radius:18px;background:#fffaf2;text-align:center}
+.next p{margin:0 0 10px;font-weight:700}
+.fine{margin-top:18px;font-size:.82rem;color:var(--sub);text-align:center}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.tcard.on{background:#fffaf2;color:var(--ink);font-size:.8rem;font-weight:700;padding:6px;text-align:center}
+input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="box hero" id="intro">
+    <span class="kicker">타로 테스트</span>
+    <h1>카드 세 장으로<br>보는 오늘의 흐름</h1>
+    <div class="big" aria-hidden="true">🃏</div>
+    <p>마음이 끌리는 카드 세 장을 골라 보세요. 지금의 마음과 다가오는 흐름, 조언을 읽어 드려요.</p>
+    <ul class="types"><li>태양</li><li>달</li><li>별</li><li>연인</li><li>운명의 수레바퀴</li></ul>
+    <p id="pickmsg" style="font-weight:700">카드 3장을 골라 주세요.</p><div class="cards" id="cards"></div><p class="note">고른 카드는 이 화면 안에서만 보여요.</p>
+  </section>
+  <section class="box" id="quiz" hidden>
+    <div class="qhead"><button type="button" class="link" id="back">← 이전</button><span class="qno" id="qno"></span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="q" id="q"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+  <section class="box result" id="result" hidden aria-live="polite"></section>
+</div>
+<script>
+
+const CARDS=[
+["☀️ 태양","밝은 에너지가 가득한 시기예요. 연애에서는 솔직한 표현이 통하고, 일에서는 성과가 눈에 보이기 시작해요. 자신감을 갖고 먼저 다가가 보세요."],
+["🌙 달","마음이 흔들리기 쉬운 시기예요. 확인되지 않은 걱정은 내려놓고, 상대의 말을 직접 들어 보세요. 밤에 내린 결정은 아침에 한 번 더 살펴보면 좋아요."],
+["⭐ 별","희망이 보이는 카드예요. 오래 준비한 일이 조금씩 빛을 보기 시작해요. 결혼 준비라면 원하는 조건에 가까운 소식이 올 수 있어요."],
+["💕 연인","마음이 통하는 인연의 카드예요. 두 사람의 선택이 중요한 시기라, 솔직한 대화가 관계를 한 단계 깊게 만들어요."],
+["🎡 운명의 수레바퀴","흐름이 바뀌는 전환점이에요. 예상과 다른 방향으로 일이 풀릴 수 있으니, 변화를 두려워하지 말고 올라타 보세요."],
+["🌱 씨앗","새로운 시작의 카드예요. 작게 시작한 일이 크게 자랄 수 있어요. 오늘 심은 습관이 몇 달 뒤 큰 차이를 만들어요."],
+["🏰 탑","계획이 흔들릴 수 있는 카드예요. 무너지는 건 낡은 방식이고, 그 자리에 더 단단한 계획을 세울 수 있어요. 서두르지 마세요."],
+["🦁 힘","부드러운 힘이 통하는 시기예요. 억지로 밀어붙이기보다 꾸준히 설득하면 상대의 마음이 열려요."],
+["🍀 행운","뜻밖의 도움이 따르는 카드예요. 주변 사람의 제안이나 소개를 가볍게 넘기지 마세요."],
+["🌊 바다","감정이 깊어지는 시기예요. 여행이나 물가의 시간이 마음을 정리해 줘요. 중요한 대화는 편안한 장소에서 해 보세요."],
+["🔥 불꽃","열정이 타오르는 카드예요. 하고 싶은 일이 분명해지는 시기라, 미뤄 둔 도전을 시작하기 좋아요. 과열만 조심하세요."],
+["🌸 꽃","관계가 피어나는 카드예요. 작은 배려가 큰 호감으로 돌아와요. 기념일이나 감사 인사를 챙기면 좋아요."]];
+let picked=[];
+const box=document.getElementById("cards");
+CARDS.forEach((c,i)=>{
+ const b=document.createElement("button");b.type="button";b.className="tcard";b.textContent="✦";b.setAttribute("aria-label","타로 카드 "+(i+1));
+ b.onclick=function(){
+   if(picked.includes(i)||picked.length>=3)return;
+   picked.push(i);b.classList.add("on");b.textContent=c[0];
+   document.getElementById("pickmsg").textContent=picked.length<3?("카드 "+(3-picked.length)+"장을 더 골라 주세요."):"세 장을 다 골랐어요.";
+   if(picked.length===3)setTimeout(finish,600);
+ };
+ box.appendChild(b);
+});
+function finish(){
+ document.getElementById("intro").hidden=true;
+ const labels=["지금의 마음","다가오는 흐름","조언"];
+ const el=document.getElementById("result");
+ el.innerHTML='<div class="r-top"><span class="kick">타로 결과</span><div class="big">🃏</div><h2 class="grade">세 장의 카드가 말해요</h2></div>'
+ +picked.map((idx,n)=>'<div class="sec"><h3><span class="n">'+(n+1)+'</span>'+labels[n]+' · '+CARDS[idx][0]+'</h3><div class="card"><p>'+CARDS[idx][1]+'</p></div></div>').join("")
+ +'<div class="next"><p>2027년 운세도 함께 볼까요?</p><a class="btn sm" href="/saju/2027/" target="_top">신년운세 보러 가기</a></div>'
+ +'<div class="actions"><button type="button" class="btn ghost wide" onclick="location.reload()">다시 뽑기</button></div>'
+ +'<p class="fine">재미로 보는 타로예요. 중요한 결정은 카드보다 두 사람의 마음을 먼저 보세요.</p>';
+ el.hidden=false;window.scrollTo(0,0);
+}
+
+</script>
+</body>
+</html>
