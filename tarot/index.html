@@ -28,9 +28,9 @@
 .next p{margin:0 0 10px;font-weight:700}
 .fine{margin-top:18px;font-size:.82rem;color:var(--sub);text-align:center}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
-.tcard{position:relative;aspect-ratio:3/5;border-radius:12px;border:2px solid #c9a45c;padding:0;overflow:hidden;cursor:pointer;font-family:inherit;background:radial-gradient(circle at 50% 38%,#f3d98b 0 6%,transparent 7%),repeating-radial-gradient(circle at 50% 50%,#2b2a5e 0 10px,#23224e 10px 20px);color:#f3d98b;font-size:1.5rem;transition:transform .35s}
+.tcard{position:relative;aspect-ratio:2/5;border-radius:12px;border:2px solid #c9a45c;padding:0;overflow:hidden;cursor:pointer;font-family:inherit;background:radial-gradient(circle at 50% 38%,#f3d98b 0 6%,transparent 7%),repeating-radial-gradient(circle at 50% 50%,#2b2a5e 0 10px,#23224e 10px 20px);color:#f3d98b;font-size:1.5rem;transition:transform .35s}
 .tcard::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;text-shadow:0 0 12px #f3d98b}
-.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:rotateY(90deg);transition:opacity .3s,transform .45s}
+.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#201d42;opacity:0;transform:rotateY(90deg);transition:opacity .3s,transform .45s}
 .tcard .cname{position:absolute;left:0;right:0;bottom:0;padding:14px 2px 5px;background:linear-gradient(transparent,rgba(20,16,40,.85));color:#fff;font-size:.82rem;font-weight:700;opacity:0;transition:opacity .3s .15s;z-index:1}
 .tcard.on{transform:translateY(-4px);box-shadow:0 8px 18px rgba(43,42,94,.35)}
 .tcard.on::after{display:none}
@@ -40,7 +40,7 @@
 .guide{margin:14px 0;padding:14px 16px;border:2px dashed var(--line);border-radius:18px;background:#fffaf2;line-height:1.65;text-align:left}
 .resultcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .resultcards figure{margin:0;text-align:center}
-.resultcards img{width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:12px;border:2px solid #c9a45c;display:block}
+.resultcards img{width:100%;aspect-ratio:2/5;object-fit:contain;background:#201d42;border-radius:12px;border:2px solid #c9a45c;display:block}
 .resultcards figcaption{margin-top:6px;font-size:.85rem;font-weight:700}
 input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
 .heroimg{width:100%;max-width:360px;height:auto;border-radius:18px;margin:14px auto 4px;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
@@ -53,7 +53,11 @@ input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;bo
     <img class="heroimg" src="/tarot/hero.svg" alt="태양 달 연인 타로 카드 일러스트">
     <p>마음이 끌리는 카드 세 장을 골라 보세요. 지금의 마음과 다가오는 흐름, 조언을 읽어 드려요.</p><div class="card basis"><p><b>왜 세 장인가요?</b> 한 장만 뽑으면 좋고 나쁨으로만 읽히기 쉬워요. 그래서 첫 장은 지금의 마음, 둘째 장은 다가오는 흐름, 셋째 장은 조언으로 나눠 읽어요. 같은 카드라도 어느 자리에 놓였는지에 따라 읽는 방향이 달라져요.</p><p>카드는 정해진 운명을 알려 주는 도구가 아니라, 지금 마음을 비춰 보는 거울로 읽어 주세요.</p></div>
     <div class="actions"><button type="button" class="btn wide" id="startbtn">타로 시작하기</button></div>
-    <div id="pickarea" hidden>
+  </section>
+  <section class="box hero" id="pick" hidden>
+    <span class="kicker">타로 테스트</span>
+    <h1>카드 세 장을<br>골라 주세요</h1>
+    <div id="pickarea">
       <div class="guide"><p style="margin:0 0 6px"><b>먼저, 마음속으로 한 가지를 떠올려 주세요.</b></p><p style="margin:0">지금 가장 궁금한 연애나 결혼에 대한 질문을 생각하면서, 신중히 카드 세 장을 골라 주세요. 첫 장은 지금의 마음, 둘째 장은 다가오는 흐름, 셋째 장은 조언이에요. 고른 카드는 그 자리에서 뒤집혀 보여요.</p></div>
       <p id="pickmsg" style="font-weight:700">생각이 정리됐다면, 마음이 끌리는 카드부터 골라 주세요.</p>
       <div class="cards" id="cards"></div><p class="note">고른 카드는 이 화면 안에서만 보여요.</p>
@@ -85,8 +89,9 @@ const CARDS=[
 let picked=[];
 const box=document.getElementById("cards");
 document.getElementById("startbtn").onclick=function(){
- this.parentElement.hidden=true;
- document.getElementById("pickarea").hidden=false;
+ document.getElementById("intro").hidden=true;
+ document.getElementById("pick").hidden=false;
+ window.scrollTo(0,0);
  const order=CARDS.map((c,i)=>i).sort(()=>Math.random()-.5);
  order.forEach(i=>{
   const c=CARDS[i];
@@ -100,10 +105,10 @@ document.getElementById("startbtn").onclick=function(){
   };
   box.appendChild(b);
  });
- document.getElementById("pickarea").scrollIntoView({behavior:"smooth",block:"start"});
 };
 function finish(){
  document.getElementById("intro").hidden=true;
+ document.getElementById("pick").hidden=true;
  const labels=["지금의 마음","다가오는 흐름","조언"];
  const el=document.getElementById("result");
  el.innerHTML='<div class="r-top"><span class="kick">타로 결과</span><h2 class="grade">세 장의 카드가 말해요</h2></div>'
