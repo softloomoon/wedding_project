@@ -38,7 +38,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;bo
   <section class="box hero" id="intro">
     <span class="kicker">사주 전생 테스트</span>
     <h1>전생의 나는<br>누구였을까?</h1>
-    <img class="heroimg" src="/saju/past-life/hero.svg" alt="전생의 여러 모습을 표현한 일러스트"><div class="big" aria-hidden="true">🔮</div>
+    <img class="heroimg" src="/saju/past-life/hero.svg" alt="수정구슬 안에 비친 전생의 모습 일러스트">
     <p>생년월일을 넣으면 전생의 모습과 지금 삶에 남은 흔적을 재미로 풀어 드려요.</p><div class="card basis"><p><b>어떻게 정해지나요?</b> 실제 사주 명식이나 전생 기록을 조회하는 테스트는 아니에요. 입력한 생년월일 숫자를 일정한 방식으로 계산해 열두 가지 전생 이야기 중 하나와 연결하는 재미용 방식이에요. 같은 날짜를 넣으면 항상 같은 결과가 나오도록 만들었어요.</p><p>그래서 결과를 운명처럼 믿기보다, 지금 내 성향과 닮은 부분을 찾아보는 이야기로 읽어 주세요.</p></div>
     <ul class="types"><li>선비</li><li>상인</li><li>약초꾼</li><li>화원</li><li>장수</li><li>주막 주인</li><li>시인</li><li>뱃사람</li><li>농부</li><li>대장장이</li><li>궁녀</li><li>스님</li></ul>
     <div class="form"><input type="date" id="birth" aria-label="생년월일"><button type="button" class="btn wide" id="start">전생 보러 가기</button><p class="note">생년월일은 이 화면 안에서만 계산해요.</p></div>
@@ -61,7 +61,7 @@ document.getElementById("start").onclick=function(){
  const keys=Object.keys(R);const key=keys[h%keys.length];const r=R[key];
  document.getElementById("intro").hidden=true;
  const el=document.getElementById("result");
- el.innerHTML='<div class="r-top"><span class="kick">전생 테스트 결과</span><img class="heroimg" src="/saju/past-life/'+key+'.webp" alt="'+r.t+' 일러스트"><div class="big">'+r.e+'</div><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
+ el.innerHTML='<div class="r-top"><span class="kick">전생 테스트 결과</span><img class="heroimg" src="/saju/past-life/'+key+'.webp" alt="'+r.t+' 일러스트"><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
  +'<div class="sec"><h3><span class="n">0</span>왜 이 전생이 나왔을까요?</h3><div class="card basis"><p>입력한 생년월일 '+v+'의 숫자를 계산해 열두 가지 이야기 중 하나와 연결했어요. 실제 사주풀이가 아니라, 같은 날짜에는 같은 이야기가 나오도록 정한 재미용 규칙이에요. 아래 해설에서 지금의 나와 닮은 부분이 있는지 살펴보는 것이 이 테스트의 즐거움이에요.</p></div></div>'
  +'<div class="sec"><h3><span class="n">1</span>전생 이야기</h3><div class="card"><p>'+r.d+'</p></div></div>'
  +'<div class="sec"><h3><span class="n">2</span>지금 삶에 남은 흔적</h3><div class="card"><p>'+r.g+'</p></div></div>'
