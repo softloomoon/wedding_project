@@ -37,3 +37,6 @@
   { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "dress", "honeymoon"] },
   { id:"saju", title:"사주·운세", desc:"생년월일로 보는 궁합과 운세예요. 재미로 가볍게 봐 주세요.", ids:["saju", "saju-couple", "saju-2027", "saju-day", "saju-past-life", "tarot"] },
 ];
+
+/* 메인 화면 슬라이드에 보여 줄 테스트예요 (결혼 준비와 바로 이어지는 것 위주로 6개). 나머지는 게임 모아보기(/games/)에서 모두 볼 수 있어요. */
+(typeof window !== "undefined" ? window : globalThis).WP_HOME_TESTS = ["values", "balance", "majinoseon", "honeymoon", "saju-couple", "saju-day"];
