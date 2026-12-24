@@ -364,6 +364,9 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .gm-table td small{color:var(--ink-soft)}
 .gm-table td:not(:first-child){white-space:nowrap;font-weight:700}
 .gm-table.wrap td{white-space:normal;font-weight:400}.gm-table.wrap td:first-child{font-weight:700;white-space:nowrap}
+/* 2칸 짧은 표: 휴대폰에서도 세로로 쪼개지지 않고 한 줄씩 */
+.gm-table.mini td{white-space:normal !important;font-weight:400;line-height:1.5}.gm-table.mini td:first-child{width:42%}.gm-table.mini td b{display:block}.gm-table.mini td small{display:block;margin-top:2px;font-size:.82rem}
+@media (max-width:600px){.gm-table.mini{font-size:.88rem}.gm-table.mini th,.gm-table.mini td{padding:9px 10px}}
 .gm-table.w4 td:first-child{white-space:normal;min-width:6.5em}@media (max-width:600px){.gm-table.w4{font-size:.8rem}.gm-table.w4 th,.gm-table.w4 td{padding:8px 6px}}
 @media (max-width:560px){.gm-grid{grid-template-columns:1fr}.gm-calc{padding:16px 14px}.gm-table{font-size:.86rem}.gm-table th,.gm-table td{padding:8px}}
 
