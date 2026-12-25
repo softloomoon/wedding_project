@@ -53,7 +53,7 @@ fill("games/index.html", { games: gameGroups() });
 const GROUPS = win.WPStageGroups();
 const stageNo = (g) => g.stage.icon;
 fill("info/index.html", {
-  infonav: GROUPS.map((g, i) => `<a href="#st-${g.stage.id}"><span class="ic" aria-hidden="true">${g.stage.icon}</span><span class="lb">${esc(g.stage.label)}</span></a>`).join(""),
+  infonav: GROUPS.map((g, i) => `<a href="#st-${g.stage.id}"><span class="ic" aria-hidden="true">${g.stage.icon}</span><span class="lb">${esc(g.stage.label)}</span><span class="cnt">${g.posts.length}개</span></a>`).join(""),
   infoall: GROUPS.map((g, i) => `<section class="ip-stage" id="st-${g.stage.id}" aria-labelledby="st-${g.stage.id}-t"><h2 class="ip-stage-title" id="st-${g.stage.id}-t"><span class="ip-stage-no">${stageNo(g, i)}</span><span class="ip-stage-name">${esc(g.stage.label)}</span><small>${esc(g.stage.desc)}</small><a class="ip-stage-top" href="#ip-nav">메뉴 ↑</a></h2><div class="ip-list">${g.posts.map((p) => infoItem(p)).join("")}</div></section>`).join(""),
 });
 /* 글 아래 목록은 같은 단계 글 + 다음 단계 글 6개만 (info/posts.js 의 WPMorePosts) */
