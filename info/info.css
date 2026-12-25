@@ -492,7 +492,12 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .wd-g .sun,.wd-g .hol{color:var(--red)}
 .wd-g .sat{color:#3a6ea5}
 .wd-g .h.sun{color:var(--red)}.wd-g .h.sat{color:#3a6ea5}
-.c.son{background:var(--pink);font-weight:700}
+.wd-g .c.son:not(.best){position:relative}
+.wd-g .c.son.hol:not(.best){text-decoration:none}
+.wd-g .c.son:not(.best)::after{content:"";position:absolute;left:50%;bottom:9%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e59ab8}
+.wd-legend .c.son:not(.best){position:relative}
+.wd-legend .c.son:not(.best)::after{content:"";position:absolute;left:50%;bottom:4%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#e59ab8}
+.c.son.best{font-weight:700}
 .c.son.best{background:var(--accent);color:#fff !important}
 .c.hol{color:var(--red) !important;font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
 .c.son.best.hol{color:#fff !important}
