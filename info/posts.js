@@ -119,7 +119,7 @@ window.WP_POSTS = [
     id: "snap", path: "/info/snap/", tag: "본식 스냅", icon: "📸",
     title: "본식 스냅·영상, 어떻게 고를까?",
     desc: "원판과 스냅의 차이, 본식 촬영 종류, 작가 고를 때 볼 것, 외부 업체 반입 확인, 당일 촬영 준비까지 정리했어요.",
-    date: "2026.12.5", read: "약 6분",
+    date: "2026.12.5", read: "약 7분",
   },
   {
     id: "fair",
@@ -171,7 +171,7 @@ window.WP_POSTS = [
     id: "yemul-yedan", path: "/info/yemul-yedan/", tag: "예물·예단", icon: "💍",
     title: "예물·예단, 요즘은 어떻게 할까?",
     desc: "예물과 예단의 뜻, 요즘 많이 하는 방식, 두 사람과 양가가 정하는 순서, 다툼을 줄이는 대화법까지 정리했어요.",
-    date: "2026.12.5", read: "약 6분",
+    date: "2026.12.5", read: "약 7분",
   },
   {
     id: "wedding-day-items",
@@ -187,7 +187,7 @@ window.WP_POSTS = [
     id: "pyebaek", path: "/info/pyebaek/", tag: "폐백", icon: "🌰",
     title: "폐백과 이바지 음식, 꼭 해야 할까?",
     desc: "폐백의 뜻과 요즘 방식, 할지 말지 정할 때 볼 것, 일반적인 진행 순서와 준비물, 이바지 음식까지 정리했어요.",
-    date: "2026.12.5", read: "약 5분",
+    date: "2026.12.5", read: "약 6분",
   },
   {
     id: "home", path: "/info/home/", tag: "신혼집", icon: "🏠",
@@ -199,7 +199,7 @@ window.WP_POSTS = [
     id: "honsu", path: "/info/honsu/", tag: "혼수", icon: "🛋️",
     title: "혼수 가전·가구, 언제 무엇부터 살까?",
     desc: "혼수 준비 시기, 먼저 살 것과 나중에 살 것, 사기 전 실측 체크리스트, 혼수 패키지 비교하는 법까지 정리했어요.",
-    date: "2026.12.5", read: "약 6분",
+    date: "2026.12.5", read: "약 7분",
   },
   {
     id: "invitation-message", path: "/info/invitation-message/", tag: "청첩장 멘트", icon: "💬",
@@ -275,7 +275,7 @@ window.WP_POSTS = [
     id: "conflict", path: "/info/conflict/", tag: "준비 갈등", icon: "🕊️",
     title: "결혼 준비하다 싸울 때, 이렇게 풀어요",
     desc: "결혼 준비 중 자주 부딪히는 주제, 미리 정하면 좋은 원칙, 다퉜을 때 푸는 법, 양가와 의견이 다를 때 말하는 법까지 정리했어요.",
-    date: "2026.12.5", read: "약 6분",
+    date: "2026.12.5", read: "약 7분",
   },
   {
     id: "thanks-message", path: "/info/thanks-message/", tag: "감사 인사", icon: "💌",
@@ -293,7 +293,7 @@ window.WP_POSTS = [
     id: "burnout", path: "/info/burnout/", tag: "준비 번아웃", icon: "🍵",
     title: "결혼 준비 번아웃, 잠깐 쉬어도 괜찮아요",
     desc: "결혼 준비가 버겁게 느껴질 때 결정할 일을 줄이는 법, 미뤄도 되는 준비와 미루면 곤란한 준비, 둘이 같이 쉬는 법을 정리했어요.",
-    date: "2026.12.17", read: "약 5분",
+    date: "2026.12.17", read: "약 6분",
   },
   {
     id: "wedding-time", path: "/info/wedding-time/", tag: "예식 날짜", icon: "🕰️",
@@ -305,7 +305,7 @@ window.WP_POSTS = [
     id: "money", path: "/info/money/", tag: "돈 관리", icon: "💳",
     title: "신혼부부 돈 관리: 통장 합칠까, 따로 할까?",
     desc: "통장 관리 방식 3가지 비교, 공동 생활비 통장 만드는 순서, 꼭 같이 정할 것, 알아두면 좋은 증여세 공제까지 정리했어요.",
-    date: "2026.12.17", read: "약 6분",
+    date: "2026.12.17", read: "약 7분",
   },
   {
     id: "holiday", path: "/info/holiday/", tag: "첫 명절", icon: "🏮",
@@ -323,7 +323,7 @@ window.WP_POSTS = [
     id: "first-visit", path: "/info/first-visit/", tag: "첫 인사", icon: "🙇",
     title: "상견례 전, 예비 시댁·처가에 처음 인사드릴 때",
     desc: "상견례 전에 상대 부모님께 처음 인사드리는 날, 가는 시기와 선물, 옷차림, 받을 만한 질문과 대답, 다녀와서 보낼 인사까지 정리했어요.",
-    date: "2026.12.17", read: "약 5분",
+    date: "2026.12.17", read: "약 6분",
   },
   {
     id: "meeting-gift", path: "/info/meeting-gift/", tag: "상견례 선물", icon: "🧺",
