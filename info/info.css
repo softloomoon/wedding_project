@@ -480,22 +480,25 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .wd-tw{overflow-x:auto}
 .wd-t td:first-child,.wd-t td:nth-child(2){white-space:nowrap}
 .wd-all td:first-child{white-space:nowrap;width:3.5em}
-.wd-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.wd-m{background:#fffaf2;border:2px solid var(--line);border-radius:16px;padding:10px 10px 12px}
-.wd-m h3{margin:0 0 6px !important;font-size:1rem;color:var(--accent)}
-.wd-m h3 small{font-size:.74rem;font-weight:500;color:var(--ink-soft);margin-left:4px}
-.wd-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:.82rem}
+.wd-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.wd-m{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;box-shadow:0 2px 8px rgba(110,50,60,.05)}
+.wd-m h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:0 0 8px !important;padding:0 4px;font-size:1rem;color:var(--accent)}
+.wd-m h3 small{font-size:.74rem;font-weight:500;color:var(--ink-soft)}
+.wd-best{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--accent);background:var(--pink);padding:2px 8px;border-radius:999px}
+.wd-best.none{background:none;color:var(--ink-soft);font-weight:500}
+.wd-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 2px;text-align:center;font-size:.84rem}
 .wd-g .c,.wd-legend .c{display:inline-grid;place-items:center;aspect-ratio:1;border-radius:50%;line-height:1}
-.wd-g .h{font-size:.7rem;color:var(--ink-soft);aspect-ratio:auto;padding:2px 0}
+.wd-g .h{font-size:.7rem;color:var(--ink-soft);aspect-ratio:auto;padding:2px 0 4px}
 .wd-g .sun,.wd-g .hol{color:var(--red)}
 .wd-g .sat{color:#3a6ea5}
 .wd-g .h.sun{color:var(--red)}.wd-g .h.sat{color:#3a6ea5}
 .c.son{background:var(--pink);font-weight:700}
 .c.son.best{background:var(--accent);color:#fff !important}
-.c.hol{color:var(--red);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--red)}
+.c.hol{color:var(--red) !important;font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.c.son.best.hol{color:#fff !important}
 .wd-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.88rem}
 .wd-legend .c{width:1.8em;font-size:.8rem}
-@media (max-width:560px){.wd-cal{grid-template-columns:1fr 1fr;gap:8px}.wd-m{padding:8px 6px}.wd-g{font-size:.74rem}.wd-sum b{font-size:1.4rem}}
+@media (max-width:560px){.wd-cal{grid-template-columns:1fr 1fr;gap:8px}.wd-m{padding:10px 4px 8px}.wd-m h3{padding:0 4px}.wd-best{margin-left:0;font-size:.66rem;padding:1px 6px}.wd-g{font-size:.8rem;gap:2px 0}.wd-sum b{font-size:1.4rem}}
 /* 단기 체크리스트 인쇄: 고른 기간(6개월/3개월) 하나만 A4 한 장에 */
 .sc-plan .cl-actions{margin-top:18px}
 @media print{
