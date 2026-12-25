@@ -104,6 +104,12 @@ window.WP_POSTS = [
     date: "2026.12.24", read: "약 8분",
   },
   {
+    id: "hall-extra-cost", path: "/info/hall-extra-cost/", tag: "웨딩홀 비용", icon: "🧾",
+    title: "웨딩홀 보증인원 잡는 법과 견적서 밖 추가 비용 (협상 팁까지)",
+    desc: "보증인원을 쉽게 잡는 세 단계와 숫자 예시, 견적서에 안 보이는 추가 비용과 줄이는 협상법을 정리했어요.",
+    date: "2026.12.25", read: "약 6분",
+  },
+  {
     id: "small-wedding", path: "/info/small-wedding/", tag: "스몰웨딩 비용", icon: "🌿",
     title: "스몰웨딩·셀프웨딩 비용, 하객 50명이면 얼마 들까?",
     desc: "보증인원이 비용을 좌우하는 이유, 하객 30~100명 식대 계산, 서울시 공공예식장 표준가격, 셀프웨딩 숨은 비용과 줄이는 법까지 참가격 중간값으로 정리했어요.",
@@ -345,7 +351,7 @@ window.WP_POSTS = [
 window.WP_STAGES = [
   { id: "start", icon: "🧭", label: "결혼 준비", desc: "순서·일정·예산부터 잡아요", ids: ["order", "dday", "checklist", "checklist-6months", "budget", "health-check", "conflict", "burnout"] },
   { id: "family", icon: "🤝", label: "상견례·예물", desc: "양가 인사와 예물·예단", ids: ["first-visit", "meeting", "meeting-gift", "yemul-yedan"] },
-  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "hall-tour-questions", "small-wedding", "sdm", "contract-cancel", "snap"] },
+  { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "hall-tour-questions", "hall-extra-cost", "small-wedding", "sdm", "contract-cancel", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-timing", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["ceremony", "speech", "wedding-day-items", "wedding-roles", "pyebaek"] },
   { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "newlywed-support", "year-end-tax", "honsu", "honeymoon", "registration"] },
