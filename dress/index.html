@@ -12,10 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/saju/saju.css">
 <style>
-.hero-dress{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:16px 0 6px}
-.hero-dress span{display:block;width:84px;height:140px}
-.hero-dress span:nth-child(2){width:100px;height:166px}
-.hero-dress svg,.sil svg{display:block;width:100%;height:100%}
+.sil svg{display:block;width:100%;height:100%}
 .types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 16px;padding:0;list-style:none}
 .types li{font-size:.84rem;font-weight:700;padding:2px 12px;border-radius:999px;background:#fdf3ea;color:var(--accent)}
 .qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
@@ -69,7 +66,7 @@
   <section class="box hero" id="intro">
     <span class="kicker">웨딩드레스 테스트</span>
     <h1>나에게 어울리는<br>웨딩드레스는?</h1>
-    <div class="hero-dress" id="hero-dress" aria-hidden="true"></div>
+    <img class="hero-art" src="/dress/card.webp" alt="" width="1200" height="800" style="border-radius:16px">
     <p>10가지 질문으로 <b>내 골격 타입</b>을 찾고,<br>어울리는 드레스 라인과 넥라인, 소재까지 알려 드려요.</p>
     <ul class="types"><li>스트레이트</li><li>웨이브</li><li>내추럴</li></ul>
     <button type="button" class="btn wide" id="start">테스트 시작하기</button>
@@ -244,7 +241,6 @@ var SIL = (function () {
   var NAMES = { aline: "A라인", mermaid: "머메이드", ball: "벨라인", empire: "엠파이어", slip: "슬립", sheath: "일자(시스)" };
   var at = 0, ans = [], R = null;
   var show = function (id) { ["intro", "quiz", "result"].forEach(function (k) { $(k).hidden = k !== id; }); try { (window.parent !== window ? window.parent : window).scrollTo(0, 0); } catch (e) { window.scrollTo(0, 0); } };
-  $("hero-dress").innerHTML = ["mermaid", "ball", "slip"].map(function (k) { return "<span>" + SIL[k] + "</span>"; }).join("");
   function render() {
     var Q = QS[at];
     $("qno").textContent = (at + 1) + " / " + QS.length;
