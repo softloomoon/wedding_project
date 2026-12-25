@@ -29,7 +29,7 @@
 .tcard{aspect-ratio:2/3;border-radius:14px;border:2px solid var(--accent);background:linear-gradient(160deg,#a3265c,#6e1b42);color:#fff;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
 .tcard.on{background:#fffaf2;color:var(--ink);font-size:.8rem;font-weight:700;padding:6px;text-align:center}
 input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;width:100%;background:#fff;color:var(--ink)}
-.heroimg{width:100%;max-width:360px;height:auto;border-radius:18px;margin:14px auto 4px;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
+.resultimg{width:100%;max-width:300px;aspect-ratio:3/5;object-fit:cover;border-radius:16px;margin:14px auto 4px;display:block}.heroimg{width:100%;max-width:360px;height:auto;border-radius:18px;margin:14px auto 4px;display:block}.basis{text-align:left}.basis li{margin:6px 0;line-height:1.6}.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scorebar span{background:#fdf3ea;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}</style>
 </head>
 <body>
 <div class="app">
@@ -78,7 +78,7 @@ function quiz(Q,R,extra){
    const total=Q.length;
    const bars=Object.keys(R).map(k=>'<span>'+R[k].t+' '+(score[k]||0)+'점</span>').join('');
    const basis='<div class="sec"><h3><span class="n">0</span>왜 이 결과가 나왔을까요?</h3><div class="card basis"><p>선물 선택에서 반복해서 드러난 가치가 결과를 정해요. 전체 '+total+'문항 중 이 유형에 해당하는 답을 '+mine.length+'개 골랐고, 다른 유형보다 많았어요. 아래 답들이 결과를 만든 근거예요.</p><div class="scorebar">'+bars+'</div><ul>'+mine.map(c=>'<li><b>'+c.q+'</b><br>→ '+c.a+'</li>').join('')+'</ul><p>점수가 비슷하게 나온 유형이 있다면, 그 모습도 함께 가지고 있다는 뜻이에요. 사람은 한 가지 유형으로만 설명되지 않으니까요.</p></div></div>';
-   $("result").innerHTML='<div class="r-top"><span class="kick">결과</span><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
+   $("result").innerHTML='<div class="r-top"><span class="kick">결과</span><img class="resultimg" src="/gift-balance/'+key+'.svg" alt="'+r.t+' 빈티지 일러스트 카드"><h2 class="grade">'+r.t+'</h2><p style="margin:0 auto;max-width:32em">'+r.s+'</p></div>'
      +basis+'<div class="sec"><h3><span class="n">1</span>자세히 보기</h3><div class="card"><p>'+r.d+'</p></div></div>'
      +'<div class="sec"><h3><span class="n">2</span>이런 점이 강해요</h3><div class="card"><p>'+r.g+'</p></div></div>'
      +'<div class="sec"><h3><span class="n">3</span>조심하면 좋아요</h3><div class="card"><p>'+r.c+'</p></div></div>'
