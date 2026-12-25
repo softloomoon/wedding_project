@@ -105,8 +105,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* 테스트 화면 */
 .test{padding:clamp(20px,4vw,48px) 0 clamp(40px,6vw,80px);border-top:3px dashed var(--line)}
-.back{background:var(--card-bg);border:2px dashed var(--line);border-radius:999px;padding:8px 18px;font-family:var(--body);font-weight:700;color:var(--accent)}
-.back:hover{border-color:var(--accent)}
+/* '← 테스트 목록': 정보 글의 '← 결혼 준비 정보 목록'처럼 테두리 없는 글자 링크 */
+.back{background:none;border:0;border-radius:6px;padding:6px 2px;font-family:var(--body);font-weight:700;font-size:1rem;color:var(--accent);cursor:pointer}
+.back:hover{text-decoration:underline;text-underline-offset:3px}
 .test-box{margin-top:24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,48px);align-items:center;border:2px dashed var(--line);border-radius:26px;overflow:hidden;background:var(--card-bg)}
 .test-art{background:var(--tone);align-self:stretch;display:grid;place-items:center;padding:24px}
 .test-art svg{width:86%;height:auto}
@@ -118,7 +119,7 @@ html{scrollbar-gutter:stable}
 body.playing footer{padding:22px var(--gutter) 36px}
 body.playing .wrap{max-width:1080px;padding:0}
 body.playing .test{border-top:0;padding:10px 0 0}
-body.playing .back{margin-left:12px;padding:6px 14px;font-size:.95rem}
+body.playing .back{margin-left:12px;padding:6px 2px;font-size:.98rem}
 body.playing .test-frame{margin-top:6px;border:0;border-radius:0;background:transparent}
 .recs{max-width:1080px;margin:8px auto 0;padding:28px var(--gutter) 56px;border-top:3px dashed var(--line);text-align:center}
 .recs-title{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.2rem)}
@@ -444,7 +445,7 @@ function route(){
     openId = t.id;
   }
   window.scrollTo(0, 0);
-  /* 휴대폰: 테스트 첫 화면이 넓게 보이도록 '← 홈으로'는 화면 위로 살짝 넘겨 둬요 (아래로 당기면 보여요) */
+  /* 휴대폰: 테스트 첫 화면이 넓게 보이도록 '← 테스트 목록'은 화면 위로 살짝 넘겨 둬요 (아래로 당기면 보여요) */
   skipBack = window.matchMedia("(max-width:600px)").matches ? Date.now() : 0;
 }
 let skipBack = 0;
@@ -531,7 +532,10 @@ window.addEventListener("popstate", route);
 window.addEventListener("hashchange", () => { if (TESTS.some(x => location.hash === "#" + x.id)) route(); });
 route();
 
-document.getElementById("back").addEventListener("click", () => go(I.href("/")));
+/* '← 테스트 목록': 한국어는 테스트 목록(/games/)으로, 언어판은 테스트 목록이 없어서 홈으로 */
+{ const back = document.getElementById("back"), ko = I.lang === "ko";
+  if (ko) back.textContent = "← 테스트 목록";
+  back.addEventListener("click", () => { if (ko) location.href = "/games/"; else go(I.href("/")); }); }
 /* 상단 이름을 누르면 홈 화면 맨 위로 */
 document.querySelector(".brand").addEventListener("click", e => {
   e.preventDefault();
