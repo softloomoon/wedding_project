@@ -206,6 +206,20 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
   .card{transition:none}
   .card.is-center:hover{transform:none}
 }
+/* 홈 바로가기 */
+.qk{margin:0 0 34px}
+.qk-feat{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#fff;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 2px 10px rgba(110,50,60,.06);margin-bottom:10px}
+.qk-feat .i{font-size:2rem;line-height:1;flex:none}
+.qk-feat .t{min-width:0}
+.qk-feat b{display:block;font-size:1.05rem;white-space:nowrap}
+.qk-feat small{display:block;color:var(--ink-soft);font-size:.84rem;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qk-feat .go{margin-left:auto;flex:none;padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;white-space:nowrap}
+.qk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.qk-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border-radius:14px;background:#fff;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:.8rem;text-align:center;word-break:keep-all;line-height:1.25}
+.qk-grid a .i{font-size:1.5rem;line-height:1}
+.qk-feat:hover,.qk-grid a:hover{border-color:var(--accent)}
+@media (max-width:560px){.qk-feat{gap:10px;padding:14px}.qk-feat .i{font-size:1.7rem}.qk-feat b{font-size:.98rem}.qk-feat small{font-size:.78rem}.qk-feat .go{padding:7px 12px;font-size:.8rem}.qk-grid{gap:6px}.qk-grid a{padding:10px 2px;font-size:.74rem}}
+@media (min-width:761px){.qk{display:grid;grid-template-columns:1.3fr 2fr;gap:12px;align-items:stretch}.qk-feat{margin:0}.qk-grid a{font-size:.86rem}}
 </style>
 <link rel="stylesheet" href="qna/qna.css">
 <link rel="stylesheet" href="info/info.css">
@@ -229,6 +243,20 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
       </h1>
       <p>웨딩 프로젝트는 상견례부터 웨딩홀, 스드메, 청첩장, 혼인신고까지 결혼 준비에 필요한 정보를 순서대로 정리한 사이트예요. 둘이 함께 해 보는 테스트와 대화 질문으로 서로의 생각도 맞춰 볼 수 있어요.</p>
     </section>
+
+    <!--ko-only-->
+    <section class="qk" aria-label="바로가기">
+      <a class="qk-feat" href="/saju/wedding-day/"><span class="i" aria-hidden="true">💍</span><span class="t"><b>두 사람 사주로 결혼 택일</b><small>생년월일로 좋은 날 찾기</small></span><span class="go">바로 보기</span></a>
+      <div class="qk-grid">
+        <a href="/info/dday/"><span class="i" aria-hidden="true">⏳</span><span>D-day<br>계산기</span></a>
+        <a href="/info/checklist/"><span class="i" aria-hidden="true">✅</span><span>준비<br>체크리스트</span></a>
+        <a href="/info/budget/"><span class="i" aria-hidden="true">💰</span><span>결혼<br>예산표</span></a>
+        <a href="/info/guests/"><span class="i" aria-hidden="true">📋</span><span>하객<br>명단</span></a>
+        <a href="/info/gift-money/"><span class="i" aria-hidden="true">💌</span><span>축의금<br>계산기</span></a>
+      </div>
+    </section>
+    <!--/ko-only-->
+
 
     <!--ko-only-->
     <section class="cat" id="cat-2" aria-labelledby="cat-2-title">
