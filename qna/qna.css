@@ -1,7 +1,8 @@
 /* Wedding Project 익명 질문방 공통 스타일 (메인 페이지 + 질문방 페이지) */
 .qn-card{background:var(--card-bg);border:2px dashed var(--line);border-radius:22px;padding:clamp(18px,4vw,28px)}
 .qn-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
-.qn-head h3,.qn-head h1{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2rem);line-height:1.2}
+.qn-head h3,.qn-head h1{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-weight:700;font-size:var(--fs-h3);line-height:1.2}
+.qn-head h1{font-size:var(--fs-h1)}
 .qn-chip{font-size:.8rem;font-weight:700;padding:3px 12px;border-radius:999px;background:#e3f0e4;color:var(--green)}
 .qn-desc{margin:0 0 18px;color:var(--ink-soft)}
 .qn-sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px;padding:0 4px}
@@ -31,7 +32,7 @@
 
 /* 작성 폼 */
 .qn-form{margin:18px 0 0;padding:clamp(18px,4vw,26px);border:2px dashed var(--accent);border-radius:20px;background:#fffaf2}
-.qn-form-title{font-family:var(--display);font-weight:700;font-size:1.6rem;margin:0 0 4px}
+.qn-form-title{font-family:var(--display);font-weight:700;font-size:var(--fs-h3);margin:0 0 4px}
 .qn-lead{margin:0 0 16px;color:var(--ink-soft);font-size:.95rem}
 .qn-form fieldset{border:0;margin:0 0 14px;padding:0}
 .qn-form legend,.qn-label{display:block;font-size:.9rem;font-weight:500;color:var(--ink-soft);margin:0 0 6px;padding:0}
@@ -81,4 +82,4 @@
 .qn-report-box select{font:inherit;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);margin:6px 6px 6px 0}
 .qn-cform{margin:20px 0 0;padding:18px;border:2px dashed var(--line);border-radius:18px;background:#fffaf2}
 .qn-cform textarea{min-height:96px;resize:vertical}
-.qn-cform h3{margin:0 0 10px;font-family:var(--display);font-size:1.4rem}
+.qn-cform h3{margin:0 0 10px;font-family:var(--display);font-size:var(--fs-card)}
