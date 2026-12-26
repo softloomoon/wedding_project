@@ -66,6 +66,12 @@ window.WP_POSTS = [
     date: "2026.12.21", read: "약 7분",
   },
   {
+    id: "wedding-song", path: "/info/wedding-song/", tag: "축가 추천", icon: "🎵",
+    title: "결혼식 축가 추천곡 리스트: 유튜브에서 많이 불리는 인기곡",
+    desc: "유튜브 축가 라이브에서 반복되는 곡과 조회수 높은 커버, 축가 가수 레퍼토리 겹침 비율로 남자·여자·듀엣·밝은 분위기별 축가를 정리했어요.",
+    date: "2026.12.26", read: "약 7분",
+  },
+  {
     id: "invitation-timing", path: "/info/invitation-timing/", tag: "청첩장 시기", icon: "📮",
     title: "청첩장 돌리는 시기와 청모 예절",
     desc: "종이 청첩장은 2~1개월 전, 모바일은 한 달~2주 전. 받는 사람별 시기와 청모(청첩장 모임), 늦게 전할 때까지 정리했어요.",
