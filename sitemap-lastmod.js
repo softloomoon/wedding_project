@@ -71,6 +71,7 @@ export const SITEMAP_LASTMOD = {
   "/saju/": "2026-12-24",
   "/saju/couple/": "2026-12-24",
   "/saju/2027/": "2026-12-24",
+  "/gift-money-test/": "2026-12-26",
   "/qna/": "2026-11-18",
   "/about/": "2026-12-25",
   "/privacy/": "2026-12-21",
