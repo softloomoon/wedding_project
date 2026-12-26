@@ -15,6 +15,8 @@
     about:"손목, 쇄골, 상체 두께 같은 질문으로 골격 타입(스트레이트·웨이브·내추럴)을 찾고, 어울리는 드레스 라인과 넥라인, 소재, 피하면 좋은 스타일까지 알려 드려요." },
   { id:"honeymoon", title:"우리에게 어울리는 신혼여행지", desc:"휴양파? 관광파? 10가지 질문으로 두 사람에게 맞는 신혼여행지를 골라 드려요!", img:"honeymoon/card.webp", src:"honeymoon/", fh:[560,620], tone:"#fffaf2", done:"#result:not([hidden])", intro:"#intro:not([hidden])",
     about:"휴양·관광·액티비티 취향과 비행시간, 휴가 일수, 예산, 떠나는 시기로 몰디브, 발리, 하와이, 다낭, 괌, 유럽, 스위스, 제주 가운데 어울리는 곳을 골라 드리고, 좋은 시기와 입국 준비, 일정 예시까지 알려 드려요." },
+  { id:"gift-test", title:"나 얼마 내야 할까? 축의금 테스트", desc:"어떤 사이인지, 가는지, 누구랑 가는지. 6가지 질문으로 축의금과 봉투 문구까지!", img:"gift-money-test/card.webp", src:"gift-money-test/", fh:[600,640], tone:"#fffaf2", fit:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+    about:"결혼하는 사람과의 사이, 친분, 참석 여부, 함께 식사하는 사람, 예식장, 내 결혼식에 받은 금액으로 알맞은 축의금을 알려 드리고, 봉투 쓰는 법과 송금 메모, 그대로 써도 되는 축하 문구까지 챙겨 드려요." },
   { id:"saju", title:"결혼 사주로 보는 배우자", desc:"내 사주에 맞는 배우자는? 잘 맞는 띠와 몇 년생까지 알려 드려요.", img:"saju/card.webp", src:"saju/", fh:[864,1156], tone:"#fff", done:"#result:not([hidden])", intro:"#result[hidden]",
     about:"생년월일과 태어난 시간으로 결혼 성향, 잘 맞는 띠·안 맞는 띠, 부족한 기운을 채워 줄 배우자상을 알려 드려요." },
   { id:"saju-couple", title:"커플 사주 궁합", desc:"우리 둘, 잘 맞는 궁합일까? 안 맞는 점도 솔직하게 알려 드려요.", img:"saju/couple-card.webp", src:"saju/couple/", fh:[1255,1665], tone:"#fff", done:"#result:not([hidden])", intro:"#result[hidden]",
@@ -34,7 +36,7 @@
 /* 게임 모아보기(/games/)에서 묶어 보여 주는 순서예요. 새 테스트를 ids 에 넣지 않으면 '그 밖의 테스트'에 나와요. */
 (typeof window !== "undefined" ? window : globalThis).WP_TEST_GROUPS = [
   { id:"pair", title:"둘이 함께 해요", desc:"각자 답하고 결과를 나란히 비교해요.", ids:["values", "balance", "gift-balance"] },
-  { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "dress", "honeymoon"] },
+  { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "dress", "honeymoon", "gift-test"] },
   { id:"saju", title:"사주·운세", desc:"생년월일로 보는 궁합과 운세예요. 재미로 가볍게 봐 주세요.", ids:["saju", "saju-couple", "saju-2027", "saju-day", "saju-past-life", "tarot"] },
 ];
 
