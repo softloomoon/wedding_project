@@ -1,3 +1,16 @@
+/* 글자 크기 기준 (사이트 페이지 공통, 테스트 화면은 이 파일을 쓰지 않아요).
+   손글씨(Gaegu)는 같은 px라도 글자 폭이 고딕보다 넓어 커 보여서, 정부 표준(KRDS)·토스피드 같은
+   고딕 사이트 제목보다 10~15% 작게 잡았어요. 화면 폭에 따라 휴대폰 최소값~PC 최대값 사이로 자연스럽게 바뀌어요.
+   PC(1280px) / 휴대폰(390px): 대표 제목 38/26 · 페이지 제목 34/25 · 섹션 제목 28/21 · 소제목·카드 질문 24/19 · 카드 제목 21/17 */
+:root{
+  --fs-display:clamp(1.85rem,1.2rem + 2.2vw,2.4rem);
+  --fs-h1:clamp(1.75rem,1.2rem + 1.8vw,2.125rem);
+  --fs-h2:clamp(1.5rem,1.1rem + 1.2vw,1.75rem);
+  --fs-h3:clamp(1.35rem,1rem + .9vw,1.5rem);
+  --fs-card:clamp(1.2rem,1rem + .5vw,1.3rem);
+}
+/* 휴대폰 본문: 15px → 16px (정부 표준 KRDS는 휴대폰도 17px). mobile.css 의 15px 보다 우선해요. */
+@media screen and (max-width:560px){html body{font-size:16px !important}}
 /* 모든 페이지 공통 상단 바: 로고(누르면 메인) + 카테고리 4개.
    PC는 "Wedding Project" 글자 로고만, 좁은 화면·휴대폰은 글자 대신 W 로고만 보여 한 줄 유지. */
 .site-top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px dashed var(--line)}
