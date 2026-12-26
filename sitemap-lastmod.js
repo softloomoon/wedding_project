@@ -54,7 +54,7 @@ export const SITEMAP_LASTMOD = {
   "/info/hall-tour-questions/": "2026-12-24",
   "/info/hall-extra-cost/": "2026-12-25",
   "/info/wedding-song/": "2026-12-26",
-  "/talk/": "2026-12-25",
+  "/talk/": "2026-12-26",
   "/talk/01/": "2026-12-05",
   "/talk/02/": "2026-12-05",
   "/talk/03/": "2026-12-05",
