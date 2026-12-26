@@ -3,7 +3,7 @@
 export const SITEMAP_LASTMOD = {
   "/": "2026-12-26",
   "/games/": "2026-12-25",
-  "/info/": "2026-12-25",
+  "/info/": "2026-12-26",
   "/info/order/": "2026-11-21",
   "/info/dday/": "2026-12-25",
   "/info/budget/": "2026-11-21",
@@ -23,7 +23,7 @@ export const SITEMAP_LASTMOD = {
   "/info/home/": "2026-11-25",
   "/info/money/": "2026-12-25",
   "/info/gift-money/": "2026-12-23",
-  "/info/gift-envelope/": "2026-12-23",
+  "/info/gift-envelope/": "2026-12-26",
   "/info/gift-absent/": "2026-12-14",
   "/info/meal-cost/": "2026-12-14",
   "/info/gift-thanks/": "2026-12-14",
