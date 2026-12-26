@@ -60,12 +60,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cat{scroll-margin-top:90px}
 
 /* 메인 */
-.hero{text-align:center;padding:clamp(28px,5vw,56px) 0 clamp(32px,5vw,56px)}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.22;margin:0}
-.hero h1 span{display:block}
+.hero{text-align:center;padding:clamp(22px,3.4vw,34px) 0 clamp(18px,2.6vw,26px)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.22;margin:0}
+/* 첫 화면에 도구와 인기 글이 보이도록 제목은 한 줄, 휴대폰에서만 두 줄로 나눠요 */
+@media (max-width:560px){.hero h1 > span{display:block}}
 .hero h1 .ask{display:inline-block;position:relative;z-index:0}
 .hero h1 .ask::before{content:"";position:absolute;left:-.12em;right:-.12em;bottom:.02em;height:.42em;background:var(--pink);border-radius:.3em .5em .35em .45em;z-index:-1;transform:rotate(-1deg)}
-.hero p{margin:22px auto 0;max-width:30em;color:var(--ink-soft)}
+.hero p{margin:10px auto 0;max-width:40em;color:var(--ink-soft)}
 
 /* 카테고리 */
 .cat{padding:clamp(28px,4vw,48px) 0;border-top:3px dashed var(--line)}
@@ -206,8 +207,15 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
   .card{transition:none}
   .card.is-center:hover{transform:none}
 }
+/* 요즘 많이 보는 글: 컴퓨터는 3칸, 휴대폰은 한 줄씩 */
+.cat.pop{padding:clamp(22px,3vw,30px) 0 clamp(28px,4vw,40px)}
+.pop .cat-title{font-size:clamp(1.6rem,3.2vw,2.1rem)}
+.pop .ip-icon{font-size:2rem}
+.pop-all{flex:none;font-weight:700;font-size:.95rem;color:var(--accent);text-decoration:none}
+.pop-all:hover{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:761px){.pop-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pop-list .ip-item{flex-direction:column;align-items:flex-start;gap:8px;padding:18px}.pop-list .ip-desc{-webkit-line-clamp:3}}
 /* 홈 바로가기 */
-.qk{margin:0 0 34px}
+.qk{margin:0 0 26px}
 .qk-feat{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#fff;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 2px 10px rgba(110,50,60,.06);margin-bottom:10px}
 .qk-feat .i{font-size:2rem;line-height:1;flex:none}
 .qk-feat .t{min-width:0}
@@ -229,31 +237,35 @@ footer{border-top:3px dashed var(--line);padding:22px 0 36px;color:var(--ink-sof
 <!--ga4--><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECF3BKP30Z"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ECF3BKP30Z');</script><!--/ga4-->
 </head>
 <body class="is-home">
-<header class="site-top"><div class="site-top-in"><a class="brand" href="/" aria-label="Wedding Project 메인으로"><svg class="home-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="currentColor"/><path d="M6 8.2 8.9 16.2 12 10.6 15.1 16.2 18 8.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Wedding Project</span></a><nav class="nav" aria-label="카테고리"><a href="/games/"><span class="l">테스트 &amp; 밸런스 게임</span><span class="s">테스트·게임</span></a><!--ko-only--><a href="/info/"><span class="l2">결혼 준비 정보</span><span class="s2">준비 정보</span></a><a href="/talk/"><span class="l2">연인 대화 질문</span><span class="s2">대화 질문</span></a><a href="/qna/">질문하기</a><!--/ko-only--></nav><!--ko-only--><a class="search-ico" href="/search/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a><!--/ko-only--></div></header>
+<header class="site-top"><div class="site-top-in"><a class="brand" href="/" aria-label="Wedding Project 메인으로"><svg class="home-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="currentColor"/><path d="M6 8.2 8.9 16.2 12 10.6 15.1 16.2 18 8.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Wedding Project</span></a><nav class="nav" aria-label="카테고리"><!--ko-only--><a href="/info/"><span class="l2">결혼 준비 정보</span><span class="s2">준비 정보</span></a><!--/ko-only--><a href="/games/"><span class="l">테스트 &amp; 밸런스 게임</span><span class="s">테스트·게임</span></a><!--ko-only--><a href="/talk/"><span class="l2">연인 대화 질문</span><span class="s2">대화 질문</span></a><a href="/qna/">질문하기</a><!--/ko-only--></nav><!--ko-only--><a class="search-ico" href="/search/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a><!--/ko-only--></div></header>
 
 
 <div class="wrap">
 
   <!--home--><main id="view-home">
     <section class="hero">
-      <h1>
-        <span>이제 시작할</span>
-        <span>당신의 결혼,</span>
-        <span><span class="ask">안녕하신가요?</span></span>
+      <h1 data-i18n="결혼 준비, 순서대로 하나씩 알려 드려요">
+        <span>결혼 준비, <span class="ask">순서대로</span></span>
+        <span>하나씩 알려 드려요</span>
       </h1>
-      <p>웨딩 프로젝트는 상견례부터 웨딩홀, 스드메, 청첩장, 혼인신고까지 결혼 준비에 필요한 정보를 순서대로 정리한 사이트예요. 둘이 함께 해 보는 테스트와 대화 질문으로 서로의 생각도 맞춰 볼 수 있어요.</p>
+      <p>상견례부터 혼인신고까지, 결혼 준비 정보와 계산기를 한곳에 모았어요.</p>
     </section>
 
     <!--ko-only-->
     <section class="qk" aria-label="바로가기">
-      <a class="qk-feat" href="/saju/wedding-day/"><span class="i" aria-hidden="true">💍</span><span class="t"><b>두 사람 사주로 결혼 택일</b><small>생년월일로 좋은 날 찾기</small></span><span class="go">바로 보기</span></a>
+      <a class="qk-feat" href="/info/gift-money/"><span class="i" aria-hidden="true">💌</span><span class="t"><b>축의금 계산기</b><small>얼마 낼지 관계·식대로 바로 계산</small></span><span class="go">바로 보기</span></a>
       <div class="qk-grid">
-        <a href="/info/dday/"><span class="i" aria-hidden="true">⏳</span><span>D-day<br>계산기</span></a>
         <a href="/info/checklist/"><span class="i" aria-hidden="true">✅</span><span>준비<br>체크리스트</span></a>
         <a href="/info/budget/"><span class="i" aria-hidden="true">💰</span><span>결혼<br>예산표</span></a>
+        <a href="/info/dday/"><span class="i" aria-hidden="true">⏳</span><span>D-day<br>계산기</span></a>
         <a href="/info/guests/"><span class="i" aria-hidden="true">📋</span><span>하객<br>명단</span></a>
-        <a href="/info/gift-money/"><span class="i" aria-hidden="true">💌</span><span>축의금<br>계산기</span></a>
+        <a href="/saju/wedding-day/"><span class="i" aria-hidden="true">💍</span><span>사주로<br>결혼 택일</span></a>
       </div>
+    </section>
+
+    <section class="cat pop" aria-labelledby="pop-title">
+      <div class="cat-head"><div><h2 class="cat-title" id="pop-title">요즘 많이 보는 글</h2><p class="cat-sub">예비부부와 하객이 가장 많이 찾아 읽은 글이에요.</p></div><a class="pop-all" href="/info/">결혼 준비 정보 전체 보기 →</a></div>
+      <div class="ip-list pop-list"><a class="ip-item" href="/info/gift-money/"><span class="ip-icon" aria-hidden="true">💌</span><span class="ip-main"><span class="ip-tag">축의금</span><span class="ip-title">축의금 얼마가 적당할까? 관계별 기준표와 계산기</span><span class="ip-desc">친구·직장 동료·상사·후배·친척 관계별 축의금 기준표와, 참석·동반 인원·식대에 따라 바로 계산해 보는 축의금 계산기.</span><span class="ip-meta">2026.12.1 · 약 7분</span></span></a><a class="ip-item" href="/info/gift-envelope/"><span class="ip-icon" aria-hidden="true">🖋️</span><span class="ip-main"><span class="ip-tag">축의금 봉투</span><span class="ip-title">축의금 봉투 쓰는 법: 이름 쓰는 법·앞면 문구·돈 넣는 방향</span><span class="ip-desc">앞면 문구(축 결혼·축 화혼), 뒷면 이름 위치, 부부·단체로 낼 때 이름 쓰는 법, 지폐 넣는 방향까지 그림으로 정리했어요.</span><span class="ip-meta">2026.12.23 · 약 6분</span></span></a><a class="ip-item" href="/info/checklist/"><span class="ip-icon" aria-hidden="true">✅</span><span class="ip-main"><span class="ip-tag">체크리스트</span><span class="ip-title">결혼 준비 체크리스트 (시기별)</span><span class="ip-desc">1년 전부터 결혼식 후까지 할 일 47개를 시기별 리스트로 정리했어요. 체크하면 진행률이 보여요.</span><span class="ip-meta">2026.12.23 · 체크하며 보기 · 약 8분</span></span></a></div>
     </section>
     <!--/ko-only-->
 
