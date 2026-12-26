@@ -29,3 +29,8 @@ WPI18N.add({
 "우리 결혼하기 좋은 날": "Our lucky wedding date",
 "손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.": "Pick a wedding date with Korean 'spirit-free days' and both of your Saju."
 });
+/* 홈 첫 화면 제목·설명 (2026-12 개편) */
+WPI18N.add({
+"결혼 준비, 순서대로 하나씩 알려 드려요": "Wedding prep, <span class=\"ask\">step by step</span>",
+"상견례부터 혼인신고까지, 결혼 준비 정보와 계산기를 한곳에 모았어요.": "From the first family meeting to the marriage registration: wedding prep guides and calculators in one place."
+});
