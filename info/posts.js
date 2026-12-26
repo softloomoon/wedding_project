@@ -227,7 +227,7 @@ window.WP_POSTS = [
     id: "gift-envelope", path: "/info/gift-envelope/", tag: "축의금 봉투", icon: "🖋️",
     title: "축의금 봉투 쓰는 법: 이름 쓰는 법·앞면 문구·돈 넣는 방향",
     desc: "앞면 문구(축 결혼·축 화혼), 뒷면 이름 위치, 부부·단체로 낼 때 이름 쓰는 법, 지폐 넣는 방향까지 그림으로 정리했어요.",
-    date: "2026.12.23", read: "약 5분",
+    date: "2026.12.23", read: "약 6분",
   },
   {
     id: "gift-absent", path: "/info/gift-absent/", tag: "불참 축의금", icon: "📮",
