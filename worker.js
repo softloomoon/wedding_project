@@ -20,6 +20,8 @@ import "./saju/data.js";
 import "./saju/y2027.js";
 /* 테스트 목록 (iframe 처음 높이를 미리 잡는 데 써요) */
 import "./tests-data.js";
+/* 사이트맵의 글마다 마지막 수정 날짜 (tools/sitemap-lastmod.mjs 가 만들어요) */
+import { SITEMAP_LASTMOD } from "./sitemap-lastmod.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 const TOPICS = ["결혼 준비 및 비용", "연인 관계 및 가치관", "예식 및 신혼생활", "기타 궁금한 점"];
@@ -1377,6 +1379,12 @@ async function sitemap(url, board) {
   /* 언어판이 있는 주소는 서로를 대체 언어로 알려 줘요 (구글이 나라·언어에 맞는 주소를 보여 줘요) */
   const alts = (path) => I18N_PATHS.indexOf(path) < 0 ? "" : [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${path}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${path}"/>`), [`<xhtml:link rel="alternate" hreflang="x-default" href="${url.origin}${path}"/>`]).join("");
   const u = (loc, last, alt) => `<url><loc>${url.origin}${loc}</loc>${last ? `<lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod>` : ""}${alt || ""}</url>`;
+  /* 글마다 실제로 고친 날짜를 넣어요. 질문방 목록은 새 질문이 올라온 날도 함께 봐요 */
+  const newestQ = qs.reduce((a, q) => Math.max(a, new Date(q.created_at).getTime() || 0), 0);
+  const lastmodOf = (p) => {
+    const d = SITEMAP_LASTMOD[p] ? new Date(SITEMAP_LASTMOD[p]).getTime() : 0;
+    return p === "/qna/" ? Math.max(d, newestQ) : d;
+  };
   const intl = []; /* 외국어판을 접어서 비워 둬요 */
   if (false)
   for (const sl in LANG_SLUGS) for (const p of I18N_PATHS) intl.push(u(`/${sl}${p}`, 0, alts(p)));
@@ -1384,7 +1392,7 @@ async function sitemap(url, board) {
   if (false) for (const sl in LANG_SLUGS) for (const g of INTL_GUIDES) intl.push(u(`/${sl}/guide/${g}/`, 0, galts(g)));
   const salts = (p) => [`<xhtml:link rel="alternate" hreflang="ko" href="${url.origin}${p}"/>`].concat(Object.keys(LANG_SLUGS).map((sl) => `<xhtml:link rel="alternate" hreflang="${LANG_SLUGS[sl]}" href="${url.origin}/${sl}${p}"/>`)).join("");
   if (false) for (const sl in LANG_SLUGS) for (const p of INTL_STATIC) intl.push(u(`/${sl}${p}`, 0, salts(p)));
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, 0)).join("\n")}\n${intl.join("\n")}\n${qs.filter((q) => keep.has(q.id)).map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITE_PAGES.map((p) => u(p, lastmodOf(p))).join("\n")}\n${intl.join("\n")}\n${qs.filter((q) => keep.has(q.id)).map((q) => u(`/qna/?id=${q.id}`.replace("&", "&amp;"), q.created_at)).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" } });
 }
 const robots = (url) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /qna/admin.html\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8", "x-content-type-options": "nosniff" } });

@@ -1,0 +1,49 @@
+# 사이트맵 lastmod(글마다 마지막으로 고친 날짜)를 자동으로 새로 고쳐요
+#
+# - main 에 페이지(…/index.html)나 worker.js 가 올라오면(PR 합치기 포함) tools/sitemap-lastmod.mjs 를 돌려요.
+# - 날짜가 바뀐 글이 있으면 sitemap-lastmod.js 만 고쳐서 main 에 커밋해요. (Cloudflare 가 다시 배포해요)
+# - 이 커밋은 .html 을 건드리지 않아서 IndexNow 나 이 작업이 다시 돌지 않아요.
+# - GitHub 저장소 > Actions > "Sitemap lastmod" > Run workflow 로 직접 돌릴 수도 있어요.
+
+name: Sitemap lastmod
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.html", "worker.js", "tools/sitemap-lastmod.mjs"]
+  workflow_dispatch:
+
+concurrency:
+  group: sitemap-lastmod
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 날짜 다시 만들기
+        run: node tools/sitemap-lastmod.mjs
+
+      - name: 바뀌었으면 저장
+        run: |
+          if [ -n "$(git status --porcelain -- sitemap-lastmod.js)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sitemap-lastmod.js
+            git commit -m "사이트맵 수정 날짜 갱신"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep 5
+            done
+            exit 1
+          else
+            echo "바뀐 날짜가 없어요"
+          fi
