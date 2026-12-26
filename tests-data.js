@@ -23,7 +23,7 @@
     about:"생년월일로 2027년(정미년) 한 해의 결혼운과 달마다 인연이 깊어지는 달, 조심할 달, 결혼 준비하기 좋은 달을 알려 드려요." },
   { id:"saju-past-life", title:"사주 전생 테스트", desc:"전생의 나는 누구였을까? 생년월일로 보는 전생 이야기.", img:"saju/past-life-card.webp", src:"saju/past-life/", fh:[760,900], tone:"#fff", done:"#result:not([hidden])", intro:"#intro:not([hidden])",
     about:"생년월일로 조선의 선비, 장터의 상인, 궁중 화원 가운데 전생의 모습과 지금 삶에 남은 흔적을 재미로 풀어 드려요." },
-  { id:"gift-balance", title:"발렌타인 커플 선물 밸런스 게임", desc:"초콜릿? 장미? 함께할 시간? 2월 14일, 당신의 선택은?", img:"gift-balance/card.webp", src:"gift-balance/", fh:[760,900], tone:"#fff", game:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
+  { id:"gift-balance", title:"발렌타인 커플 선물 밸런스 게임", desc:"초콜릿? 장미? 함께할 시간? 2월 14일, 당신의 선택은?", img:"gift-balance/card.svg", src:"gift-balance/", fh:[760,900], tone:"#fff", game:true, done:"#result:not([hidden])", intro:"#intro:not([hidden])",
     about:"16가지 발렌타인 선물 선택으로 나의 선물 스타일을 알고, 유형별 추천 선물과 대략적인 가격대를 확인해요. 연인과 각자 해 보고 비교해요." },
   { id:"tarot", title:"연애·결혼 타로 테스트", desc:"카드 12장 중 세 장으로 보는 우리 연애·결혼 흐름.", img:"tarot/card.webp", src:"tarot/", fh:[820,960], tone:"#fff", done:"#result:not([hidden])", intro:"#intro:not([hidden])",
     about:"마음이 끌리는 타로 카드 세 장을 골라 지금의 마음, 다가오는 흐름, 조언을 읽어 드려요." },
