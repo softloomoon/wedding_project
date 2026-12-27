@@ -48,6 +48,7 @@ export const SITEMAP_LASTMOD = {
   "/info/thanks-message/": "2026-12-07",
   "/info/speech/": "2026-12-21",
   "/info/newlywed-support/": "2026-12-25",
+  "/info/special-supply/": "2026-12-27",
   "/info/newlywed-loan/": "2026-12-27",
   "/info/contract-cancel/": "2026-12-22",
   "/info/year-end-tax/": "2026-12-25",
