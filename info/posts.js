@@ -272,6 +272,12 @@ window.WP_POSTS = [
     date: "2026.12.22", read: "약 7분",
   },
   {
+    id: "newlywed-loan", path: "/info/newlywed-loan/", tag: "신혼부부 대출", icon: "🏦",
+    title: "신혼부부 정책대출 총정리: 디딤돌·버팀목·보금자리론, 맞벌이도 받을까",
+    desc: "디딤돌·버팀목·보금자리론의 신혼부부 소득·자산·한도·금리를 한 표로 비교하고, 맞벌이 부부 중 한 사람 소득 기준과 신청 순서까지 정리했어요.",
+    date: "2026.12.27", read: "약 8분",
+  },
+  {
     id: "special-supply", path: "/info/special-supply/", tag: "신혼부부 청약", icon: "🏢",
     title: "신혼부부 특별공급 청약, 자격과 준비 순서 (2026년 기준)",
     desc: "민영·공공 신혼부부 특별공급 자격, 맞벌이 소득 기준 금액표, 2025·2026년에 바뀐 무주택·신생아 특공 기준, 혼인신고 시기와 준비 순서를 정리했어요.",
@@ -366,7 +372,7 @@ window.WP_STAGES = [
   { id: "hall", icon: "💒", label: "예식장·스드메", desc: "박람회, 웨딩홀, 스드메, 본식 스냅", ids: ["fair", "2027-wedding-days", "wedding-time", "wedding-hall", "hall-tour-questions", "hall-extra-cost", "small-wedding", "sdm", "contract-cancel", "snap"] },
   { id: "invite", icon: "💌", label: "청첩장·하객", desc: "청첩장 만들고 돌리기, 하객과 축의금", ids: ["invitation", "invitation-timing", "invitation-paper", "invitation-mobile", "invitation-message", "guests", "gift-money", "gift-envelope", "gift-absent", "meal-cost", "gift-thanks"] },
   { id: "day", icon: "🎊", label: "결혼식 당일", desc: "당일 준비물, 역할 부탁, 폐백", ids: ["ceremony", "speech", "wedding-day-items", "wedding-roles", "pyebaek"] },
-  { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "money", "newlywed-support", "special-supply", "year-end-tax", "honsu", "honeymoon", "registration"] },
+  { id: "newlife", icon: "🏠", label: "신혼 준비", desc: "신혼집, 혼수, 신혼여행, 혼인신고", ids: ["home", "newlywed-loan", "money", "newlywed-support", "special-supply", "year-end-tax", "honsu", "honeymoon", "registration"] },
   { id: "after", icon: "💐", label: "결혼식 후", desc: "감사 인사, 부모님 선물·용돈, 첫 명절", ids: ["thanks-message", "parents-gift", "holiday", "parents-allowance"] }
 ];
 window.WPStageGroups = function () {
