@@ -32,7 +32,7 @@ export const SITEMAP_LASTMOD = {
   "/info/invitation-mobile/": "2026-12-09",
   "/info/invitation-message/": "2026-11-29",
   "/info/honeymoon/": "2026-12-23",
-  "/info/registration/": "2026-12-25",
+  "/info/registration/": "2026-12-27",
   "/info/wedding-time/": "2026-12-17",
   "/info/wedding-hall/": "2026-12-05",
   "/info/snap/": "2026-12-25",
