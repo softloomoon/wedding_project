@@ -36,6 +36,7 @@ export const SITEMAP_LASTMOD = {
   "/info/wedding-time/": "2026-12-17",
   "/info/wedding-hall/": "2026-12-05",
   "/info/snap/": "2026-12-25",
+  "/info/studio-shooting/": "2026-12-30",
   "/info/yemul-yedan/": "2026-12-25",
   "/info/wedding-day-items/": "2026-12-10",
   "/info/wedding-roles/": "2026-12-17",
