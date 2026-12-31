@@ -1,9 +1,9 @@
 /* 자동으로 만들어지는 파일이에요. 손으로 고치지 말고 node tools/sitemap-lastmod.mjs 로 다시 만들어 주세요.
    사이트맵(/sitemap.xml)의 <lastmod> 에 쓰는 글마다의 마지막 수정 날짜예요. */
 export const SITEMAP_LASTMOD = {
-  "/": "2026-12-29",
+  "/": "2026-12-31",
   "/games/": "2026-12-26",
-  "/info/": "2026-12-29",
+  "/info/": "2026-12-31",
   "/info/order/": "2026-11-21",
   "/info/dday/": "2026-12-25",
   "/info/budget/": "2026-11-21",
@@ -36,6 +36,7 @@ export const SITEMAP_LASTMOD = {
   "/info/wedding-time/": "2026-12-17",
   "/info/wedding-hall/": "2026-12-05",
   "/info/snap/": "2026-12-25",
+  "/info/studio-shooting/": "2026-12-31",
   "/info/yemul-yedan/": "2026-12-25",
   "/info/wedding-day-items/": "2026-12-10",
   "/info/wedding-roles/": "2026-12-17",
