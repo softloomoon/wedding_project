@@ -281,7 +281,7 @@ window.WP_POSTS = [
     id: "local-marriage-gift", path: "/info/local-marriage-gift/", tag: "지자체 결혼 지원", icon: "🏘️",
     title: "우리 동네 결혼축하금: 지자체 결혼장려금과 혼인지원금, 같이 받을 수 있을까",
     desc: "지자체 결혼축하금·결혼장려금과 2027년 나라 혼인지원금의 차이, 대전·경주·함평 같은 지역 사례와 중복으로 받을 수 있는지 확인하는 법을 정리했어요.",
-    date: "2026.12.31", read: "약 6분",
+    date: "2027.1.1", read: "약 6분",
   },
   {
     id: "newlywed-loan", path: "/info/newlywed-loan/", tag: "신혼부부 대출", icon: "🏦",

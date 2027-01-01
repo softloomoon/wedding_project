@@ -13,7 +13,7 @@ export const SITEMAP_LASTMOD = {
   "/info/ceremony/": "2026-12-20",
   "/info/invitation-timing/": "2026-12-20",
   "/info/guests/": "2026-12-25",
-  "/info/sdm/": "2026-11-21",
+  "/info/sdm/": "2026-12-31",
   "/info/fair/": "2026-11-21",
   "/info/first-visit/": "2026-12-25",
   "/info/meeting/": "2026-12-23",
