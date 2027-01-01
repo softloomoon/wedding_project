@@ -36,6 +36,7 @@ a.ip-item[href^="/info/"] .ip-go{grid-area:go}
 .share-msg{font-size:.86rem;color:var(--green);word-break:break-all}
 .share-row.end{margin:22px 0 0}
 .post-lead{margin:0 0 24px;font-size:1.05rem;line-height:1.8}
+.role-cards{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 24px}.role-card{display:block;min-width:0;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;background:#fff}.role-card .rc-tag{display:inline-block;background:#fbe7ef;color:var(--accent);border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:700}.role-card b{display:block;margin-top:6px;color:var(--ink)}.role-card span.rc-desc{display:block;margin-top:2px;font-size:.92rem;line-height:1.55;color:var(--ink-soft,#6e5660);font-weight:400}.role-card.is-current{border-color:var(--accent);background:#fdf3ea}.role-card.is-current b::after{content:" · 지금 보는 글";color:var(--accent);font-size:.85rem}
 .post h2{font-family:var(--display);font-weight:700;font-size:var(--fs-h2);line-height:1.3;margin:34px 0 10px}
 .post h3{font-size:1.05rem;margin:18px 0 6px}
 .post p,.post li{line-height:1.8}

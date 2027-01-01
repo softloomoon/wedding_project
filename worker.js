@@ -1034,7 +1034,7 @@ const GUIDES = {
       "고른 순서대로 지금의 마음, 다가오는 흐름, 조언 자리에 카드가 놓여요.",
       "카드는 이 화면 안에서만 보여 주고 저장하지 않아요."
     ],
-    "typesTitle": "나올 수 있는 결과",
+    "typesTitle": "카드 12장 한눈에 보기",
     "types": [
       [
         "태양",
@@ -1055,7 +1055,14 @@ const GUIDES = {
       [
         "운명의 수레바퀴",
         "흐름이 바뀌는 전환점이에요."
-      ]
+      ],
+      ["씨앗", "새로운 시작의 카드예요."],
+      ["탑", "계획이 흔들릴 수 있는 카드예요."],
+      ["힘", "부드러운 힘이 통하는 시기예요."],
+      ["행운", "뜻밖의 도움이 따르는 카드예요."],
+      ["바다", "감정이 깊어지는 시기예요."],
+      ["불꽃", "열정이 타오르는 카드예요."],
+      ["꽃", "관계가 피어나는 카드예요."]
     ],
     "faq": [
       [
@@ -1118,6 +1125,8 @@ const GUIDES = {
   "/saju/": {
     h1: "결혼 사주로 보는 배우자",
     lead: ["생년월일과 태어난 시간으로 사주 여덟 글자를 뽑고, 그 가운데 나를 뜻하는 글자(일간)와 배우자를 뜻하는 자리(일지)를 중심으로 연애와 결혼을 풀어 보는 테스트예요.", "결과는 일곱 칸으로 나와요. 나의 사주 여덟 글자, 연애·결혼 스타일, 배우자 자리와 인연, 나에게 부족한 기운과 그 기운을 채워 줄 사람, 잘 맞는 띠와 몇 년생, 인연이 깊어지는 해, 마지막으로 이 모두를 모은 나에게 맞는 배우자상이에요."],
+    basisTitle: "이렇게 계산해요",
+    basis: ["생년월일·태어난 시간으로 여덟 글자를 세워요", "해가 바뀌는 기준은 입춘이에요", "음력 생일은 양력으로 바꿔서 계산해요", "태어난 시간을 모르면 시간 글자가 빠져요", "배우자 자리는 나를 뜻하는 글자(일간) 옆 글자를 봐요", "재미로 보는 전통 풀이예요"],
     steps: ["성별과 생년월일을 넣어요. 음력 생일이면 '음력'을 누르고, 윤달이면 표시해 주세요.", "태어난 시각을 넣어요. 모르면 비워 두면 되고, 그때는 태어난 시의 기둥(시주)을 빼고 풀어요.", "결과를 보고, 만나는 사람이 있다면 이어서 커플 사주 궁합이나 2027 신년운세를 볼 수 있어요. 같은 창에서 다른 사주 테스트로 넘어가면 넣은 생년월일을 자동으로 불러와요."],
     how: ["나의 성향은 일간 열 가지(큰 나무, 꽃과 덩굴, 태양, 작은 횃불, 큰 산, 논밭, 바위와 무쇠, 보석, 큰 바다, 비와 이슬) 가운데 어느 것인지로 풀어요.", "배우자를 뜻하는 기운(배우자 별)은 성별에 따라 달라요. 여성은 관의 기운, 남성은 재물의 기운을 배우자 별로 보고, 내 사주에 그 기운이 몇 개 있는지로 인연을 알아보는 눈을 풀어요.", "잘 맞는 띠는 내 띠와 끌어당기는 육합·삼합 띠, 맞춰 가야 하는 띠는 정면으로 부딪히는 충 띠와 서운함이 쌓이기 쉬운 원진 띠예요. 띠마다 나와 아홉 살 차이 안쪽의 해당 년생을 함께 보여 드려요.", "인연이 깊어지는 해는 그해의 기운이 배우자 자리와 합을 이루거나, 배우자 별이 들어오는 해로 골라요."],
     typesTitle: "결과에서 볼 수 있는 것",
@@ -1165,12 +1174,13 @@ function guideHtml(path) {
   if (!g) return "";
   const li = (a) => a.map((t) => `<li>${esc(t)}</li>`).join("");
   const paras = (a) => [].concat(a).map((t) => `<p>${esc(t)}</p>`).join("");
-  const types = g.types ? `<h2>${esc(g.typesTitle || "나올 수 있는 결과")}</h2><dl class="tg-types">${g.types.map(([n, d]) => `<dt>${esc(n)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>` : "";
+  const types = g.types ? `<h2>${esc(g.typesTitle || "나올 수 있는 결과")}</h2><div class="tg-types">${g.types.map(([n, d]) => `<div class="tg-card"><b>${esc(n)}</b><p>${esc(d)}</p></div>`).join("")}</div>` : "";
+  const basis = g.basis ? `<h2>${esc(g.basisTitle || "이렇게 계산해요")}</h2><div class="tg-basis"><ul>${li(g.basis)}</ul></div>` : "";
   const faq = g.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("");
   const links = g.links ? `<h2>이어서 보면 좋은 테스트·글</h2><ul>${g.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul>` : "";
   /* 자주 묻는 질문을 검색엔진이 알아보게 구조화 데이터로도 넣어요 (화면에 보이는 글과 같아요) */
   const faqLd = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }).replace(/</g, "\\u003c");
-  return `<section class="test-guide" data-for="${path}"><style>.test-guide{max-width:760px;margin:8px auto 0;padding:14px var(--gutter,20px) 6px;border-top:3px dashed var(--line);line-height:1.75}.test-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:12px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--card-bg,#fffaf2);font-weight:700;color:var(--ink,#3a2430)}.test-guide summary::-webkit-details-marker{display:none}.test-guide summary::after{content:"펼치기 ▾";font-size:.85rem;font-weight:400;color:var(--ink-soft,#6e5660)}.test-guide details[open] summary::after{content:"접기 ▴"}.test-guide .tg-body{padding:14px 2px 0}.test-guide h1{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.3;margin:6px 0 10px}.test-guide h2{font-size:1.15rem;margin:26px 0 8px}.test-guide h3{font-size:1rem;margin:16px 0 4px}.test-guide p,.test-guide li,.test-guide dd{color:var(--ink,#4a3a3e)}.test-guide ol,.test-guide ul{padding-left:1.3em;margin:0}.test-guide li+li{margin-top:4px}.test-guide dl{margin:0}.test-guide dt{font-weight:700;margin-top:12px}.test-guide dd{margin:2px 0 0}.test-guide .tg-note{font-size:.9rem;color:var(--ink-soft,#6e5660);margin-top:22px}</style><details open><summary>이 테스트는요</summary><div class="tg-body"><h1>${esc(g.h1)}</h1>${paras(g.lead)}<h2>이렇게 해요</h2><ol>${li(g.steps)}</ol><h2>결과는 이렇게 정해져요</h2><ul>${li(g.how)}</ul>${types}${g.use ? `<h2>결과를 이렇게 써 보세요</h2><ul>${li(g.use)}</ul>` : ""}${links}<h2>자주 묻는 질문</h2>${faq}${g.note ? `<p class="tg-note">${esc(g.note)}</p>` : ""}</div></details><script type="application/ld+json">${faqLd}</script></section>`;
+  return `<section class="test-guide" data-for="${path}"><style>.test-guide{max-width:760px;margin:8px auto 0;padding:14px var(--gutter,20px) 6px;border-top:3px dashed var(--line);line-height:1.75}.test-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:12px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--card-bg,#fffaf2);font-weight:700;color:var(--ink,#3a2430)}.test-guide summary::-webkit-details-marker{display:none}.test-guide summary::after{content:"펼치기 ▾";font-size:.85rem;font-weight:400;color:var(--ink-soft,#6e5660)}.test-guide details[open] summary::after{content:"접기 ▴"}.test-guide .tg-body{padding:14px 2px 0}.test-guide h1{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.3;margin:6px 0 10px}.test-guide h2{font-size:1.15rem;margin:26px 0 8px}.test-guide h3{font-size:1rem;margin:16px 0 4px}.test-guide p,.test-guide li,.test-guide dd{color:var(--ink,#4a3a3e)}.test-guide ol,.test-guide ul{padding-left:1.3em;margin:0}.test-guide li+li{margin-top:4px}.test-guide .tg-types{display:grid;grid-template-columns:1fr 1fr;gap:10px}.test-guide .tg-card{min-width:0;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card-bg,#fffaf2)}.test-guide .tg-card b{color:var(--accent,#a3265c)}.test-guide .tg-card p{margin:4px 0 0;font-size:.92rem;line-height:1.55}.test-guide .tg-basis{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card-bg,#fffaf2)}.test-guide .tg-note{font-size:.9rem;color:var(--ink-soft,#6e5660);margin-top:22px}</style><details open><summary>이 테스트는요</summary><div class="tg-body"><h1>${esc(g.h1)}</h1>${paras(g.lead)}${basis}<h2>이렇게 해요</h2><ol>${li(g.steps)}</ol><h2>결과는 이렇게 정해져요</h2><ul>${li(g.how)}</ul>${types}${g.use ? `<h2>결과를 이렇게 써 보세요</h2><ul>${li(g.use)}</ul>` : ""}${links}<h2>자주 묻는 질문</h2>${faq}${g.note ? `<p class="tg-note">${esc(g.note)}</p>` : ""}</div></details><script type="application/ld+json">${faqLd}</script></section>`;
 }
 function ogBlock(origin, path, pg) {
   return `<!--og-->
