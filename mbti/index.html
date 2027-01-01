@@ -248,8 +248,7 @@
     var sorted = cs.slice().sort(function (a, b) { return b.c.w - a.c.w; });
     var best = sorted[0], worst = sorted[sorted.length - 1];
     var out = [fill(best.c.pro, me, t, best.ax)];
-    if (worst.c.w < 0) { out.push(fill(worst.c.con, me, t, worst.ax)); out.push(fill(worst.c.tip, me, t, worst.ax)); }
-    else { out.push(fill(best.c.tip, me, t, best.ax)); }
+    if (worst.c.w < 0) out.push(fill(worst.c.con, me, t, worst.ax));
     return out;
   }
   function btn(t, extra) { return '<button type="button" class="tp g-' + GRP[t] + (extra || "") + '" data-t="' + t + '"><span class="em">' + EMO[t] + '</span><span class="code">' + t + "</span><small>" + P[t][0].split(" ").pop() + "</small></button>"; }
