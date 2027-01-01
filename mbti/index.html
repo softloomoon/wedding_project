@@ -65,16 +65,6 @@
 .vs .em{font-size:1.9rem;display:block;line-height:1}
 .vs span{color:var(--g)}
 .vs em{font-style:normal;color:var(--accent);font-family:"Gaegu",cursive;font-size:1.6rem}
-.grade-badge{display:inline-block;margin:2px 0 0;padding:3px 16px;border-radius:999px;font-weight:700;font-size:.88rem}
-/* ── 성향 차이 한눈에 ───────────────────────────────── */
-.axgrid{display:grid;gap:8px}
-.axrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fffaf2;border:2px solid var(--line)}
-.axrow .axname{font-size:.85rem;font-weight:700;color:var(--ink)}
-.axrow .axline{display:flex;align-items:center;gap:6px;margin-top:3px}
-.axchip{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 7px;border-radius:8px;font-weight:900;font-size:.82rem;background:#fff;border:1.5px solid var(--line)}
-.axstat{flex:none;font-size:.78rem;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap}
-.axstat.same{color:#2f6b3f;background:#e9f6ec}
-.axstat.diff{color:#9a6b00;background:#fff3db}
 .backrow{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px}
 .link{background:none;border:0;padding:6px 0;color:var(--accent);font:700 .95rem "Noto Sans KR",sans-serif;cursor:pointer}
 .tips li{margin:6px 0}
@@ -137,16 +127,14 @@
     <div class="r-top" style="text-align:center">
       <div class="vs" id="d-vs"></div>
       <div class="score" id="d-score"><div><span>궁합 점수</span><b id="d-num"></b><span>/ 100</span></div></div>
-      <span class="grade-badge" id="d-badge"></span>
-      <h2 class="grade" id="d-title" style="margin:8px 0 4px;font-family:Gaegu,cursive;font-size:2rem;line-height:1.2"></h2>
+      <h2 class="grade" id="d-title" style="margin:12px 0 4px;font-family:Gaegu,cursive;font-size:2rem;line-height:1.2"></h2>
       <p id="d-sum" style="margin:0 auto;max-width:32em"></p>
     </div>
     <div class="sec"><h3><span class="n">1</span>두 사람의 연애 스타일</h3><div class="duo2" id="d-duo"></div></div>
-    <div class="sec"><h3><span class="n">2</span>성향 차이 한눈에 보기</h3><div class="axgrid" id="d-ax"></div></div>
-    <div class="sec"><h3><span class="n">3</span>잘 맞는 점</h3><div class="card"><ul class="pros" id="d-pros"></ul></div></div>
-    <div class="sec"><h3><span class="n">4</span>부딪히기 쉬운 점</h3><div class="card" style="border-color:#f0d3dc;background:#fdf6f8"><ul class="cons" id="d-cons"></ul></div></div>
-    <div class="sec"><h3><span class="n">5</span>다툴 때 이렇게 풀어요</h3><div class="ideal"><ul class="tips" id="d-tips"></ul></div></div>
-    <div class="sec"><h3><span class="n">6</span>두 사람에게 추천하는 데이트</h3><div class="card"><p id="d-date"></p></div></div>
+    <div class="sec"><h3><span class="n">2</span>잘 맞는 점</h3><div class="card"><ul class="pros" id="d-pros"></ul></div></div>
+    <div class="sec"><h3><span class="n">3</span>부딪히기 쉬운 점</h3><div class="card" style="border-color:#f0d3dc;background:#fdf6f8"><ul class="cons" id="d-cons"></ul></div></div>
+    <div class="sec"><h3><span class="n">4</span>다툴 때 이렇게 풀어요</h3><div class="ideal"><ul class="tips" id="d-tips"></ul></div></div>
+    <div class="sec"><h3><span class="n">5</span>두 사람에게 추천하는 데이트</h3><div class="card"><p id="d-date"></p></div></div>
     <div class="actions">
       <div class="row"><button type="button" class="btn sm" id="share2">🔗 결과 공유하기</button><button type="button" class="btn ghost sm" data-go="cmp">다른 유형 비교</button></div>
       <p class="save-msg" id="msg2" role="status"></p>
@@ -164,7 +152,6 @@
   GROUPS.forEach(function (g) { g[1].forEach(function (t) { TYPES.push(t); GRP[t] = g[0]; }); });
   /* 유형마다 한눈에 들어오는 아이콘 (재미용 꾸밈 요소, 점수 계산에는 쓰이지 않아요) */
   var EMO = { ISTJ: "📘", ISFJ: "🛡️", INFJ: "🌙", INTJ: "🦉", ISTP: "🔧", ISFP: "🎨", INFP: "🌸", INTP: "🔭", ESTP: "🏍️", ESFP: "🎉", ENFP: "🎈", ENTP: "🎭", ESTJ: "🧭", ESFJ: "🏡", ENFJ: "🌟", ENTJ: "🦁" };
-  var AXNAME = ["에너지 방향 (E·I)", "정보를 받아들이는 방식 (S·N)", "판단하는 방식 (T·F)", "생활 방식 (J·P)"];
   /* 유형별 연애 스타일: [별명, 연애 스타일, 사랑을 표현하는 방법] */
   var P = {
     ISTJ: ["믿음직한 약속지기", "한번 마음을 주면 오래, 변함없이 지키는 연애를 해요. 화려한 이벤트보다 약속을 지키는 것으로 사랑을 보여 줘요.", "약속 지키기, 필요한 것 챙겨 주기"],
@@ -277,24 +264,15 @@
     show("rank"); setUrl();
   }
 
-  function renderAxis(x, y) {
-    $("d-ax").innerHTML = AX.map(function (ax, idx) {
-      var same = x[ax.i] === y[ax.i];
-      return '<div class="axrow"><div><div class="axname">' + AXNAME[idx] + '</div><div class="axline"><span class="axchip">' + x[ax.i] + '</span><span class="axchip">' + y[ax.i] + '</span></div></div><span class="axstat ' + (same ? "same" : "diff") + '">' + (same ? "같아요" : "달라요") + '</span></div>';
-    }).join("");
-  }
-
   function openDetail(you) {
     YOU = you; var x = ME, y = you, n = score(x, y), gr = grade(n), tier = TIER[gr[2]];
     $("d-vs").innerHTML = '<span class="g-' + GRP[x] + '"><span class="em">' + EMO[x] + '</span>' + x + "</span><em>×</em><span class=\"g-" + GRP[y] + '"><span class="em">' + EMO[y] + '</span>' + y + "</span>";
     $("d-num").textContent = n; $("d-score").style.setProperty("--p", n);
     $("d-score").style.setProperty("--accent", tier.fg);
-    $("d-badge").textContent = gr[0]; $("d-badge").style.background = tier.bg; $("d-badge").style.color = tier.fg;
     $("d-title").textContent = gr[0]; $("d-sum").textContent = gr[1];
     $("d-duo").innerHTML = [[x, "나"], [y, "상대"]].map(function (a) {
       var p = P[a[0]]; return '<div class="card g-' + GRP[a[0]] + '"><h4><span class="em">' + EMO[a[0]] + '</span>' + a[1] + " · " + a[0] + "</h4><p><b>" + p[0] + "</b><br>" + p[1] + "</p><small>💌 사랑 표현: " + p[2] + "</small></div>";
     }).join("");
-    renderAxis(x, y);
     var cs = AX.map(function (ax) { return { ax: ax, c: combo(x, y, ax) }; });
     var byW = cs.slice().sort(function (a, b) { return b.c.w - a.c.w; });
     $("d-pros").innerHTML = byW.map(function (o) { return "<li>" + fill(o.c.pro, x, y, o.ax) + "</li>"; }).join("");
