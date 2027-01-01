@@ -67,9 +67,10 @@
 .rank li[hidden]{display:none}
 .rank button[aria-expanded="true"]{border-color:var(--g);background:var(--gb)}
 .rk-more{overflow:hidden;max-height:0;transition:max-height .25s ease}
-.rank li.open .rk-more{max-height:260px}
+.rank li.open .rk-more{max-height:520px}
 .rk-more-in{padding:10px 14px 14px;margin-top:6px;border-radius:14px;background:#fffaf2;border:1.5px dashed var(--line)}
-.rk-more-in p{margin:0 0 10px;font-size:.86rem;line-height:1.5;color:var(--ink)}
+.rk-more-in p{margin:0 0 9px;font-size:.86rem;line-height:1.5;color:var(--ink)}
+.rk-more-in p.gr-line{padding-bottom:9px;border-bottom:1px solid var(--line)}
 .rk-more-in .more-btn{width:100%;border:0;border-radius:999px;background:var(--g);color:#fff;font:700 .88rem "Noto Sans KR",sans-serif;padding:9px 0;cursor:pointer}
 /* ── 상세 비교 ───────────────────────────────── */
 .duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
@@ -242,6 +243,15 @@
     var second = cs.slice().sort(function (a, b) { return b.w - a.w; })[1];
     return worst.w < 0 ? best.s + " · 다만 " + worst.s : best.s + " · " + second.s;
   }
+  function whyMore(me, t) {
+    var cs = AX.map(function (ax) { return { c: combo(me, t, ax), ax: ax }; });
+    var sorted = cs.slice().sort(function (a, b) { return b.c.w - a.c.w; });
+    var best = sorted[0], worst = sorted[sorted.length - 1];
+    var out = [fill(best.c.pro, me, t, best.ax)];
+    if (worst.c.w < 0) { out.push(fill(worst.c.con, me, t, worst.ax)); out.push(fill(worst.c.tip, me, t, worst.ax)); }
+    else { out.push(fill(best.c.tip, me, t, best.ax)); }
+    return out;
+  }
   function btn(t, extra) { return '<button type="button" class="tp g-' + GRP[t] + (extra || "") + '" data-t="' + t + '"><span class="em">' + EMO[t] + '</span><span class="code">' + t + "</span><small>" + P[t][0].split(" ").pop() + "</small></button>"; }
   function grid(el, on) { el.innerHTML = TYPES.map(function (t) { return btn(t, t === on ? " on" : ""); }).join(""); }
 
@@ -260,9 +270,10 @@
   function renderRankList(R) {
     $("rk-list").innerHTML = R.map(function (r, i) {
       var g = GRP[r.t], hide = FILTER !== "ALL" && FILTER !== g, gr = grade(r.n);
+      var more = whyMore(ME, r.t).map(function (s) { return "<p>" + s + "</p>"; }).join("");
       return '<li class="g-' + g + (i === R.length - 1 ? " worst" : "") + '"' + (hide ? " hidden" : "") + '>'
         + '<button type="button" data-expand="' + r.t + '" aria-expanded="false"><span class="no">' + (i === R.length - 1 ? "💥" : i + 1) + '</span><span class="em">' + EMO[r.t] + '</span><span class="code">' + r.t + '</span><span class="why">' + (i === R.length - 1 ? "<b>가장 부딪히기 쉬운 유형</b> · " : "") + why(ME, r.t) + '</span><span class="pts">' + r.n + '점</span><span class="bar"><i style="width:' + r.n + '%"></i></span></button>'
-        + '<div class="rk-more"><div class="rk-more-in"><p><b>' + gr[0] + '</b> · ' + gr[1] + '</p><button type="button" class="more-btn" data-t="' + r.t + '">' + r.t + ' 상세 궁합 더보기 →</button></div></div>'
+        + '<div class="rk-more"><div class="rk-more-in"><p class="gr-line"><b>' + gr[0] + '</b> · ' + gr[1] + '</p>' + more + '<button type="button" class="more-btn" data-t="' + r.t + '">' + r.t + ' 상세 궁합 더보기 →</button></div></div>'
         + '</li>';
     }).join("");
   }
