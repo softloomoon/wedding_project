@@ -32,7 +32,7 @@
 .fbar button{font:700 .82rem "Noto Sans KR",sans-serif;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
 .fbar button.on{border-color:var(--g,var(--accent));background:var(--gb,#fdf3ea);color:var(--g,var(--accent))}
 /* ── TOP 3 포디움 ───────────────────────────────── */
-.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;padding:0 2px}
 .pod{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 12px;border-radius:18px;background:#fffaf2;border:2px solid var(--g);cursor:pointer;font:inherit;color:inherit;transition:transform .15s;position:relative}
 .pod:hover{transform:translateY(-2px)}
 .pod .rank-no{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 .8rem "Noto Sans KR",sans-serif;color:#fff;background:var(--sub)}
@@ -41,6 +41,7 @@
 .pod .code{font-weight:900;font-size:1.1rem;color:var(--g)}
 .pod .pts{font-family:"Gaegu",cursive;font-weight:700;font-size:1.4rem;color:var(--accent);line-height:1}
 .pod small{font-size:.72rem;color:var(--sub);text-align:center;line-height:1.3}
+.pod .pod-why{font-size:.74rem;color:var(--ink);text-align:center;line-height:1.45;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .pod.p1{order:2;padding-top:20px;padding-bottom:16px;border-width:3px;border-color:#dba617;background:linear-gradient(180deg,#fff8e4,#fffaf2);box-shadow:0 10px 20px -12px rgba(219,166,23,.55);transform:scale(1.07);z-index:1}
 .pod.p1:hover{transform:scale(1.07) translateY(-2px)}
 .pod.p1 .rank-no{background:#dba617}
@@ -273,7 +274,7 @@
     $("rk-me").innerHTML = '<span class="em">' + EMO[me] + '</span><span><b class="code">' + me + "</b> · <b>" + P[me][0] + "</b><br><span style=\"font-size:.9rem\">" + P[me][1] + "</span></span>";
     var medals = ["🥇", "🥈", "🥉"];
     $("rk-pod").innerHTML = R.slice(0, 3).map(function (r, i) {
-      return '<button type="button" class="pod p' + (i + 1) + ' g-' + GRP[r.t] + '" data-t="' + r.t + '"><span class="rank-no">' + (i + 1) + '</span><span class="medal">' + medals[i] + '</span><span class="em">' + EMO[r.t] + '</span><span class="code">' + r.t + '</span><span class="pts">' + r.n + "점</span><small>" + P[r.t][0] + "</small></button>";
+      return '<button type="button" class="pod p' + (i + 1) + ' g-' + GRP[r.t] + '" data-t="' + r.t + '"><span class="rank-no">' + (i + 1) + '</span><span class="medal">' + medals[i] + '</span><span class="em">' + EMO[r.t] + '</span><span class="code">' + r.t + '</span><span class="pts">' + r.n + "점</span><small>" + P[r.t][0] + "</small><span class=\"pod-why\">" + why(me, r.t) + "</span></button>";
     }).join("");
     FILTER = "ALL";
     var fb = $("rk-filter"); fb.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.f === "ALL"); });
