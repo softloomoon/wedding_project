@@ -53,8 +53,8 @@
 /* ── 전체 순위 리스트 ───────────────────────────────── */
 .rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rank li{animation:riseIn .3s both}
-.rank button{display:grid;grid-template-columns:30px 34px 64px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:16px;background:#fff;border:2px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}
-.rank button:hover{border-color:var(--g)}
+.rank > li > button{display:grid;grid-template-columns:30px 34px 64px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:16px;background:#fff;border:2px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rank > li > button:hover{border-color:var(--g)}
 .rank .no{font-weight:900;color:var(--sub);text-align:center}
 .rank .em{font-size:1.2rem;text-align:center}
 .rank .code{font-weight:900;color:var(--g)}
@@ -64,9 +64,15 @@
 .rank .bar i{display:block;height:100%;background:var(--g);transition:width .5s ease}
 .rank li.worst button{border-style:dashed;border-color:#e3a9bd;background:#fdf6f8}
 .rank li[hidden]{display:none}
+.rank button[aria-expanded="true"]{border-color:var(--g);background:var(--gb)}
+.rk-more{overflow:hidden;max-height:0;transition:max-height .25s ease}
+.rank li.open .rk-more{max-height:260px}
+.rk-more-in{padding:10px 14px 14px;margin-top:6px;border-radius:14px;background:#fffaf2;border:1.5px dashed var(--line)}
+.rk-more-in p{margin:0 0 10px;font-size:.86rem;line-height:1.5;color:var(--ink)}
+.rk-more-in .more-btn{width:100%;border:0;border-radius:999px;background:var(--g);color:#fff;font:700 .88rem "Noto Sans KR",sans-serif;padding:9px 0;cursor:pointer}
 /* ── 상세 비교 ───────────────────────────────── */
-.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.duo2 .card{border-color:var(--g)}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.duo2 .card{border-color:var(--g);margin-top:0}
 .duo2 h4{color:var(--g);display:flex;align-items:center;gap:6px}
 .duo2 h4 .em{font-size:1.25rem}
 .duo2 p{font-size:.88rem}
@@ -252,8 +258,11 @@
 
   function renderRankList(R) {
     $("rk-list").innerHTML = R.map(function (r, i) {
-      var g = GRP[r.t], hide = FILTER !== "ALL" && FILTER !== g;
-      return '<li class="g-' + g + (i === R.length - 1 ? " worst" : "") + '"' + (hide ? " hidden" : "") + '><button type="button" data-t="' + r.t + '"><span class="no">' + (i === R.length - 1 ? "💥" : i + 1) + '</span><span class="em">' + EMO[r.t] + '</span><span class="code">' + r.t + '</span><span class="why">' + (i === R.length - 1 ? "<b>가장 부딪히기 쉬운 유형</b> · " : "") + why(ME, r.t) + '</span><span class="pts">' + r.n + '점</span><span class="bar"><i style="width:' + r.n + '%"></i></span></button></li>';
+      var g = GRP[r.t], hide = FILTER !== "ALL" && FILTER !== g, gr = grade(r.n);
+      return '<li class="g-' + g + (i === R.length - 1 ? " worst" : "") + '"' + (hide ? " hidden" : "") + '>'
+        + '<button type="button" data-expand="' + r.t + '" aria-expanded="false"><span class="no">' + (i === R.length - 1 ? "💥" : i + 1) + '</span><span class="em">' + EMO[r.t] + '</span><span class="code">' + r.t + '</span><span class="why">' + (i === R.length - 1 ? "<b>가장 부딪히기 쉬운 유형</b> · " : "") + why(ME, r.t) + '</span><span class="pts">' + r.n + '점</span><span class="bar"><i style="width:' + r.n + '%"></i></span></button>'
+        + '<div class="rk-more"><div class="rk-more-in"><p><b>' + gr[0] + '</b> · ' + gr[1] + '</p><button type="button" class="more-btn" data-t="' + r.t + '">' + r.t + ' 상세 궁합 더보기 →</button></div></div>'
+        + '</li>';
     }).join("");
   }
 
@@ -314,6 +323,13 @@
   document.addEventListener("click", function (e) {
     var f = e.target.closest("#rk-filter button");
     if (f) { FILTER = f.dataset.f; $("rk-filter").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === f); }); renderRankList(ranking(ME)); return; }
+    var ex = e.target.closest("#rk-list [data-expand]");
+    if (ex) {
+      var li = ex.closest("li"), wasOpen = li.classList.contains("open");
+      $("rk-list").querySelectorAll("li.open").forEach(function (o) { o.classList.remove("open"); o.querySelector("[data-expand]").setAttribute("aria-expanded", "false"); });
+      if (!wasOpen) { li.classList.add("open"); ex.setAttribute("aria-expanded", "true"); }
+      return;
+    }
     var b = e.target.closest("[data-t]");
     if (b) { if (b.closest("#g1")) openRank(b.dataset.t); else openDetail(b.dataset.t); return; }
     var g = e.target.closest("[data-go]");
