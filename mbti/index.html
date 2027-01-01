@@ -12,54 +12,101 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/saju/saju.css">
 <style>
+/* ── 유형 고르기 그리드 ───────────────────────────────── */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
-.tp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:6px 2px;border-radius:16px;border:2px dashed var(--g);background:var(--gb);color:var(--g);font:700 1.05rem/1.1 "Noto Sans KR",sans-serif;cursor:pointer;letter-spacing:.02em}
-.tp small{font-size:.68rem;font-weight:500;letter-spacing:0;color:var(--ink);opacity:.75}
-.tp:hover,.tp:focus-visible{border-style:solid;outline:none;transform:translateY(-1px)}
-.tp.on{border-style:solid;box-shadow:0 0 0 3px var(--g) inset}
+.tp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:72px;padding:8px 2px 6px;border-radius:10px 10px 16px 16px;border:1.5px solid var(--line);border-top:5px solid var(--g);background:#fff;color:var(--ink);font:700 1.05rem/1.1 "Noto Sans KR",sans-serif;cursor:pointer;letter-spacing:.02em;transition:transform .15s,box-shadow .15s}
+.tp .code{color:var(--g)}
+.tp .em{font-size:1.3rem;line-height:1;margin-bottom:2px}
+.tp small{font-size:.66rem;font-weight:500;letter-spacing:0;color:var(--sub);opacity:.9}
+.tp:hover,.tp:focus-visible{outline:none;transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(58,36,48,.4)}
+.tp.on{box-shadow:0 0 0 3px var(--g) inset;background:var(--gb)}
 .g-NT{--g:#7b5aa6;--gb:#f3eefa}.g-NF{--g:#3f7d50;--gb:#ebf5ee}.g-SJ{--g:#45639c;--gb:#edf1f9}.g-SP{--g:#b9772a;--gb:#fcf3e6}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:10px 0 0;font-size:.78rem;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:12px 0 0;font-size:.78rem;color:var(--sub)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--g);vertical-align:-1px}
 .top{text-align:center}
-.meb{margin:14px 0 0;padding:14px 16px;border-radius:18px;background:#fffaf2;border:2px solid var(--line);text-align:left}
+#rk-title{font-size:clamp(1.15rem, 6.2vw, 2rem)}
+.meb{margin:14px 0 0;padding:14px 16px;border-radius:18px;background:#fffaf2;border:2px solid var(--line);text-align:left;display:flex;align-items:center;gap:12px}
+.meb .em{font-size:2.1rem;line-height:1;flex:none}
 .meb b.code{color:var(--g)}
-.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pod{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:18px;background:#fffaf2;border:2px solid var(--g);cursor:pointer;font:inherit;color:inherit}
-.pod .medal{font-size:1.6rem;line-height:1}
-.pod .code{font-weight:900;font-size:1.15rem;color:var(--g)}
-.pod .pts{font-family:"Gaegu",cursive;font-weight:700;font-size:1.5rem;color:var(--accent);line-height:1}
-.pod small{font-size:.74rem;color:var(--sub);text-align:center;line-height:1.35}
+/* ── 유형 그룹 필터 ───────────────────────────────── */
+.fbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fbar button{font:700 .82rem "Noto Sans KR",sans-serif;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
+.fbar button.on{border-color:var(--g,var(--accent));background:var(--gb,#fdf3ea);color:var(--g,var(--accent))}
+/* ── TOP 3 포디움 ───────────────────────────────── */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;padding:0 2px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 12px;border-radius:18px;background:#fffaf2;border:2px solid var(--g);cursor:pointer;font:inherit;color:inherit;transition:transform .15s;position:relative}
+.pod:hover{transform:translateY(-2px)}
+.pod .rank-no{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 .8rem "Noto Sans KR",sans-serif;color:#fff;background:var(--sub)}
+.pod .medal{font-size:1.5rem;line-height:1}
+.pod .code{font-weight:900;font-size:1.1rem;color:var(--g);margin-top:4px}
+.pod .pts{font-family:"Gaegu",cursive;font-weight:700;font-size:1.4rem;color:var(--accent);line-height:1}
+.pod small{font-size:.72rem;color:var(--sub);text-align:center;line-height:1.3}
+.pod.p1{order:2;border-width:3px;border-color:#dba617;background:linear-gradient(180deg,#fff8e4,#fffaf2);box-shadow:0 10px 20px -12px rgba(219,166,23,.55);z-index:1}
+.pod.p1 .rank-no{background:#dba617}
+.pod.p1 .pts{color:#c28e0f}
+.pod.p2{order:1;border-color:#9aa5b4;background:#f7f8fa}
+.pod.p2 .rank-no{background:#8b95a3}
+.pod.p3{order:3;border-color:#c68a4e;background:#fdf3e8}
+.pod.p3 .rank-no{background:#c1813f}
+/* ── 전체 순위 리스트 ───────────────────────────────── */
 .rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.rank button{display:grid;grid-template-columns:34px 64px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:16px;background:#fff;border:2px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}
-.rank button:hover{border-color:var(--g)}
+.rank li{animation:riseIn .3s both}
+.rank > li > button{display:grid;grid-template-columns:20px 24px 46px minmax(0,1fr) auto;align-items:center;gap:6px;width:100%;padding:10px 12px;border-radius:16px;background:#fff;border:2px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rank > li > button:hover{border-color:var(--g)}
 .rank .no{font-weight:900;color:var(--sub);text-align:center}
+.rank .em{font-size:1.2rem;text-align:center}
 .rank .code{font-weight:900;color:var(--g)}
 .rank .why{font-size:.82rem;color:var(--ink);line-height:1.4}
 .rank .pts{font-weight:900;color:var(--accent);font-size:.95rem;white-space:nowrap}
-.rank .bar{grid-column:2/5;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
-.rank .bar i{display:block;height:100%;background:var(--g)}
-.rank li.worst button{border-style:dashed;border-color:#e3a9bd;background:#fdf6f8}
-.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.duo2 .card{border-color:var(--g)}
-.duo2 h4{color:var(--g)}
+.rank .bar{grid-column:2/6;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--g);transition:width .5s ease}
+.rank > li.worst > button{border-style:dashed;border-color:#e3a9bd;background:#fdf6f8}
+.rank li[hidden]{display:none}
+.rank button[aria-expanded="true"]{border-color:var(--g);background:var(--gb)}
+.rk-more{overflow:hidden;max-height:0;transition:max-height .25s ease}
+.rank li.open .rk-more{max-height:520px}
+.rk-more-in{padding:10px 14px 14px;margin-top:6px;border-radius:14px;background:#fffaf2;border:1.5px dashed var(--line)}
+.rk-more-in p{margin:0 0 9px;font-size:.86rem;line-height:1.5;color:var(--ink)}
+.rk-more-in p.gr-line{padding-bottom:9px;border-bottom:1px solid var(--line)}
+.rk-more-in .more-btn{width:100%;border:0;border-radius:999px;background:var(--g);color:#fff;font:700 .88rem "Noto Sans KR",sans-serif;padding:9px 0;cursor:pointer}
+/* ── 상세 비교 ───────────────────────────────── */
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.duo2 .card{border-color:var(--g);margin-top:0}
+.duo2 h4{color:var(--g);display:flex;align-items:center;gap:6px}
+.duo2 h4 .em{font-size:1.25rem}
 .duo2 p{font-size:.88rem}
 .duo2 small{display:block;color:var(--sub);font-size:.8rem;margin-top:6px}
 .vs{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0 0;font-weight:900;font-size:1.3rem}
+.vs .em{font-size:1.9rem;display:block;line-height:1}
 .vs span{color:var(--g)}
 .vs em{font-style:normal;color:var(--accent);font-family:"Gaegu",cursive;font-size:1.6rem}
 .backrow{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px}
 .link{background:none;border:0;padding:6px 0;color:var(--accent);font:700 .95rem "Noto Sans KR",sans-serif;cursor:pointer}
 .tips li{margin:6px 0}
 .cmp-h{margin:0 0 4px;font-weight:700}
-@media (max-width:420px){.tp{min-height:56px;font-size:.98rem}.tp small{font-size:.62rem}.rank button{grid-template-columns:26px 52px minmax(0,1fr) auto;gap:6px;padding:9px 10px}.duo2{grid-template-columns:1fr}.pod small{font-size:.68rem}}
+/* ── 화면 전환 애니메이션 ───────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.box[data-show]{animation:fadeUp .35s ease both}
+@media (max-width:420px){
+  .tp{min-height:64px;font-size:.98rem}.tp small{font-size:.6rem}
+  .rank > li > button{grid-template-columns:18px 20px 40px minmax(0,1fr) auto;gap:4px;padding:9px 8px}
+  .rank .no{font-size:.82rem}
+  .rank .em{font-size:1rem}
+  .rank .code{font-size:.9rem}
+  .rank .why{font-size:.78rem}
+  .rank .bar{grid-column:2/6}
+  .duo2{grid-template-columns:1fr}
+  .pod small{font-size:.66rem}
+}
 </style>
 </head>
 <body>
 <div class="app">
-  <section class="box hero" id="pick">
+  <section class="box hero" id="pick" data-show>
     <span class="kicker">MBTI 연애 궁합</span>
     <h1>나와 가장 잘 맞는<br>연애 상대는?</h1>
-    <p>내 유형을 누르면 잘 맞는 순서대로 <b>1위부터 16위까지</b> 알려 드려요.</p>
+    <p>내 유형을 누르면 잘 맞는 순서대로 <b>1위부터 16위까지</b> 알려 드려요. 상대 유형까지 고르면 둘의 궁합을 자세히 비교해요.</p>
     <div class="grid" id="g1"></div>
     <div class="legend"><span class="g-NT"><i></i>분석가 NT</span><span class="g-NF"><i></i>외교관 NF</span><span class="g-SJ"><i></i>관리자 SJ</span><span class="g-SP"><i></i>탐험가 SP</span></div>
     <p class="note">공식 MBTI® 검사와 관련 없는, 재미로 보는 연애 궁합이에요.</p>
@@ -69,12 +116,23 @@
     <div class="backrow"><button type="button" class="link" data-go="pick">← 내 유형 다시 고르기</button></div>
     <div class="top">
       <span class="kicker" style="font-family:Gaegu,cursive;font-weight:700;color:var(--accent);background:#fdf3ea;border-radius:999px;padding:2px 14px">MBTI 연애 궁합 순위</span>
-      <h2 class="grade" id="rk-title" style="margin:10px 0 0;font-family:Gaegu,cursive;font-size:2rem;line-height:1.2"></h2>
+      <h2 class="grade" id="rk-title" style="margin:10px 0 0;font-family:Gaegu,cursive;line-height:1.2;white-space:nowrap"></h2>
     </div>
     <div class="meb" id="rk-me"></div>
 
     <div class="sec"><h3><span class="n">1</span>찰떡궁합 TOP 3</h3><div class="podium" id="rk-pod"></div><div class="actions quick"><button type="button" class="btn ghost sm" id="share0">🔗 내 순위 공유하기</button><p class="save-msg" id="msg0" role="status"></p></div></div>
-    <div class="sec"><h3><span class="n">2</span>전체 순위</h3><p style="font-size:.85rem;color:var(--sub)">유형을 누르면 자세한 궁합을 볼 수 있어요.</p><ol class="rank" id="rk-list"></ol></div>
+    <div class="sec">
+      <h3><span class="n">2</span>전체 순위</h3>
+      <p style="font-size:.85rem;color:var(--sub);margin-bottom:10px">유형을 누르면 자세한 궁합을 볼 수 있어요.</p>
+      <div class="fbar" id="rk-filter" role="tablist" aria-label="유형 그룹으로 보기">
+        <button type="button" class="on" data-f="ALL">전체 16</button>
+        <button type="button" class="g-NT" data-f="NT">분석가 NT</button>
+        <button type="button" class="g-NF" data-f="NF">외교관 NF</button>
+        <button type="button" class="g-SJ" data-f="SJ">관리자 SJ</button>
+        <button type="button" class="g-SP" data-f="SP">탐험가 SP</button>
+      </div>
+      <ol class="rank" id="rk-list"></ol>
+    </div>
 
     <div class="sec" id="cmp"><h3><span class="n">3</span>다른 유형과 비교하기</h3>
       <div class="card"><p class="cmp-h">💑 남자친구·여자친구의 유형을 눌러 보세요</p><p style="font-size:.88rem;color:var(--sub)">잘 맞는 점, 부딪히기 쉬운 점, 다툴 때 푸는 법까지 자세히 알려 드려요.</p><div class="grid" id="g2"></div></div>
@@ -111,6 +169,8 @@
   var GROUPS = [["NT", ["INTJ", "INTP", "ENTJ", "ENTP"]], ["NF", ["INFJ", "INFP", "ENFJ", "ENFP"]], ["SJ", ["ISTJ", "ISFJ", "ESTJ", "ESFJ"]], ["SP", ["ISTP", "ISFP", "ESTP", "ESFP"]]];
   var TYPES = [], GRP = {};
   GROUPS.forEach(function (g) { g[1].forEach(function (t) { TYPES.push(t); GRP[t] = g[0]; }); });
+  /* 유형마다 한눈에 들어오는 아이콘 (재미용 꾸밈 요소, 점수 계산에는 쓰이지 않아요) */
+  var EMO = { ISTJ: "📘", ISFJ: "🛡️", INFJ: "🌙", INTJ: "🦉", ISTP: "🔧", ISFP: "🎨", INFP: "🌸", INTP: "🔭", ESTP: "🏍️", ESFP: "🎉", ENFP: "🎈", ENTP: "🎭", ESTJ: "🧭", ESFJ: "🏡", ENFJ: "🌟", ENTJ: "🦁" };
   /* 유형별 연애 스타일: [별명, 연애 스타일, 사랑을 표현하는 방법] */
   var P = {
     ISTJ: ["믿음직한 약속지기", "한번 마음을 주면 오래, 변함없이 지키는 연애를 해요. 화려한 이벤트보다 약속을 지키는 것으로 사랑을 보여 줘요.", "약속 지키기, 필요한 것 챙겨 주기"],
@@ -134,21 +194,21 @@
      w: 점수, s: 순위에 쓰는 짧은 한 줄, pro/con/tip: 자세한 비교. {E} {I} 같은 자리에는 그 글자를 가진 유형이 들어가요. */
   var AX = [
     { i: 0, a: "E", b: "I",
-      aa: { w: 3, s: "함께라면 늘 활기차요", pro: "둘 다 밖에서 에너지를 얻어서 데이트가 늘 활기차요. 약속 잡기도, 새로운 사람 만나기도 함께 즐겨요.", con: "둘 다 말이 많아서 상대 이야기를 끝까지 듣기 전에 내 이야기를 꺼내기 쉬워요. 서로 '내 말은 안 듣는다'고 느낄 수 있어요.", tip: "중요한 이야기를 할 땐 한 사람씩 끝까지 말하고, 다 들은 뒤에 대답하기로 해요." },
-      bb: { w: 3, s: "조용한 시간이 편안한 사이", pro: "둘 다 조용한 시간을 소중히 여겨서 집 데이트나 둘만의 시간이 편안해요. 연락이 조금 뜸해도 서운해하지 않아요.", con: "둘 다 먼저 말을 꺼내지 않아서 서운한 일이 말없이 쌓일 수 있어요. 한참 뒤에 한꺼번에 터지기 쉬워요.", tip: "한 달에 한 번은 '요즘 서운한 거 없어?' 하고 서로 물어보는 날을 정해 두세요." },
-      ab: { w: 8, s: "서로 없는 면을 채워 줘요", pro: "{E}가 새로운 곳과 사람으로 이끌고, {I}는 깊은 대화로 관계를 단단하게 해요. 서로에게 없는 면을 채워 주는 사이예요.", con: "{E}는 주말마다 나가고 싶고 {I}는 집에서 쉬고 싶어서, 약속 횟수와 연락 빈도로 부딪히기 쉬워요. {E}는 서운하고 {I}는 지쳐요.", tip: "'나가는 주말'과 '쉬는 주말'을 번갈아 정하고, {I}에게는 혼자 충전할 시간을 따로 주세요." } },
+      aa: { w: 3, s: "함께라면 늘 활기차요", pro: "두 사람 모두 외부 활동에서 에너지를 얻는 유형이라, 약속을 잡고 새로운 사람을 만나는 일이 부담이 아니라 즐거움이 돼요. 데이트에 활력이 끊이지 않는 조합이에요.", con: "각자 하고 싶은 이야기가 많다 보니, 상대의 말이 끝나기 전에 끼어들기 쉬워요. 그러다 보면 '내 얘기는 제대로 안 듣는다'는 서운함이 쌓일 수 있어요.", tip: "중요한 대화일수록 한 사람이 끝까지 말하고, 충분히 들은 뒤에 답하는 순서를 정해 두면 도움이 돼요." },
+      bb: { w: 3, s: "조용한 시간이 편안한 사이", pro: "두 사람 모두 조용한 시간을 선호하는 편이라, 집에서 보내는 데이트나 둘만의 시간이 가장 편안하게 느껴져요. 연락이 뜸해져도 크게 서운해하지 않는 사이예요.", con: "먼저 속마음을 꺼내지 않는 편이라, 서운한 감정이 말없이 쌓이다가 한꺼번에 터질 수 있어요.", tip: "한 달에 한 번 정도는 '요즘 서운한 일 없었어?'라고 먼저 물어보는 시간을 따로 만들어 보세요." },
+      ab: { w: 8, s: "서로 없는 면을 채워 줘요", pro: "{E}가 새로운 장소와 사람들로 관계를 넓혀 가고, {I}는 깊은 대화로 그 관계를 단단하게 다져 줘요. 서로에게 없는 면을 채워 주는 조합이에요.", con: "{E}는 주말마다 나가서 활동하고 싶고 {I}는 집에서 쉬고 싶어 하다 보니, 약속 횟수와 연락 빈도를 두고 부딪히기 쉬워요. {E}는 서운함을, {I}는 피로감을 느끼기 쉬운 지점이에요.", tip: "'나가는 주말'과 '쉬는 주말'을 번갈아 정하고, {I}에게는 혼자 충전할 시간을 따로 보장해 주세요." } },
     { i: 1, a: "S", b: "N",
-      aa: { w: 14, s: "현실 감각이 잘 맞아요", pro: "둘 다 현실적이라 계획, 돈, 생활 이야기가 잘 통해요. 데이트 코스도 결혼 준비도 구체적으로 척척 정해요.", con: "둘 다 익숙한 것을 좋아해서 연애가 금방 비슷한 패턴으로 굳을 수 있어요. 어느 순간 '우리 너무 뻔하다'고 느껴요.", tip: "한 달에 한 번은 안 가 본 곳, 안 해 본 데이트를 번갈아 골라 보세요." },
-      bb: { w: 14, s: "대화가 끝없이 통해요", pro: "둘 다 상상과 아이디어를 좋아해서 대화가 끝이 없어요. '만약에~'로 시작하는 이야기만으로 밤을 새울 수 있어요.", con: "둘 다 큰 그림만 그리다 보면 예약, 돈 관리처럼 현실적인 일을 서로 미루기 쉬워요.", tip: "현실적인 일은 담당을 정해서 나누고, 할 일 목록을 함께 써 보세요." },
-      ab: { w: -6, s: "대화 코드가 달라요", pro: "{N}가 새로운 가능성을 보여 주고 {S}가 그걸 현실로 만들어요. 잘 맞추면 꿈과 실행을 나눠 맡는 최고의 팀이에요.", con: "{N}는 '왜'와 '앞으로'를, {S}는 '지금'과 '사실'을 이야기해서 대화가 자꾸 엇나가요. {S}는 {N}가 뜬구름 잡는다고, {N}는 {S}가 꿈이 없다고 느끼기 쉬워요.", tip: "이야기를 시작할 때 '지금은 아이디어를 말하는 거야' 또는 '지금은 계획을 정하는 거야'를 먼저 밝혀 주세요." } },
+      aa: { w: 14, s: "현실 감각이 잘 맞아요", pro: "두 사람 모두 현실 감각이 뛰어난 편이라, 계획·재정·생활 전반에 대한 대화가 매끄럽게 오가요. 데이트 코스부터 결혼 준비까지 구체적으로 합을 맞출 수 있는 조합이에요.", con: "익숙한 방식을 선호하다 보니 연애 패턴이 금방 고정될 수 있어요. 어느 순간 '우리 관계가 너무 예측 가능하다'고 느껴질 수 있어요.", tip: "한 달에 한 번은 가 보지 않은 장소나 해 보지 않은 데이트를 번갈아 골라 보세요." },
+      bb: { w: 14, s: "대화가 끝없이 통해요", pro: "두 사람 모두 상상력과 아이디어를 즐기는 편이라 대화가 끊이지 않아요. '만약에'로 시작하는 이야기만으로도 긴 시간을 보낼 수 있는 조합이에요.", con: "큰 그림 위주로만 이야기하다 보면, 예약이나 자금 관리 같은 실무적인 일들은 서로 미루기 쉬워요.", tip: "현실적인 일은 담당을 정해 나누고, 할 일 목록을 함께 관리해 보세요." },
+      ab: { w: -6, s: "대화 코드가 달라요", pro: "{N}가 새로운 가능성을 제시하고 {S}가 이를 현실로 구체화해요. 손발이 맞으면 꿈과 실행을 나눠 맡는 이상적인 팀이 될 수 있어요.", con: "{N}는 '왜'와 '앞으로'를, {S}는 '지금'과 '사실'을 중심으로 대화를 이어가다 보니 서로 어긋나기 쉬워요. {S}는 {N}가 비현실적이라 느끼고, {N}는 {S}에게 꿈이 없다고 느끼기 쉬운 지점이에요.", tip: "대화를 시작할 때 '지금은 아이디어 단계야' 또는 '지금은 구체적인 계획을 정하는 거야'라고 먼저 밝혀 두면 오해를 줄일 수 있어요." } },
     { i: 2, a: "T", b: "F",
-      aa: { w: 4, s: "솔직하고 뒤끝이 적어요", pro: "둘 다 솔직하고 논리적이라 문제가 생기면 빠르게 원인을 찾고 해결해요. 뒤끝이 적은 편이에요.", con: "둘 다 맞고 틀림을 따지다 보면 다툼이 토론이 되고, 서운한 마음은 뒤로 밀려요.", tip: "해결책을 말하기 전에 '그래서 속상했구나' 한마디를 먼저 해 주세요." },
-      bb: { w: 8, s: "서로 다정하게 챙겨요", pro: "둘 다 마음을 먼저 살피는 사람이라 서로 다정하게 챙겨요. 공감받는 느낌이 큰 연애를 해요.", con: "둘 다 상처받기도, 상처 주기도 싫어서 불편한 이야기를 피하다 보면 문제가 그대로 남아요.", tip: "불편한 이야기는 '너를 탓하려는 게 아니야'로 시작해서 미루지 말고 꺼내 보세요." },
-      ab: { w: 6, s: "감정과 이성이 균형을 이뤄요", pro: "{F}가 관계의 온도를 챙기고 {T}가 냉정하게 중심을 잡아서 균형이 좋아요. 큰일 앞에서 서로를 보완해요.", con: "{F}는 위로를 원하는데 {T}가 해결책부터 말하면 {F}는 서운하고, {T}는 왜 서운한지 몰라 답답해해요.", tip: "{F}는 '지금은 들어만 줘'라고 미리 말하고, {T}는 해결책 전에 공감 한마디를 먼저 해 주세요." } },
+      aa: { w: 4, s: "솔직하고 뒤끝이 적어요", pro: "두 사람 모두 솔직하고 논리적인 편이라, 문제가 생기면 원인을 빠르게 파악하고 해결책을 찾아가요. 뒤끝이 적은 편이라 갈등이 오래가지 않아요.", con: "옳고 그름을 가리는 데 집중하다 보면 다툼이 토론처럼 흘러가고, 정작 서운한 감정은 다뤄지지 않은 채 남을 수 있어요.", tip: "해결책을 제시하기 전에 '그래서 속상했겠다'는 한마디를 먼저 건네 보세요." },
+      bb: { w: 8, s: "서로 다정하게 챙겨요", pro: "두 사람 모두 상대의 마음을 먼저 살피는 편이라 서로를 다정하게 챙겨요. 공감받는다는 느낌이 큰 연애가 될 수 있는 조합이에요.", con: "서로 상처 주고 상처받는 것을 피하려다 보면, 불편한 이야기를 미루게 되고 문제가 그대로 남을 수 있어요.", tip: "불편한 이야기일수록 '너를 탓하려는 게 아니야'라는 말로 시작해서 미루지 말고 꺼내 보세요." },
+      ab: { w: 6, s: "감정과 이성이 균형을 이뤄요", pro: "{F}가 관계의 온도를 세심하게 챙기고 {T}가 중심을 잡아 균형을 이뤄요. 중요한 결정 앞에서 서로의 빈틈을 채워 주는 조합이에요.", con: "{F}는 위로받고 싶은데 {T}가 해결책부터 제시하면, {F}는 서운함을 느끼고 {T}는 그 이유를 이해하지 못해 답답해할 수 있어요.", tip: "{F}는 '지금은 그냥 들어만 줘'라고 미리 말하고, {T}는 해결책보다 공감의 말을 먼저 건네 보세요." } },
     { i: 3, a: "J", b: "P",
-      aa: { w: 5, s: "계획이 척척 맞아요", pro: "둘 다 계획적이라 약속 시간, 여행 일정, 결혼 준비까지 순조로워요. 서로를 믿고 맡길 수 있어요.", con: "둘 다 자기 계획이 확실해서, 계획이 서로 다를 때 누구도 물러서지 않을 수 있어요.", tip: "큰일은 같이 정하고, 작은 일은 번갈아 한 사람에게 맡겨 보세요." },
-      bb: { w: 2, s: "즉흥 데이트가 즐거워요", pro: "둘 다 즉흥적이라 갑자기 떠나는 여행도 즐거워요. 서로를 구속하지 않아 편안한 사이예요.", con: "둘 다 미루는 편이라 중요한 예약이나 결정이 마지막까지 밀리기 쉬워요.", tip: "꼭 해야 할 일은 마감 날짜를 공유 달력에 같이 적어 두세요." },
-      ab: { w: 6, s: "서로 배우는 게 많아요", pro: "{J}가 일정을 챙기고 {P}가 여유와 즐거움을 더해 줘서 서로 배우는 게 많아요.", con: "{J}는 {P}가 약속을 자꾸 바꾼다고 답답해하고, {P}는 {J}가 너무 빡빡하다고 느낄 수 있어요.", tip: "큰 틀은 {J}가 정하고, 그 안의 세부는 {P}가 즉흥으로 채우게 해 보세요." } }
+      aa: { w: 5, s: "계획이 척척 맞아요", pro: "두 사람 모두 계획적인 성향이라 약속 시간, 여행 일정, 결혼 준비까지 순조롭게 진행돼요. 서로에게 안심하고 맡길 수 있는 조합이에요.", con: "각자의 계획에 대한 확신이 강해서, 계획이 엇갈릴 때 양보하기 어려울 수 있어요.", tip: "큰 결정은 함께 의논하고, 작은 일은 번갈아 가며 한 사람에게 맡겨 보세요." },
+      bb: { w: 2, s: "즉흥 데이트가 즐거워요", pro: "두 사람 모두 즉흥적인 성향이라 갑작스러운 일정 변경도 부담 없이 즐길 수 있어요. 서로를 구속하지 않는 편안한 관계를 만들어 가요.", con: "미루는 경향이 있어서 중요한 예약이나 결정이 마지막까지 늦어지기 쉬워요.", tip: "꼭 처리해야 할 일은 마감일을 정해 공유 캘린더에 함께 기록해 두세요." },
+      ab: { w: 6, s: "서로 배우는 게 많아요", pro: "{J}가 일정을 꼼꼼히 챙기고 {P}가 여유와 즐거움을 더해 주면서 서로 배울 점이 많은 조합이에요.", con: "{J}는 {P}가 약속을 자꾸 바꾼다고 느껴 답답해하고, {P}는 {J}가 지나치게 빡빡하다고 느낄 수 있어요.", tip: "큰 틀은 {J}가 정하고, 세부적인 부분은 {P}가 즉흥적으로 채우는 방식을 시도해 보세요." } }
   ];
   function combo(x, y, ax) { var p = x[ax.i], q = y[ax.i]; return p === q ? (p === ax.a ? ax.aa : ax.bb) : ax.ab; }
   function fill(s, x, y, ax) {
@@ -162,11 +222,17 @@
     var raw = 0; AX.forEach(function (ax) { raw += combo(x, y, ax).w; });
     return Math.round(45 + (raw - RAW_MIN) / (RAW_MAX - RAW_MIN) * 53);
   }
+  var TIER = [
+    { bg: "#fff4da", fg: "#9a6b00" },
+    { bg: "#fdf3ea", fg: "#a3265c" },
+    { bg: "#edf1f9", fg: "#45639c" },
+    { bg: "#fdf6f8", fg: "#8a5568" }
+  ];
   function grade(n) {
-    return n >= 88 ? ["천생연분", "성향이 자연스럽게 맞물리는 사이예요. 서로 편안하면서도 배울 점이 많아요."]
-      : n >= 76 ? ["잘 맞는 사이", "잘 맞는 부분이 많아요. 몇 가지 다른 점만 알아 두면 오래 편안한 사이가 될 수 있어요."]
-      : n >= 63 ? ["맞춰 가면 좋은 사이", "잘 맞는 점과 다른 점이 반반이에요. 다른 점을 미리 알고 맞춰 가면 충분히 좋은 짝이에요."]
-      : ["노력이 필요한 사이", "생각하고 말하는 방식이 꽤 달라서 오해가 생기기 쉬워요. 그래도 다른 점을 알고 대화하면 서로에게 없는 면을 채워 줄 수 있어요."];
+    return n >= 88 ? ["천생연분", "성향이 자연스럽게 맞물리는 사이예요. 서로 편안하면서도 배울 점이 많아요.", 0]
+      : n >= 76 ? ["잘 맞는 사이", "잘 맞는 부분이 많아요. 몇 가지 다른 점만 알아 두면 오래 편안한 사이가 될 수 있어요.", 1]
+      : n >= 63 ? ["맞춰 가면 좋은 사이", "잘 맞는 점과 다른 점이 반반이에요. 다른 점을 미리 알고 맞춰 가면 충분히 좋은 짝이에요.", 2]
+      : ["노력이 필요한 사이", "생각하고 말하는 방식이 꽤 달라서 오해가 생기기 쉬워요. 그래도 다른 점을 알고 대화하면 서로에게 없는 면을 채워 줄 수 있어요.", 3];
   }
   function ranking(me) {
     return TYPES.map(function (t) { return { t: t, n: score(me, t) }; })
@@ -178,12 +244,20 @@
     var second = cs.slice().sort(function (a, b) { return b.w - a.w; })[1];
     return worst.w < 0 ? best.s + " · 다만 " + worst.s : best.s + " · " + second.s;
   }
-  function btn(t, extra) { return '<button type="button" class="tp g-' + GRP[t] + (extra || "") + '" data-t="' + t + '">' + t + "<small>" + P[t][0].split(" ").pop() + "</small></button>"; }
+  function whyMore(me, t) {
+    var cs = AX.map(function (ax) { return { c: combo(me, t, ax), ax: ax }; });
+    var sorted = cs.slice().sort(function (a, b) { return b.c.w - a.c.w; });
+    var best = sorted[0], worst = sorted[sorted.length - 1];
+    var out = [fill(best.c.pro, me, t, best.ax)];
+    if (worst.c.w < 0) out.push(fill(worst.c.con, me, t, worst.ax));
+    return out;
+  }
+  function btn(t, extra) { return '<button type="button" class="tp g-' + GRP[t] + (extra || "") + '" data-t="' + t + '"><span class="em">' + EMO[t] + '</span><span class="code">' + t + "</span><small>" + P[t][0].split(" ").pop() + "</small></button>"; }
   function grid(el, on) { el.innerHTML = TYPES.map(function (t) { return btn(t, t === on ? " on" : ""); }).join(""); }
 
-  var ME = null, YOU = null;
+  var ME = null, YOU = null, FILTER = "ALL";
   function show(id) {
-    ["pick", "rank", "detail"].forEach(function (s) { $(s).hidden = s !== id; });
+    ["pick", "rank", "detail"].forEach(function (s) { var el = $(s); el.hidden = s !== id; if (s === id) { el.removeAttribute("data-show"); void el.offsetWidth; el.setAttribute("data-show", ""); } });
     window.scrollTo(0, 0);
     try { if (window.parent && window.parent !== window) window.parent.scrollTo(0, 0); } catch (e) {}
   }
@@ -193,30 +267,42 @@
     try { if (window.parent && window.parent !== window) window.parent.history.replaceState(null, "", "/mbti/" + q); } catch (e) {}
   }
 
+  function renderRankList(R) {
+    $("rk-list").innerHTML = R.map(function (r, i) {
+      var g = GRP[r.t], hide = FILTER !== "ALL" && FILTER !== g, gr = grade(r.n);
+      var more = whyMore(ME, r.t).map(function (s) { return "<p>" + s + "</p>"; }).join("");
+      return '<li class="g-' + g + (i === R.length - 1 ? " worst" : "") + '"' + (hide ? " hidden" : "") + '>'
+        + '<button type="button" data-expand="' + r.t + '" aria-expanded="false"><span class="no">' + (i === R.length - 1 ? "💥" : i + 1) + '</span><span class="em">' + EMO[r.t] + '</span><span class="code">' + r.t + '</span><span class="why">' + (i === R.length - 1 ? "<b>가장 부딪히기 쉬운 유형</b> · " : "") + why(ME, r.t) + '</span><span class="pts">' + r.n + '점</span><span class="bar"><i style="width:' + r.n + '%"></i></span></button>'
+        + '<div class="rk-more"><div class="rk-more-in"><p class="gr-line"><b>' + gr[0] + '</b> · ' + gr[1] + '</p>' + more + '<button type="button" class="more-btn" data-t="' + r.t + '">' + r.t + ' 상세 궁합 더보기 →</button></div></div>'
+        + '</li>';
+    }).join("");
+  }
+
   function openRank(me) {
     ME = me; var R = ranking(me), g = GRP[me];
-    $("rk-title").innerHTML = '<span style="color:var(--g)" class="g-' + g + '">' + me + "</span>와 잘 맞는 연애 상대";
+    $("rk-title").innerHTML = '<span style="color:var(--g)" class="g-' + g + '">' + EMO[me] + " " + me + "</span>와 잘 맞는 연애 상대";
     $("rk-me").className = "meb g-" + g;
-    $("rk-me").innerHTML = '<b class="code">' + me + "</b> · <b>" + P[me][0] + "</b><br><span style=\"font-size:.9rem\">" + P[me][1] + "</span>";
+    $("rk-me").innerHTML = '<span class="em">' + EMO[me] + '</span><span><b class="code">' + me + "</b> · <b>" + P[me][0] + "</b><br><span style=\"font-size:.9rem\">" + P[me][1] + "</span></span>";
     var medals = ["🥇", "🥈", "🥉"];
     $("rk-pod").innerHTML = R.slice(0, 3).map(function (r, i) {
-      return '<button type="button" class="pod g-' + GRP[r.t] + '" data-t="' + r.t + '"><span class="medal">' + medals[i] + '</span><span class="code">' + r.t + '</span><span class="pts">' + r.n + "점</span><small>" + P[r.t][0] + "</small></button>";
+      return '<button type="button" class="pod p' + (i + 1) + ' g-' + GRP[r.t] + '" data-t="' + r.t + '"><span class="rank-no">' + (i + 1) + '</span><span class="medal">' + medals[i] + '</span><span class="code">' + r.t + '</span><span class="pts">' + r.n + "점</span><small>" + P[r.t][0] + "</small></button>";
     }).join("");
-    $("rk-list").innerHTML = R.map(function (r, i) {
-      return '<li class="g-' + GRP[r.t] + (i === R.length - 1 ? " worst" : "") + '"><button type="button" data-t="' + r.t + '"><span class="no">' + (i === R.length - 1 ? "💥" : i + 1) + '</span><span class="code">' + r.t + '</span><span class="why">' + (i === R.length - 1 ? "<b>가장 부딪히기 쉬운 유형</b> · " : "") + why(me, r.t) + '</span><span class="pts">' + r.n + '점</span><span class="bar"><i style="width:' + r.n + '%"></i></span></button></li>';
-    }).join("");
+    FILTER = "ALL";
+    var fb = $("rk-filter"); fb.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.f === "ALL"); });
+    renderRankList(R);
     grid($("g2"));
     $("msg1").textContent = ""; $("msg0").textContent = "";
     show("rank"); setUrl();
   }
 
   function openDetail(you) {
-    YOU = you; var x = ME, y = you, n = score(x, y), gr = grade(n);
-    $("d-vs").innerHTML = '<span class="g-' + GRP[x] + '">' + x + "</span><em>×</em><span class=\"g-" + GRP[y] + '">' + y + "</span>";
+    YOU = you; var x = ME, y = you, n = score(x, y), gr = grade(n), tier = TIER[gr[2]];
+    $("d-vs").innerHTML = '<span class="g-' + GRP[x] + '"><span class="em">' + EMO[x] + '</span>' + x + "</span><em>×</em><span class=\"g-" + GRP[y] + '"><span class="em">' + EMO[y] + '</span>' + y + "</span>";
     $("d-num").textContent = n; $("d-score").style.setProperty("--p", n);
+    $("d-score").style.setProperty("--accent", tier.fg);
     $("d-title").textContent = gr[0]; $("d-sum").textContent = gr[1];
     $("d-duo").innerHTML = [[x, "나"], [y, "상대"]].map(function (a) {
-      var p = P[a[0]]; return '<div class="card g-' + GRP[a[0]] + '"><h4>' + a[1] + " · " + a[0] + "</h4><p><b>" + p[0] + "</b><br>" + p[1] + "</p><small>💌 사랑 표현: " + p[2] + "</small></div>";
+      var p = P[a[0]]; return '<div class="card g-' + GRP[a[0]] + '"><h4><span class="em">' + EMO[a[0]] + '</span>' + a[1] + " · " + a[0] + "</h4><p><b>" + p[0] + "</b><br>" + p[1] + "</p><small>💌 사랑 표현: " + p[2] + "</small></div>";
     }).join("");
     var cs = AX.map(function (ax) { return { ax: ax, c: combo(x, y, ax) }; });
     var byW = cs.slice().sort(function (a, b) { return b.c.w - a.c.w; });
@@ -247,6 +333,15 @@
 
   grid($("g1"));
   document.addEventListener("click", function (e) {
+    var f = e.target.closest("#rk-filter button");
+    if (f) { FILTER = f.dataset.f; $("rk-filter").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === f); }); renderRankList(ranking(ME)); return; }
+    var ex = e.target.closest("#rk-list [data-expand]");
+    if (ex) {
+      var li = ex.closest("li"), wasOpen = li.classList.contains("open");
+      $("rk-list").querySelectorAll("li.open").forEach(function (o) { o.classList.remove("open"); o.querySelector("[data-expand]").setAttribute("aria-expanded", "false"); });
+      if (!wasOpen) { li.classList.add("open"); ex.setAttribute("aria-expanded", "true"); }
+      return;
+    }
     var b = e.target.closest("[data-t]");
     if (b) { if (b.closest("#g1")) openRank(b.dataset.t); else openDetail(b.dataset.t); return; }
     var g = e.target.closest("[data-go]");
