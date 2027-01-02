@@ -30,13 +30,15 @@
   { id:"tarot", title:"연애·결혼 타로 테스트", desc:"카드 12장 중 세 장으로 보는 우리 연애·결혼 흐름.", img:"tarot/card.webp", src:"tarot/", fh:[820,960], tone:"#fff", done:"#result:not([hidden])", intro:"#intro:not([hidden])",
     about:"마음이 끌리는 타로 카드 세 장을 골라 지금의 마음, 다가오는 흐름, 조언을 읽어 드려요." },
   { id:"saju-day", title:"우리 결혼하기 좋은 날", desc:"손 없는 날과 두 사람 사주로 결혼식 날짜를 골라 드려요.", img:"saju/wedding-day-card.webp", src:"saju/wedding-day/", fh:[1577,1936], tone:"#fff", done:"#result:not([hidden])", intro:"#result[hidden]",
-    about:"두 사람의 생년월일과 원하는 기간으로 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따져 결혼식 날짜를 추천해 드려요." }
+    about:"두 사람의 생년월일과 원하는 기간으로 손 없는 날, 두 사람 사주와 부딪히지 않는 날, 주말·공휴일을 함께 따져 결혼식 날짜를 추천해 드려요." },
+  { id:"attachment", title:"연인 애착 유형 테스트", desc:"안정형? 불안형? 회피형? 혼란형? 12가지 질문으로 알아보는 나의 연애 애착 유형.", img:"attachment/card.svg", src:"attachment/", fh:[560,620], tone:"#fffaf2", fit:true, done:"#result:not([hidden]), #detail:not([hidden])", intro:"#intro:not([hidden])",
+    about:"12가지 질문으로 나의 연애 애착 유형(안정형·불안형·회피형·혼란형)을 알아보고, 상대방 유형을 골라 우리 둘의 궁합과 서로 맞춰 갈 점을 확인해요." }
 ];
 
 /* 게임 모아보기(/games/)에서 묶어 보여 주는 순서예요. 새 테스트를 ids 에 넣지 않으면 '그 밖의 테스트'에 나와요. */
 (typeof window !== "undefined" ? window : globalThis).WP_TEST_GROUPS = [
   { id:"pair", title:"둘이 함께 해요", desc:"각자 답하고 결과를 나란히 비교해요.", ids:["values", "balance", "gift-balance", "honeymoon"] },
-  { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "dress", "gift-test"] },
+  { id:"solo", title:"혼자 해 보기", desc:"나의 결혼 생각과 취향을 먼저 알아봐요.", ids:["majinoseon", "mbti", "attachment", "dress", "gift-test"] },
   { id:"saju", title:"사주·운세", desc:"생년월일로 보는 궁합과 운세예요. 재미로 가볍게 봐 주세요.", ids:["saju", "saju-couple", "saju-2027", "saju-day", "saju-past-life", "tarot"] },
 ];
 
