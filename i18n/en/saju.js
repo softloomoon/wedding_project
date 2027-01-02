@@ -413,7 +413,7 @@ WPI18N.saju = {
 "need": "a relaxed person who laughs off your stubbornness and gives you room to breathe"
 },
 {
-"nick": "Flower & Vine",
+"nick": "Grass & Vine",
 "type": "The adaptable soul who takes root anywhere",
 "key": [
 "Flexible",
