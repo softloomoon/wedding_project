@@ -1495,6 +1495,15 @@ export default {
         if (lm) return Response.redirect(url.origin + koPathFor(lm[2] || "/"), 301);
         if (path === "/qna") return Response.redirect(url.origin + "/qna/" + url.search, 301);
         if (path === "/qna/" || path === "/qna/index.html") return qnaPage(env, url, board);
+        /* 예전 주소 구조에서 남은 링크예요. 지금은 없는 경로라 그냥 두면 404인데,
+           검색 결과·옛 링크로 계속 들어오는 곳들이라 지금 쓰는 주소로 보내요 (301). */
+        const OLD_PATHS = {
+          "/tools/": "/gift-money-test/",
+          "/info/congratulatory-money/": "/info/gift-money/",
+          "/checklist/": "/info/checklist/",
+          "/info/wedding-preparation-cost/": "/info/budget/",
+        };
+        if (OLD_PATHS[path]) return Response.redirect(url.origin + OLD_PATHS[path] + url.search, 301);
       }
       const page = await testPage(request, env, url);
       if (page) return page;
