@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#fffaf2"/>
+  <defs>
+    <clipPath id="ogHeartL"><rect x="0" y="0" width="260" height="630"/></clipPath>
+    <clipPath id="ogHeartR"><rect x="260" y="0" width="260" height="630"/></clipPath>
+    <path id="ogHeart" d="M260,470 C160,390 80,320 80,235 C80,170 130,125 190,125 C230,125 262,148 260,185 C258,148 290,125 330,125 C390,125 440,170 440,235 C440,320 360,390 260,470 Z"/>
+  </defs>
+  <g opacity="0.5">
+    <circle cx="90" cy="90" r="13" fill="#e7c6d3"/>
+    <circle cx="470" cy="520" r="14" fill="#9fb8dd"/>
+  </g>
+  <use href="#ogHeart" fill="#45639c" clip-path="url(#ogHeartL)"/>
+  <use href="#ogHeart" fill="#c23b5a" clip-path="url(#ogHeartR)"/>
+  <g stroke="#fffaf2" stroke-width="10" stroke-linecap="round" fill="none">
+    <circle cx="260" cy="210" r="20" stroke-width="9"/>
+    <line x1="260" y1="230" x2="260" y2="330"/>
+    <path d="M260,330 C260,354 236,366 224,354"/>
+    <path d="M260,330 C260,354 284,366 296,354"/>
+    <line x1="224" y1="280" x2="296" y2="280"/>
+  </g>
+  <text x="530" y="260" font-family="'Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="56" font-weight="700" fill="#3a2430">연인 애착 유형 테스트</text>
+  <text x="530" y="320" font-family="'Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="30" fill="#6e5660">안정형 · 불안형 · 회피형 · 혼란형</text>
+  <text x="530" y="365" font-family="'Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="26" fill="#6e5660">상대 유형을 고르면 우리 궁합까지</text>
+  <text x="530" y="460" font-family="'Gaegu',cursive" font-size="30" font-weight="700" fill="#a3265c">Wedding Project</text>
+</svg>

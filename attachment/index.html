@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 이 파일은 테스트 주소의 iframe 안쪽 화면(?embed=1)이라 따로 검색에 나오지 않게 해요 -->
+<meta name="robots" content="noindex, indexifembedded">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연인 애착 유형 테스트</title>
+<meta name="description" content="12가지 질문으로 나의 연애 애착 유형(안정형·불안형·회피형·혼란형)을 알아보고, 상대방 유형을 골라 우리 궁합을 확인해 보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/saju/saju.css">
+<link rel="canonical" href="https://wedding-project.com/attachment/">
+<style>
+/* ── 진행바 · 질문 화면 ───────────────────────────────── */
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.progress-bar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.progress-label{font-size:.88rem;color:var(--sub);white-space:nowrap}
+.q-text{font-family:"Gaegu",cursive;font-size:1.35rem;font-weight:700;line-height:1.5;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;padding:12px 16px;min-height:48px;margin-bottom:10px;border:2px dashed var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;transition:all .12s ease}
+@media (hover:hover){html:not(.nohover) .opt:hover{border-color:var(--accent)}}
+.opt.sel{background:var(--pastel);border-color:var(--accent);border-style:solid;box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
+.back-row{margin-top:4px}
+.back-row button{display:block;width:100%;padding:11px 16px;min-height:44px;border:2px dashed var(--line);border-radius:999px;background:var(--card);color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.back-row button:disabled{opacity:.35;cursor:not-allowed}
+/* ── 결과: 내 유형 카드 ───────────────────────────────── */
+.ty-card{text-align:center;padding:18px 16px 20px;border-radius:22px;border:3px solid var(--g);background:var(--gb);margin:14px 0 18px}
+.ty-card .em{font-size:3rem;line-height:1}
+.ty-card h2{font-family:"Gaegu",cursive;font-size:1.9rem;margin:6px 0 2px;color:var(--g)}
+.ty-card .tag{color:var(--sub);font-size:.98rem;margin:0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0}
+.chip{font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.sec2{margin:18px 0}
+.sec2 h3{font-family:"Gaegu",cursive;font-size:1.15rem;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.sec2 h3 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:900 .78rem "Noto Sans KR",sans-serif;flex:none}
+.sec2 p{margin:0;line-height:1.7}
+/* ── 유형 고르기(4개) ───────────────────────────────── */
+.tygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 0}
+.typ{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 8px;border-radius:16px;border:1.5px solid var(--line);border-top:5px solid var(--g);background:#fff;color:var(--ink);font:700 .98rem/1.2 "Noto Sans KR",sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.typ .em{font-size:1.7rem;line-height:1}
+.typ small{font-size:.74rem;font-weight:500;color:var(--sub)}
+.typ:hover,.typ:focus-visible{outline:none;transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(58,36,48,.4)}
+.g-secure{--g:#3f7d50;--gb:#ebf5ee}.g-anxious{--g:#c23b5a;--gb:#fbe0e6}.g-avoidant{--g:#45639c;--gb:#edf1f9}.g-disorganized{--g:#7b5aa6;--gb:#f3eefa}
+/* ── 상세 궁합 ───────────────────────────────── */
+.d-vs{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Gaegu",cursive;font-size:1.3rem;margin:4px 0 14px;flex-wrap:wrap}
+.d-vs span{display:inline-flex;align-items:center;gap:6px}
+.d-vs em{font-style:normal;color:var(--sub)}
+.d-sum{font-family:"Gaegu",cursive;font-size:1.2rem;text-align:center;margin:0 0 16px;color:var(--accent)}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.duo2 .card{border:2px solid var(--line);border-radius:16px;padding:12px 12px 14px;background:#fffaf2}
+.duo2 .card h4{margin:0 0 4px;font-size:.98rem;display:flex;align-items:center;gap:6px}
+.duo2 .card p{margin:0;font-size:.86rem;color:var(--sub);line-height:1.5}
+ul.pl{margin:0;padding-left:1.2em}
+ul.pl li+li{margin-top:6px}
+.actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.actions .btn{flex:1}
+.save-msg{font-size:.82rem;color:var(--sub);margin:6px 0 0;min-height:1.2em}
+.backrow{margin:0 0 10px}
+.link{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;padding:4px 0;cursor:pointer}
+@keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[data-show]{animation:riseIn .25s ease both}
+@media (max-width:480px){.tygrid{gap:8px}.typ{padding:12px 6px}.duo2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section class="box hero" id="intro" data-show>
+    <span class="kicker">연인 애착 유형 테스트</span>
+    <h1>나의 연애,<br>어떤 애착 유형일까?</h1>
+    <p>12가지 질문에 답하면 나의 연애 애착 유형(안정형·불안형·회피형·혼란형)을 알려 드려요. 상대방 유형까지 고르면 우리 둘의 궁합도 볼 수 있어요.</p>
+    <button type="button" class="btn wide" id="start-btn">테스트 시작하기</button>
+    <p class="note">심리 전문 검사가 아닌, 재미로 보는 콘텐츠예요.</p>
+  </section>
+
+  <section class="box" id="quiz" hidden>
+    <div class="progress-row">
+      <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+      <div class="progress-label" id="pl">1 / 12</div>
+    </div>
+    <div class="q-text" id="qt"></div>
+    <div id="opts"></div>
+    <div class="back-row"><button type="button" id="back-btn">← 이전 질문</button></div>
+  </section>
+
+  <section class="box" id="result" hidden aria-live="polite">
+    <div class="top" style="text-align:center">
+      <span class="kicker">나의 애착 유형</span>
+    </div>
+    <div class="ty-card" id="ty-card">
+      <div class="em" id="ty-em"></div>
+      <h2 id="ty-name"></h2>
+      <p class="tag" id="ty-tag"></p>
+      <div class="chips" id="ty-chips"></div>
+    </div>
+    <div class="sec2"><h3><span class="n">1</span>나는 이런 사람이에요</h3><p id="ty-me"></p></div>
+    <div class="sec2"><h3><span class="n">2</span>연애할 때는</h3><p id="ty-love"></p></div>
+    <div class="sec2"><h3><span class="n">3</span>나에게 필요한 것</h3><p id="ty-need"></p></div>
+    <div class="actions"><button type="button" class="btn ghost sm" id="share1">🔗 내 결과 공유하기</button><button type="button" class="btn ghost sm" id="restart1">다시 풀기</button></div>
+    <p class="save-msg" id="msg1"></p>
+    <div class="sec2" style="margin-top:24px">
+      <h3><span class="n">4</span>상대방 유형도 골라보기</h3>
+      <p style="color:var(--sub);font-size:.92rem;margin:0 0 4px">상대가 이미 테스트를 해 봤다면, 그 결과를 골라 우리 둘의 궁합을 확인해 보세요.</p>
+      <div class="tygrid" id="partner-grid"></div>
+    </div>
+  </section>
+
+  <section class="box" id="detail" hidden aria-live="polite">
+    <div class="backrow"><button type="button" class="link" data-go="result">← 내 유형으로 돌아가기</button></div>
+    <div class="d-vs" id="d-vs"></div>
+    <p class="d-sum" id="d-sum"></p>
+    <div class="duo2" id="d-duo"></div>
+    <div class="sec2"><h3><span class="n">1</span>잘 맞는 점</h3><ul class="pl" id="d-pros"></ul></div>
+    <div class="sec2"><h3><span class="n">2</span>부딪히기 쉬운 점</h3><ul class="pl" id="d-cons"></ul></div>
+    <div class="sec2"><h3><span class="n">3</span>이렇게 맞춰 보세요</h3><p id="d-tip"></p></div>
+    <div class="actions"><button type="button" class="btn ghost sm" id="share2">🔗 결과 공유하기</button><button type="button" class="btn ghost sm" data-go="result">다른 유형 비교</button></div>
+    <p class="save-msg" id="msg2"></p>
+  </section>
+
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ── 문항 (각 6개씩, '그렇다' 쪽으로 답할수록 그 축 점수가 올라가요) ── */
+  var QUESTIONS = [
+    { t: "연락이 뜸해지면 관계가 끝난 건 아닐까 불안해진다", ax: "anx" },
+    { t: "힘든 일이 있어도 혼자 해결하는 게 편하다", ax: "avo" },
+    { t: "상대의 사랑을 자주 확인받고 싶다", ax: "anx" },
+    { t: "상대가 너무 가까이 다가오면 부담스럽다", ax: "avo" },
+    { t: "다툰 뒤에는 내가 먼저 연락하지 않으면 견디기 힘들다", ax: "anx" },
+    { t: "감정을 솔직하게 털어놓는 게 어렵다", ax: "avo" },
+    { t: "상대가 다른 일에 집중하면 나를 덜 사랑하는 것 같다", ax: "anx" },
+    { t: "연인에게 기대기보다 내가 알아서 하는 편이다", ax: "avo" },
+    { t: "혼자 있는 시간이 길어지면 버림받을까 봐 초조해진다", ax: "anx" },
+    { t: "다투면 대화보다 일단 거리를 두고 싶어진다", ax: "avo" },
+    { t: "관계에 대한 확신이 없으면 하루 종일 그 생각만 난다", ax: "anx" },
+    { t: "관계가 깊어질수록 오히려 답답함을 느낄 때가 있다", ax: "avo" }
+  ];
+  var SCALE = [["전혀 아니다", 0], ["아니다", 1], ["그렇다", 2], ["매우 그렇다", 3]];
+
+  var EM = { secure: "🌳", anxious: "🌊", avoidant: "🏔️", disorganized: "🌪️" };
+  var NAME = { secure: "안정형", anxious: "불안형", avoidant: "회피형", disorganized: "혼란형" };
+  var ORDER = ["secure", "anxious", "avoidant", "disorganized"];
+
+  var TYPES = {
+    secure: {
+      tag: "편안하게 믿고 기댈 수 있는 사람",
+      chips: ["신뢰", "솔직함", "여유"],
+      me: "사랑받을 자격이 있다고 믿고, 혼자서도 잘 지내지만 가까워지는 것도 편하게 받아들이는 사람이에요. 감정을 있는 그대로 표현하고, 상대의 감정도 쉽게 받아들여요.",
+      love: "연애에서 불안해하기보다 '잘 되겠지' 하고 믿는 편이에요. 다툼이 생겨도 대화로 풀려고 하고, 상대의 독립적인 시간도 자연스럽게 존중해요.",
+      need: "큰 변화보다 꾸준함이 필요해요. 가끔은 내가 먼저 다가가 상대의 불안한 마음을 다독여 주세요."
+    },
+    anxious: {
+      tag: "더 가까워지고 싶어서 마음을 졸이는 사람",
+      chips: ["세심함", "애정표현", "민감함"],
+      me: "사랑받고 있다는 확신이 필요해서, 연락이 뜸하거나 반응이 미지근하면 쉽게 불안해지는 사람이에요. 관계에 마음을 많이 쏟는 만큼 상대의 작은 변화에도 예민하게 반응해요.",
+      love: "상대를 자주 확인하고 싶어 하고, 다툰 뒤에는 빨리 화해하고 싶어서 먼저 연락하는 편이에요. 사랑 표현에 적극적이지만, 혼자 있는 시간에는 생각이 꼬리를 물기 쉬워요.",
+      need: "상대가 '지금 여기 있다'는 걸 말과 행동으로 자주 보여 줄 때 안심해요. 동시에 불안한 마음을 상대 탓으로 돌리기보다 스스로 가라앉히는 연습이 필요해요."
+    },
+    avoidant: {
+      tag: "혼자일 때 가장 편안한 사람",
+      chips: ["독립심", "차분함", "자기완결"],
+      me: "독립적이고 자기 할 일을 스스로 해내는 사람이에요. 감정을 드러내는 것보다 조용히 해결하는 쪽이 익숙하고, 누군가에게 기대는 게 낯설어요.",
+      love: "상대를 아끼지만, 너무 가까워지거나 감정을 요구받으면 부담을 느껴요. 다투면 거리를 두고 혼자 생각을 정리한 뒤에야 다시 다가가요.",
+      need: "다가오라고 재촉받기보다 내 속도로 마음을 열 시간이 필요해요. 가끔은 먼저 작은 감정이라도 꺼내 보는 연습을 해 보세요."
+    },
+    disorganized: {
+      tag: "다가가고 싶으면서도 동시에 두려운 사람",
+      chips: ["복합적", "깊은 감정", "변화무쌍"],
+      me: "가까워지고 싶은 마음과 상처받을까 두려운 마음이 동시에 있는 사람이에요. 마음이 자주 오락가락해서 스스로도 설명하기 어려울 때가 많아요.",
+      love: "좋아하는 사람에게 다가갔다가도 갑자기 거리를 두는 식으로, 밀고 당기기가 잦은 편이에요. 관계에서 안정감을 느끼기까지 시간이 오래 걸려요.",
+      need: "다그치지 않고 천천히 기다려 주는 상대가 필요해요. 내 마음이 왜 오락가락하는지 스스로 알아차리는 것부터 시작해 보세요."
+    }
+  };
+
+  /* ── 10가지 조합(순서 상관없이) ── */
+  function ck(a, b) { return [a, b].sort().join("+"); }
+  var COMBO = {};
+  COMBO[ck("secure", "secure")] = { sum: "편안하게 서로를 믿는 조합", pros: ["둘 다 관계를 믿고 편안하게 기대는 사이라 다툼이 생겨도 금방 대화로 풀어요.", "서로의 독립적인 시간도 자연스럽게 존중해 줘요."], cons: ["가끔은 너무 편안해서 설렘이 적다고 느낄 수 있어요."], tip: "편안함에 익숙해지지 않도록, 가끔은 새로운 데이트나 이벤트로 설렘을 더해 보세요." };
+  COMBO[ck("secure", "anxious")] = { sum: "안정형이 중심을 잡아 주는 조합", pros: ["안정형의 한결같은 태도가 불안형의 마음을 진정시켜 줘요.", "불안형이 자주 표현하는 애정이 안정형에게도 큰 힘이 돼요."], cons: ["불안형이 확인받고 싶어 하는 만큼, 안정형이 자주 연락하지 않으면 서운함이 쌓일 수 있어요."], tip: "안정형은 문자 하나, 전화 한 통으로도 충분하다는 걸 기억하고, 불안형은 상대의 무심함이 아니라 원래 그런 성향임을 이해해 보세요." };
+  COMBO[ck("secure", "avoidant")] = { sum: "서두르지 않아야 편안해지는 조합", pros: ["안정형이 회피형을 다그치지 않고 기다려 줘서, 회피형도 편안하게 마음을 열 수 있어요."], cons: ["회피형이 거리를 둘 때 안정형이 그 이유를 몰라 답답할 수 있어요."], tip: "회피형은 거리를 두는 이유를 짧게라도 말해 주고, 안정형은 그 시간을 재촉하지 말고 기다려 주세요." };
+  COMBO[ck("secure", "disorganized")] = { sum: "안정형이 닻이 되어 주는 조합", pros: ["안정형의 꾸준함이 혼란형의 오락가락하는 마음에 큰 닻이 되어 줘요."], cons: ["혼란형의 밀고 당기기에 안정형도 가끔 혼란스러울 수 있어요."], tip: "혼란형은 마음이 복잡할 때 '지금은 혼자 있고 싶어'라고 짧게라도 알려 주고, 안정형은 일희일비하지 말고 꾸준히 곁을 지켜 주세요." };
+  COMBO[ck("anxious", "anxious")] = { sum: "서로를 가장 잘 이해하지만 불안도 커지는 조합", pros: ["서로의 불안한 마음을 누구보다 잘 이해하고, 애정 표현에도 적극적이에요."], cons: ["둘 다 확인받고 싶어 하는 마음이 커서, 작은 오해가 큰 불안으로 번지기 쉬워요."], tip: "둘 다 먼저 연락하는 쪽이 되기로 정해 두고, 불안한 마음이 들 때는 짐작하지 말고 바로 물어보세요." };
+  COMBO[ck("anxious", "avoidant")] = { sum: "밀당의 악순환에 빠지기 쉬운 조합", pros: ["불안형의 적극적인 애정 표현이 회피형에게 새로운 경험이 되고, 회피형의 차분함이 불안형에게 안정감을 줄 때도 있어요."], cons: ["불안형이 다가갈수록 회피형이 물러나는, 전형적인 밀당의 악순환에 빠지기 쉬운 조합이에요."], tip: "불안형은 상대가 멀어지는 게 아니라 혼자만의 시간이 필요한 것임을 기억하고, 회피형은 거리를 두기 전에 '잠깐 생각할 시간이 필요해'라고 먼저 말해 주세요." };
+  COMBO[ck("anxious", "disorganized")] = { sum: "마음은 깊지만 불안이 커지기 쉬운 조합", pros: ["둘 다 감정을 솔직하게 느끼는 편이라 마음 깊은 대화가 가능해요."], cons: ["혼란형의 오락가락하는 태도가 불안형의 불안을 더 키울 수 있어요."], tip: "혼란형은 마음이 복잡한 이유를 조금씩이라도 설명해 주고, 불안형은 상대의 변화를 나에 대한 거절로 해석하지 않도록 연습해 보세요." };
+  COMBO[ck("avoidant", "avoidant")] = { sum: "서로를 재촉하지 않는 편안한 조합", pros: ["서로의 독립적인 공간과 속도를 자연스럽게 존중해 줘서 부담이 적은 사이예요."], cons: ["둘 다 먼저 다가가지 않으면 관계가 제자리에 머물거나 거리가 멀어질 수 있어요."], tip: "적어도 한 사람은 먼저 작은 감정이라도 표현하기로 정해 두세요." };
+  COMBO[ck("avoidant", "disorganized")] = { sum: "천천히, 조심스럽게 가까워지는 조합", pros: ["둘 다 가까워지는 속도가 느려서 서로를 재촉하지 않는 편이에요."], cons: ["혼란형이 다가가려 할 때 회피형이 물러나면, 혼란형은 그걸 두려움의 신호로 받아들이기 쉬워요."], tip: "회피형은 물러날 때 이유를 짧게 알려 주고, 혼란형은 상대의 거리 두기를 너무 크게 해석하지 않도록 해 보세요." };
+  COMBO[ck("disorganized", "disorganized")] = { sum: "서로를 가장 깊이 이해하지만 흔들리기 쉬운 조합", pros: ["서로의 복잡한 마음을 가장 잘 이해해 줄 수 있는 사이예요."], cons: ["둘 다 마음이 오락가락하면 관계가 불안정해지기 쉬워요."], tip: "한 사람이 흔들릴 때 다른 사람은 중심을 잡아 주기로 미리 약속해 두세요." };
+
+  function typeOf(anx, avo) {
+    var hiA = anx >= 9, hiV = avo >= 9;
+    return hiA && hiV ? "disorganized" : hiA ? "anxious" : hiV ? "avoidant" : "secure";
+  }
+
+  var ME = null, YOU = null;
+  var cur = 0, answers = [];
+
+  function show(id) {
+    ["intro", "quiz", "result", "detail"].forEach(function (s) {
+      var el = $(s); el.hidden = s !== id;
+      if (s === id) { el.removeAttribute("data-show"); void el.offsetWidth; el.setAttribute("data-show", ""); }
+    });
+    window.scrollTo(0, 0);
+    try { if (window.parent && window.parent !== window) window.parent.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[cur];
+    $("qt").textContent = q.t;
+    $("pl").textContent = (cur + 1) + " / " + QUESTIONS.length;
+    $("pf").style.width = (cur / QUESTIONS.length * 100) + "%";
+    var prev = answers[cur];
+    var box = $("opts"); box.innerHTML = "";
+    SCALE.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (prev === i ? " sel" : "");
+      b.textContent = o[0];
+      b.onclick = function () { selectOpt(i); };
+      box.appendChild(b);
+    });
+    $("back-btn").disabled = cur === 0;
+  }
+  function selectOpt(i) {
+    document.querySelectorAll("#opts .opt").forEach(function (el, idx) { el.classList.toggle("sel", idx === i); });
+    answers[cur] = i;
+    setTimeout(function () {
+      if (cur < QUESTIONS.length - 1) { cur++; renderQuestion(); } else { finishQuiz(); }
+    }, 260);
+  }
+  $("back-btn").onclick = function () { if (cur > 0) { cur--; renderQuestion(); } };
+  $("start-btn").onclick = function () { cur = 0; answers = []; show("quiz"); renderQuestion(); };
+
+  function finishQuiz() {
+    var anx = 0, avo = 0;
+    QUESTIONS.forEach(function (q, i) { var v = SCALE[answers[i]][1]; if (q.ax === "anx") anx += v; else avo += v; });
+    openResult(typeOf(anx, avo));
+  }
+
+  function partnerGrid() {
+    $("partner-grid").innerHTML = ORDER.map(function (t) {
+      return '<button type="button" class="typ g-' + t + '" data-t="' + t + '"><span class="em">' + EM[t] + '</span>' + NAME[t] + "<small>" + TYPES[t].tag + "</small></button>";
+    }).join("");
+  }
+
+  function url(me, you) { return location.origin + "/attachment/?t=" + me + (you ? "&p=" + you : ""); }
+  function setUrl() {
+    var q = ME ? "?t=" + ME + (YOU && !$("detail").hidden ? "&p=" + YOU : "") : "";
+    try { if (window.parent && window.parent !== window) window.parent.history.replaceState(null, "", "/attachment/" + q); } catch (e) {}
+  }
+
+  function openResult(t) {
+    ME = t; var T = TYPES[t];
+    $("ty-em").textContent = EM[t];
+    $("ty-name").textContent = NAME[t];
+    $("ty-name").style.color = "var(--g)";
+    $("ty-card").className = "ty-card g-" + t;
+    $("ty-tag").textContent = T.tag;
+    $("ty-chips").innerHTML = T.chips.map(function (c) { return '<span class="chip">' + c + "</span>"; }).join("");
+    $("ty-me").textContent = T.me;
+    $("ty-love").textContent = T.love;
+    $("ty-need").textContent = T.need;
+    partnerGrid();
+    $("msg1").textContent = "";
+    show("result"); setUrl();
+  }
+
+  function openDetail(you) {
+    YOU = you;
+    var mt = TYPES[ME], yt = TYPES[you], c = COMBO[ck(ME, you)];
+    $("d-vs").innerHTML = '<span class="g-' + ME + '" style="color:var(--g)"><span>' + EM[ME] + "</span>" + NAME[ME] + "</span><em>×</em><span class=\"g-" + you + '" style="color:var(--g)"><span>' + EM[you] + "</span>" + NAME[you] + "</span>";
+    $("d-sum").textContent = c.sum;
+    $("d-duo").innerHTML = [[ME, "나"], [you, "상대"]].map(function (a) {
+      var t = TYPES[a[0]];
+      return '<div class="card"><h4><span>' + EM[a[0]] + "</span>" + a[1] + " · " + NAME[a[0]] + "</h4><p>" + t.tag + "</p></div>";
+    }).join("");
+    $("d-pros").innerHTML = c.pros.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    $("d-cons").innerHTML = c.cons.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    $("d-tip").textContent = c.tip;
+    $("msg2").textContent = "";
+    show("detail"); setUrl();
+  }
+
+  function share(btnEl, msgEl, u, text) {
+    btnEl.addEventListener("click", function () {
+      var link = u(), done = function () { msgEl.textContent = "링크를 복사했어요. 원하는 곳에 붙여 넣어 주세요."; };
+      if (navigator.share) { navigator.share({ title: "연인 애착 유형 테스트", text: text(), url: link }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { msgEl.textContent = link; });
+      else msgEl.textContent = link;
+    });
+  }
+  share($("share1"), $("msg1"), function () { return url(ME); }, function () { return "나의 애착 유형은 " + NAME[ME] + "! 연인 애착 유형 테스트를 해 보세요."; });
+  share($("share2"), $("msg2"), function () { return url(ME, YOU); }, function () { return NAME[ME] + " × " + NAME[YOU] + " 궁합을 확인해 보세요."; });
+  $("restart1").onclick = function () { cur = 0; answers = []; show("intro"); };
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-t]");
+    if (t && t.closest("#partner-grid")) { openDetail(t.dataset.t); return; }
+    var go = e.target.closest("[data-go]");
+    if (go) show(go.dataset.go);
+  });
+
+  /* 공유 링크(?t=&p=)로 들어오면 바로 결과 화면을 보여 줘요 */
+  (function initFromQuery() {
+    var qs = new URLSearchParams(location.search);
+    var t = qs.get("t"), p = qs.get("p");
+    if (t && TYPES[t]) { openResult(t); if (p && TYPES[p]) openDetail(p); }
+  })();
+})();
+</script>
+<script>/* 누른 자리에 hover 모양이 남아 다음 질문 답이 골라진 것처럼 보이지 않게 해요 */(function(){var r=document.documentElement,at=0;document.addEventListener("click",function(){r.classList.add("nohover");at=Date.now()},true);document.addEventListener("mousemove",function(){if(at&&Date.now()-at>250){r.classList.remove("nohover");at=0}})})();</script>
+</body>
+</html>

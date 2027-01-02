@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="1200" height="1000">
+  <rect width="1200" height="1000" fill="#fffaf2"/>
+  <defs>
+    <clipPath id="heartL"><rect x="0" y="0" width="600" height="1000"/></clipPath>
+    <clipPath id="heartR"><rect x="600" y="0" width="600" height="1000"/></clipPath>
+    <path id="heart" d="M600,760 C430,630 300,520 300,390 C300,290 375,220 460,220 C520,220 570,255 600,310 C630,255 680,220 740,220 C825,220 900,290 900,390 C900,520 770,630 600,760 Z"/>
+  </defs>
+  <g opacity="0.55">
+    <circle cx="170" cy="190" r="16" fill="#e7c6d3"/>
+    <circle cx="1030" cy="210" r="11" fill="#9fb8dd"/>
+    <circle cx="1020" cy="800" r="18" fill="#e7c6d3"/>
+    <circle cx="190" cy="830" r="12" fill="#9fb8dd"/>
+  </g>
+  <use href="#heart" fill="#45639c" clip-path="url(#heartL)"/>
+  <use href="#heart" fill="#c23b5a" clip-path="url(#heartR)"/>
+  <!-- 닻(안정적인 애착을 나타내요) -->
+  <g stroke="#fffaf2" stroke-width="16" stroke-linecap="round" fill="none">
+    <circle cx="600" cy="360" r="34" stroke-width="15"/>
+    <line x1="600" y1="394" x2="600" y2="560"/>
+    <path d="M600,560 C600,600 560,620 540,600"/>
+    <path d="M600,560 C600,600 640,620 660,600"/>
+    <line x1="540" y1="470" x2="660" y2="470"/>
+  </g>
+</svg>
