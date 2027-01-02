@@ -2,7 +2,7 @@
    사이트맵(/sitemap.xml)의 <lastmod> 에 쓰는 글마다의 마지막 수정 날짜예요. */
 export const SITEMAP_LASTMOD = {
   "/": "2027-01-01",
-  "/games/": "2027-01-01",
+  "/games/": "2027-01-02",
   "/info/": "2027-01-01",
   "/info/order/": "2026-11-21",
   "/info/dday/": "2026-12-25",
@@ -76,6 +76,7 @@ export const SITEMAP_LASTMOD = {
   "/saju/couple/": "2026-12-24",
   "/saju/2027/": "2026-12-24",
   "/gift-money-test/": "2026-12-26",
+  "/attachment/": "2027-01-02",
   "/qna/": "2026-11-18",
   "/about/": "2026-12-25",
   "/privacy/": "2026-12-21",
