@@ -1464,6 +1464,25 @@ const adsTxt = (env) => {
 const MAIN_HOST = "wedding-project.com";
 const REDIRECT_HOSTS = new Set(["www.wedding-project.com", "wedding-project.softloomon.workers.dev"]);
 
+/* 주소 구조를 바꾸기 전 옛 주소예요. 구글이 아직 이 주소들로 노출을 주고 있어서
+   (2027-01-02 분석: 최근 28일 노출 542 중 462가 아래 네 주소) 404로 두지 않고
+   지금 같은 내용의 주소로 301로 보내요. 끝 슬래시가 있든 없든, index.html이 붙든 같게 봐요. */
+const OLD_PATH_REDIRECTS = {
+  "/tools": "/gift-money-test/",
+  "/tools/gift-money-calculator": "/gift-money-test/",
+  "/gift-money-calculator": "/gift-money-test/",
+  "/info/gift-money-calculator": "/gift-money-test/",
+  "/info/congratulatory-money": "/info/gift-money/",
+  "/gift-money": "/info/gift-money/",
+  "/checklist": "/info/checklist/",
+  "/info/wedding-preparation-cost": "/info/budget/",
+  "/info/wedding-shooting": "/info/studio-shooting/",
+  "/info/aisle-wedding-hall": "/info/wedding-hall/",
+  "/info/aisle": "/info/wedding-hall/",
+  "/info/wedding-hall-contract": "/info/wedding-hall/",
+  "/guide/listen-to-music": "/info/wedding-song/",
+};
+
 const PAIR_CODE = /^[A-Z0-9]{4,8}$/;
 const pairBody = (d, k) => {
   const v = d && d[k];
@@ -1483,6 +1502,11 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const path = url.pathname;
+    if (request.method === "GET" || request.method === "HEAD") {
+      const oldKey = path.replace(/\/index\.html$/, "").replace(/\/$/, "") || "/";
+      const oldTarget = OLD_PATH_REDIRECTS[oldKey];
+      if (oldTarget) return Response.redirect(url.origin + oldTarget + url.search, 301);
+    }
     const board = env.QUESTION_BOARD.get(env.QUESTION_BOARD.idFromName("main"));
     if (!path.startsWith("/api/")) {
       if (request.method === "GET") {
